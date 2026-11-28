@@ -1,0 +1,18 @@
+{
+ "actualizado": "2026-11-28T13:06:22+00:00",
+ "version": "0.4.0",
+ "objetivo": "Ejecutar software desde un pendrive conectado al USB de un TV LCD con su hardware original",
+ "estado_objetivo_principal": "No alcanzado: ningun TV con mecanismo de ejecucion por USB verificado fisicamente",
+ "niveles_validacion": {
+  "usbtv_os_x86_64": "1 cumplido (compilado+emulado); 2 parcial (sin video)",
+  "tv_real": "ninguno"
+ },
+ "copias": {
+  "carpeta_proyecto": "/mnt/project-files",
+  "mac_icloud": "copia maestra mantenida por otro hilo",
+  "github": "pendiente B01"
+ },
+ "artefactos": "releases/artifacts.json",
+ "tareas": "TASK_QUEUE.json",
+ "bloqueos": "BLOCKERS.json"
+}

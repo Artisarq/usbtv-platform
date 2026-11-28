@@ -1,0 +1,165 @@
+{
+ "actualizado": "2026-11-28T13:06:22+00:00",
+ "estados_permitidos": [
+  "Pendiente",
+  "En ejecucion",
+  "En pruebas",
+  "Verificado",
+  "Bloqueado",
+  "Fallido",
+  "Publicado"
+ ],
+ "tareas": [
+  {
+   "id": "T01",
+   "componente": "infraestructura",
+   "objetivo": "Monorepo usbtv-platform local con componentes migrados",
+   "dependencias": [],
+   "estado": "Verificado",
+   "evidencia": "git commit c7aca77; pruebas Python migradas OK",
+   "resultado": null,
+   "ultima_ejecucion": "2026-11-28T13:06:22+00:00",
+   "proxima_accion": "Publicar en GitHub (T03)",
+   "motivo_bloqueo": null,
+   "criterio_aceptacion": "Todas las pruebas de los componentes migrados pasan en la nueva estructura"
+  },
+  {
+   "id": "T02",
+   "componente": "core",
+   "objetivo": "Clave Ed25519 productiva generada y guardada fuera del repo",
+   "dependencias": [],
+   "estado": "Verificado",
+   "evidencia": "firma y verificacion openssl OK; core/keys/*.pub; test de repo sin claves privadas",
+   "resultado": null,
+   "ultima_ejecucion": "2026-11-28T13:06:22+00:00",
+   "proxima_accion": "Cargar como secreto USBTV_SIGNING_KEY (T04)",
+   "motivo_bloqueo": null,
+   "criterio_aceptacion": "Privada fuera de repo; publica en core/keys; firma verificable"
+  },
+  {
+   "id": "T03",
+   "componente": "github",
+   "objetivo": "Publicar repositorio Artisarq/usbtv-platform",
+   "dependencias": [
+    "T01"
+   ],
+   "estado": "Bloqueado",
+   "evidencia": "ver BLOCKERS B01",
+   "resultado": null,
+   "ultima_ejecucion": "2026-11-28T13:06:22+00:00",
+   "proxima_accion": "Conectar con add_repo y push cuando exista",
+   "motivo_bloqueo": "ver BLOCKERS.json",
+   "criterio_aceptacion": "Repositorio en GitHub con el codigo y CI ejecutado en verde"
+  },
+  {
+   "id": "T04",
+   "componente": "github",
+   "objetivo": "Secretos USBTV_SIGNING_KEY y CLOUDFLARE en GitHub",
+   "dependencias": [
+    "T03"
+   ],
+   "estado": "Pendiente",
+   "evidencia": "",
+   "resultado": null,
+   "ultima_ejecucion": null,
+   "proxima_accion": "Crear con gh secret set tras T03",
+   "motivo_bloqueo": null,
+   "criterio_aceptacion": "Workflows firman con la clave productiva"
+  },
+  {
+   "id": "T05",
+   "componente": "cloudflare",
+   "objetivo": "Publicar usbtv.win (Pages) y verificar publicamente",
+   "dependencias": [
+    "T06"
+   ],
+   "estado": "Bloqueado",
+   "evidencia": "ver BLOCKERS B02",
+   "resultado": null,
+   "ultima_ejecucion": "2026-11-28T13:06:22+00:00",
+   "proxima_accion": "Desplegar con wrangler cuando exista el token",
+   "motivo_bloqueo": "ver BLOCKERS.json",
+   "criterio_aceptacion": "https://usbtv.win responde 200 con el sitio y la API"
+  },
+  {
+   "id": "T06",
+   "componente": "infraestructura",
+   "objetivo": "Esquema D1 + API Worker probados en local",
+   "dependencias": [],
+   "estado": "Pendiente",
+   "evidencia": "",
+   "resultado": null,
+   "ultima_ejecucion": null,
+   "proxima_accion": "Escribir migraciones y Worker; probar con wrangler dev local",
+   "motivo_bloqueo": null,
+   "criterio_aceptacion": "Migraciones aplican y la API responde en local"
+  },
+  {
+   "id": "T07",
+   "componente": "artefactos",
+   "objetivo": "Artifact Manager y registro de artefactos reales",
+   "dependencias": [],
+   "estado": "Verificado",
+   "evidencia": "releases/artifacts.json; tests/core 9/9",
+   "resultado": null,
+   "ultima_ejecucion": "2026-11-28T13:06:22+00:00",
+   "proxima_accion": "Integrity Guardian programado (T08)",
+   "motivo_bloqueo": null,
+   "criterio_aceptacion": "Imagen 0.4.0 almacenada y verificada por SHA-256"
+  },
+  {
+   "id": "T08",
+   "componente": "artefactos",
+   "objetivo": "Artifact Integrity Guardian programado",
+   "dependencias": [
+    "T03"
+   ],
+   "estado": "Pendiente",
+   "evidencia": "",
+   "resultado": null,
+   "ultima_ejecucion": null,
+   "proxima_accion": "Workflow cron en GitHub",
+   "motivo_bloqueo": null,
+   "criterio_aceptacion": "Ejecucion programada registrada"
+  },
+  {
+   "id": "T09",
+   "componente": "firmware",
+   "objetivo": "Firmware Registry con modelos exactos y fuentes verificables",
+   "dependencias": [],
+   "estado": "Pendiente",
+   "evidencia": "",
+   "resultado": null,
+   "ultima_ejecucion": null,
+   "proxima_accion": "Investigacion documental",
+   "motivo_bloqueo": null,
+   "criterio_aceptacion": "Registros con fuente comprobable; meta 100 modelos sin inventar"
+  },
+  {
+   "id": "T10",
+   "componente": "video",
+   "objetivo": "Diagnostico y correccion del video en USBTV OS",
+   "dependencias": [],
+   "estado": "Pendiente",
+   "evidencia": "",
+   "resultado": null,
+   "ultima_ejecucion": null,
+   "proxima_accion": "Reproducir el fallo y aislar capa",
+   "motivo_bloqueo": null,
+   "criterio_aceptacion": "Video visible en QEMU con archivo local"
+  },
+  {
+   "id": "T11",
+   "componente": "iptv",
+   "objetivo": "Clasificacion de fuentes M3U (m3u.cl) y Guardian",
+   "dependencias": [],
+   "estado": "Pendiente",
+   "evidencia": "",
+   "resultado": null,
+   "ultima_ejecucion": null,
+   "proxima_accion": "Clasificar condiciones reales de cada fuente",
+   "motivo_bloqueo": null,
+   "criterio_aceptacion": "Listas con canales verificados o justificacion documentada"
+  }
+ ]
+}

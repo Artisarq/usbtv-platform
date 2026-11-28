@@ -1,0 +1,6 @@
+{"ts": "2026-11-28T13:06:22+00:00", "op": "verificacion imagen 0.4.0 original en espacio de trabajo", "resultado": "sha256 coincide (img 20ffad64..., zst d8088f86...)"}
+{"ts": "2026-11-28T13:06:22+00:00", "op": "subida imagen en 8 partes a /mnt/project-files/USBTV-entrega/usbtv-os-0.4.0", "resultado": "PARTES.sha256 OK; confirmado desde fuera de la sesion"}
+{"ts": "2026-11-28T13:06:22+00:00", "op": "generacion clave Ed25519 productiva", "resultado": "firma/verificacion OK; publica 1nJWQYKb..."}
+{"ts": "2026-11-28T13:06:22+00:00", "op": "permitir hosts api.cloudflare.com, usbtv.win, www.usbtv.win en el entorno", "resultado": "aprobado; API responde 1001 sin token"}
+{"ts": "2026-11-28T13:06:22+00:00", "op": "git commit c7aca77 monorepo", "resultado": "220 archivos"}
+{"ts": "2026-11-28T13:06:22+00:00", "op": "registro y firma de 4 artefactos en releases/artifacts.json", "resultado": "3 almacenados verificados; .img sin comprimir sin copia persistente (se deriva del .zst)"}

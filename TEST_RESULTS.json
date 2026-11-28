@@ -1,0 +1,54 @@
+{
+ "actualizado": "2026-11-28T13:06:22+00:00",
+ "tipo_global": "simulada/emulada; ninguna en TV real",
+ "resultados": [
+  {
+   "suite": "tests/core/test_core.py",
+   "tipo": "simulada",
+   "resultado": "9/9 OK",
+   "fecha": "2026-11-28T13:06:22+00:00"
+  },
+  {
+   "suite": "tests/iptv",
+   "tipo": "simulada",
+   "resultado": "OK",
+   "fecha": "2026-11-28T13:06:22+00:00"
+  },
+  {
+   "suite": "tests/guardian",
+   "tipo": "simulada",
+   "resultado": "OK",
+   "fecha": "2026-11-28T13:06:22+00:00"
+  },
+  {
+   "suite": "tests/compat",
+   "tipo": "simulada",
+   "resultado": "OK",
+   "fecha": "2026-11-28T13:06:22+00:00"
+  },
+  {
+   "suite": "tests/creator",
+   "tipo": "simulada",
+   "resultado": "OK (2 omitidas: faltan binarios de build)",
+   "fecha": "2026-11-28T13:06:22+00:00"
+  },
+  {
+   "suite": "tests/updater",
+   "tipo": "simulada",
+   "resultado": "12/12 OK",
+   "fecha": "2026-11-28T13:06:22+00:00"
+  },
+  {
+   "suite": "tests/installer",
+   "tipo": "simulada",
+   "resultado": "14/14 OK",
+   "fecha": "2026-11-28T13:06:22+00:00"
+  },
+  {
+   "suite": "USBTV OS en QEMU",
+   "tipo": "emulada",
+   "resultado": "arranque, UI, teclado, red, listas, rollback OK; video FALLA",
+   "fecha": "2026-11-27"
+  }
+ ]
+}

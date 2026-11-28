@@ -1,0 +1,21 @@
+{
+ "actualizado": "2026-11-28T13:06:22+00:00",
+ "sitio": {
+  "url": "https://usbtv.win/",
+  "publicado": false,
+  "ultima_verificacion": {
+   "fecha": "2026-11-28T13:06:22+00:00",
+   "resultado": "HTTP 502 desde el laboratorio"
+  }
+ },
+ "github": {
+  "repositorio": null,
+  "estado": "no creado (B01)"
+ },
+ "cloudflare": {
+  "pages": null,
+  "d1": null,
+  "worker": null,
+  "estado": "sin token (B02)"
+ }
+}

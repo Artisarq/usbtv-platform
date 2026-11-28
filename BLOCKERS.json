@@ -1,0 +1,41 @@
+{
+ "actualizado": "2026-11-28T13:06:22+00:00",
+ "bloqueos": [
+  {
+   "id": "B01",
+   "tarea": "T03",
+   "herramienta": "herramientas GitHub de la sesion (mcp github + add_repo)",
+   "operacion": "crear repositorio",
+   "recurso": "github.com/Artisarq/usbtv-platform",
+   "permiso": "crear repositorios (la sesion solo puede adjuntar repositorios existentes)",
+   "mensaje": "Instruccion del entorno: 'This session can't create a GitHub repository'; list_repos muestra 4 repos de Artisarq, ninguno de USBTV",
+   "accion": "Manuel crea el repositorio vacio y publico Artisarq/usbtv-platform",
+   "estado": "abierto",
+   "desde": "2026-11-28T13:06:22+00:00"
+  },
+  {
+   "id": "B02",
+   "tarea": "T05",
+   "herramienta": "curl a api.cloudflare.com",
+   "operacion": "GET /client/v4/user/tokens/verify",
+   "recurso": "cuenta Cloudflare de usbtv.win",
+   "permiso": "API token de Cloudflare (Pages, Workers, D1, DNS de usbtv.win)",
+   "mensaje": "{\"success\":false,\"errors\":[{\"code\":1001,\"message\":\"Missing \\\"Authorization\\\" header\"}]}",
+   "accion": "Manuel crea el token y lo guarda como secreto de red del entorno (host api.cloudflare.com, header Authorization)",
+   "estado": "abierto",
+   "desde": "2026-11-28T13:06:22+00:00"
+  },
+  {
+   "id": "B03",
+   "tarea": "T10/T09",
+   "herramienta": "curl",
+   "operacion": "GET https://usbtv.win/",
+   "recurso": "usbtv.win",
+   "permiso": "-",
+   "mensaje": "HTTP/1.1 502 Bad Gateway (desde el laboratorio, 2026-11-28)",
+   "accion": "Se resuelve al publicar el sitio (T05)",
+   "estado": "abierto",
+   "desde": "2026-11-28T13:06:22+00:00"
+  }
+ ]
+}
