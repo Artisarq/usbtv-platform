@@ -1,0 +1,14 @@
+{
+ "lists_base": "https://usbtv.win/listas/",
+ "lists": [
+  "chile",
+  "internacional",
+  "noticias",
+  "cultura"
+ ],
+ "pubkeys": [
+  "1nJWQYKbB62ppYZcyVYodBBnJDBrplOsUoNthFU64OM="
+ ],
+ "pubkeys_nota": "Clave publica PRODUCTIVA de USBTV (Ed25519, 2026-11-28). La privada no esta en este repositorio. Rotacion: ver core/keys/ROTACION.md",
+ "refresh_hours": 6
+}

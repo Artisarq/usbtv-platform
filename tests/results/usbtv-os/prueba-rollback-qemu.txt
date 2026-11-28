@@ -1,0 +1,20 @@
+Prueba EMULADA (QEMU 8.2.2, TCG) de vuelta automatica a la version anterior - 2026-11-27
+1. Pendrive de laboratorio con USBTV OS 0.4.0 en la ranura a.
+2. Paquete 0.4.1-roto: squashfs SIN /init (simula una actualizacion firmada pero defectuosa),
+   firmado con la clave Ed25519 de laboratorio e instalado con updater/usbtv_update.py:
+     {"ranura": "b", "anterior": "a", "version": "0.4.1-roto"}   slot.env -> ACTIVE=b PREVIOUS=a
+3. Arranque sin intervencion. boot-rollback.log muestra 3 veces:
+     switch_root: can't execute '/init': No such file or directory
+     Kernel panic - not syncing: Attempted to kill init!   (panic=10 reinicia solo)
+4. Cuarto arranque: el initramfs ve tries_b=3 y vuelve a la ranura a. Android arranca (sys.boot_completed=1).
+Estado leido desde la consola serie despues de la prueba:
+  getprop ro.boot.usbtv_slot -> a
+  /usbtv/boot/slot.env       -> ACTIVE=a PREVIOUS=b
+  /usbtv/boot/update.log:
+    2026-11-27T15:18:12Z instalada 0.4.0 (20261127T1517Z) en ranura a
+    2026-11-27T15:25:51+00:00 instalada 0.4.1-roto (401) en ranura b; anterior a queda de respaldo
+    2026-11-27T15:26:54Z rollback b->a intentos=3
+  /usbtv/boot/boot.log:
+    2026-11-27T15:28:53Z arranque correcto ranura=a version=0.4.0
+  tries_a=0  tries_b=3
+La captura evid-07 salio en negro (espejo de pantalla durante una transicion, ver limitaciones); la evidencia es este registro.

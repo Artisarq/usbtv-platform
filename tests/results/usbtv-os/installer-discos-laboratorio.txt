@@ -1,0 +1,7 @@
+/dev/zram0       0.0 GB  -                              NO: /dev/zram0 no esta conectado por USB (transporte: desconocido). Por seguridad solo se graban discos USB.
+/dev/vda       274.9 GB  virtio                          NO: /dev/vda no esta conectado por USB (transporte: virtio). Por seguridad solo se graban discos USB.
+/dev/vdb         0.0 GB  virtio                          NO: /dev/vdb no esta conectado por USB (transporte: virtio). Por seguridad solo se graban discos USB.
+/dev/vdc         0.4 GB  virtio                          NO: /dev/vdc no esta conectado por USB (transporte: virtio). Por seguridad solo se graban discos USB.
+/dev/vdd         0.1 GB  virtio                          NO: /dev/vdd no esta conectado por USB (transporte: virtio). Por seguridad solo se graban discos USB.
+/dev/vde         0.0 GB  virtio                          NO: /dev/vde no esta conectado por USB (transporte: virtio). Por seguridad solo se graban discos USB.
+/dev/vdf         0.0 GB  virtio                          NO: /dev/vdf no esta conectado por USB (transporte: virtio). Por seguridad solo se graban discos USB.

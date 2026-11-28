@@ -1,0 +1,61 @@
+console:/ $ :/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+1
+X42END
+:/ # echo X$((40+2))BEGIN; for p in /proc/[0-9]*; do ls -l $p/fd 2>/dev/null |; for p in /proc/[0-9]*; do ls -l $p/fd 2>/dev/null |                         < grep -q "/dev/dri\|/dev/do ls -l $p/fd 2>/dev/null | grep -q "/dev/dri\|/dev/                         <fb0" && echo "$(cat $p/cml | grep -q "/dev/dri\|/dev/fb0" && echo "$(cat $p/cm                         <dline | tr "\0" " ") : $(ev/fb0" && echo "$(cat $p/cmdline | tr "\0" " ") : $(                         <ls -l $p/fd | grep -o "/d/cmdline | tr "\0" " ") : $(ls -l $p/fd | grep -o "/d                         <ev/dri/[a-z0-9]*\|/dev/fb $(ls -l $p/fd | grep -o "/dev/dri/[a-z0-9]*\|/dev/fb                         <0" | sort -u | tr "\n" " "/dev/dri/[a-z0-9]*\|/dev/fb0" | sort -u | tr "\n" "                          <")"; done; echo X$((40+2)/fb0" | sort -u | tr "\n" " ")"; done; echo X$((40+2)                         <)END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; id; uptime; echo X$((40; getprop sys.boot_completed; id; uptime; echo X$((40                         <+2))END
+X42BEGIN
+1
+uid=0(root) gid=0(root) groups=0(root),1007(log),2000(shell),3009(readproc)
+ 15:41:47 up 4 min,  0 users,  load average: 7.46, 4.72, 1.97
+X42END
+:/ # ^C
+130|:/ # 
+130|:/ # echo X$((40+2))BEGIN; id; getprop sys.boot_completed; ls -l /proc/*/fEGIN; id; getprop sys.boot_completed; ls -l /proc/*/f                         <d/* 2>/dev/null | grep -Et_completed; ls -l /proc/*/fd/* 2>/dev/null | grep -E                         < "dri|fb0"; echo X$((40+2*/fd/* 2>/dev/null | grep -E "dri|fb0"; echo X$((40+2                         <))END
+X42BEGIN
+uid=0(root) gid=0(root) groups=0(root),1007(log),2000(shell),3009(readproc)
+1
+lrwx------ 1 root           graphics       64 2026-11-27 15:41 /proc/2640/fd/3 -> /dev/fb0
+lrwx------ 1 root           graphics       64 2026-11-27 15:41 /proc/357/fd/3 -> /dev/fb0
+X42END
+:/ # echo X$((40+2))BEGIN; id; echo X$((40+2))END
+X42BEGIN
+uid=0(root) gid=0(root) groups=0(root),1007(log),2000(shell),3009(readproc)
+X42END
+:/ # ^C
+130|:/ # ^C
+130|:/ # 
+130|:/ # 
+130|:/ # id
+uid=0(root) gid=0(root) groups=0(root),1007(log),2000(shell),3009(readproc)
+:/ # echo X$((40+2))BEGIN; logcat -d -b crash | tail -20; dumpsys window | gre; logcat -d -b crash | tail -20; dumpsys window | gre                         <p -m1 mCurrentFocus; echoil -20; dumpsys window | grep -m1 mCurrentFocus; echo                         < X$((40+2))END
+X42BEGIN
+  mCurrentFocus=Window{c642b50 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+Failed to write while dumping service window: Broken pipe
+X42END
+:/ # echo X$((40+2))BEGIN; date; ps -A -o PID,STIME,TIME,STAT,NAME | grep -E "; date; ps -A -o PID,STIME,TIME,STAT,NAME | grep -E "                         <fbmirror|screencap"; timeE,TIME,STAT,NAME | grep -E "fbmirror|screencap"; time                         < screencap > /dev/null; eE "fbmirror|screencap"; time screencap > /dev/null; e                         <cho X$((40+2))END
+X42BEGIN
+Fri Nov 27 15:42:26 GMT 2026
+  357 15:37:55 00:00:07 S  usbtv-fbmirror
+ 2764 15:42:24 00:00:01 S  screencap
+    0m03.11s real     0m00.75s user     0m00.61s system
+X42END
+:/ # 

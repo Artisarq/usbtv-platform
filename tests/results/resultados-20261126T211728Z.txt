@@ -1,0 +1,173 @@
+ReSmart USB 0.2.0 - pruebas 2026-11-26T21:17:28Z
+host: Linux 6.18.44-fc-v880 x86_64  python: Python 3.13.18  ffmpeg: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+
+===== [COMPILACION] launcher (zig cc + musl, estatico) =====
+>> armv6-softfloat (arm-linux-musleabi, cpu=arm1176jzf_s)
+>> armv7-hardfloat (arm-linux-musleabihf, cpu=cortex_a9)
+>> mipsel-mips32r2 (mipsel-linux-musleabi, cpu=mips32r2)
+>> aarch64 (aarch64-linux-musl, cpu=generic)
+>> x86_64 (x86_64-linux-musl, cpu=x86_64)
+total 276
+-rw-r--r-- 1 claude ubuntu   463 Nov 26 21:17 SHA256SUMS
+-rw-r--r-- 1 claude ubuntu 51464 Nov 26 21:17 resmart-hello-aarch64
+-rw-r--r-- 1 claude ubuntu 44496 Nov 26 21:17 resmart-hello-armv6-softfloat
+-rw-r--r-- 1 claude ubuntu 42512 Nov 26 21:17 resmart-hello-armv7-hardfloat
+-rw-r--r-- 1 claude ubuntu 87732 Nov 26 21:17 resmart-hello-mipsel-mips32r2
+-rw-r--r-- 1 claude ubuntu 44448 Nov 26 21:17 resmart-hello-x86_64
+
+===== [EMULADA] launcher en QEMU (armv6, armv7, mipsel, aarch64) =====
+PASS emulada armv6-softfloat argb8888 identica a x86_64 (.447735220s)
+PASS emulada armv7-hardfloat argb8888 identica a x86_64 (.148821850s)
+PASS emulada mipsel-mips32r2 argb8888 identica a x86_64 (.353869673s)
+PASS emulada aarch64 argb8888 identica a x86_64 (.989065724s)
+PASS emulada armv6-softfloat rgb565 identica a x86_64 (.093620395s)
+PASS emulada armv7-hardfloat rgb565 identica a x86_64 (.119782567s)
+PASS emulada mipsel-mips32r2 rgb565 identica a x86_64 (.126824945s)
+PASS emulada aarch64 rgb565 identica a x86_64 (.093881786s)
+PASS emulada armv6-softfloat rgb888 identica a x86_64 (.093633502s)
+PASS emulada armv7-hardfloat rgb888 identica a x86_64 (.093877434s)
+PASS emulada mipsel-mips32r2 rgb888 identica a x86_64 (.086673724s)
+PASS emulada aarch64 rgb888 identica a x86_64 (.096311732s)
+PASS evidencia armv6-softfloat
+PASS evidencia armv7-hardfloat
+PASS evidencia mipsel-mips32r2
+PASS evidencia aarch64
+PASS rechaza resolucion invalida
+PASS framebuffer inexistente devuelve error
+RESUMEN pass=18 fail=0 dir=/tmp/tmp.n7CPVBU9Rb
+
+===== [SIMULADA] motor IPTV =====
+test_master (tests.iptv.test_iptv.TestHLS.test_master) ... ok
+test_media_and_drm (tests.iptv.test_iptv.TestHLS.test_media_and_drm) ... ok
+test_classify_and_search (tests.iptv.test_iptv.TestM3U.test_classify_and_search) ... ok
+test_dedupe (tests.iptv.test_iptv.TestM3U.test_dedupe) ... ok
+test_limits (tests.iptv.test_iptv.TestM3U.test_limits) ... ok
+test_malformed_inputs (tests.iptv.test_iptv.TestM3U.test_malformed_inputs) ... ok
+test_parse (tests.iptv.test_iptv.TestM3U.test_parse) ... ok
+test_roundtrip (tests.iptv.test_iptv.TestM3U.test_roundtrip) ... ok
+test_cache_fallback (tests.iptv.test_iptv.TestNetAndLibrary.test_cache_fallback) ... ok
+test_fetch_limits (tests.iptv.test_iptv.TestNetAndLibrary.test_fetch_limits) ... ok
+test_library_favorites (tests.iptv.test_iptv.TestNetAndLibrary.test_library_favorites) ... ok
+test_rate_limiter (tests.iptv.test_iptv.TestNetAndLibrary.test_rate_limiter) ... ok
+test_parse_and_now_next (tests.iptv.test_iptv.TestXMLTV.test_parse_and_now_next) ... ok
+test_rejects_entities (tests.iptv.test_iptv.TestXMLTV.test_rejects_entities) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.589s
+
+OK
+
+===== [SIMULADA] Channel Guardian con HLS real servido en 127.0.0.1 =====
+test_run (tests.guardian.test_guardian.TestGuardian.test_run) ... {"ejecucion": "2026-11-26T21:17:45+00:00", "duracion_s": 0.2, "resumen": {"caido": 2, "protegido_drm": 1, "funcional": 1, "no_reproduce": 1, "solo_audio": 1}, "canales_funcionales": 2, "lista_funcional": "actualizada"}
+{"ejecucion": "2026-11-26T21:17:47+00:00", "duracion_s": 2.0, "resumen": {"error": 3}, "canales_funcionales": 0, "lista_funcional": "conservada (anterior=2, nueva=0)"}
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.587s
+
+OK
+
+===== [SIMULADA] motor de compatibilidad =====
+test_add_real_evidence_changes_state (tests.compat.test_compat.TestDB.test_add_real_evidence_changes_state) ... ok
+test_every_doc_evidence_has_url (tests.compat.test_compat.TestDB.test_every_doc_evidence_has_url) ... ok
+test_match (tests.compat.test_compat.TestDB.test_match) ... ok
+test_match_lg_netcast (tests.compat.test_compat.TestDB.test_match_lg_netcast) ... /mnt/attach/project-files/ReSmartUSB/compatibility/engine.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fe72f7644f0>
+  if any(e["result"] == "exito" for e in real):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/attach/project-files/ReSmartUSB/compatibility/engine.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fe72f7648b0>
+  if any(e["result"] == "exito" for e in real):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/attach/project-files/ReSmartUSB/compatibility/engine.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fe72f764a90>
+  if any(e["result"] == "exito" for e in real):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_seed_has_no_verified (tests.compat.test_compat.TestDB.test_seed_has_no_verified) ... ok
+test_conflicts (tests.compat.test_compat.TestRules.test_conflicts) ... ok
+test_docs_only_is_experimental (tests.compat.test_compat.TestRules.test_docs_only_is_experimental) ... ok
+test_emulated_never_verifies (tests.compat.test_compat.TestRules.test_emulated_never_verifies) ... ok
+test_no_mechanism (tests.compat.test_compat.TestRules.test_no_mechanism) ... ok
+test_real_tv (tests.compat.test_compat.TestRules.test_real_tv) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.044s
+
+OK
+
+===== [SIMULADA] USB Creator =====
+test_only_mounted_usb_removable (tests.creator.test_creator.TestDevices.test_only_mounted_usb_removable) ... ok
+test_netcast_copies_lg_package_tree (tests.creator.test_creator.TestLG.test_netcast_copies_lg_package_tree) ... /mnt/attach/project-files/ReSmartUSB/usb-creator/resmart_creator.py:170: ResourceWarning: unclosed scandir iterator <posix.ScandirIterator object at 0x7fa3a2bdb2b0>
+  if not os.path.isdir(srcdir) or not any(os.scandir(srcdir)):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_netcast_missing_package (tests.creator.test_creator.TestLG.test_netcast_missing_package) ... ok
+test_webos_blocked_usb (tests.creator.test_creator.TestLG.test_webos_blocked_usb) ... ok
+/mnt/attach/project-files/ReSmartUSB/compatibility/engine.py:109: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa3a309fd30>
+  if any(e["result"] == "exito" for e in real):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_overwrite_requires_confirmation (tests.creator.test_creator.TestPrepare.test_overwrite_requires_confirmation) ... ok
+test_prepare_and_verify (tests.creator.test_creator.TestPrepare.test_prepare_and_verify) ... ok
+test_refuses_ntfs (tests.creator.test_creator.TestPrepare.test_refuses_ntfs) ... ok
+test_refuses_unknown_model_payload (tests.creator.test_creator.TestPrepare.test_refuses_unknown_model_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.684s
+
+OK
+
+===== [SIMULADA] Hello World web en Chromium de escritorio =====
+PASS titulo del hito
+PASS tecla ArrowUp
+PASS tecla ArrowDown
+PASS tecla ArrowLeft
+PASS tecla ArrowRight
+PASS tecla Enter
+PASS tecla 7
+PASS sin errores JS
+RESUMEN pass=8 fail=0
+
+===== [SIMULADA] app ReSmart TV (Tizen y webOS) en Chromium de escritorio, reproductor HTML5 =====
+tizen: /tmp/tmp.nqlVFuKLlq/apps/tizen/ReSmartTV (1 canales empaquetados) -> /tmp/tmp.nqlVFuKLlq/apps/tizen/ReSmartTV-tizen-sin-firmar.zip
+webos: /tmp/tmp.nqlVFuKLlq/apps/webos/ReSmartTV (1 canales empaquetados) -> /tmp/tmp.nqlVFuKLlq/apps/webos/ReSmartTV-webos-sin-firmar.zip
+-- tizen
+PASS carga lista empaquetada y rechaza file://
+PASS agrupa "Canal 13 HD" como fuente alternativa de "Canal 13"
+PASS incorpora la fuente remota M3U
+PASS clasifica TV Senado como institucional
+PASS categoria Nacionales filtra
+PASS foco pasa a la grilla
+PASS reproduce TVN (el video avanza)
+PASS agrega favorito desde el reproductor
+PASS canal roto: reintenta y pasa a la fuente alternativa
+PASS Volver regresa a la grilla
+PASS categoria Regionales
+PASS canal caido sin alternativa muestra "no disponible"
+PASS vuelve a Todos
+PASS numero 3 abre el tercer canal
+PASS favoritos persisten tras reiniciar la app
+PASS categoria Favoritos muestra TVN
+PASS pantalla de diagnostico
+PASS sin errores JavaScript
+RESUMEN pass=18 fail=0
+-- webos
+PASS carga lista empaquetada y rechaza file://
+PASS agrupa "Canal 13 HD" como fuente alternativa de "Canal 13"
+PASS incorpora la fuente remota M3U
+PASS clasifica TV Senado como institucional
+PASS categoria Nacionales filtra
+PASS foco pasa a la grilla
+PASS reproduce TVN (el video avanza)
+PASS agrega favorito desde el reproductor
+PASS canal roto: reintenta y pasa a la fuente alternativa
+PASS Volver regresa a la grilla
+PASS categoria Regionales
+PASS canal caido sin alternativa muestra "no disponible"
+PASS vuelve a Todos
+PASS numero 3 abre el tercer canal
+PASS favoritos persisten tras reiniciar la app
+PASS categoria Favoritos muestra TVN
+PASS pantalla de diagnostico
+PASS sin errores JavaScript
+RESUMEN pass=18 fail=0
+
+===== RESUMEN =====
+bloques con fallos: 0

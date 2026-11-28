@@ -1,0 +1,102 @@
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; uptime; echo X$())BEGIN; getprop sys.boot_completed; uptime; echo X$(                         <(40+2))END
+X42BEGIN
+
+ 15:33:46 up 0 min,  0 users,  load average: 2.71, 0.60, 0.20
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+1
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; id; uptime; cat ))BEGIN; getprop sys.boot_completed; id; uptime; cat                          </proc/uptime; getprop ro._completed; id; uptime; cat /proc/uptime; getprop ro.                         <usbtv.version; getprop roat /proc/uptime; getprop ro.usbtv.version; getprop ro                         <.usbtv.build; getprop ro.ro.usbtv.version; getprop ro.usbtv.build; getprop ro.                         <boot.usbtv_slot; cat /sys ro.usbtv.build; getprop ro.boot.usbtv_slot; cat /sys                         </block/sda/stat; cat /proro.boot.usbtv_slot; cat /sys/block/sda/stat; cat /pro                         <c/meminfo | head -3; getpsys/block/sda/stat; cat /proc/meminfo | head -3; getp                         <rop ro.build.fingerprint;proc/meminfo | head -3; getprop ro.build.fingerprint;                         < echo X$((40+2))END
+X42BEGIN
+1
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1007(log),3009(readproc)
+ 15:35:27 up 2 min,  0 users,  load average: 8.82, 2.86, 1.02
+134.96 87.94
+0.4.0
+20261127T1531Z
+a
+    5710       15   706762    18703     1491     4360   128656    10130        1    23572    32375        0        0        0        0      825     3541
+MemTotal:        4008140 kB
+MemFree:         1978616 kB
+MemAvailable:    3091240 kB
+redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+X42END
+console:/ $ echo X$((40+2))BEGIN; getprop init.svc.usbtv_fbmirror; dumpsys win))BEGIN; getprop init.svc.usbtv_fbmirror; dumpsys win                         <dow | grep -m1 mCurrentFo.usbtv_fbmirror; dumpsys window | grep -m1 mCurrentFo                         <cus; screencap -p /data/lwindow | grep -m1 mCurrentFocus; screencap -p /data/l                         <ocal/tmp/x.png 2>&1; ls -tFocus; screencap -p /data/local/tmp/x.png 2>&1; ls -                         <la /data/local/tmp/x.png;a/local/tmp/x.png 2>&1; ls -la /data/local/tmp/x.png;                         < dumpsys SurfaceFlinger |s -la /data/local/tmp/x.png; dumpsys SurfaceFlinger |                         < grep -iE "power mode|modng; dumpsys SurfaceFlinger | grep -iE "power mode|mod                         <e=" | head -5; echo X$((4r | grep -iE "power mode|mode=" | head -5; echo X$((4                         <0+2))END
+X42BEGIN
+running
+  mCurrentFocus=Window{d3a849a u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+Failed to write while dumping service window: Broken pipe
+-rw------- 1 shell shell 53010 2026-11-27 15:36 /data/local/tmp/x.png
+   powerMode=On (2)
+   activeMode={id=0, hwcId=0, width=1280, height=720, refreshRate=15.00fps, dpiX=160.00, dpiY=160.00, group=-1}
+   colorMode=NATIVE (0) renderIntent=COLORIMETRIC (0) dataspace=UNKNOWN (0) colorTransformMatrix=[[1.000,0.000,0.000,0.000][0.000,1.000,0.000,0.000][0.000,0.000,1.000,0.000][0.000,0.000,0.000,1.000]]target dataspace=UNKNOWN (0) 
+     mDequeueBufferCannotBlock=0 mAsyncMode=0
+  Display 1: Physical  HWC1 ID: 0  Power mode: On  Vsync: Disable
+X42END
+console:/ $ echo X$((40+2))BEGIN; logcat -d | grep -iE "screencap|fbmirror|Sur))BEGIN; logcat -d | grep -iE "screencap|fbmirror|Sur                         <faceFlinger.*(capture|scr -iE "screencap|fbmirror|SurfaceFlinger.*(capture|scr                         <eenshot)" | tail -8; ps -SurfaceFlinger.*(capture|screenshot)" | tail -8; ps -                         <A | grep -iE "fbmirror|scscreenshot)" | tail -8; ps -A | grep -iE "fbmirror|sc                         <reencap"; echo X$((40+2))s -A | grep -iE "fbmirror|screencap"; echo X$((40+2))                         <END
+X42BEGIN
+11-27 15:36:08.053   629  1853 E ActivityManager:   2% 355/usbtv-fbmirror: 0.4% user + 1.6% kernel / faults: 9024 minor
+11-27 15:36:08.053   629  1853 E ActivityManager:   5.5% 355/usbtv-fbmirror: 1.3% user + 4.1% kernel / faults: 1806 minor
+11-27 15:36:08.054   629  1853 E ActivityManager:  +0% 1876/screencap: 0% user + 0% kernel
+11-27 15:36:16.245   629  2210 E ActivityManager:   3.1% 355/usbtv-fbmirror: 0.8% user + 2.3% kernel / faults: 3604 minor
+11-27 15:36:41.820   629  2286 E ActivityManager:   2% 355/usbtv-fbmirror: 0.3% user + 1.7% kernel / faults: 7216 minor
+11-27 15:36:41.820   629  2286 E ActivityManager:  +0% 2430/screencap: 0% user + 0% kernel
+11-27 15:36:41.820   629  2286 E ActivityManager:   15% 2280/screencap: 9.4% user + 6.3% kernel / faults: 21 minor
+11-27 15:36:41.820   629  2286 E ActivityManager:     3.1% 2280/screencap: 3.1% user + 0% kernel
+root           355     1   12016   3584 0                   0 S usbtv-fbmirror
+root          2528   355  135336   8320 0                   0 R screencap
+X42END
+console:/ $ 

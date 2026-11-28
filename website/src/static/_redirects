@@ -1,0 +1,7 @@
+# Cloudflare Pages: alias útiles (301). Las URL sin .html las resuelve Pages automáticamente.
+/download        /descargas       301
+/downloads       /descargas       301
+/compatibility   /compatibilidad  301
+/guide           /guia            301
+/privacy         /privacidad      301
+/listas          /guia#guardian   302

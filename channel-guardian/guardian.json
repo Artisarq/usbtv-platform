@@ -1,0 +1,4 @@
+{
+ "_nota": "Sin fuentes de terceros. Desde la v0.4.0 el Guardian revisa solo los canales con autorizacion documentada en USBTV-site/data_src/autorizaciones.json (ver USBTV-site/tools/guardian_ci.sh y .github/workflows/guardian.yml). Se elimino la dependencia de m3u.cl, un agregador cuyo aviso legal dice que los canales no son suyos.",
+ "sources": []
+}

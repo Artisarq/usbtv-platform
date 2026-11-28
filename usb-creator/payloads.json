@@ -1,0 +1,105 @@
+{
+ "_nota": "Que archivos se copian al pendrive para cada registro de compatibilidad. Un modelo sin entrada aqui no se puede preparar.",
+ "por_modelo": {
+  "samsung-tizen-j-to-t": {
+   "archivos": [
+    {
+     "origen": "releases/samsung-tizen/ReSmartHello.wgt",
+     "destino": "userwidget/ReSmartHello.wgt",
+     "si_falta": "el .wgt firmado aun no existe: debe empaquetarse y firmarse con Tizen Studio (ver documentation/hello-world-validacion.md). Dependencia pendiente del ciclo 1."
+    }
+   ],
+   "instrucciones": "PRUEBA EXPERIMENTAL (fuente secundaria, contradicha por la documentacion oficial de Samsung).\n1. Pendrive en FAT32. 2. Desactive la actualizacion automatica de apps en Smart Hub.\n3. Con el TV encendido, conecte el pendrive. 4. Si aparece un aviso de instalacion, espere a que termine.\n5. Abra 'ReSmart Hello' desde Apps. Debe verse 'ReSmart USB — Hello World' y reaccionar a las teclas del control.\n6. Para revertir: desinstale la app desde Apps > Configuracion y retire el pendrive.\nAnote el resultado en documentation/hello-world-validacion.md (formulario de evidencia)."
+  },
+  "lab-linux-fb": {
+   "archivos": [
+    {
+     "origen": "launcher/build/resmart-hello-armv6-softfloat",
+     "destino": "resmart/bin/resmart-hello-armv6-softfloat"
+    },
+    {
+     "origen": "launcher/build/resmart-hello-armv7-hardfloat",
+     "destino": "resmart/bin/resmart-hello-armv7-hardfloat"
+    },
+    {
+     "origen": "launcher/build/resmart-hello-mipsel-mips32r2",
+     "destino": "resmart/bin/resmart-hello-mipsel-mips32r2"
+    },
+    {
+     "origen": "launcher/build/resmart-hello-aarch64",
+     "destino": "resmart/bin/resmart-hello-aarch64"
+    },
+    {
+     "origen": "launcher/run-hello.sh",
+     "destino": "resmart/run-hello.sh"
+    }
+   ],
+   "instrucciones": "LABORATORIO. Estos binarios solo se pueden ejecutar en un equipo Linux donde ya exista un mecanismo autorizado para lanzar programas (no se incluye ninguno para TV en el ciclo 1).\nEjecute: sh resmart/run-hello.sh  (elige el binario segun la CPU y escribe resmart_hello.log en el pendrive)."
+  },
+  "lg-netcast-usb-test": {
+   "archivos": [
+    {
+     "origen_dir": "releases/lg-netcast/lgapps",
+     "destino": "lgapps",
+     "si_falta": "el paquete lo genera LG: suba el zip de la app (scripts/build_tv_apps.py) en la pagina App Test del portal LG Developer, descargue el paquete y descomprimalo en releases/lg-netcast/ (debe quedar releases/lg-netcast/lgapps/installed/<id>/). Dependencia pendiente."
+    }
+   ],
+   "instrucciones": "PRUEBA EXPERIMENTAL (documentacion oficial de LG NetCast; no probada).\n1. Inicie sesion en el TV con la misma cuenta LG usada en App Test.\n2. Conecte el pendrive (no use el unico puerto de modelos anteriores a 2012).\n3. Abra MyApps / More Apps y elija el icono USB.\n4. La app corre desde el pendrive: al retirarlo deja de estar disponible.\nAnote el resultado con el formulario de documentation/hello-world-validacion.md."
+  },
+  "lg-webos-devmode": {
+   "bloqueado": "en LG webOS la instalacion oficial es por red (Developer Mode + ares-install desde un PC), no por USB. Use: ares-package build/apps/webos/ReSmartTV && ares-install <archivo>.ipk",
+   "archivos": [],
+   "instrucciones": ""
+  },
+  "samsung-orsay-2012-e": {
+   "archivos": [
+    {
+     "origen_dir": "releases/samsung-orsay/ReSmartTV",
+     "destino": "ReSmartTV",
+     "si_falta": "ejecute: bash scripts/build_releases.sh (genera releases/samsung-orsay/ReSmartTV)"
+    }
+   ],
+   "instrucciones": "PRUEBA EXPERIMENTAL (documentacion oficial de Samsung para 2012; no probada en un TV real).\n1. Pendrive en FAT32 (o FAT16). La carpeta ReSmartTV queda en la raiz.\n2. Con el TV encendido y conectado a internet, conecte el pendrive.\n3. Abra Smart Hub: la app deberia aparecer como 'ReSmart TV' (segun la pagina oficial de Samsung, la app corre desde el pendrive).\n4. Si no aparece, el TV probablemente exige un archivo .sig de Samsung ligado a su DUID (FAQ legacy); en ese caso este metodo no sirve sin una cuenta Seller Office.\n5. Para revertir: retire el pendrive. No se modifica el firmware.\nAnote el resultado con el formulario de documentation/hello-world-validacion.md."
+  },
+  "samsung-orsay-2013-2014-f-h": {
+   "archivos": [
+    {
+     "origen_dir": "releases/samsung-orsay/ReSmartTV",
+     "destino": "ReSmartTV",
+     "si_falta": "ejecute: bash scripts/build_releases.sh (genera releases/samsung-orsay/ReSmartTV)"
+    }
+   ],
+   "instrucciones": "PRUEBA EXPERIMENTAL Y CONTRADICHA: Samsung dice que el metodo USB funciona solo en 2012; fuentes de la comunidad dicen que tambien en F y H.\n1. Pendrive en FAT32 (o FAT16). La carpeta ReSmartTV queda en la raiz.\n2. Con el TV encendido y conectado a internet, conecte el pendrive.\n3. Abra Smart Hub: la app deberia aparecer como 'ReSmart TV' (segun la pagina oficial de Samsung, la app corre desde el pendrive).\n4. Si no aparece, el TV probablemente exige un archivo .sig de Samsung ligado a su DUID (FAQ legacy); en ese caso este metodo no sirve sin una cuenta Seller Office.\n5. Para revertir: retire el pendrive. No se modifica el firmware.\nAnote el resultado con el formulario de documentation/hello-world-validacion.md."
+  },
+  "android-tv-sideload": {
+   "archivos": [
+    {
+     "origen": "releases/android-tv/ReSmartTV.apk",
+     "destino": "ReSmartTV.apk",
+     "si_falta": "ejecute: bash scripts/build_releases.sh (genera releases/android-tv/ReSmartTV.apk)"
+    }
+   ],
+   "instrucciones": "PRUEBA EXPERIMENTAL (APK no probado en ningun dispositivo).\n1. En el TV: Ajustes > Seguridad (o Preferencias del dispositivo > Seguridad) > permitir origenes desconocidos para el gestor de archivos que vaya a usar. El nombre exacto del menu varia por marca.\n2. Conecte el pendrive y abra ReSmartTV.apk con un gestor de archivos.\n3. Si la app no aparece en el inicio, busquela en Ajustes > Aplicaciones (no tiene banner).\n4. Para revertir: desinstale la app desde Ajustes > Aplicaciones."
+  },
+  "roku-tv-devmode": {
+   "bloqueado": "ReSmart no tiene app para Roku (BrightScript). El metodo oficial es por red (Developer Mode), no por USB.",
+   "archivos": [],
+   "instrucciones": ""
+  },
+  "panasonic-firefoxos": {
+   "bloqueado": "instalacion solo por red con Firefox WebIDE y app hosted; no se usa el pendrive.",
+   "archivos": [],
+   "instrucciones": ""
+  },
+  "philips-nettv": {
+   "bloqueado": "requiere un servidor web; no se ejecuta desde el pendrive.",
+   "archivos": [],
+   "instrucciones": ""
+  },
+  "hisense-vidaa": {
+   "bloqueado": "el unico metodo encontrado usa servidores de terceros no autorizados (seccion 3).",
+   "archivos": [],
+   "instrucciones": ""
+  }
+ }
+}

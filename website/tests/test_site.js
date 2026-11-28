@@ -1,0 +1,231 @@
+// Pruebas funcionales del sitio USBTV en Chromium (Playwright).
+//   python3 tests/serve.py usbtv 8788 &   y luego   node tests/test_site.js http://127.0.0.1:8788
+// Escribe capturas y un registro en tests/results/.
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const BASE = (process.argv[2] || 'http://127.0.0.1:8788').replace(/\/$/, '');
+const OUT = path.join(__dirname, 'results');
+const SITE = path.join(__dirname, '..', 'usbtv');
+fs.mkdirSync(OUT, { recursive: true });
+const PAGES = ['/', '/descargas', '/compatibilidad', '/guia', '/privacidad'];
+const VIEWPORTS = { escritorio: { width: 1366, height: 900 }, tablet: { width: 820, height: 1180 }, movil: { width: 390, height: 844 } };
+const results = [];
+let fails = 0;
+function check(name, ok, info) {
+  results.push({ name, ok: !!ok, info: info === undefined ? '' : String(info) });
+  if (!ok) { fails++; }
+  console.log((ok ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !ok ? ' -> ' + info : ''));
+}
+
+async function newPage(browser, vp, opts = {}) {
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: opts.dsf || 1, javaScriptEnabled: opts.js !== false, reducedMotion: opts.reducedMotion || 'no-preference' });
+  const page = await ctx.newPage();
+  page._errors = []; page._external = [];
+  page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') { page._errors.push(m.type() + ': ' + m.text()); } });
+  page.on('pageerror', e => page._errors.push('pageerror: ' + e.message));
+  page.on('request', r => { const u = new URL(r.url()); if (!['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol !== 'data:') { page._external.push(r.url()); } });
+  return { ctx, page };
+}
+
+(async () => {
+  const browser = await chromium.launch();
+
+  // 1. cabeceras de seguridad (servidor local que aplica _headers)
+  const r0 = await fetch(BASE + '/');
+  const csp = r0.headers.get('content-security-policy') || '';
+  check('cabecera CSP presente', csp.includes("default-src 'none'") && csp.includes("script-src 'self'"), csp);
+  check('cabecera X-Content-Type-Options', r0.headers.get('x-content-type-options') === 'nosniff');
+  check('cabecera Referrer-Policy', r0.headers.get('referrer-policy') === 'no-referrer');
+  check('cabecera X-Frame-Options', r0.headers.get('x-frame-options') === 'DENY');
+  const r404 = await fetch(BASE + '/no-existe/ruta');
+  check('ruta inexistente devuelve 404', r404.status === 404, r404.status);
+
+  // 2. cada página en tres tamaños
+  const linkSet = new Set();
+  for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
+    for (const p of PAGES.concat(['/no-existe'])) {
+      const { ctx, page } = await newPage(browser, vp);
+      const resp = await page.goto(BASE + p, { waitUntil: 'networkidle' });
+      const tag = `[${vpName}] ${p}`;
+      check(`${tag} carga`, resp && (p === '/no-existe' ? resp.status() === 404 : resp.status() === 200), resp && resp.status());
+      const errs = page._errors.filter(e => !(p === '/no-existe' && /status of 404/.test(e)));
+      check(`${tag} sin errores ni avisos de consola (incluye CSP)`, errs.length === 0, errs.join(' | '));
+      check(`${tag} sin recursos externos`, page._external.length === 0, page._external.join(' '));
+      const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check(`${tag} sin desplazamiento horizontal`, ov <= 0, ov + 'px');
+      if (vpName === 'escritorio') {
+        const seo = await page.evaluate(() => ({
+          lang: document.documentElement.lang,
+          title: document.title,
+          desc: (document.querySelector('meta[name=description]') || {}).content || '',
+          canon: (document.querySelector('link[rel=canonical]') || {}).href || '',
+          og: !!document.querySelector('meta[property="og:title"]') && !!document.querySelector('meta[property="og:image"]'),
+          h1: document.querySelectorAll('h1').length,
+          ids: (() => { const s = {}, d = []; document.querySelectorAll('[id]').forEach(e => { if (s[e.id]) { d.push(e.id); } s[e.id] = 1; }); return d; })(),
+          unlabeled: Array.from(document.querySelectorAll('input,select,textarea')).filter(e => !(e.labels && e.labels.length) && !e.getAttribute('aria-label')).map(e => e.id || e.name),
+          emptyLinks: Array.from(document.querySelectorAll('a')).filter(a => !(a.textContent.trim() || a.getAttribute('aria-label'))).length,
+          emptyButtons: Array.from(document.querySelectorAll('button')).filter(b => !(b.textContent.trim() || b.getAttribute('aria-label'))).length,
+          imgsNoAlt: document.querySelectorAll('img:not([alt])').length,
+          svgImgNoTitle: Array.from(document.querySelectorAll('svg[role=img]')).filter(s => !s.querySelector('title')).length,
+          links: Array.from(document.querySelectorAll('a[href],link[href],script[src]')).map(e => e.href || e.src),
+          headingOrder: (() => { let prev = 1, bad = []; document.querySelectorAll('main h1,main h2,main h3,main h4').forEach(h => { const n = +h.tagName[1]; if (n > prev + 1) { bad.push(h.textContent.trim().slice(0, 30)); } prev = n; }); return bad; })(),
+        }));
+        check(`${tag} lang es`, seo.lang.startsWith('es'));
+        check(`${tag} título`, seo.title.length > 10 && seo.title.length <= 90, seo.title);
+        check(`${tag} meta description`, seo.desc.length >= 50 && seo.desc.length <= 200, seo.desc.length);
+        check(`${tag} canonical y Open Graph`, seo.canon.startsWith('https://usbtv.win') && seo.og, seo.canon);
+        check(`${tag} un solo h1`, seo.h1 === 1, seo.h1);
+        check(`${tag} jerarquía de títulos sin saltos`, seo.headingOrder.length === 0, seo.headingOrder.join(' | '));
+        check(`${tag} ids únicos`, seo.ids.length === 0, seo.ids.join(','));
+        check(`${tag} controles con etiqueta`, seo.unlabeled.length === 0, seo.unlabeled.join(','));
+        check(`${tag} enlaces y botones con nombre`, seo.emptyLinks === 0 && seo.emptyButtons === 0, `${seo.emptyLinks}/${seo.emptyButtons}`);
+        check(`${tag} imágenes con alternativa`, seo.imgsNoAlt === 0 && seo.svgImgNoTitle === 0);
+        seo.links.forEach(l => linkSet.add(l.split('#')[0] + (l.includes('#') ? '#' + l.split('#')[1] : '')));
+      }
+      if (p !== '/no-existe') {
+        const name = (p === '/' ? 'inicio' : p.slice(1)) + '-' + vpName;
+        await page.screenshot({ path: path.join(OUT, `revision-${name}.png`), fullPage: true });
+      }
+      await ctx.close();
+    }
+  }
+
+  // 3. enlaces internos y anclas
+  const internal = [...linkSet].filter(l => l.startsWith(BASE));
+  const external = [...linkSet].filter(l => !l.startsWith(BASE));
+  const anchorCache = {};
+  let broken = [];
+  for (const l of internal) {
+    const [url, hash] = l.split('#');
+    const r = await fetch(url, { redirect: 'follow' });
+    if (r.status !== 200) { broken.push(`${l} (${r.status})`); continue; }
+    if (hash) {
+      if (!(url in anchorCache)) { anchorCache[url] = await r.text(); }
+      if (!anchorCache[url].includes(`id="${hash}"`)) { broken.push(`${l} (ancla inexistente)`); }
+    }
+  }
+  check(`enlaces internos sin errores (${internal.length} revisados)`, broken.length === 0, broken.join(' | '));
+  fs.writeFileSync(path.join(OUT, 'enlaces-externos.txt'), external.sort().join('\n') + '\n');
+  check('enlaces externos solo a fuentes de evidencia (no se cargan como recursos)', external.every(e => /^https:\/\//.test(e)), external.filter(e => !/^https:\/\//.test(e)).join(' '));
+
+  // 4. buscador de compatibilidad
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.escritorio);
+    await page.goto(BASE + '/compatibilidad', { waitUntil: 'networkidle' });
+    const data = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'compatibility.json'), 'utf8'));
+    const total = data.modelos.length;
+    const vis = () => page.$$eval('.model', els => els.filter(e => !e.hidden).map(e => e.dataset.id));
+    check('compat: todas las fichas visibles al inicio', (await vis()).length === total, (await vis()).length);
+    await page.fill('#q', 'samsung');
+    const sams = data.modelos.filter(m => (m.fabricante + ' ' + m.modelo).toLowerCase().includes('samsung')).map(m => m.id).sort();
+    check('compat: búsqueda "samsung"', JSON.stringify((await vis()).sort()) === JSON.stringify(sams), (await vis()).join(','));
+    await page.fill('#q', 'sharp');
+    check('compat: "sharp" encuentra el grupo Varios', (await vis()).includes('pend-otros'), (await vis()).join(','));
+    await page.fill('#q', 'TIZEN');
+    check('compat: búsqueda sin distinguir mayúsculas', (await vis()).includes('samsung-tizen-j-to-t'));
+    await page.fill('#q', '');
+    await page.selectOption('#f-cat', 'compatible_verificado');
+    check('compat: filtro "Compatible verificado" devuelve 0', (await vis()).length === 0);
+    check('compat: mensaje de sin resultados visible', await page.isVisible('#sin-resultados'));
+    check('compat: URL compartible', page.url().includes('resultado=compatible_verificado'), page.url());
+    await page.click('button[type=reset]');
+    await page.waitForTimeout(50);
+    check('compat: limpiar restaura todo', (await vis()).length === total);
+    await page.fill('#f-anio', '2013');
+    const v13 = await vis();
+    check('compat: año 2013 incluye LG NetCast y Samsung Orsay', v13.includes('lg-netcast-usb-test') && v13.includes('samsung-orsay-2013-2014-f-h'), v13.join(','));
+    check('compat: año 2013 excluye Samsung 2010', !v13.includes('samsung-internettv-2010'));
+    await page.fill('#f-anio', '');
+    await page.selectOption('#f-fab', 'LG');
+    check('compat: filtro fabricante LG', (await vis()).every(id => id.startsWith('lg-')) && (await vis()).length === data.modelos.filter(m => m.fabricante === 'LG').length);
+    await page.fill('#q', '<img src=x onerror=alert(1)>');
+    check('compat: entrada maliciosa no ejecuta nada ni rompe la página', page._errors.length === 0 && (await vis()).length === 0);
+    await page.goto(BASE + '/compatibilidad?fabricante=Samsung&resultado=en_investigacion', { waitUntil: 'networkidle' });
+    check('compat: filtros desde la URL', (await vis()).length === data.modelos.filter(m => m.fabricante === 'Samsung' && m.categoria === 'en_investigacion').length);
+    const prer = await page.$$eval('.model', e => e.length);
+    check('compat: datos de la página = compatibility.json', prer === total);
+    check('compat: ningún registro verificado sin prueba en TV real', data.modelos.every(m => m.categoria !== 'compatible_verificado' || m.pruebas_tv_real.exito > 0));
+    await ctx.close();
+  }
+
+  // 5. verificador SHA-256 local
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.escritorio);
+    await page.goto(BASE + '/descargas', { waitUntil: 'networkidle' });
+    const up = JSON.parse(fs.readFileSync(path.join(SITE, 'updates.json'), 'utf8'));
+    const latest = up.releases[0];
+    check('descargas: hash en la página = updates.json', (await page.textContent('#hash-ultima')).trim() === latest.sha256);
+    await page.setInputFiles('#archivo-verificar', path.join(SITE, latest.path));
+    await page.waitForFunction(() => /coincide/i.test(document.getElementById('verify-out').textContent), null, { timeout: 15000 });
+    const ok = await page.textContent('#verify-out');
+    check('descargas: verificador acepta el archivo correcto', ok.startsWith('Coincide'), ok);
+    await page.setInputFiles('#archivo-verificar', path.join(SITE, 'updates.json'));
+    await page.waitForFunction(() => /NO coincide/.test(document.getElementById('verify-out').textContent), null, { timeout: 15000 });
+    check('descargas: verificador rechaza un archivo distinto', true);
+    const dl = await fetch(BASE + latest.path);
+    const buf = Buffer.from(await dl.arrayBuffer());
+    const h = require('crypto').createHash('sha256').update(buf).digest('hex');
+    check('descargas: el ZIP servido coincide con su SHA-256', h === latest.sha256 && buf.length === latest.size_bytes, h);
+    const n = await page.$$eval('a[href^="downloads/"]', a => a.map(x => x.getAttribute('href')));
+    check('descargas: cada enlace de descarga apunta a un archivo real', n.every(href => fs.existsSync(path.join(SITE, href))), n.join(','));
+    await ctx.close();
+  }
+
+  // 6. menú móvil y teclado
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.movil);
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    check('móvil: menú oculto al inicio', !(await page.isVisible('#nav-principal')));
+    await page.click('.nav-toggle');
+    check('móvil: el botón abre el menú', await page.isVisible('#nav-principal') && (await page.getAttribute('.nav-toggle', 'aria-expanded')) === 'true');
+    await page.keyboard.press('Escape');
+    check('móvil: Escape cierra el menú', !(await page.isVisible('#nav-principal')));
+    await page.screenshot({ path: path.join(OUT, 'usbtv-movil-inicio.png') });
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.escritorio);
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await page.keyboard.press('Tab');
+    const f = await page.evaluate(() => document.activeElement.className + '|' + document.activeElement.textContent.trim());
+    check('teclado: el primer Tab llega a "Saltar al contenido"', f.startsWith('skip'), f);
+    await ctx.close();
+  }
+
+  // 7. sin JavaScript y con movimiento reducido
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.movil, { js: false });
+    await page.goto(BASE + '/compatibilidad');
+    check('sin JS: las fichas de compatibilidad siguen visibles', (await page.$$('.model')).length > 0);
+    check('sin JS: la navegación sigue visible', await page.isVisible('#nav-principal'));
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.escritorio, { reducedMotion: 'reduce' });
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const an = await page.$eval('.tv-anim .usb', e => getComputedStyle(e).animationName);
+    check('movimiento reducido: la animación se desactiva', an === 'none', an);
+    await ctx.close();
+  }
+
+  // 8. capturas para el informe (deviceScaleFactor 2)
+  for (const [p, n] of [['/', 'inicio'], ['/descargas', 'descargas'], ['/compatibilidad', 'compatibilidad'], ['/guia', 'guia'], ['/privacidad', 'privacidad']]) {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.escritorio, { dsf: 2, reducedMotion: 'reduce' });
+    await page.goto(BASE + p, { waitUntil: 'networkidle' });
+    await page.screenshot({ path: path.join(OUT, `usbtv-${n}.png`) });
+    if (p === '/') {
+      await page.evaluate(() => document.getElementById('transparencia').scrollIntoView());
+      await page.screenshot({ path: path.join(OUT, 'usbtv-indicadores.png') });
+    }
+    await ctx.close();
+  }
+
+  await browser.close();
+  const pass = results.filter(r => r.ok).length;
+  const stamp = new Date().toISOString();
+  fs.writeFileSync(path.join(OUT, 'resultado-pruebas-sitio.json'), JSON.stringify({ fecha: stamp, base: BASE, total: results.length, pass, fail: fails, resultados: results }, null, 1));
+  console.log(`RESUMEN pass=${pass} fail=${fails}`);
+  process.exit(fails ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });

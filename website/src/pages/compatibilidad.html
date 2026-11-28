@@ -1,0 +1,76 @@
+{{> head}}
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Compatibilidad</p>
+    <h1>¿Funciona USBTV en mi televisor?</h1>
+    <p class="lead">Hoy hay <strong>{{n_verificados}} televisores verificados</strong>. La base de investigación tiene {{n_modelos}} registros de familias o grupos de modelos, y ninguno se ha probado todavía en un televisor real. Busca el tuyo para ver qué se sabe.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <form class="finder" id="buscador" role="search" aria-label="Buscar televisores">
+      <div class="field field-wide">
+        <label for="q">Buscar por modelo, serie, procesador, firmware o palabra clave</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Ej.: Samsung UE40ES, NetCast, Tizen, MStar">
+      </div>
+      <div class="field">
+        <label for="f-fab">Fabricante</label>
+        <select id="f-fab" name="fab"><option value="">Todos</option>{{opciones_fabricante}}</select>
+      </div>
+      <div class="field">
+        <label for="f-cat">Resultado</label>
+        <select id="f-cat" name="cat"><option value="">Todos</option>{{opciones_categoria}}</select>
+      </div>
+      <div class="field">
+        <label for="f-anio">Año de fabricación</label>
+        <input id="f-anio" name="anio" type="number" inputmode="numeric" min="1990" max="2030" placeholder="Ej.: 2013">
+      </div>
+      <div class="field field-btn">
+        <button type="reset" class="btn btn-ghost btn-sm">Limpiar</button>
+      </div>
+    </form>
+    <p class="small muted">Samsung, LG, Sony, Philips, Panasonic, TCL y Hisense tienen registros propios. Sharp, Toshiba, AOC, JVC, RCA, Haier y Sanyo están en el grupo «Varios». Los campos sin investigar aparecen como <span class="unk">Sin dato</span>.</p>
+    <p id="resultado-busqueda" class="result-count" role="status" aria-live="polite">{{n_modelos}} registros.</p>
+    <h2 class="sr-only">Resultados</h2>
+    <div class="model-list" id="lista-modelos">{{modelos_html}}</div>
+    <div class="card empty" id="sin-resultados" hidden>
+      <h2 class="h3">No hay registros que coincidan</h2>
+      <p>Que tu televisor no aparezca significa <strong>sin información suficiente</strong>, no que sea incompatible. Revisa la <a href="guia.html#modelo">guía para identificar tu modelo</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="clasificacion">
+  <div class="wrap">
+    <h2>Cómo clasificamos</h2>
+    <p class="lead">El estado de cada registro se calcula a partir de su evidencia. Nadie puede marcar un televisor como compatible a mano: hace falta una prueba exitosa en un televisor real.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Resultado</th><th scope="col">Regla</th><th scope="col" class="num">Registros</th></tr></thead>
+        <tbody>{{tabla_categorias}}</tbody>
+      </table>
+    </div>
+    <ul class="small muted spaced">
+      <li>Las pruebas simuladas o emuladas nunca convierten un registro en «verificado».</li>
+      <li>Si el único mecanismo conocido modifica el firmware o el arranque del televisor, el registro queda en investigación con la nota «descartado por las reglas del proyecto».</li>
+      <li>«Carga de una app desde USB» no es lo mismo que arrancar un sistema operativo: la app corre sobre el sistema del propio televisor.</li>
+      <li>Datos completos en formato abierto: <a href="data/compatibility.json">compatibility.json</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>¿Tu televisor no está o quieres probarlo?</h2>
+    <p>Lo más útil es el dato exacto: marca, modelo de la etiqueta trasera, año y versión de firmware. La <a href="guia.html#modelo">guía</a> explica cómo encontrarlos. Si tienes conocimientos técnicos, el <a href="descargas.html#instalacion">paquete de investigación</a> incluye un formulario de evidencia para registrar una prueba.</p>
+    <p class="small muted">Todavía no hay un canal público para recibir reportes. Lo anunciaremos aquí cuando exista.</p>
+  </div>
+</section>
+</main>
+<script src="assets/js/compat.js" defer></script>
+{{> footer}}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ReSmart USB Hello World - aplicacion web Tizen TV.
+     ESTADO: no validado en un televisor. Formato basado en el estandar W3C Widgets con
+     extensiones Tizen. Para instalar debe empaquetarse y firmarse como .wgt con Tizen Studio
+     (gratuito) y un perfil de certificado Samsung; ver documentation/hello-world-validacion.md -->
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://resmart.local/hello" version="0.1.0" viewmodes="maximized">
+    <tizen:application id="RSmrtHelo0.ReSmartHello" package="RSmrtHelo0" required_version="2.3"/>
+    <content src="index.html"/>
+    <name>ReSmart Hello</name>
+    <tizen:profile name="tv-samsung"/>
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" install-location="auto"/>
+</widget>
