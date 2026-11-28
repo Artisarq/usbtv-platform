@@ -1,0 +1,31 @@
+name: Release
+# Publica un GitHub Release al empujar una etiqueta vX.Y.Z.
+# Solo sube archivos versionados en releases/ cuyo SHA-256 coincide con su .sha256; si falta uno o no coincide, falla.
+on:
+  push: { tags: ['v*'] }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar paquetes
+        id: v
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          Z="releases/ReSmartUSB-$V.zip"
+          [ -f "$Z" ] && [ -f "$Z.sha256" ] || { echo "::error::falta $Z o $Z.sha256"; exit 1; }
+          A=$(sha256sum "$Z" | cut -d' ' -f1); B=$(cut -d' ' -f1 "$Z.sha256")
+          [ "$A" = "$B" ] || { echo "::error::SHA-256 de $Z no coincide ($A != $B)"; exit 1; }
+          grep -q "^## \[$V\]\|^## $V" CHANGELOG.md || { echo "::error::$V no figura en CHANGELOG.md"; exit 1; }
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - name: Crear release (no reemplaza uno existente)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=${{ steps.v.outputs.version }}
+          if gh release view "v$V" >/dev/null 2>&1; then echo "::error::v$V ya existe: no se reemplaza en silencio"; exit 1; fi
+          awk -v v="$V" 'BEGIN{p=0} /^## /{p=($0 ~ v)} p' CHANGELOG.md > notas.md
+          gh release create "v$V" --title "ReSmart USB $V" --notes-file notas.md --verify-tag \
+            "releases/ReSmartUSB-$V.zip" "releases/ReSmartUSB-$V.zip.sha256"
+          gh release view "v$V" --json assets --jq '.assets[] | .name + " " + (.size|tostring)'

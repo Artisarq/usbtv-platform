@@ -149,7 +149,9 @@ def leer_releases(rs: str, changelog: dict) -> list[dict]:
                      "arquitecturas": arqs_zip})
     rels.sort(key=lambda r: _vkey(r["version"]), reverse=True)
     if not rels:
-        sys.exit("No hay paquetes en releases/")
+        sys.exit("No hay paquetes en releases/. Los ZIP no se versionan en git: se publican en GitHub Releases.\n"
+                 "Descargarlos con: gh release download --repo Artisarq/usbtv-platform "
+                 "--pattern 'ReSmartUSB-*.zip' --pattern 'ReSmartUSB-*.zip.sha256' --dir releases")
     return rels
 
 

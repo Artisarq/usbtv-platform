@@ -43,7 +43,7 @@ import java.util.List;
  * OK/Enter, Atras (Back/Esc/Retroceso) y CH+/CH- (Page Up/Down o teclas de canal del control remoto).
  */
 public class MainActivity extends Activity {
-    static final String VERSION = "0.4.0";
+    static final String VERSION = "0.4.1"; // respaldo; lo que se muestra es ro.usbtv.version de la imagen
     /** Clave publica Ed25519 de LABORATORIO (no productiva). Se reemplaza al generar la clave productiva. */
     static final String[] PUBKEYS = {"@@USBTV_PUBKEY@@"};
     static final int BG = 0xFF0B1220, PANEL = 0xFF131C2E, ACCENT = 0xFF22D3EE, TXT = 0xFFE5E7EB, DIM = 0xFF94A3B8;
@@ -114,7 +114,7 @@ public class MainActivity extends Activity {
         LinearLayout col = new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL); col.setPadding(40, 28, 40, 20);
         LinearLayout top = new LinearLayout(this); top.setGravity(Gravity.CENTER_VERTICAL);
         TextView logo = tv("USBTV", 34, ACCENT); logo.setTypeface(Typeface.DEFAULT_BOLD);
-        TextView os = tv("  OS " + VERSION + "  ·  Android " + Build.VERSION.RELEASE + "  ·  " + System.getProperty("os.arch"), 16, DIM);
+        TextView os = tv("  OS " + prop("ro.usbtv.version", VERSION) + "  ·  Android " + Build.VERSION.RELEASE + "  ·  " + System.getProperty("os.arch"), 16, DIM);
         clock = tv("", 22, TXT); clock.setGravity(Gravity.RIGHT);
         top.addView(logo); top.addView(os, new LinearLayout.LayoutParams(0, -2, 1)); top.addView(clock);
         col.addView(top);
@@ -255,7 +255,7 @@ public class MainActivity extends Activity {
             s.append("Se escriben en la ranura inactiva del pendrive; si el nuevo sistema no arranca 3 veces, se vuelve solo a la version anterior.\n\n");
             s.append("Registro:\n").append(file("/usbtv/boot/update.log"));
         } else {
-            s.append("USBTV OS ").append(VERSION).append(" - distribucion Android reducida para TV.\n\n");
+            s.append("USBTV OS ").append(prop("ro.usbtv.version", VERSION)).append(" - distribucion Android reducida para TV.\n\n");
             s.append("Base: AOSP 12 (binarios del proyecto redroid, Apache-2.0) + kernel Linux.\n");
             s.append("Estado: prototipo de laboratorio. Probado solo en emulacion (QEMU). Ningun televisor real verificado.\n");
             s.append("Listas: solo ").append(ListManager.DEFAULT_BASE).append(" (en laboratorio puede apuntar a un servidor local).");

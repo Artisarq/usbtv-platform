@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28T13:06:22+00:00",
+ "actualizado": "2026-11-28T14:53:54+00:00",
  "estados_permitidos": [
   "Pendiente",
   "En ejecucion",
@@ -43,12 +43,12 @@
    "dependencias": [
     "T01"
    ],
-   "estado": "Bloqueado",
-   "evidencia": "ver BLOCKERS B01",
+   "estado": "Verificado",
+   "evidencia": "Repo publico Artisarq/usbtv-platform; rama migracion-inicial pusheada; CI verde en 890e19f",
    "resultado": null,
-   "ultima_ejecucion": "2026-11-28T13:06:22+00:00",
-   "proxima_accion": "Conectar con add_repo y push cuando exista",
-   "motivo_bloqueo": "ver BLOCKERS.json",
+   "ultima_ejecucion": "2026-11-28T14:53:54+00:00",
+   "proxima_accion": "Fusionar PR #1 (requiere confirmacion de Manuel)",
+   "motivo_bloqueo": null,
    "criterio_aceptacion": "Repositorio en GitHub con el codigo y CI ejecutado en verde"
   },
   {
@@ -58,11 +58,11 @@
    "dependencias": [
     "T03"
    ],
-   "estado": "Pendiente",
-   "evidencia": "",
+   "estado": "En ejecucion",
+   "evidencia": "USBTV_SIGNING_KEY creado por Manuel y validado (workflow Firma run 46149940106 OK). Falta CLOUDFLARE_API_TOKEN como secreto de GitHub",
    "resultado": null,
-   "ultima_ejecucion": null,
-   "proxima_accion": "Crear con gh secret set tras T03",
+   "ultima_ejecucion": "2026-11-28T14:53:54+00:00",
+   "proxima_accion": "Manuel agrega CLOUDFLARE_API_TOKEN",
    "motivo_bloqueo": null,
    "criterio_aceptacion": "Workflows firman con la clave productiva"
   },
@@ -74,10 +74,10 @@
     "T06"
    ],
    "estado": "Bloqueado",
-   "evidencia": "ver BLOCKERS B02",
+   "evidencia": "D1 usbtv 21d418b8-c774-441b-9e27-164ce43a3fb0 creada y sembrada (128 consultas, 21 modelos); proyecto Pages usbtv creado (usbtv-5da.pages.dev, sin despliegue). wrangler pages deploy desde el laboratorio: Authorization failed [code: 8000013]",
    "resultado": null,
-   "ultima_ejecucion": "2026-11-28T13:06:22+00:00",
-   "proxima_accion": "Desplegar con wrangler cuando exista el token",
+   "ultima_ejecucion": "2026-11-28T14:53:54+00:00",
+   "proxima_accion": "Despliegue por .github/workflows/deploy.yml cuando exista el secreto",
    "motivo_bloqueo": "ver BLOCKERS.json",
    "criterio_aceptacion": "https://usbtv.win responde 200 con el sitio y la API"
   },
@@ -86,11 +86,11 @@
    "componente": "infraestructura",
    "objetivo": "Esquema D1 + API Worker probados en local",
    "dependencias": [],
-   "estado": "Pendiente",
-   "evidencia": "",
+   "estado": "Verificado",
+   "evidencia": "infrastructure/test_api_local.sh 10/10 PASS; migraciones aplicadas tambien en D1 remota",
    "resultado": null,
-   "ultima_ejecucion": null,
-   "proxima_accion": "Escribir migraciones y Worker; probar con wrangler dev local",
+   "ultima_ejecucion": "2026-11-28T14:53:54+00:00",
+   "proxima_accion": "-",
    "motivo_bloqueo": null,
    "criterio_aceptacion": "Migraciones aplican y la API responde en local"
   },
@@ -140,11 +140,11 @@
    "componente": "video",
    "objetivo": "Diagnostico y correccion del video en USBTV OS",
    "dependencias": [],
-   "estado": "Pendiente",
-   "evidencia": "",
+   "estado": "En pruebas",
+   "evidencia": "Causas y correcciones en operating-system/docs/diagnostico-video.md; imagen correcta en QEMU (tests/results/usbtv-os/video-0.4.1); compilacion 0.4.1 construida",
    "resultado": null,
-   "ultima_ejecucion": null,
-   "proxima_accion": "Reproducir el fallo y aislar capa",
+   "ultima_ejecucion": "2026-11-28T14:53:54+00:00",
+   "proxima_accion": "Probar la imagen 0.4.1 completa en QEMU y registrarla como artefacto nuevo",
    "motivo_bloqueo": null,
    "criterio_aceptacion": "Video visible en QEMU con archivo local"
   },

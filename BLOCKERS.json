@@ -10,8 +10,10 @@
    "permiso": "crear repositorios (la sesion solo puede adjuntar repositorios existentes)",
    "mensaje": "Instruccion del entorno: 'This session can't create a GitHub repository'; list_repos muestra 4 repos de Artisarq, ninguno de USBTV",
    "accion": "Manuel crea el repositorio vacio y publico Artisarq/usbtv-platform",
-   "estado": "abierto",
-   "desde": "2026-11-28T13:06:22+00:00"
+   "estado": "resuelto",
+   "desde": "2026-11-28T13:06:22+00:00",
+   "resuelto": "2026-11-28T14:53:54+00:00",
+   "resolucion": "Manuel creo Artisarq/usbtv-platform; adjuntado y pusheado"
   },
   {
    "id": "B02",
@@ -20,10 +22,11 @@
    "operacion": "GET /client/v4/user/tokens/verify",
    "recurso": "cuenta Cloudflare de usbtv.win",
    "permiso": "API token de Cloudflare (Pages, Workers, D1, DNS de usbtv.win)",
-   "mensaje": "{\"success\":false,\"errors\":[{\"code\":1001,\"message\":\"Missing \\\"Authorization\\\" header\"}]}",
-   "accion": "Manuel crea el token y lo guarda como secreto de red del entorno (host api.cloudflare.com, header Authorization)",
-   "estado": "abierto",
-   "desde": "2026-11-28T13:06:22+00:00"
+   "mensaje": "Token valido (D1 y Pages creados). (1) wrangler pages deploy: \"/pages/assets/check-missing Authorization failed [code: 8000013]\" porque el proxy del laboratorio reemplaza el JWT de subida (comprobado: un Bearer falso tambien da token valido). (2) GET zones/<usbtv.win>/dns_records: Authentication error 10000. (3) Crear secretos de Actions desde la sesion: HTTP 403 del proxy.",
+   "accion": "Manuel agrega CLOUDFLARE_API_TOKEN en github.com/Artisarq/usbtv-platform/settings/secrets/actions y da al token el permiso Zone > DNS > Edit sobre usbtv.win",
+   "estado": "parcial",
+   "desde": "2026-11-28T13:06:22+00:00",
+   "actualizado": "2026-11-28T14:53:54+00:00"
   },
   {
    "id": "B03",

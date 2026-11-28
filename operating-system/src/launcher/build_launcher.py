@@ -19,7 +19,9 @@ def main():
     B.ATTR.update({"launchMode": 0x0101001D, "stateNotNeeded": 0x01010016, "clearTaskOnLaunch": 0x01010015})
     E, at = B.Elem, B.a
     cfg = 0x10 | 0x20 | 0x40 | 0x80 | 0x400
-    man = E("manifest", [at("versionCode", 4), at("versionName", "0.4.0"), at("package", pkg, False)], [
+    ver = open(os.path.join(a.repo, "VERSION")).read().strip()
+    code = sum(int(x) * m for x, m in zip(ver.split("."), (10000, 100, 1)))
+    man = E("manifest", [at("versionCode", code), at("versionName", ver), at("package", pkg, False)], [
         E("uses-sdk", [at("minSdkVersion", 21), at("targetSdkVersion", 25)]),
         E("uses-permission", [at("name", "android.permission.INTERNET")]),
         E("uses-permission", [at("name", "android.permission.ACCESS_NETWORK_STATE")]),

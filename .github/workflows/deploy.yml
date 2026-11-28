@@ -24,7 +24,7 @@ jobs:
           [ -n "$K" ] || { echo "::error::falta el secreto USBTV_SIGNING_KEY"; exit 1; }
       - name: Paquetes publicados (GitHub Releases)
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern 'ReSmartUSB-*.zip' --dir releases --skip-existing || true
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern 'ReSmartUSB-*.zip' --pattern 'ReSmartUSB-*.zip.sha256' --dir releases --skip-existing
       - name: Construir sitio con listas firmadas
         env: { USBTV_SIGNING_KEY: "${{ secrets.USBTV_SIGNING_KEY }}" }
         run: |

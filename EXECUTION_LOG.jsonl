@@ -4,3 +4,8 @@
 {"ts": "2026-11-28T13:06:22+00:00", "op": "permitir hosts api.cloudflare.com, usbtv.win, www.usbtv.win en el entorno", "resultado": "aprobado; API responde 1001 sin token"}
 {"ts": "2026-11-28T13:06:22+00:00", "op": "git commit c7aca77 monorepo", "resultado": "220 archivos"}
 {"ts": "2026-11-28T13:06:22+00:00", "op": "registro y firma de 4 artefactos en releases/artifacts.json", "resultado": "3 almacenados verificados; .img sin comprimir sin copia persistente (se deriva del .zst)"}
+{"ts": "2026-11-28T14:53:54+00:00", "tarea": "T05", "op": "wrangler d1 create usbtv + migrations apply --remote + sync", "resultado": "ok", "detalle": "Executed 128 queries; television_models=21"}
+{"ts": "2026-11-28T14:53:54+00:00", "tarea": "T05", "op": "wrangler pages deploy", "resultado": "fallo", "detalle": "Authorization failed [code: 8000013] (proxy reemplaza el JWT)"}
+{"ts": "2026-11-28T14:53:54+00:00", "tarea": "T10", "op": "prueba de video en QEMU", "resultado": "ok", "detalle": "imagen y colores iguales a la referencia; descarte por retraso 57-84 % en TCG"}
+{"ts": "2026-11-28T14:53:54+00:00", "tarea": "T10", "op": "build_image.sh 0.4.1", "resultado": "ok", "detalle": "usbtv-os-0.4.1-x86_64.img construida"}
+{"ts": "2026-11-28T14:53:54+00:00", "tarea": "T03", "op": "fusionar PR #1", "resultado": "no ejecutado", "detalle": "el modo automatico de la sesion bloqueo la fusion; se pide confirmacion"}

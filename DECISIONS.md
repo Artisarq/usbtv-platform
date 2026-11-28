@@ -8,3 +8,10 @@
 | 2026-11-28 | La clave de laboratorio deja de ser confiable en la app | Su privada está en la carpeta compartida; solo para pruebas |
 | 2026-11-28 | `build_releases.sh` ya no crea un keystore nuevo si falta | Crear uno nuevo cambia la identidad del APK sin aviso |
 | 2026-11-28 | Un archivo .sha256 no cuenta como artefacto | El Artifact Manager exige copia persistente verificada |
+
+## 2026-11-28: los ZIP de ReSmart USB se versionan en git; los Releases se crean desde Actions
+- Hecho: el proxy de esta sesión rechaza crear releases ("Creating, editing, or deleting releases is not permitted for this session type", HTTP 403).
+- Hecho: website/build.py exige los ZIP en releases/ y en CI no estaban (estaban en .gitignore).
+- Decisión: se versionan releases/ReSmartUSB-*.zip y sus .sha256 (4,2 MB en total, revisados sin claves privadas).
+  La imagen de USBTV OS (530 MB comprimida) no se versiona: queda en /mnt/project-files/USBTV-entrega con SHA-256 por parte.
+- .github/workflows/release.yml crea el Release al empujar la etiqueta vX.Y.Z, verifica el SHA-256 y no reemplaza un release existente.
