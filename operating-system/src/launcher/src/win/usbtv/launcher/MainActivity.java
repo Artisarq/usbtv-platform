@@ -54,6 +54,8 @@ public class MainActivity extends Activity {
     FrameLayout content;
     TextView status, clock, info;
     VideoView video;
+    SoftVideoView soft;
+    boolean softRender;
     TextView osd;
     final List<M3U.Channel> all = new ArrayList<M3U.Channel>();
     ArrayAdapter<M3U.Channel> chAdapter;
@@ -139,8 +141,20 @@ public class MainActivity extends Activity {
         channels = list(chAdapter = adapter(all, 20));
         info = tv("", 18, TXT); info.setLineSpacing(4, 1.1f);
 
-        video = new VideoView(this); video.setVisibility(View.GONE); video.setBackgroundColor(Color.BLACK);
+        video = new VideoView(this); video.setVisibility(View.GONE);  // sin fondo: un fondo opaco tapa la Surface del video
         root.addView(video, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
+        // Composicion por software cuando el sistema no tiene GPU (EGL ANGLE/SwiftShader no muestra YV12).
+        // persist.usbtv.video_render = soft | surface | auto (por defecto)
+        String vr = prop("persist.usbtv.video_render", "auto");
+        softRender = vr.equals("soft") || (vr.equals("auto") && prop("ro.hardware.egl", "").equals("angle"));
+        soft = new SoftVideoView(this); soft.setVisibility(View.GONE);
+        root.addView(soft, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
+        soft.setListener(new SoftVideoView.Listener() {
+            public void onPrepared(final int w, final int h) { ui.post(new Runnable() { public void run() {
+                lastEvent = "reproduciendo " + w + "x" + h + " (composicion por software)"; osd(lastEvent); } }); }
+            public void onError(final int what, final int extra) { ui.post(new Runnable() { public void run() { playError(what, extra); } }); }
+            public void onFrame(long n) { if (n == 1 || n % 100 == 0) android.util.Log.i("USBTV", "cuadros mostrados: " + n); }
+        });
         osd = tv("", 24, Color.WHITE); osd.setBackgroundColor(0xAA000000); osd.setPadding(30, 16, 30, 16); osd.setVisibility(View.GONE);
         FrameLayout.LayoutParams op = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT); op.leftMargin = 40; op.topMargin = 30;
         root.addView(osd, op);
@@ -157,12 +171,7 @@ public class MainActivity extends Activity {
             public void onItemClick(AdapterView<?> p, View v, int i, long id) { play(i); }
         });
         video.setOnErrorListener(new MediaPlayer.OnErrorListener() {
-            public boolean onError(MediaPlayer mp, int what, int extra) {
-                if (playing >= 0 && playing < all.size()) { all.get(playing).unavailable = true; chAdapter.notifyDataSetChanged(); }
-                osd("Canal no disponible (error " + what + "/" + extra + ")"); lastEvent = "error de reproduccion " + what + "/" + extra;
-                ui.postDelayed(new Runnable() { public void run() { stop(); } }, 2500);
-                return true;
-            }
+            public boolean onError(MediaPlayer mp, int what, int extra) { playError(what, extra); return true; }
         });
         video.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
             public void onPrepared(MediaPlayer mp) { lastEvent = "reproduciendo " + mp.getVideoWidth() + "x" + mp.getVideoHeight(); osd(lastEvent); }
@@ -256,21 +265,30 @@ public class MainActivity extends Activity {
         sv.addView(info); content.addView(sv);
     }
 
+    void playError(int what, int extra) {
+        if (playing >= 0 && playing < all.size()) { all.get(playing).unavailable = true; chAdapter.notifyDataSetChanged(); }
+        osd("Canal no disponible (error " + what + "/" + extra + ")"); lastEvent = "error de reproduccion " + what + "/" + extra;
+        ui.postDelayed(new Runnable() { public void run() { stop(); } }, 2500);
+    }
+
     void osd(String s) { osd.setText(s); osd.setVisibility(View.VISIBLE); osd.bringToFront(); }
 
     void play(int i) {
         if (all.isEmpty()) return;
         i = (i + all.size()) % all.size(); playing = i;
         M3U.Channel c = all.get(i);
-        video.setVisibility(View.VISIBLE); video.bringToFront();
+        View v = softRender ? soft : video;
+        v.setVisibility(View.VISIBLE); v.bringToFront();
         osd(c.name + "  (" + c.list + ")  cargando...");  // osd() lo deja delante del video
         lastEvent = "abriendo " + c.name;
-        video.setVideoURI(Uri.parse(c.url)); video.start(); video.requestFocus();
+        if (softRender) { soft.play(this, Uri.parse(c.url)); soft.requestFocus(); }
+        else { video.setVideoURI(Uri.parse(c.url)); video.start(); video.requestFocus(); }
     }
 
     void stop() {
         if (playing < 0) return;
-        video.stopPlayback(); video.setVisibility(View.GONE); osd.setVisibility(View.GONE);
+        if (softRender) { soft.stop(); soft.setVisibility(View.GONE); } else { video.stopPlayback(); video.setVisibility(View.GONE); }
+        osd.setVisibility(View.GONE);
         int p = playing; playing = -1; channels.requestFocus(); channels.setSelection(p);
     }
 

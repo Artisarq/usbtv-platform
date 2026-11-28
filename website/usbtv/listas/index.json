@@ -1,0 +1,58 @@
+{
+ "formato": 2,
+ "serial": 1795873725,
+ "generado": "2026-11-28T13:48:45+00:00",
+ "ultima_verificacion_guardian": null,
+ "regla": "Solo se publican canales con disponibilidad verificada por el Guardian Y autorizacion documentada.",
+ "listas": [
+  {
+   "archivo": "chile.m3u",
+   "titulo": "Canales de Chile",
+   "canales": 0,
+   "sha256": "fec23f40e13892770368d6096005186891b05d5c1914485c27c0a146d6dd88d7",
+   "bytes": 196,
+   "ultima_verificacion": null
+  },
+  {
+   "archivo": "latinoamerica.m3u",
+   "titulo": "Canales de Latinoamérica (incluye Chile)",
+   "canales": 0,
+   "sha256": "53a5462a176b89361d66082ed7a23b5cb95a1aee9bdb8ecaebbc42559ef2fa25",
+   "bytes": 229,
+   "ultima_verificacion": null
+  },
+  {
+   "archivo": "internacional.m3u",
+   "titulo": "Canales fuera de Latinoamérica",
+   "canales": 0,
+   "sha256": "dbb705b7b43592247a9f2c55480016bb88bbeb5e9ab66e141da2b5c6343f368d",
+   "bytes": 219,
+   "ultima_verificacion": null
+  },
+  {
+   "archivo": "noticias.m3u",
+   "titulo": "Noticias",
+   "canales": 0,
+   "sha256": "a9020f009987d09a8e163735d5a032402056b634de397f6e40c3833654201b44",
+   "bytes": 191,
+   "ultima_verificacion": null
+  },
+  {
+   "archivo": "cultura.m3u",
+   "titulo": "Cultura",
+   "canales": 0,
+   "sha256": "c93bfb476dec80730df16a26d79fe519df67ac816495c268bdca436fd05f53f8",
+   "bytes": 189,
+   "ultima_verificacion": null
+  },
+  {
+   "archivo": "educacion.m3u",
+   "titulo": "Educación",
+   "canales": 0,
+   "sha256": "e4c1faac2cb6bdf645763c5b6652cc32588a1e367cd0df05309399bd64ae9249",
+   "bytes": 194,
+   "ultima_verificacion": null
+  }
+ ],
+ "canales_publicados": 0
+}

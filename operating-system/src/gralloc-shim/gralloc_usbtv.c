@@ -8,6 +8,8 @@
  * gralloc.redroid asigna YV12 con 2 bytes por pixel y stride = ALIGN(ancho, 2) (desensamblado de alloc), por lo
  * que el buffer siempre alcanza para el diseno YV12 estandar de Android:
  *   Y: stride s, Cr: despues de s*h con stride ALIGN(s/2,16), Cb: despues de Cr.
+ * Ademas Android exige que el stride de YV12 sea multiplo de 16 (getLockedImageInfo aborta si no) y
+ * gralloc.redroid usa ALIGN(ancho,2): se envuelve alloc() para pedir el ancho alineado a 16 en YV12.
  * Sin libc: solo dlopen/dlsym de bionic. Compilado con zig cc (build.sh). */
 typedef unsigned long size_t;
 typedef unsigned int uint32_t;
@@ -38,6 +40,31 @@ struct gralloc_module_t {
     int (*lock_ycbcr)(const struct gralloc_module_t *, buffer_handle_t, int, int, int, int, int, struct android_ycbcr *);
 };
 
+struct hw_device_t { uint32_t tag; uint32_t version; struct hw_module_t *module; unsigned long reserved[12];
+                     int (*close)(struct hw_device_t *); };
+struct alloc_device_t { struct hw_device_t common;
+    int (*alloc)(struct alloc_device_t *, int, int, int, int, buffer_handle_t *, int *); };
+struct hw_module_methods_t { int (*open)(const struct hw_module_t *, const char *, struct hw_device_t **); };
+
+static const struct hw_module_methods_t *real_methods;
+static int (*real_alloc)(struct alloc_device_t *, int, int, int, int, buffer_handle_t *, int *);
+
+static int alloc_wrap(struct alloc_device_t *d, int w, int h, int format, int usage, buffer_handle_t *out, int *stride) {
+    if (format == HAL_PIXEL_FORMAT_YV12) w = (w + 15) & ~15;
+    return real_alloc(d, w, h, format, usage, out, stride);
+}
+
+static int open_wrap(const struct hw_module_t *m, const char *name, struct hw_device_t **dev) {
+    int r = real_methods->open(m, name, dev);
+    /* GRALLOC_HARDWARE_GPU0 = "gpu0" */
+    if (r == 0 && dev && *dev && name && name[0] == 'g' && name[1] == 'p' && name[2] == 'u' && name[3] == '0' && name[4] == 0) {
+        struct alloc_device_t *a = (struct alloc_device_t *)*dev;
+        if (a->alloc != alloc_wrap) { real_alloc = a->alloc; a->alloc = alloc_wrap; }
+    }
+    return r;
+}
+static struct hw_module_methods_t methods_wrap = { open_wrap };
+
 /* Mismo tamano que el HMI de gralloc.redroid (nm -S: 0x2b0): incluye los campos privados de private_module_t. */
 #define REAL_HMI_SIZE 0x2b0
 __attribute__((visibility("default"))) union { struct gralloc_module_t m; unsigned char raw[REAL_HMI_SIZE]; } HMI;
@@ -51,7 +78,7 @@ static int lock_ycbcr(const struct gralloc_module_t *module, buffer_handle_t h, 
     if (!real || !out || w <= 0 || hgt <= 0) return -22;
     int r = real->lock(module, h, usage, l, t, w, hgt, &base);
     if (r || !base) return r ? r : -22;
-    size_t ys = ((size_t)w + 1) & ~(size_t)1;           /* stride que devolvio alloc */
+    size_t ys = ((size_t)w + 15) & ~(size_t)15;          /* stride de alloc_wrap para YV12 */
     size_t cs = ((ys / 2) + 15) & ~(size_t)15;           /* regla YV12 de Android */
     unsigned char *y = (unsigned char *)base;
     unsigned char *cr = y + ys * (size_t)hgt;
@@ -71,4 +98,6 @@ __attribute__((constructor)) static void init(void) {
     if (HMI.m.common.module_api_version < 2) HMI.m.common.module_api_version = 2; /* GRALLOC_MODULE_API_VERSION_0_2 */
     HMI.m.common.name = "USBTV gralloc (gralloc.redroid + lock_ycbcr)";
     HMI.m.lock_ycbcr = lock_ycbcr;
+    real_methods = (const struct hw_module_methods_t *)real->common.methods;
+    if (real_methods && real_methods->open) HMI.m.common.methods = &methods_wrap;
 }

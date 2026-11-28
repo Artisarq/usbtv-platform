@@ -6,5 +6,5 @@ compatibility_date = "2024-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "usbtv"
-database_id = "00000000-0000-0000-0000-000000000000"  # se reemplaza por el id real al crear la base (infrastructure/deploy.sh)
+database_id = "21d418b8-c774-441b-9e27-164ce43a3fb0"
 migrations_dir = "../infrastructure/d1/migrations"
