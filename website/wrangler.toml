@@ -1,0 +1,10 @@
+# Cloudflare Pages (plan gratuito): sitio estatico en usbtv/ + API en functions/ con D1.
+name = "usbtv"
+pages_build_output_dir = "usbtv"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "usbtv"
+database_id = "00000000-0000-0000-0000-000000000000"  # se reemplaza por el id real al crear la base (infrastructure/deploy.sh)
+migrations_dir = "../infrastructure/d1/migrations"

@@ -1,0 +1,15 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"USBTV television model","type":"object",
+ "required":["id","manufacturer","model","is_family","compatibility_level","research_status","sources","last_review"],
+ "properties":{
+  "id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]+$"},"manufacturer":{"type":"string"},"model":{"type":"string"},
+  "is_family":{"type":"boolean"},"year_from":{"type":["integer","null"]},"year_to":{"type":["integer","null"]},"region":{"type":["string","null"]},
+  "board":{"type":["string","null"]},"chipset":{"type":["string","null"],"description":"id en chipsets/"},"architecture":{"type":["string","null"]},
+  "ram_mb":{"type":["integer","null"]},"smart":{"type":["boolean","null"]},"usb":{"type":["string","null"]},"network":{"type":["string","null"]},
+  "media_formats":{"type":["string","null"]},"execution_mechanisms":{"type":"array","items":{"type":"string"}},
+  "firmware":{"type":"array","items":{"type":"string"},"description":"ids en manifests/firmware/"},
+  "research_status":{"enum":["pendiente","en_curso","concluida_con_fuentes","fuentes_insuficientes"]},
+  "compatibility_level":{"enum":["fisica_verificada","documentada","experimental","parcial","mecanismo_no_identificado","investigacion_insuficiente","incompatible_restricciones"]},
+  "sources":{"type":"array","minItems":1,"items":{"type":"object","required":["kind","url","claim","retrieved"],
+    "properties":{"kind":{"enum":["documentacion_oficial","fuente_secundaria","comunidad","prueba_simulada","prueba_emulada","prueba_hardware_equivalente","prueba_tv_real"]},
+    "url":{"type":"string"},"claim":{"type":"string"},"retrieved":{"type":"string"},"fields":{"type":"array","items":{"type":"string"}}}}},
+  "notes":{"type":["string","null"]},"last_review":{"type":"string"}}}
