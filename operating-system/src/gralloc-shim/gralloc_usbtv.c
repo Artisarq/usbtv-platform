@@ -46,12 +46,47 @@ struct alloc_device_t { struct hw_device_t common;
     int (*alloc)(struct alloc_device_t *, int, int, int, int, buffer_handle_t *, int *); };
 struct hw_module_methods_t { int (*open)(const struct hw_module_t *, const char *, struct hw_device_t **); };
 
+#ifdef USBTV_DEBUG
+static int (*logp)(int, const char *, const char *, ...);
+#define DBG(...) do { if (logp) logp(4, "usbtv-gralloc", __VA_ARGS__); } while (0)
+#else
+#define DBG(...) do { } while (0)
+#endif
 static const struct hw_module_methods_t *real_methods;
 static int (*real_alloc)(struct alloc_device_t *, int, int, int, int, buffer_handle_t *, int *);
 
+/* El handle de gralloc.redroid es el private_handle_t de libhardware (magic 0x3141592):
+ *   native_handle {version, numFds, numInts} + fd, magic, flags, size, offset, base(64), pid.
+ * No guarda ancho, alto ni stride, y lock_ycbcr se llama con el rectangulo que pide cada cliente (el decodificador
+ * bloquea 448x240 y ImageReader bloquea el recorte 426x240): calcular el stride con ese ancho da dos disenos
+ * distintos para el mismo buffer. Por eso alloc_wrap anota stride y alto reales en bits altos de "flags", que
+ * gralloc.redroid solo consulta con PRIV_FLAGS_FRAMEBUFFER (bit 0). El handle viaja por valor entre procesos. */
+#define PH_MAGIC 0x3141592
+#define MARK_BIT (1 << 29)
+static int *ph_ints(const int *h) { /* devuelve &fd o 0 si no es un private_handle_t reconocible */
+    if (!h || h[1] != 1 || h[2] < 4 || h[4] != PH_MAGIC) return 0;
+    return (int *)h + 3;
+}
+static void mark_yv12(int *h, int stride, int hgt) {
+    int *p = ph_ints(h);
+    if (!p || stride <= 0 || (stride & 15) || stride > 16 * 511 || hgt <= 0 || hgt > 4095) return;
+    if (p[2] & 0x3fffff00) return; /* flags ya ocupados: no tocar */
+    p[2] |= MARK_BIT | ((stride / 16) << 20) | (hgt << 8);
+}
+static int marked_yv12(const int *h, int *stride, int *hgt) {
+    const int *p = ph_ints(h);
+    if (!p || !(p[2] & MARK_BIT)) return 0;
+    *stride = ((p[2] >> 20) & 0x1ff) * 16; *hgt = (p[2] >> 8) & 0xfff;
+    return *stride > 0 && *hgt > 0;
+}
+
 static int alloc_wrap(struct alloc_device_t *d, int w, int h, int format, int usage, buffer_handle_t *out, int *stride) {
+    int w0 = w;
     if (format == HAL_PIXEL_FORMAT_YV12) w = (w + 15) & ~15;
-    return real_alloc(d, w, h, format, usage, out, stride);
+    int r = real_alloc(d, w, h, format, usage, out, stride);
+    if (r == 0 && format == HAL_PIXEL_FORMAT_YV12 && out && *out && stride) mark_yv12((int *)*out, *stride, h);
+    DBG("alloc fmt=0x%x w=%d->%d h=%d usage=0x%x r=%d stride=%d", format, w0, w, h, usage, r, stride ? *stride : -1);
+    return r;
 }
 
 static int open_wrap(const struct hw_module_t *m, const char *name, struct hw_device_t **dev) {
@@ -78,17 +113,23 @@ static int lock_ycbcr(const struct gralloc_module_t *module, buffer_handle_t h, 
     if (!real || !out || w <= 0 || hgt <= 0) return -22;
     int r = real->lock(module, h, usage, l, t, w, hgt, &base);
     if (r || !base) return r ? r : -22;
-    size_t ys = ((size_t)w + 15) & ~(size_t)15;          /* stride de alloc_wrap para YV12 */
+    size_t ys = ((size_t)w + 15) & ~(size_t)15;          /* respaldo: buffer sin marca */
+    size_t bh = (size_t)hgt;
+    { int ms, mh; if (marked_yv12((const int *)h, &ms, &mh)) { ys = (size_t)ms; bh = (size_t)mh; } }
     size_t cs = ((ys / 2) + 15) & ~(size_t)15;           /* regla YV12 de Android */
     unsigned char *y = (unsigned char *)base;
-    unsigned char *cr = y + ys * (size_t)hgt;
-    unsigned char *cb = cr + cs * (size_t)(hgt / 2);
+    unsigned char *cr = y + ys * bh;
+    unsigned char *cb = cr + cs * (bh / 2);
+    DBG("lock_ycbcr l=%d t=%d w=%d h=%d ys=%d cs=%d bh=%d", l, t, w, hgt, (int)ys, (int)cs, (int)bh);
     out->y = y; out->cr = cr; out->cb = cb; out->ystride = ys; out->cstride = cs; out->chroma_step = 1;
     for (int i = 0; i < 8; i++) out->reserved[i] = 0;
     return 0;
 }
 
 __attribute__((constructor)) static void init(void) {
+#ifdef USBTV_DEBUG
+    { void *lg = dlopen("liblog.so", RTLD_NOW); if (lg) logp = (int (*)(int, const char *, const char *, ...))dlsym(lg, "__android_log_print"); }
+#endif
     void *so = dlopen(REAL_MODULE, RTLD_NOW);
     if (!so) return;
     real = (const struct gralloc_module_t *)dlsym(so, "HMI");

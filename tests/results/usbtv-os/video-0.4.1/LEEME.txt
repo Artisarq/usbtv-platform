@@ -1,0 +1,7 @@
+Evidencia de video, USBTV OS (QEMU 8.2.2 TCG, 4 vCPU, 4 GB), 2026-11-28. Señal: lab-server/hls/prueba.m3u8 (426x240, 25 fps).
+00  cuadro 0 de referencia extraído con ffmpeg del segmento prueba000.ts
+01  shim con stride por ancho bloqueado: decodificador 448, ImageReader 432 -> imagen cizallada (14:03 UTC)
+02  stride real anotado en el handle: geometría correcta, rojo/azul invertidos por planos U/V cruzados (14:21 UTC)
+03  planos U/V corregidos: cuadro 141 (00:00:05.640), colores iguales a la referencia (14:24 UTC)
+Medido con dumpsys media.player: descarte por retraso 57 % (~10 s) y 84 % (~20 s) con ImageReader de 8 imágenes.
+Las capturas 01-03 son de la máquina en vivo con componentes instalados a mano; la imagen 0.4.1 se prueba aparte.

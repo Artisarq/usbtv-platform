@@ -31,6 +31,12 @@ install -m 0755 "$HERE/usbtv-bootok.sh" "$S/system/bin/usbtv-bootok.sh"
 install -m 0755 "$HERE/usbtv-devperm.sh" "$S/system/bin/usbtv-devperm.sh"
 install -m 0644 "$HERE/usbtv.rc" "$S/system/etc/init/usbtv.rc"
 mkdir -p "$S/ipc" "$S/usbtv"
+# video: gralloc.redroid no tiene lock_ycbcr y no guarda el stride real de YV12; gralloc.usbtv lo envuelve
+# (ver ../gralloc-shim/gralloc_usbtv.c y docs/diagnostico-video.md). El modulo original queda como gralloc.redroidreal.so.
+G="$S/vendor/lib64/hw"
+mv "$G/gralloc.redroid.so" "$G/gralloc.redroidreal.so"
+EXTRA_CFLAGS='-DREAL_MODULE="/vendor/lib64/hw/gralloc.redroidreal.so"' bash "$HERE/../gralloc-shim/build.sh" "$S" "$G/gralloc.redroid.so"
+chmod 0644 "$G/gralloc.redroid.so"
 # redroid borra /dev/input (en contenedores no hay teclado real); en USBTV OS el control remoto/teclado es /dev/input
 sed -i "/rm -rf \/dev\/input/d" "$S/vendor/etc/init/redroid.common.rc"; ! grep -q "rm -rf /dev/input" "$S/vendor/etc/init/redroid.common.rc"
 # consola serie: root solo si el arranque lo pide (androidboot.usbtv_debug=1, entrada "depuracion" de syslinux)
@@ -79,7 +85,7 @@ printf "{\"arquitectura\": \"x86_64\", \"version\": \"%s\", \"version_code\": %s
 SZ=$(( $(du -sm $P | cut -f1) + 1600 ))
 mke2fs -q -t ext4 -L USBTV -d $P -E root_owner=0:0 "$WORK/part.img" ${SZ}M
 echo "== 7. imagen de pendrive"
-CMD="console=tty0 console=ttyS0 loglevel=4 quiet panic=10 printk.devkmsg=on usbtv.label=USBTV androidboot.hardware=redroid androidboot.redroid_gpu_mode=guest androidboot.use_memfd=1 androidboot.redroid_width=1280 androidboot.redroid_height=720 androidboot.redroid_dpi=160 video=1280x720"
+CMD="console=tty0 console=ttyS0 loglevel=4 quiet panic=10 printk.devkmsg=on usbtv.label=USBTV androidboot.hardware=redroid androidboot.redroid_gpu_mode=guest androidboot.use_memfd=1 androidboot.use_redroid_c2=1 androidboot.use_dmabufheaps=1 androidboot.redroid_width=1280 androidboot.redroid_height=720 androidboot.redroid_dpi=160 video=1280x720"
 (cd "$WORK" && bash "$HERE/mkusb.sh" "$OUT/usbtv-os-$VER-x86_64.img" part.img "$OUT/vmlinuz" "$OUT/initrd.img" "$CMD")
 cp $P/slots/a/system.img "$OUT/system-$VER-x86_64.sqfs" 2>/dev/null || true
 rm -rf "$WORK"
