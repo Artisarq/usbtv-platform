@@ -14,11 +14,27 @@ sys.path.insert(0, os.path.join(HERE, "..", "updater"))
 
 
 def _load_priv(src: str):
+    """Acepta PEM PKCS#8 (aunque se haya pegado sin saltos de linea o con espacios), DER PKCS#8 en base64
+    o los 32 bytes de la semilla en base64. Nunca imprime la clave."""
+    import re
     from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
     raw = open(src, "rb").read() if src and os.path.exists(src) else (src or os.environ.get("USBTV_SIGNING_KEY", "")).encode()
-    if not raw.strip():
+    txt = raw.decode("ascii", "ignore").strip()
+    if not txt:
         raise SystemExit("falta la clave privada (--clave o USBTV_SIGNING_KEY)")
-    return serialization.load_pem_private_key(raw, password=None)
+    body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", txt)
+    body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+    try:
+        der = base64.b64decode(body + "=" * (-len(body) % 4))
+    except Exception:
+        raise SystemExit("la clave privada no es base64/PEM valido")
+    if len(der) == 32:
+        return Ed25519PrivateKey.from_private_bytes(der)
+    try:
+        return serialization.load_der_private_key(der, password=None)
+    except Exception:
+        raise SystemExit(f"la clave privada no se pudo leer como PKCS#8 Ed25519 ({len(der)} bytes decodificados; se esperan 48)")
 
 
 def leer_pub(src: str) -> bytes:
