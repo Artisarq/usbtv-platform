@@ -1,0 +1,68 @@
+name: Publicar usbtv.win
+# Construye el sitio, firma las listas, sincroniza D1 con el repositorio, publica en Cloudflare Pages y verifica
+# la respuesta publica. Secretos: CLOUDFLARE_API_TOKEN, USBTV_SIGNING_KEY. Costo: plan gratuito de Pages y D1.
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: deploy, cancel-in-progress: false }
+env:
+  CLOUDFLARE_ACCOUNT_ID: 1ad700f24242f1550bce5f6f257e2a59
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -q cryptography==44.0.0
+      - name: Comprobar secretos
+        env: { T: "${{ secrets.CLOUDFLARE_API_TOKEN }}", K: "${{ secrets.USBTV_SIGNING_KEY }}" }
+        run: |
+          [ -n "$T" ] || { echo "::error::falta el secreto CLOUDFLARE_API_TOKEN"; exit 1; }
+          [ -n "$K" ] || { echo "::error::falta el secreto USBTV_SIGNING_KEY"; exit 1; }
+      - name: Paquetes publicados (GitHub Releases)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern 'ReSmartUSB-*.zip' --dir releases --skip-existing || true
+      - name: Construir sitio con listas firmadas
+        env: { USBTV_SIGNING_KEY: "${{ secrets.USBTV_SIGNING_KEY }}" }
+        run: |
+          set -euo pipefail
+          umask 077; K=$(mktemp); printf '%s' "$USBTV_SIGNING_KEY" > "$K"
+          python3 - "$K" <<'PY'
+          import sys; sys.path.insert(0, "core/sign"); import usbtv_sign
+          from cryptography.hazmat.primitives import serialization
+          k = usbtv_sign._load_priv(sys.argv[1])
+          open(sys.argv[1], "wb").write(k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+          PY
+          (cd website && USBTV_LISTAS_CLAVE="$K" python3 build.py --resmart .. --out usbtv && python3 tools/verify_site.py usbtv)
+          rm -f "$K"
+          python3 core/sign/usbtv_sign.py verificar --pub core/keys/usbtv-prod-ed25519.pub.b64 website/usbtv/listas/index.json website/usbtv/listas/index.json.sig
+      - name: D1 (migraciones + sincronizacion desde el repositorio)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          set -euo pipefail
+          (cd infrastructure && npm ci --silent)
+          W="$PWD/infrastructure/node_modules/.bin/wrangler"
+          python3 infrastructure/d1/sync.py --out seed.sql | tee filas.json
+          cd website
+          "$W" d1 migrations apply usbtv --remote
+          "$W" d1 execute usbtv --remote --file ../seed.sql
+          n=$("$W" d1 execute usbtv --remote --json --command "SELECT COUNT(*) n FROM television_models" | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['results'][0]['n'])")
+          esperado=$(python3 -c "import json;print(json.load(open('../filas.json'))['television_models'])")
+          echo "D1 television_models=$n esperado=$esperado"; [ "$n" = "$esperado" ]
+      - name: Publicar en Cloudflare Pages
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: cd website && ../infrastructure/node_modules/.bin/wrangler pages deploy usbtv --project-name usbtv --branch main --commit-hash "$GITHUB_SHA"
+      - name: Verificacion publica
+        run: |
+          set -euo pipefail
+          sleep 20
+          for u in https://usbtv-5da.pages.dev/ https://usbtv.win/; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "$u" || true); echo "$u -> $c"
+          done
+          curl -sf -m 20 https://usbtv-5da.pages.dev/api/estado | tee estado.json
+          python3 -c "import json;d=json.load(open('estado.json'));assert d['modelos']>0, d"
+          curl -sf -m 20 https://usbtv-5da.pages.dev/listas/index.json -o i.json && curl -sf -m 20 https://usbtv-5da.pages.dev/listas/index.json.sig -o i.sig
+          python3 core/sign/usbtv_sign.py verificar --pub core/keys/usbtv-prod-ed25519.pub.b64 i.json i.sig
