@@ -1,0 +1,45 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q cryptography==44.0.0
+      - name: Registro de fecha y version
+        run: echo "inicio=$(date -u +%FT%TZ) version=$(cat VERSION) commit=$GITHUB_SHA" | tee -a resultados.txt
+      - name: "[SIMULADA] core: firma y Artifact Manager"
+        run: python -m unittest -v tests/core/test_core.py 2>&1 | tee -a resultados.txt
+      - name: "[SIMULADA] motor IPTV, Guardian, compatibilidad, USB Creator"
+        run: |
+          set -o pipefail
+          for t in tests/iptv/test_iptv.py tests/guardian/test_guardian.py tests/compat/test_compat.py tests/creator/test_creator.py; do
+            python -m unittest -v $t 2>&1 | tee -a resultados.txt; done
+      - name: "[SIMULADA] actualizaciones firmadas e instalador"
+        run: |
+          set -o pipefail
+          (cd tests/updater && python -m unittest -v test_updater.py) 2>&1 | tee -a resultados.txt
+          (cd tests/installer && python -m unittest -v test_installer.py) 2>&1 | tee -a resultados.txt
+      - name: Validar Firmware Registry
+        run: python firmware-registry/tools/registry.py validar | tee -a resultados.txt
+      - name: "[SIMULADA] API + D1 local (wrangler)"
+        run: |
+          set -o pipefail
+          (cd infrastructure && npm ci --silent)
+          bash infrastructure/test_api_local.sh 2>&1 | tee -a resultados.txt
+      - name: Guardar resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: resultados-ci, path: resultados.txt, retention-days: 30 }

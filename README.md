@@ -1,0 +1,32 @@
+# USBTV Platform
+
+Objetivo: ejecutar software desde un **pendrive conectado directamente al USB de un televisor LCD**, con el hardware original del TV.
+**Estado real (2026-11-28):** ningún televisor verificado físicamente. Lo que funciona está probado en simulación o emulación (QEMU) y se indica así en cada componente.
+
+| Carpeta | Componente |
+|---|---|
+| `core/` | Firma Ed25519 (`sign/`), actualizaciones A/B (`updater/`), claves públicas y rotación (`keys/`), Artifact Manager (`artifacts/`) |
+| `operating-system/` | USBTV OS 0.4.0 x86_64 (Android 12 reducido; **experimental**, no corre en TV) |
+| `launcher/` | Hello World nativo estático (armv6, armv7hf, mipsel, aarch64, x86_64) |
+| `platform-adapters/` | App ReSmart TV para Samsung Orsay/Tizen, LG NetCast/webOS, Android TV |
+| `firmware-registry/` | Biblioteca de modelos, chipsets y firmware con fuentes verificables |
+| `compatibility/` | Motor de compatibilidad (estado derivado de evidencia) |
+| `usb-creator/` | Instalador seguro de imágenes y paquetes en pendrive |
+| `iptv-engine/` | M3U/HLS/XMLTV |
+| `channel-guardian/` | Verificación real de canales (decodifica con ffmpeg) |
+| `website/` | Sitio usbtv.win (estático) + API (Cloudflare Pages Functions + D1) |
+| `infrastructure/` | Esquema D1, sincronización repo → D1, pruebas de la API |
+| `tests/` | Pruebas automáticas; `tests/results/` evidencias |
+| `documentation/` | Manuales e informes por ciclo |
+| `releases/` | `artifacts.json` (metadatos firmados de cada artefacto; los binarios van en GitHub Releases) |
+
+Estado del trabajo: `PROJECT_STATE.json`, `TASK_QUEUE.json`, `BLOCKERS.json`, `EXECUTION_LOG.jsonl`, `DECISIONS.md`, `TEST_RESULTS.json`, `DEPLOYMENT_STATUS.json`.
+
+## Probar
+```
+pip install cryptography
+python3 -m unittest tests/core/test_core.py tests/iptv/test_iptv.py tests/compat/test_compat.py
+python3 firmware-registry/tools/registry.py validar
+(cd infrastructure && npm ci) && bash infrastructure/test_api_local.sh
+```
+Clave pública de firma: `core/keys/usbtv-prod-ed25519.pub.b64`. Las claves privadas nunca están en este repositorio.

@@ -116,5 +116,5 @@ export async function onRequest({ request, env, params }) {
   if (!h) return err(404, 'ruta desconocida');
   if (!env.DB) return err(503, 'base de datos no configurada');
   try { const r = await h(env.DB, u, id, request, env); return r instanceof Response ? r : json(r); }
-  catch (e) { return err(500, 'error interno'); }
+  catch (e) { console.error('api', clave, e && e.message); return err(500, 'error interno'); }
 }
