@@ -1,0 +1,166 @@
+{{> head}}
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Guía</p>
+    <h1>Guía de USBTV paso a paso</h1>
+    <p class="lead">Escrita para cualquier persona, sin conocimientos de informática. Todos los procedimientos son reversibles y ninguno modifica el firmware de tu televisor.</p>
+  </div>
+</section>
+
+<div class="wrap guide-layout">
+  <nav class="toc" aria-label="Contenido de la guía">
+    <p class="toc-title">En esta guía</p>
+    <ol>
+      <li><a href="#modelo">Identificar el modelo</a></li>
+      <li><a href="#puerto">Tipo de puerto USB</a></li>
+      <li><a href="#arranque">¿Admite arranque externo?</a></li>
+      <li><a href="#pendrive">Preparar un pendrive</a></li>
+      <li><a href="#verificar">Verificar la descarga</a></li>
+      <li><a href="#instalar">Instalar en equipos compatibles</a></li>
+      <li><a href="#recuperar">Volver al estado original</a></li>
+      <li><a href="#problemas">Solución de problemas</a></li>
+      <li><a href="#faq">Preguntas frecuentes</a></li>
+      <li><a href="#advertencias">Advertencias de seguridad</a></li>
+      <li><a href="#guardian">Canales y USBTV Guardian</a></li>
+    </ol>
+  </nav>
+
+  <div class="guide">
+    <section id="modelo" class="g-sec">
+      <h2><span class="num-badge">1</span> Cómo identificar el modelo del televisor</h2>
+      <ol class="numbered">
+        <li>Apaga el televisor y busca la <strong>etiqueta trasera</strong>. Suele ser un adhesivo blanco o plateado con las palabras «Model», «Modelo» o «Model No.».</li>
+        <li>Anota el código completo, con letras y números, tal como aparece. Por ejemplo, un código de Samsung tiene una forma parecida a <code>UE40ES6800</code>. Cada letra importa.</li>
+        <li>Anota también el año o la fecha de fabricación si la etiqueta la muestra.</li>
+        <li>Si no alcanzas la etiqueta, muchos televisores muestran el modelo y la versión de software en el menú, normalmente en <em>Configuración</em>, <em>Soporte</em> o <em>Información del producto</em>. El nombre exacto del menú cambia según la marca.</li>
+        <li>Saca una foto de la etiqueta. Es la mejor evidencia para investigar un modelo.</li>
+      </ol>
+      <p class="small muted">En Samsung, la letra que va después de las pulgadas suele indicar el año (por ejemplo, ES, F y H corresponden a 2012-2014 en nuestra base). Es una convención del fabricante y hay que confirmarla con la etiqueta.</p>
+    </section>
+
+    <section id="puerto" class="g-sec">
+      <h2><span class="num-badge">2</span> Cómo identificar el tipo de puerto USB</h2>
+      <ul class="check">
+        <li>Mira el texto impreso junto al puerto. Es común ver algo como «USB 5V 0.5A». Eso indica la corriente que entrega, <strong>no</strong> la versión USB.</li>
+        <li>Un interior azul o el logotipo «SS» suelen indicar USB 3.x. En televisores antiguos lo habitual es USB 2.0, pero no siempre.</li>
+        <li>Algunos puertos dicen «Service» o «Servicio». Están pensados para técnicos y actualizaciones: no conectes nada ahí para probar USBTV.</li>
+        <li>La forma más segura de conocer la versión es el manual o la ficha técnica del modelo.</li>
+      </ul>
+      <p class="note">Tener un puerto USB no significa que el televisor pueda ejecutar un sistema desde él. Muchos puertos solo sirven para ver fotos, música o videos.</p>
+    </section>
+
+    <section id="arranque" class="g-sec">
+      <h2><span class="num-badge">3</span> Cómo saber si admite arranque externo</h2>
+      <p>La respuesta honesta hoy: <strong>no conocemos una forma segura de que una persona lo compruebe por su cuenta</strong>. Los televisores no muestran una opción de «arrancar desde USB» como un computador.</p>
+      <ul class="check">
+        <li>El único mecanismo de arranque por USB que traen casi todos es la <strong>actualización de firmware del fabricante</strong>. Esa vía reemplaza el software del TV de forma permanente. USBTV no la usa.</li>
+        <li>Algunos Smart TV permiten cargar <strong>aplicaciones</strong> desde USB o en modo desarrollador. No es un arranque, pero es la vía que se está investigando primero.</li>
+        <li>Busca tu modelo en <a href="compatibilidad.html">compatibilidad</a>. Si figura con un mecanismo conocido, ahí verás cuál es y qué falta por probar.</li>
+      </ul>
+    </section>
+
+    <section id="pendrive" class="g-sec">
+      <h2><span class="num-badge">4</span> Cómo preparar un pendrive</h2>
+      <p>Usa un pendrive <strong>sin datos importantes</strong>: formatearlo borra todo. Uno de 8 a 32 GB es suficiente y fácil de formatear en FAT32.</p>
+      <div class="three-col">
+        <div class="card"><h3 class="h4">Windows</h3><p>Explorador de archivos, clic derecho sobre el pendrive, <em>Formatear</em>, sistema de archivos <em>FAT32</em>. Windows no ofrece FAT32 en este menú para unidades de más de 32 GB.</p></div>
+        <div class="card"><h3 class="h4">macOS</h3><p><em>Utilidad de Discos</em>, selecciona el pendrive, <em>Borrar</em>, formato <em>MS-DOS (FAT)</em> y esquema <em>Registro de arranque maestro</em>.</p></div>
+        <div class="card"><h3 class="h4">Linux</h3><p>Con la herramienta de discos de tu escritorio, formato FAT. Desde la terminal, solo si sabes exactamente qué dispositivo es tu pendrive.</p></div>
+      </div>
+      <p>Después, USBTV Installer copia los archivos de tu modelo y verifica cada uno con SHA-256. Detecta solo unidades USB extraíbles y <strong>no formatea</strong>. Los comandos están en <a href="descargas.html#instalacion">Descargas</a>.</p>
+    </section>
+
+    <section id="verificar" class="g-sec">
+      <h2><span class="num-badge">5</span> Cómo verificar el archivo descargado</h2>
+      <p>El SHA-256 es como una huella digital del archivo: si cambia un solo byte, la huella cambia por completo. Comprobarlo te asegura que descargaste exactamente lo que publicamos.</p>
+      <ol class="numbered">
+        <li>Ve a <a href="descargas.html#verificar">Descargas, sección «Verifica el archivo descargado»</a>.</li>
+        <li>Selecciona el archivo. Tu navegador calcula la huella en tu equipo, sin subir nada.</li>
+        <li>Si dice que coincide, puedes usarlo. Si no coincide, bórralo y descárgalo otra vez.</li>
+      </ol>
+    </section>
+
+    <section id="instalar" class="g-sec">
+      <h2><span class="num-badge">6</span> Cómo instalar USBTV en equipos compatibles</h2>
+      <p class="note"><strong>Todavía no hay equipos compatibles verificados.</strong> Lo que existe son rutas experimentales para personas técnicas que quieran probar en un televisor propio.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Ruta</th><th scope="col">Televisores</th><th scope="col">Desde USB</th><th scope="col">Estado</th></tr></thead>
+          <tbody>
+            <tr><td>LG NetCast</td><td>Smart TV LG 2012-2013 con más de un puerto USB</td><td>Sí, sin instalar (según la documentación de LG)</td><td>Depende del servicio App Test de LG, que no sabemos si sigue activo</td></tr>
+            <tr><td>Samsung Tizen</td><td>Series J a T (2015-2020)</td><td>Según una fuente secundaria; la documentación oficial actual lo contradice</td><td>Sin probar</td></tr>
+            <tr><td>Samsung Orsay</td><td>Series E, ES, F y H (2012-2014)</td><td>Según fuentes secundarias</td><td>Bloqueada: falta confirmar el formato del paquete</td></tr>
+            <tr><td>Modo desarrollador</td><td>LG webOS y Samsung actuales</td><td>No, es por red</td><td>Sirve para diagnosticar la app, no cumple el objetivo USB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Los pasos detallados están en <a href="descargas.html#instalacion">Descargas</a> y en el documento <code>documentation/hello-world-validacion.md</code> del paquete.</p>
+    </section>
+
+    <section id="recuperar" class="g-sec">
+      <h2><span class="num-badge">7</span> Cómo recuperar el estado original</h2>
+      <ol class="numbered">
+        <li>Si se instaló una app, desinstálala desde el menú de aplicaciones del televisor.</li>
+        <li>Retira el pendrive.</li>
+        <li>Apaga el televisor desde el botón o desenchúfalo unos segundos, y vuelve a encenderlo.</li>
+        <li>Comprueba que funciona como antes y que la versión de firmware es la misma que anotaste.</li>
+      </ol>
+      <p>USBTV no escribe en la memoria interna del televisor ni toca su firmware, así que reiniciar sin el pendrive debe devolverlo a su estado original. Más detalle en <a href="descargas.html#recuperacion">el procedimiento de recuperación</a>.</p>
+    </section>
+
+    <section id="problemas" class="g-sec">
+      <h2><span class="num-badge">8</span> Solución de problemas</h2>
+      <dl class="faq">
+        <div><dt>El televisor no reconoce el pendrive</dt><dd>Prueba otro puerto USB, confirma que el formato es FAT32 y prueba con un pendrive de menor capacidad. Algunos televisores antiguos solo leen ciertos pendrives.</dd></div>
+        <div><dt>La app no aparece</dt><dd>En Samsung Tizen, la carga por USB puede no estar soportada (la documentación oficial lo dice). Anótalo como resultado: también es evidencia útil.</dd></div>
+        <div><dt>La app abre pero el video no se reproduce</dt><dd>La reproducción HLS dentro de la app todavía no se ha probado en un televisor. Revisa la pantalla de diagnóstico de la app y anota el mensaje.</dd></div>
+        <div><dt>No hay canales</dt><dd>Hoy no hay canales publicados en las listas de USBTV, porque ninguno tiene todavía disponibilidad y autorización verificadas.</dd></div>
+        <div><dt>El televisor no tiene Internet</dt><dd>Sin Ethernet ni Wi-Fi no es posible ver televisión por Internet, aunque el sistema llegara a funcionar.</dd></div>
+      </dl>
+    </section>
+
+    <section id="faq" class="g-sec">
+      <h2><span class="num-badge">9</span> Preguntas frecuentes</h2>
+      <dl class="faq">
+        <div><dt>¿USBTV ya funciona?</dt><dd>No en un televisor. Hay prototipos probados en simulación y emulación, y ningún modelo verificado.</dd></div>
+        <div><dt>¿Es gratis?</dt><dd>Sí. Las funciones gratuitas del proyecto no exigen suscripción ni cuenta.</dd></div>
+        <div><dt>¿Puede dañar mi televisor?</dt><dd>Los procedimientos de USBTV no modifican el firmware y se pueden revertir. Aun así, cualquier prueba en hardware tiene algún riesgo: hazla solo en un televisor propio y sigue la guía de recuperación.</dd></div>
+        <div><dt>¿Funcionará en un televisor con USB 1.0?</dt><dd>Es uno de los desafíos de investigación. Con 12 Mbit/s como máximo, leer un sistema de cientos de MB toma minutos, y además el televisor tendría que permitir ejecutarlo.</dd></div>
+        <div><dt>¿Por qué Android?</dt><dd>Porque es abierto (AOSP), funciona en procesadores ARM y tiene un ecosistema multimedia maduro. Si se adaptará a la memoria de los televisores antiguos es algo que todavía hay que demostrar. Además, el kit de desarrollo nativo de Android dejó de soportar MIPS en 2018, y algunos televisores antiguos usan esa arquitectura: es otro desafío abierto.</dd></div>
+        <div><dt>¿Es legal ver los canales?</dt><dd>USBTV solo publica canales con autorización documentada para su distribución. Que un enlace funcione no significa que se pueda redistribuir.</dd></div>
+        <div><dt>¿Necesito un TV Box o un Chromecast?</dt><dd>No. El objetivo del proyecto es justamente no necesitarlos y usar solo un pendrive conectado al televisor.</dd></div>
+      </dl>
+    </section>
+
+    <section id="advertencias" class="g-sec">
+      <h2><span class="num-badge">10</span> Advertencias de seguridad</h2>
+      <ul class="warn-list">
+        <li>Nunca aceptes actualizar o reemplazar el firmware del televisor para usar USBTV.</li>
+        <li>No copies archivos <code>*upgrade*.bin</code> ni similares al pendrive. No forman parte del proyecto.</li>
+        <li>No abras el televisor. Hay tensiones peligrosas en su interior incluso desenchufado.</li>
+        <li>Descarga solo desde usbtv.win y verifica siempre el SHA-256.</li>
+        <li>No aceptes actualizaciones de firmware del fabricante mientras haces una prueba.</li>
+        <li>Prueba únicamente en televisores propios o con autorización expresa de su dueño.</li>
+      </ul>
+    </section>
+
+    <section id="guardian" class="g-sec">
+      <h2><span class="num-badge">11</span> Canales y USBTV Guardian</h2>
+      <p>USBTV Guardian revisa periódicamente cada canal: que el servidor responda, que la lista M3U o M3U8 sea válida, que el video realmente se decodifique, que no esté duplicado y que no esté protegido con DRM. Además, cada canal debe tener una <strong>autorización documentada</strong> para su distribución. Solo los que cumplen ambas cosas se publican.</p>
+      <p>Los televisores consumen las listas administradas por usbtv.win, no las de terceros. Hoy hay <strong>{{canales_publicados}} canales publicados</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Lista</th><th scope="col">Contenido</th><th scope="col" class="num">Canales</th></tr></thead>
+          <tbody>{{lista_listas}}</tbody>
+        </table>
+      </div>
+      <p class="small muted">Estado y fecha de la última verificación en <a href="listas/index.json">listas/index.json</a>.</p>
+    </section>
+  </div>
+</div>
+</main>
+{{> footer}}

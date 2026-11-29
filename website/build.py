@@ -1,0 +1,544 @@
+#!/usr/bin/env python3
+"""Construye el sitio estatico de USBTV (usbtv.win) a partir de datos reales.
+
+  python3 build.py [--resmart ../ReSmartUSB] [--out usbtv] [--informe-guardian guardian-out/informe-*.json]
+
+Fuentes (nada se escribe a mano en las cifras):
+  <resmart>/releases/*.zip y *.sha256     -> descargas, tamanos, SHA-256 (se recalcula y se compara)
+  <resmart>/CHANGELOG.md                  -> fechas e historial de versiones
+  <resmart>/compatibility/compat.json     -> matriz de compatibilidad (estado derivado de evidencia)
+  <resmart>/launcher/build/               -> arquitecturas para las que se compilo el binario de prueba
+  <resmart>/tests/results/resultados-*.txt -> arquitecturas que pasaron la prueba EMULADA (QEMU)
+  data_src/autorizaciones.json + informe del Guardian -> /listas/*.m3u (hoy vacias)
+
+La salida en --out es una carpeta lista para Cloudflare Pages (o cualquier hosting estatico).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import glob
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import sys
+import zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "tools"))
+import guardian_to_listas  # noqa: E402
+
+DOMAIN = "usbtv.win"
+BASE = f"https://{DOMAIN}"
+E = html.escape
+
+# ---------------------------------------------------------------- categorias de compatibilidad
+CATEGORIAS = [
+    {"id": "compatible_verificado", "nombre": "Compatible verificado", "clase": "ok",
+     "regla": "Al menos una prueba en un televisor real con resultado exitoso y sin violar las reglas del proyecto."},
+    {"id": "parcialmente_compatible", "nombre": "Parcialmente compatible", "clase": "part",
+     "regla": "Prueba en un televisor real con resultado parcial."},
+    {"id": "en_investigacion", "nombre": "En investigación", "clase": "inv",
+     "regla": "Hay documentación o fuentes sobre un mecanismo, pero ninguna prueba en un televisor real."},
+    {"id": "incompatible_verificado", "nombre": "Incompatible verificado", "clase": "no",
+     "regla": "Prueba en un televisor real con resultado fallido y ninguna prueba exitosa."},
+    {"id": "sin_informacion", "nombre": "Sin información suficiente", "clase": "none",
+     "regla": "Registro abierto sin evidencia todavía."},
+]
+ESTADO_MOTOR = {
+    "compatible_verificado": "Compatible verificado",
+    "compatible_parcial": "Compatible parcial",
+    "compatibilidad_experimental": "Experimental (documentado, sin prueba en TV)",
+    "pendiente_investigacion": "Pendiente de investigación",
+    "incompatible_restricciones": "Descartado por las reglas del proyecto",
+}
+MECANISMO = {
+    "usb_app_loader": "Carga de una app desde USB. No es arranque de un sistema operativo.",
+    "usb_boot": "Arranque desde USB.",
+    "recovery_boot": "Arranque de recuperación.",
+    "chainload": "Encadenar código desde el bootloader. Modifica el arranque: descartado por las reglas del proyecto.",
+    "network_devmode": "Instalación por red en modo desarrollador. No es por USB.",
+    "ninguno": "No se conoce un mecanismo autorizado.",
+}
+TIPO_EVIDENCIA = {
+    "documentacion_oficial": "Documentación oficial", "fuente_secundaria": "Fuente secundaria",
+    "comunidad": "Comunidad", "prueba_simulada": "Prueba simulada", "prueba_emulada": "Prueba emulada",
+    "prueba_hardware_equivalente": "Prueba en hardware equivalente", "prueba_tv_real": "Prueba en TV real",
+}
+RESULTADO_EVIDENCIA = {"apoya": "apoya", "contradice": "contradice", "informativo": "informativo",
+                       "exito": "éxito", "parcial": "parcial", "fallo": "fallo"}
+NO_TV = {"lab-linux-fb"}  # equipos de laboratorio: no son televisores
+
+
+def categoria(m: dict) -> str:
+    real = [e for e in m["evidence"] if e["kind"] == "prueba_tv_real"]
+    st = m["state"]
+    if st == "compatible_verificado":
+        return "compatible_verificado"
+    if st == "compatible_parcial":
+        return "parcialmente_compatible"
+    if real and any(e["result"] == "fallo" for e in real) and not any(e["result"] == "exito" for e in real):
+        return "incompatible_verificado"
+    if st in ("compatibilidad_experimental", "incompatible_restricciones"):
+        return "en_investigacion"
+    return "en_investigacion" if m["evidence"] else "sin_informacion"
+
+
+def sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def tam(n: int) -> str:
+    if n >= 1024 * 1024:
+        return f"{n / 1024 / 1024:.2f} MiB".replace(".", ",")
+    return f"{n / 1024:.1f} KiB".replace(".", ",")
+
+
+def fecha_es(iso: str) -> str:
+    meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+             "octubre", "noviembre", "diciembre"]
+    d = dt.date.fromisoformat(iso[:10])
+    return f"{d.day} de {meses[d.month - 1]} de {d.year}"
+
+
+# ---------------------------------------------------------------- lectura de datos reales
+def leer_changelog(path: str) -> dict:
+    out, cur = {}, None
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            m = re.match(r"^## (\d+\.\d+\.\d+) \((\d{4}-\d{2}-\d{2})\),?\s*(.*)$", line.strip())
+            if m:
+                cur = {"version": m.group(1), "fecha": m.group(2), "titulo": m.group(3), "cambios": []}
+                out[cur["version"]] = cur
+            elif cur and line.startswith("- "):
+                cur["cambios"].append(line[2:].strip())
+    return out
+
+
+def _vkey(v: str):
+    return tuple(int(x) for x in v.split("."))
+
+
+def leer_releases(rs: str, changelog: dict) -> list[dict]:
+    rels = []
+    for z in glob.glob(os.path.join(rs, "releases", "ReSmartUSB-*.zip")):
+        v = re.search(r"ReSmartUSB-(\d+\.\d+\.\d+)\.zip$", z).group(1)
+        h = sha256(z)
+        side = z + ".sha256"
+        if not os.path.exists(side):
+            sys.exit(f"Falta {side}: no publico un archivo sin su SHA-256 de origen")
+        with open(side) as f:
+            declarado = f.read().split()[0]
+        if declarado != h:
+            sys.exit(f"SHA-256 de {z} no coincide con {side}: {h} != {declarado}")
+        if v not in changelog:
+            sys.exit(f"La version {v} no figura en CHANGELOG.md")
+        with zipfile.ZipFile(z) as zf:
+            arqs_zip = sorted({os.path.basename(n)[len("resmart-hello-"):] for n in zf.namelist()
+                               if re.search(r"launcher/build/resmart-hello-[^/]+$", n)})
+        rels.append({"version": v, "archivo": os.path.basename(z), "origen": z, "sha256": h,
+                     "bytes": os.path.getsize(z), "fecha": changelog[v]["fecha"],
+                     "titulo": changelog[v]["titulo"], "cambios": changelog[v]["cambios"],
+                     "arquitecturas": arqs_zip})
+    rels.sort(key=lambda r: _vkey(r["version"]), reverse=True)
+    if not rels:
+        sys.exit("No hay paquetes en releases/. Los ZIP no se versionan en git: se publican en GitHub Releases.\n"
+                 "Descargarlos con: gh release download --repo Artisarq/usbtv-platform "
+                 "--pattern 'ReSmartUSB-*.zip' --pattern 'ReSmartUSB-*.zip.sha256' --dir releases")
+    return rels
+
+
+def leer_arquitecturas(rs: str) -> tuple[list[str], list[str]]:
+    compiladas = sorted(os.path.basename(p)[len("resmart-hello-"):]
+                        for p in glob.glob(os.path.join(rs, "launcher", "build", "resmart-hello-*")))
+    resultados = sorted(glob.glob(os.path.join(rs, "tests", "results", "resultados-*.txt")))
+    emuladas = set()
+    if resultados:
+        with open(resultados[-1], encoding="utf-8") as f:
+            txt = f.read()
+        fails = set(re.findall(r"^FAIL emulada (\S+)", txt, re.M))
+        emuladas = set(re.findall(r"^PASS emulada (\S+)", txt, re.M)) - fails
+    return compiladas, sorted(emuladas)
+
+
+def leer_compat(rs: str) -> dict:
+    with open(os.path.join(rs, "compatibility", "compat.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def modelos_sitio(compat: dict) -> list[dict]:
+    plats = {p["id"]: p for p in compat["platforms"]}
+    out = []
+    for m in compat["models"]:
+        if m["id"] in NO_TV:
+            continue
+        real = [e for e in m["evidence"] if e["kind"] == "prueba_tv_real"]
+        p = plats.get(m.get("platform_id") or "", {})
+        notas = m.get("notes") or ""
+        notas = re.sub(r"patron:\S+;?\s*", "", notas).strip() or None
+        anios = None
+        if m.get("year_from") and m.get("year_to"):
+            anios = f"{m['year_from']}–{m['year_to']}" if m["year_from"] != m["year_to"] else str(m["year_from"])
+        elif m.get("year_from"):
+            anios = f"desde {m['year_from']}"
+        out.append({
+            "id": m["id"],
+            "fabricante": m["manufacturer"],
+            "modelo": m["model"],
+            "es_familia": bool(m["is_family"]),
+            "anios": anios,
+            "procesador": m.get("processor") or p.get("cpu"),
+            "arquitectura": m.get("architecture") or p.get("architecture"),
+            "ram_mb": m.get("memory_mb") or p.get("ram_mb"),
+            "firmware": m.get("firmware") or p.get("os"),
+            "version_usb": None,  # la base de datos aun no registra la version USB por modelo
+            "arranque_externo": "Sin evidencia de arranque desde USB",
+            "mecanismo": MECANISMO.get(m.get("exec_mechanism") or "ninguno", m.get("exec_mechanism")),
+            "conectividad": m.get("connectivity"),
+            "riesgo": m.get("risk_level"),
+            "pruebas_tv_real": {"total": len(real),
+                                "exito": sum(e["result"] == "exito" for e in real),
+                                "parcial": sum(e["result"] == "parcial" for e in real),
+                                "fallo": sum(e["result"] == "fallo" for e in real)},
+            "categoria": categoria(m),
+            "estado_motor": ESTADO_MOTOR.get(m["state"], m["state"]),
+            "motivo": m["state_reason"],
+            "notas": notas,
+            "evidencias": [{"tipo": TIPO_EVIDENCIA.get(e["kind"], e["kind"]),
+                            "resultado": RESULTADO_EVIDENCIA.get(e["result"], e["result"]),
+                            "afirmacion": e["claim"],
+                            "url": e["url"] if (e.get("url") or "").startswith(("https://", "http://"))
+                            and not re.search(r"vulnerabilidad|inyeccion|exploit", e["claim"], re.I) else None,
+                            "fecha": e["retrieved"]} for e in m["evidence"]],
+            "revision": m["last_review"],
+            "anio_desde": m.get("year_from"), "anio_hasta": m.get("year_to"),
+        })
+    orden = {c["id"]: i for i, c in enumerate(CATEGORIAS)}
+    out.sort(key=lambda x: (orden[x["categoria"]], x["fabricante"], x["modelo"]))
+    return out
+
+
+# ---------------------------------------------------------------- bloques HTML generados
+def dato(v, sufijo="") -> str:
+    if v is None or v == "":
+        return '<span class="unk">Sin dato</span>'
+    return E(f"{v}{sufijo}")
+
+
+def tarjeta_modelo(m: dict, cats: dict) -> str:
+    c = cats[m["categoria"]]
+    pr = m["pruebas_tv_real"]
+    pruebas = ("Sin pruebas en un TV real" if pr["total"] == 0 else
+               f"{pr['total']} prueba(s) en TV real: {pr['exito']} con éxito, {pr['parcial']} parcial(es), {pr['fallo']} fallida(s)")
+    filas = [
+        ("Fabricante", dato(m["fabricante"])),
+        ("Modelo", dato(m["modelo"]) + (' <span class="tag tag-mini">familia, no modelo exacto</span>' if m["es_familia"] else "")),
+        ("Año de fabricación", dato(m["anios"])),
+        ("Procesador", dato(m["procesador"])),
+        ("Arquitectura", dato(m["arquitectura"])),
+        ("Memoria RAM", dato(m["ram_mb"], " MB")),
+        ("Firmware / sistema", dato(m["firmware"])),
+        ("Versión USB", dato(m["version_usb"])),
+        ("Arranque externo", dato(m["arranque_externo"])),
+        ("Mecanismo conocido", dato(m["mecanismo"])),
+        ("Resultado de las pruebas", E(pruebas)),
+    ]
+    evid = ""
+    if m["evidencias"]:
+        items = []
+        for e in m["evidencias"]:
+            fuente = (f' <a href="{E(e["url"])}" rel="noopener noreferrer nofollow" target="_blank">fuente</a>'
+                      if e["url"] else "")
+            items.append(f'<li><span class="mono">{E(e["tipo"])} · {E(e["resultado"])} · {E(e["fecha"])}</span><br>'
+                         f'{E(e["afirmacion"])}{fuente}</li>')
+        evid = (f'<details class="evid"><summary>Evidencia registrada ({len(m["evidencias"])})</summary>'
+                f'<ul>{"".join(items)}</ul></details>')
+    else:
+        evid = '<p class="small muted">Sin evidencia registrada todavía.</p>'
+    notas = f'<p class="small">{E(m["notas"])}</p>' if m["notas"] else ""
+    dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in filas)
+    texto = " ".join(str(x) for x in (m["fabricante"], m["modelo"], m["anios"], m["procesador"], m["arquitectura"],
+                                      m["firmware"], m["mecanismo"], m["notas"]) if x).lower()
+    y1 = m.get("anio_desde") or ""
+    y2 = m.get("anio_hasta") or ""
+    return (f'<article class="model" id="m-{E(m["id"])}" data-id="{E(m["id"])}" data-fab="{E(m["fabricante"])}" '
+            f'data-cat="{m["categoria"]}" data-y1="{y1}" data-y2="{y2}" data-texto="{E(texto)}">'
+            f'<header><h3>{E(m["fabricante"])} · {E(m["modelo"])}</h3>'
+            f'<span class="tag tag-{c["clase"]}">{E(c["nombre"])}</span></header>'
+            f'<p class="small muted">Motor de compatibilidad: {E(m["estado_motor"])}. {E(m["motivo"])[:1].upper()}{E(m["motivo"])[1:]}.</p>'
+            f'<dl class="specs">{dl}</dl>{notas}{evid}'
+            f'<p class="small muted">Última revisión: {E(m["revision"])}</p></article>')
+
+
+def bloque_indicadores(ind: dict) -> str:
+    tiles = []
+    for t in ind["tarjetas"]:
+        tiles.append(f'<div class="kpi"><p class="kpi-label">{E(t["etiqueta"])}</p>'
+                     f'<p class="kpi-value{"" if isinstance(t["valor"], int) else " kpi-text"}">{E(str(t["valor"]))}</p>'
+                     f'<p class="kpi-note">{E(t["detalle"])}</p></div>')
+    return "".join(tiles)
+
+
+def bloque_historial(rels: list[dict]) -> str:
+    out = []
+    for i, r in enumerate(rels):
+        estado = "Experimental · última" if i == 0 else "Experimental · reemplazada"
+        cambios = "".join(f"<li>{E(c)}</li>" for c in r["cambios"])
+        out.append(
+            f'<article class="card release" id="v{E(r["version"])}">'
+            f'<header><h3>Versión {E(r["version"])}</h3><span class="tag tag-{"inv" if i == 0 else "none"}">{estado}</span></header>'
+            f'<p class="small muted">{E(fecha_es(r["fecha"]))} · {E(r["titulo"])}</p>'
+            f'<dl class="specs specs-2">'
+            f'<div><dt>Archivo</dt><dd><a href="downloads/{E(r["archivo"])}" download>{E(r["archivo"])}</a></dd></div>'
+            f'<div><dt>Tamaño</dt><dd>{E(tam(r["bytes"]))} ({r["bytes"]:,} bytes)</dd></div>'.replace(",", ".") +
+            f'<div class="wide"><dt>SHA-256</dt><dd><code class="hash">{r["sha256"]}</code> · '
+            f'<a href="downloads/{E(r["archivo"])}.sha256">archivo .sha256</a></dd></div></dl>'
+            f'<details><summary>Registro de cambios</summary><ul>{cambios}</ul></details></article>')
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- plantillas
+def render(tpl: str, ctx: dict, src: str) -> str:
+    def inc(m):
+        with open(os.path.join(HERE, "src", "partials", m.group(1) + ".html"), encoding="utf-8") as f:
+            return f.read()
+    for _ in range(3):
+        tpl = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", inc, tpl)
+
+    def rep(m):
+        k = m.group(1)
+        if k not in ctx:
+            sys.exit(f"{src}: variable sin valor {{{{{k}}}}}")
+        return str(ctx[k])
+    return re.sub(r"\{\{\s*([\w.]+)\s*\}\}", rep, tpl)
+
+
+PAGINAS = [
+    # archivo, ruta canonica, titulo, descripcion, prioridad sitemap
+    ("index", "/", "USBTV: convierte tu televisor antiguo en Smart TV con un pendrive",
+     "USBTV investiga cómo convertir televisores LCD y LED antiguos en Smart TV desde un pendrive USB, sin TV Box. "
+     "Proyecto en desarrollo: todavía ningún televisor está verificado.", "1.0"),
+    ("descargas", "/descargas", "Descargas de USBTV: versiones, SHA-256 e instalación",
+     "Paquetes de investigación de USBTV con tamaño real, fecha y SHA-256. USBTV OS para televisores todavía está "
+     "en desarrollo.", "0.8"),
+    ("compatibilidad", "/compatibilidad", "Compatibilidad de USBTV con televisores antiguos: Samsung, LG, Sony y más",
+     "Busca tu televisor por fabricante, modelo y año. Matriz basada en evidencia: hoy ningún televisor está "
+     "verificado como compatible.", "0.9"),
+    ("guia", "/guia", "Guía de USBTV: modelo del TV, puerto USB, pendrive y recuperación",
+     "Cómo identificar el modelo y el puerto USB de tu televisor, preparar un pendrive, verificar la descarga y "
+     "volver al estado original. Guía para personas sin conocimientos técnicos.", "0.8"),
+    ("privacidad", "/privacidad", "Privacidad en USBTV: sin cookies, sin analítica, sin rastreo",
+     "USBTV no usa cookies, analítica ni recursos externos. Qué conexiones hace el sistema y por qué.", "0.5"),
+    ("404", None, "Página no encontrada · USBTV", "La página que buscas no existe en usbtv.win. Vuelve al inicio o busca tu televisor en la matriz de compatibilidad.", None),
+]
+NAV = [("index", "Inicio"), ("descargas", "Descargas"), ("compatibilidad", "Compatibilidad"),
+       ("guia", "Guía"), ("privacidad", "Privacidad")]
+
+
+def nav_html(actual: str) -> str:
+    out = []
+    for n, t in NAV:
+        href = "index.html" if n == "index" else f"{n}.html"
+        cur = ' aria-current="page"' if n == actual else ""
+        out.append(f'<a href="{href}"{cur}>{t}</a>')
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- construccion
+def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
+    ahora = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    hoy = ahora.date().isoformat()
+    changelog = leer_changelog(os.path.join(rs, "CHANGELOG.md"))
+    compiladas, emuladas = leer_arquitecturas(rs)
+    rels = leer_releases(rs, changelog)
+    compat = leer_compat(rs)
+    modelos = modelos_sitio(compat)
+    cats = {c["id"]: c for c in CATEGORIAS}
+
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    shutil.copytree(os.path.join(HERE, "src", "static"), out)
+
+    # descargas
+    os.makedirs(os.path.join(out, "downloads"), exist_ok=True)
+    for r in rels:
+        shutil.copy2(r["origen"], os.path.join(out, "downloads", r["archivo"]))
+        with open(os.path.join(out, "downloads", r["archivo"] + ".sha256"), "w") as f:
+            f.write(f"{r['sha256']}  {r['archivo']}\n")
+
+    # listas del Guardian
+    listas = guardian_to_listas.generar(os.path.join(HERE, "data_src", "autorizaciones.json"),
+                                        informe_guardian, os.path.join(out, "listas"), ahora=ahora)
+    # index.json se reescribe siempre: una firma vieja ya no corresponde. Se firma solo si hay clave.
+    sig = os.path.join(out, "listas", "index.json.sig")
+    if os.path.exists(sig):
+        os.remove(sig)
+    if os.environ.get("USBTV_LISTAS_CLAVE"):
+        guardian_to_listas.firmar_indice(os.path.join(out, "listas"), os.environ["USBTV_LISTAS_CLAVE"])
+
+    # compatibilidad
+    resumen = {c["id"]: sum(m["categoria"] == c["id"] for m in modelos) for c in CATEGORIAS}
+    fabricantes = sorted({m["fabricante"] for m in modelos})
+    arqs = sorted({m["arquitectura"] for m in modelos if m["arquitectura"]})
+    os.makedirs(os.path.join(out, "data"), exist_ok=True)
+    compat_out = {
+        "generado": ahora.isoformat(), "fuente": "ReSmartUSB/compatibility/compat.json",
+        "fuente_generada": compat.get("generated"),
+        "nota": "Estado derivado de la evidencia. Ningún registro tiene pruebas en un televisor real. "
+                "Los registros son familias o grupos de modelos, no modelos exactos. Un campo null significa "
+                "'sin dato', nunca 'no aplica'.",
+        "categorias": CATEGORIAS, "resumen": resumen, "fabricantes": fabricantes, "modelos": modelos,
+    }
+    with open(os.path.join(out, "data", "compatibility.json"), "w", encoding="utf-8") as f:
+        json.dump(compat_out, f, ensure_ascii=False, indent=1)
+
+    # indicadores (solo datos verificables)
+    con_evidencia = sorted({m["fabricante"] for m in modelos if m["evidencias"]
+                            and m["fabricante"] not in ("Generico", "Varios")})
+    nombrados = sorted({m["fabricante"] for m in modelos if m["fabricante"] not in ("Generico", "Varios")})
+    pruebas_reales = sum(m["pruebas_tv_real"]["total"] for m in modelos)
+    exactos = sum(not m["es_familia"] for m in modelos)
+    verificados = resumen["compatible_verificado"]
+    con_ev = sum(bool(m["evidencias"]) for m in modelos)
+    ind = {
+        "generado": ahora.isoformat(),
+        "fuentes": ["data/compatibility.json", "updates.json", "listas/index.json",
+                    "ReSmartUSB/tests/results (pruebas emuladas)"],
+        "tarjetas": [
+            {"id": "tv_analizados", "etiqueta": "Televisores analizados", "valor": con_ev,
+             "detalle": f"Familias o grupos de modelos con evidencia documentada. Otros {len(modelos) - con_ev} "
+                        f"registros siguen abiertos sin evidencia. Modelos exactos: {exactos}. "
+                        f"Pruebas en un TV real: {pruebas_reales}."},
+            {"id": "compatibles_verificados", "etiqueta": "Compatibles verificados", "valor": verificados,
+             "detalle": "Requiere una prueba exitosa en un televisor real." if verificados == 0 else "Con prueba en TV real."},
+            {"id": "fabricantes", "etiqueta": "Fabricantes investigados", "valor": len(con_evidencia),
+             "detalle": f"Con evidencia documentada: {', '.join(con_evidencia) or 'ninguno'}. "
+                        f"Registrados sin evidencia aún: {len(nombrados) - len(con_evidencia)} más un grupo de otras marcas."},
+            {"id": "arquitecturas", "etiqueta": "Arquitecturas verificadas en TV",
+             "valor": len({m["arquitectura"] for m in modelos if m["pruebas_tv_real"]["exito"] and m["arquitectura"]}),
+             "detalle": f"Binario de prueba compilado para {len(compiladas)} y probado solo en emulación QEMU para "
+                        f"{len(emuladas)} ({', '.join(emuladas)})."},
+            {"id": "versiones", "etiqueta": "Versiones publicadas", "valor": len(rels),
+             "detalle": f"Paquetes de investigación (hasta {rels[0]['version']}). USBTV OS: ninguna versión todavía."},
+            {"id": "canales", "etiqueta": "Canales autorizados y operativos", "valor": listas["canales_publicados"],
+             "detalle": "Se publican solo con disponibilidad verificada y autorización documentada."},
+            {"id": "actualizacion", "etiqueta": "Última actualización", "valor": fecha_es(hoy),
+             "detalle": f"Datos de compatibilidad generados el {fecha_es(compat.get('generated') or hoy)}."},
+            {"id": "estado", "etiqueta": "Estado general", "valor": "En desarrollo",
+             "detalle": "Investigación y prototipos. Ningún componente se ha probado en un televisor."},
+        ],
+    }
+    with open(os.path.join(out, "data", "indicators.json"), "w", encoding="utf-8") as f:
+        json.dump(ind, f, ensure_ascii=False, indent=1)
+
+    # updates.json
+    updates = {
+        "schema_version": 1,
+        "product": "USBTV OS",
+        "generated": ahora.isoformat(),
+        "status": "en_desarrollo",
+        "message": "USBTV OS todavía no tiene una versión para televisores. Los paquetes listados son prototipos "
+                   "de investigación (nombre anterior: ReSmart USB) y no se han probado en ningún televisor.",
+        "latest": {"stable": None, "experimental": rels[0]["version"]},
+        "releases": [{
+            "version": r["version"],
+            "name": "ReSmart USB (paquete de investigación de USBTV)",
+            "release_date": r["fecha"],
+            "url": f"{BASE}/downloads/{r['archivo']}",
+            "path": f"/downloads/{r['archivo']}",
+            "sha256": r["sha256"],
+            "size_bytes": r["bytes"],
+            "architectures": r["arquitecturas"] + ["web (app para Samsung Tizen y LG webOS, sin firmar)"]
+            if _vkey(r["version"]) >= (0, 2, 0) else r["arquitecturas"],
+            "architectures_note": "Arquitecturas para las que se compiló el binario de prueba resmart-hello. "
+                                  "Ninguna se ha probado en un televisor.",
+            "min_compatible_version": None,
+            "min_compatible_note": "No aplica: no existe una instalación en televisores que actualizar.",
+            "changelog": r["cambios"],
+            "publication_status": "experimental" if i == 0 else "reemplazada",
+            "tv_tested": False,
+        } for i, r in enumerate(rels)],
+        "integrity": {
+            "hash_algorithm": "sha256",
+            "how_to_verify": "Descargar el archivo, calcular su SHA-256 y compararlo con 'sha256'. Si no coincide, descartarlo.",
+            "signature": {"algorithm": "ed25519", "status": "sin_firmar", "signature_file": "/updates.json.sig",
+                          "public_key_file": "/keys/updates.pub",
+                          "note": "Soporte preparado (tools/sign_updates.py). Falta que el responsable genere y custodie la clave."},
+        },
+    }
+    with open(os.path.join(out, "updates.json"), "w", encoding="utf-8") as f:
+        json.dump(updates, f, ensure_ascii=False, indent=1)
+
+    # paginas
+    ultima = rels[0]
+    ctx_base = {
+        "build_fecha": fecha_es(hoy), "build_iso": hoy, "dominio": DOMAIN, "base": BASE,
+        "ultima_version": ultima["version"], "ultima_fecha": fecha_es(ultima["fecha"]),
+        "ultima_archivo": ultima["archivo"], "ultima_sha256": ultima["sha256"],
+        "ultima_tam": tam(ultima["bytes"]), "ultima_bytes": f"{ultima['bytes']:,}".replace(",", "."),
+        "ultima_titulo": E(ultima["titulo"]),
+        "arqs_compiladas": ", ".join(compiladas), "arqs_emuladas": ", ".join(emuladas),
+        "n_compiladas": len(compiladas), "n_emuladas": len(emuladas),
+        "indicadores": bloque_indicadores(ind),
+        "historial": bloque_historial(rels),
+        "n_modelos": len(modelos), "n_verificados": verificados,
+        "modelos_html": "".join(tarjeta_modelo(m, cats) for m in modelos),
+        "opciones_fabricante": "".join(f'<option value="{E(x)}">{E(x)}</option>' for x in fabricantes),
+        "opciones_categoria": "".join(f'<option value="{c["id"]}">{E(c["nombre"])} ({resumen[c["id"]]})</option>'
+                                      for c in CATEGORIAS),
+        "tabla_categorias": "".join(f'<tr><td><span class="tag tag-{c["clase"]}">{E(c["nombre"])}</span></td>'
+                                    f'<td>{E(c["regla"])}</td><td class="num">{resumen[c["id"]]}</td></tr>'
+                                    for c in CATEGORIAS),
+        "n_arqs_registradas": len(arqs),
+        "lista_listas": "".join(f'<tr><td><a href="listas/{E(l["archivo"])}">{E(l["archivo"])}</a></td>'
+                                f'<td>{E(l["titulo"])}</td><td class="num">{l["canales"]}</td></tr>'
+                                for l in listas["listas"]),
+        "canales_publicados": listas["canales_publicados"],
+    }
+    urls = []
+    for nombre, ruta, titulo, desc, prio in PAGINAS:
+        with open(os.path.join(HERE, "src", "pages", nombre + ".html"), encoding="utf-8") as f:
+            tpl = f.read()
+        ctx = dict(ctx_base, titulo=E(titulo), descripcion=E(desc), nav=nav_html(nombre),
+                   canonical=f"{BASE}{ruta}" if ruta else f"{BASE}/", pagina=nombre,
+                   robots="noindex" if ruta is None else "index,follow",
+                   base_tag='<base href="/">' if ruta is None else "")
+        html_out = render(tpl, ctx, nombre)
+        with open(os.path.join(out, nombre + ".html"), "w", encoding="utf-8") as f:
+            f.write(html_out)
+        if ruta:
+            urls.append((f"{BASE}{ruta}", prio))
+
+    with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u, p in urls:
+            f.write(f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod><priority>{p}</priority></url>\n")
+        f.write("</urlset>\n")
+
+    for doc in ("README.md", "DEPLOY.md"):
+        shutil.copy2(os.path.join(HERE, "docs", "site", doc), os.path.join(out, doc))
+
+    return {"releases": [(r["version"], r["sha256"], r["bytes"]) for r in rels], "modelos": len(modelos),
+            "resumen": resumen, "canales": listas["canales_publicados"]}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--resmart", default=os.path.join(HERE, "..", "ReSmartUSB"))
+    ap.add_argument("--out", default=os.path.join(HERE, "usbtv"))
+    ap.add_argument("--informe-guardian")
+    a = ap.parse_args(argv)
+    info = construir(os.path.abspath(a.resmart), os.path.abspath(a.out), a.informe_guardian)
+    print(json.dumps(info, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

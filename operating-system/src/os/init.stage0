@@ -1,0 +1,55 @@
+#!/bin/sh
+# USBTV OS - etapa 0 (initramfs). Carga controladores, busca el pendrive, elige la ranura A/B
+# (con vuelta automatica a la anterior tras 3 arranques fallidos), configura la red por DHCP
+# y entrega el control al init de Android.
+export PATH=/bin
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev
+log() { echo "<3>[usbtv] $*" > /dev/kmsg; }
+arg() { for a in $(cat /proc/cmdline); do case $a in $1=*) echo ${a#*=};; esac; done; }
+log "etapa0: kernel $(cat /proc/sys/kernel/osrelease) $(uname -m)"
+for m in $(cat /etc/usbtv-modules); do modprobe $m 2>/dev/null; done
+modprobe binder_linux devices=binder,hwbinder,vndbinder && log "binder listo"
+log "modulos cargados: $(cat /proc/modules | wc -l)"
+LABEL=$(arg usbtv.label); [ -z "$LABEL" ] && LABEL=USBTV
+i=0; DEV=""
+while [ $i -lt 60 ]; do DEV=$(findfs LABEL=$LABEL 2>/dev/null); [ -n "$DEV" ] && break; sleep 1; i=$((i+1)); done
+if [ -z "$DEV" ]; then log "ERROR: no encuentro la particion $LABEL. Shell de recuperacion en consola."; exec sh; fi
+log "particion $LABEL en $DEV (espera ${i}s)"
+mkdir -p /usb /lower /ovl /newroot
+mount -t ext4 -o noatime $DEV /usb || { log "ERROR montando $DEV"; exec sh; }
+. /usb/boot/slot.env 2>/dev/null
+[ -z "$ACTIVE" ] && ACTIVE=a
+TRIES=$(cat /usb/boot/tries_$ACTIVE 2>/dev/null || echo 0)
+if [ "$TRIES" -ge 3 ] && [ -n "$PREVIOUS" ] && [ -f /usb/slots/$PREVIOUS/system.img ]; then
+  log "RECUPERACION: la ranura $ACTIVE fallo $TRIES veces; vuelvo a $PREVIOUS"
+  echo "$(date -u +%FT%TZ) rollback $ACTIVE->$PREVIOUS intentos=$TRIES" >> /usb/boot/update.log
+  printf 'ACTIVE=%s\nPREVIOUS=%s\n' $PREVIOUS $ACTIVE > /usb/boot/slot.env; ACTIVE=$PREVIOUS; TRIES=0
+fi
+echo $((TRIES+1)) > /usb/boot/tries_$ACTIVE; sync
+IMG=/usb/slots/$ACTIVE/system.img
+log "ranura activa $ACTIVE, intento $((TRIES+1)), imagen $IMG"
+FST=ext4; head -c 4 $IMG | grep -q hsqs && FST=squashfs
+mount -t $FST -o ro,loop $IMG /lower || { log "ERROR montando $IMG"; exec sh; }
+mount -t tmpfs -o size=512m tmpfs /ovl; mkdir -p /ovl/u /ovl/w
+mount -t overlay overlay -o lowerdir=/lower,upperdir=/ovl/u,workdir=/ovl/w /newroot || { log "ERROR overlay"; exec sh; }
+mkdir -p /usb/data; mount --bind /usb/data /newroot/data
+mkdir -p /newroot/usbtv 2>/dev/null; mount --bind /usb /newroot/usbtv
+echo "ACTIVE_BOOTED=$ACTIVE" > /newroot/usbtv-slot 2>/dev/null
+# red: DHCP en la primera interfaz cableada
+DNSARGS=""
+for n in /sys/class/net/*; do
+  n=${n##*/}; [ "$n" = lo ] && continue
+  ip link set $n up
+  if udhcpc -i $n -n -q -t 4 -T 2 -s /bin/udhcpc.script >/dev/null 2>&1; then
+    log "red: $n $(ip -4 addr show $n | grep -o 'inet [0-9./]*')"
+    k=0; for d in $(cat /tmp/dns 2>/dev/null); do k=$((k+1)); DNSARGS="$DNSARGS androidboot.redroid_net_dns$k=$d"; done
+    DNSARGS="$DNSARGS androidboot.redroid_net_ndns=$k"; break
+  else log "red: $n sin DHCP"; fi
+done
+[ "$(arg usbtv.shell)" = "1" ] && { log "shell de recuperacion pedido"; exec sh; }
+log "switch_root -> Android /init"
+CMDL=$(cat /proc/cmdline)
+umount /proc /sys 2>/dev/null; mount --move /dev /newroot/dev 2>/dev/null
+# el init de Android (redroid) toma los androidboot.* de sus argumentos: se reenvian los de la linea del kernel
+BOOTARGS=""; for a in $CMDL; do case $a in androidboot.*) BOOTARGS="$BOOTARGS $a";; esac; done
+exec switch_root /newroot /init qemu=1 androidboot.hardware=redroid $BOOTARGS androidboot.usbtv_slot=$ACTIVE $DNSARGS

@@ -1,0 +1,233 @@
+{
+ "formato": 1,
+ "artefactos": [
+  {
+   "id": "usbtv-os-0.4.0-x86_64.img.zst@0.4.0",
+   "nombre": "usbtv-os-0.4.0-x86_64.img.zst",
+   "version": "0.4.0",
+   "tipo": "img.zst",
+   "arquitectura": "x86_64",
+   "plataforma": "pc-x86_64-bios",
+   "bytes": 529769911,
+   "sha256": "d8088f86c129520e7557b453364d898b1ed891f744789b9b6cb430e4cd917392",
+   "creado": "2026-11-27T15:32:22+00:00",
+   "registrado": "2026-11-28T13:05:33+00:00",
+   "fuente": "operating-system/",
+   "commit": "c7aca770451edccd76c4d99bc5ceb5718c210bc7",
+   "licencia": "Apache-2.0 (AOSP/redroid) + GPL-2.0 (Linux) + componentes USBTV",
+   "validacion": "emulada",
+   "pruebas": "laboratory: tests/results/usbtv-os (QEMU TCG)",
+   "firma": {
+    "algoritmo": "ed25519",
+    "sig": "HN4C5dCAGJ44enFQ81Kh5KzJKW7x/OTcYpe3KXz8WdvksQUNGU/1VFehu7zwhyijMFhkMl16IlmBrIW3D0nRDA==",
+    "sobre": "sha256 (32 bytes binarios)",
+    "clave_publica": "1nJWQYKbB62ppYZcyVYodBBnJDBrplOsUoNthFU64OM="
+   },
+   "ubicaciones": [
+    {
+     "tipo": "partes",
+     "ruta": "/mnt/project-files/USBTV-entrega/usbtv-os-0.4.0",
+     "partes": [
+      {
+       "archivo": "usbtv-os-0.4.0-x86_64.img.zst.part00",
+       "bytes": 67108864,
+       "sha256": "1d937020c96d174906decc0c2dadf329e3519342b038786a1c9fb79e4ec45d9b"
+      },
+      {
+       "archivo": "usbtv-os-0.4.0-x86_64.img.zst.part01",
+       "bytes": 67108864,
+       "sha256": "8bbf393b474aca3dd633f61f33f5b3ea8a957e9a691c7a43f6132d4ccbfb9f1a"
+      },
+      {
+       "archivo": "usbtv-os-0.4.0-x86_64.img.zst.part02",
+       "bytes": 67108864,
+       "sha256": "55b308ba9383fdcd6366106df25fbd0ceb739cd161589b8a8fe42f517f50db2c"
+      },
+      {
+       "archivo": "usbtv-os-0.4.0-x86_64.img.zst.part03",
+       "bytes": 67108864,
+       "sha256": "fda86cc6cdf657875508a1c167032f376407216075bd961fb58f313dd2ad429c"
+      },
+      {
+       "archivo": "usbtv-os-0.4.0-x86_64.img.zst.part04",
+       "bytes": 67108864,
+       "sha256": "83b26af13392bf75978d507ff38292240a461f016f9d42ce872ecd085e0b6fc3"
+      },
+      {
+       "archivo": "usbtv-os-0.4.0-x86_64.img.zst.part05",
+       "bytes": 67108864,
+       "sha256": "2ef02cd1b4ba7de7769f13408f185da2c54140af1e7511af1fbbd12ee1b21f2b"
+      },
+      {
+       "archivo": "usbtv-os-0.4.0-x86_64.img.zst.part06",
+       "bytes": 67108864,
+       "sha256": "7958ec47bf13d6efe10de5a2f5f640f76c1e8197ae94f2495626479e5f413a9b"
+      },
+      {
+       "archivo": "usbtv-os-0.4.0-x86_64.img.zst.part07",
+       "bytes": 60007863,
+       "sha256": "f6a1ce82f8ac47cbae2bb667d01cdcf025c95a5ca1827d9f669801f90346977c"
+      }
+     ],
+     "verificado": "2026-11-28T13:05:37+00:00"
+    }
+   ]
+  },
+  {
+   "id": "usbtv-os-0.4.0-x86_64.img@0.4.0",
+   "nombre": "usbtv-os-0.4.0-x86_64.img",
+   "version": "0.4.0",
+   "tipo": "img",
+   "arquitectura": "x86_64",
+   "plataforma": "pc-x86_64-bios",
+   "bytes": 2261778432,
+   "sha256": "20ffad64fcc93ede74d8cc4e6c1f2d23dbc751790527fc9a8e1ae1ba5a2f24b4",
+   "creado": "2026-11-27T15:32:22+00:00",
+   "registrado": "2026-11-28T13:05:39+00:00",
+   "fuente": "operating-system/",
+   "commit": "c7aca770451edccd76c4d99bc5ceb5718c210bc7",
+   "licencia": null,
+   "validacion": "emulada",
+   "pruebas": null,
+   "firma": {
+    "algoritmo": "ed25519",
+    "sig": "PQoQAAPJ/wk/94qvNR3tMQGyVYi9FTt+c6VF/fpv5ruVpbNhbDgHAH7B787sHNIn7WKQCXhd3Rw9qY9VNI0HBQ==",
+    "sobre": "sha256 (32 bytes binarios)",
+    "clave_publica": "1nJWQYKbB62ppYZcyVYodBBnJDBrplOsUoNthFU64OM="
+   },
+   "ubicaciones": []
+  },
+  {
+   "id": "ReSmartUSB-0.4.0.zip@0.4.0",
+   "nombre": "ReSmartUSB-0.4.0.zip",
+   "version": "0.4.0",
+   "tipo": "zip",
+   "arquitectura": null,
+   "plataforma": null,
+   "bytes": 1631858,
+   "sha256": "737cf09e045dd81142f01a6c025b286b976e30fc1095bebf54b070ca5999f9a8",
+   "creado": "2026-11-27T15:53:01+00:00",
+   "registrado": "2026-11-28T13:05:40+00:00",
+   "fuente": null,
+   "commit": "c7aca770451edccd76c4d99bc5ceb5718c210bc7",
+   "licencia": "ver LICENSE",
+   "validacion": "simulada",
+   "pruebas": null,
+   "firma": {
+    "algoritmo": "ed25519",
+    "sig": "KoQb7DkuopD0ibaHlLjUUSKRmEuikFFHT2JvCCpkEiiu5M3I5x+QDNwvZjamLxC188gSWFfJVtZo83j5AWuIAg==",
+    "sobre": "sha256 (32 bytes binarios)",
+    "clave_publica": "1nJWQYKbB62ppYZcyVYodBBnJDBrplOsUoNthFU64OM="
+   },
+   "ubicaciones": [
+    {
+     "tipo": "archivo",
+     "ruta": "/mnt/project-files/ReSmartUSB/releases/ReSmartUSB-0.4.0.zip",
+     "verificado": "2026-11-28T13:05:40+00:00"
+    }
+   ]
+  },
+  {
+   "id": "ReSmartTV.apk@0.4.0",
+   "nombre": "ReSmartTV.apk",
+   "version": "0.4.0",
+   "tipo": "apk",
+   "arquitectura": null,
+   "plataforma": "android-tv",
+   "bytes": 27607,
+   "sha256": "77c49bbdb0ab98168e5122cc839c5d9b0eee7954c151b9a2e528579cf94822ae",
+   "creado": "2026-11-27T15:52:51+00:00",
+   "registrado": "2026-11-28T13:05:40+00:00",
+   "fuente": null,
+   "commit": "c7aca770451edccd76c4d99bc5ceb5718c210bc7",
+   "licencia": null,
+   "validacion": "simulada",
+   "pruebas": "tests/android/test_apk.py estructural",
+   "firma": {
+    "algoritmo": "ed25519",
+    "sig": "XkDbeBoCAJozNWvvnWigmyqIZZOgJCqE3K/e3W0EN5gwQWqDh649Ld23VWem+gJCgNd2WwFi+ULup0qjfm9cAg==",
+    "sobre": "sha256 (32 bytes binarios)",
+    "clave_publica": "1nJWQYKbB62ppYZcyVYodBBnJDBrplOsUoNthFU64OM="
+   },
+   "ubicaciones": [
+    {
+     "tipo": "archivo",
+     "ruta": "/mnt/project-files/ReSmartUSB/releases/android-tv/ReSmartTV.apk",
+     "verificado": "2026-11-28T13:05:40+00:00"
+    }
+   ]
+  },
+  {
+   "id": "usbtv-os-0.4.1-x86_64.img.zst@0.4.1",
+   "nombre": "usbtv-os-0.4.1-x86_64.img.zst",
+   "version": "0.4.1",
+   "tipo": "img.zst",
+   "arquitectura": "x86_64",
+   "plataforma": "pc-x86_64-bios",
+   "bytes": 528913154,
+   "sha256": "5fe5805ee2c3dbf59b63a1e2df9a1daff17c673819ecd3b8248de3b608849448",
+   "creado": "2026-11-28T15:01:37+00:00",
+   "registrado": "2026-11-28T15:06:27+00:00",
+   "fuente": "operating-system/ @63c19a0",
+   "commit": "63c19a0a7dbfce9f8446e3a2486fc43eb100f784",
+   "licencia": "Apache-2.0 (AOSP/redroid) + GPL-2.0 (Linux) + componentes USBTV",
+   "validacion": "emulada",
+   "pruebas": "laboratory: QEMU TCG; operating-system/docs/diagnostico-video.md; tests/results/usbtv-os/video-0.4.1",
+   "firma": {
+    "algoritmo": "ed25519",
+    "sig": "HQZkvfn20HEBhflIAQda66eC9jH3WPyvTo4DxmAhkj2rHFZbSlUbDhorKSglK/0ZQC/MXzFN+g1GhjIVQjQdAQ==",
+    "sobre": "sha256 (32 bytes binarios)",
+    "clave_publica": "1nJWQYKbB62ppYZcyVYodBBnJDBrplOsUoNthFU64OM="
+   },
+   "ubicaciones": [
+    {
+     "tipo": "partes",
+     "ruta": "/mnt/project-files/USBTV-entrega/usbtv-os-0.4.1",
+     "partes": [
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part00",
+       "bytes": 67108864,
+       "sha256": "8fd9856aa56cb078c545f438c9fac7a7c25a2385c704a9714bc4d7c9d673d3e2"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part01",
+       "bytes": 67108864,
+       "sha256": "17639a125baa8b607f9af5a6ad61f927f5e077d9ace99c81bd64e40704af5670"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part02",
+       "bytes": 67108864,
+       "sha256": "78d18208e554d56aa3294d3b57f273ed14c029319e944fc85094764c806c9fed"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part03",
+       "bytes": 67108864,
+       "sha256": "952576ab2898e5e2f3a9e165de394a5f1602f2f91043b04cf287be5a6ca8348f"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part04",
+       "bytes": 67108864,
+       "sha256": "dd996ad93cd0a0351c41c480138a6a1cc6cf2adaf5c96276fb1e472f0d3ad91d"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part05",
+       "bytes": 67108864,
+       "sha256": "6f5ec1b306a7d2426f4880fe4fa804b955fa7b9b1c04fc05bb6ba105c1881226"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part06",
+       "bytes": 67108864,
+       "sha256": "3f32fadb223a8e0279fc5c8f5227d4c3a643e12f98b8bb1c2e9efd96217b7026"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part07",
+       "bytes": 59151106,
+       "sha256": "8e3b3b9142e7bd8f7bd74a26d0cece13cfd8eb4603be1d8b548812ad09b0f307"
+      }
+     ],
+     "verificado": "2026-11-28T15:06:32+00:00"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# Modulos del kernel que se incluyen en el initramfs de USBTV OS (x86_64). Se agregan sus dependencias.
+hid hid-generic usbhid usb-storage uas xhci-pci ohci-pci bochs overlay binder_linux e1000 r8169
+ip_tables iptable_filter iptable_mangle iptable_nat iptable_raw ip6_tables ip6table_filter ip6table_mangle ip6table_nat ip6table_raw
+xt_CT xt_IDLETIMER xt_MASQUERADE xt_NFLOG xt_REDIRECT xt_TCPMSS xt_addrtype xt_bpf xt_comment xt_connmark xt_conntrack
+xt_length xt_limit xt_mark xt_owner xt_pkttype xt_policy xt_quota xt_socket xt_state xt_tcpudp xt_u32 ipt_REJECT ip6t_REJECT
+nf_conntrack_netlink nfnetlink_log snd-hda-intel snd-hda-codec-generic tun

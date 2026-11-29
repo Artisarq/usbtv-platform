@@ -1,0 +1,16 @@
+Evidencia de video, USBTV OS (QEMU 8.2.2 TCG, 4 vCPU, 4 GB), 2026-11-28. Señal: lab-server/hls/prueba.m3u8 (426x240, 25 fps).
+00  cuadro 0 de referencia extraído con ffmpeg del segmento prueba000.ts
+01  shim con stride por ancho bloqueado: decodificador 448, ImageReader 432 -> imagen cizallada (14:03 UTC)
+02  stride real anotado en el handle: geometría correcta, rojo/azul invertidos por planos U/V cruzados (14:21 UTC)
+03  planos U/V corregidos: cuadro 141 (00:00:05.640), colores iguales a la referencia (14:24 UTC)
+Medido con dumpsys media.player: descarte por retraso 57 % (~10 s) y 84 % (~20 s) con ImageReader de 8 imágenes.
+Las capturas 01-03 son de la máquina en vivo con componentes instalados a mano; la imagen 0.4.1 se prueba aparte.
+
+Imagen final usbtv-os-0.4.1-x86_64.img (SHA-256 6b60c40b…5776, build 20261128T1500Z), arranque desde pendrive USB emulado, entrada "depuracion"
+(solo en la copia de prueba; la imagen entregada arranca por defecto en modo normal). Listas: servidor local firmado con la clave productiva.
+04  seis capturas de la salida de video de QEMU cada 2 s: la imagen avanza (15:10 UTC)
+05  screencap de Android: cuadro 1408 (00:00:56.320) del clip de 60 s
+06  pantalla de inicio: "OS 0.4.1", listas verificadas (serial 1000), 2 canales
+Descarte por retraso medido en la imagen final: 75 % a ~16 s y 87 % a ~35 s (dumpsys media.player).
+Dos capturas de QEMU a los ~15 s de una reproducción salieron en negro mientras Android sí mostraba video (causa no identificada).
+Arranque hasta sys.boot_completed=1: unos 2,5 min (15:02:12 -> 15:04:41, sondeo cada 15 s).

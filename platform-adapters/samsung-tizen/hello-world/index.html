@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ReSmart USB — Hello World</title>
+<style>
+  html,body{margin:0;height:100%;background:#101828;color:#fff;font-family:sans-serif;overflow:hidden}
+  #c{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);text-align:center}
+  h1{font-size:64px;margin:0;border-top:6px solid #2E90FA;padding-top:24px}
+  p{font-size:32px;color:#D0D5DD;margin:16px}
+  #k{color:#98A2B3}
+</style>
+</head>
+<body>
+<div id="c">
+  <h1>ReSmart USB — Hello World</h1>
+  <p id="ua"></p>
+  <p id="k">Pulse una tecla del control remoto</p>
+</div>
+<script>
+// Muestra el agente de usuario (identifica motor y plataforma) y las teclas del control remoto.
+// No usa red ni almacenamiento: solo demuestra ejecucion y lectura del control remoto.
+document.getElementById('ua').textContent = navigator.userAgent.slice(0, 120);
+var names = {37:'IZQUIERDA',38:'ARRIBA',39:'DERECHA',40:'ABAJO',13:'OK',10009:'VOLVER'};
+try {
+  if (window.tizen && tizen.tvinputdevice) {
+    ['0','1','2','3','4','5','6','7','8','9','VolumeUp','VolumeDown','ChannelUp','ChannelDown'].forEach(function (k) {
+      try { tizen.tvinputdevice.registerKey(k); } catch (e) {}
+    });
+  }
+} catch (e) {}
+document.addEventListener('keydown', function (ev) {
+  var n = names[ev.keyCode] || (ev.keyCode >= 48 && ev.keyCode <= 57 ? 'NUMERO ' + (ev.keyCode - 48) : 'codigo ' + ev.keyCode);
+  document.getElementById('k').textContent = 'Tecla: ' + n;
+  if (ev.keyCode === 10009) { try { tizen.application.getCurrentApplication().exit(); } catch (e) {} }
+});
+</script>
+</body>
+</html>

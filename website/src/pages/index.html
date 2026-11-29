@@ -1,0 +1,213 @@
+{{> head}}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"USBTV","url":"https://usbtv.win/","inLanguage":"es","description":"Proyecto de investigación para convertir televisores antiguos en Smart TV desde un pendrive USB."}</script>
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Tu televisor merece una segunda vida</p>
+      <h1>Convierte tu antiguo televisor en el Smart TV del futuro.</h1>
+      <p class="lead">USBTV desarrolla una nueva forma de recuperar televisores antiguos mediante un sistema operativo Android personalizado, diseñado para funcionar desde USB en equipos compatibles.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="descargas.html"><svg class="ico" aria-hidden="true"><use href="assets/icons/icons.svg#download"></use></svg>Descargar USBTV</a>
+        <a class="btn btn-ghost" href="compatibilidad.html"><svg class="ico" aria-hidden="true"><use href="assets/icons/icons.svg#search"></use></svg>Comprobar compatibilidad</a>
+        <a class="btn btn-ghost" href="#como-funciona"><svg class="ico" aria-hidden="true"><use href="assets/icons/icons.svg#chip"></use></svg>Conocer cómo funciona</a>
+      </div>
+      <p class="small muted">Hoy la descarga es un paquete de investigación para personas técnicas. USBTV OS todavía no tiene una versión para televisores.</p>
+    </div>
+
+    <figure class="hero-visual">
+      <svg class="tv-anim" viewBox="0 0 640 460" role="img" aria-labelledby="tv-t tv-d">
+        <title id="tv-t">Visualización conceptual</title>
+        <desc id="tv-d">Un televisor LCD antiguo sin señal recibe un pendrive USB en su costado y su pantalla pasa a mostrar un menú de aplicaciones. Es una ilustración del objetivo, no una implementación validada.</desc>
+        <defs>
+          <linearGradient id="g-screen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0b2a6b"/><stop offset="1" stop-color="#04122e"/>
+          </linearGradient>
+          <linearGradient id="g-body" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a2438"/><stop offset="1" stop-color="#0c1320"/>
+          </linearGradient>
+          <linearGradient id="g-tile" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#22d3ee"/>
+          </linearGradient>
+          <pattern id="p-noise" width="6" height="6" patternUnits="userSpaceOnUse">
+            <rect width="6" height="3" fill="#1b2230"/><rect y="3" width="6" height="3" fill="#121826"/>
+          </pattern>
+          <clipPath id="c-screen"><rect x="70" y="58" width="460" height="262" rx="4"/></clipPath>
+        </defs>
+        <ellipse class="glow-floor" cx="300" cy="430" rx="230" ry="16" fill="#22d3ee" opacity=".12"/>
+        <path d="M250 372 L350 372 L380 420 L220 420 Z" fill="url(#g-body)" stroke="#2a3b5a"/>
+        <rect x="40" y="28" width="520" height="350" rx="14" fill="url(#g-body)" stroke="#2a3b5a" stroke-width="2"/>
+        <rect x="560" y="250" width="8" height="26" rx="2" fill="#0a0f19" stroke="#3b4d6e"/>
+        <g clip-path="url(#c-screen)">
+          <g class="scr-old">
+            <rect x="70" y="58" width="460" height="262" fill="url(#p-noise)"/>
+            <text x="300" y="196" text-anchor="middle" class="svg-mono" fill="#6b7a93" font-size="22">SIN SEÑAL</text>
+          </g>
+          <g class="scr-new">
+            <rect x="70" y="58" width="460" height="262" fill="url(#g-screen)"/>
+            <rect x="90" y="74" width="80" height="10" rx="5" fill="#9fd8ff" opacity=".7"/>
+            <circle cx="500" cy="79" r="6" fill="#22d3ee"/>
+            <rect class="tile tile-on" x="90" y="104" width="130" height="86" rx="10" fill="url(#g-tile)"/>
+            <path d="M144 132 L144 162 L170 147 Z" fill="#fff"/>
+            <rect class="tile" x="235" y="104" width="130" height="86" rx="10" fill="#123a86"/>
+            <rect x="268" y="128" width="64" height="40" rx="5" fill="none" stroke="#bfe6ff" stroke-width="4"/>
+            <rect class="tile" x="380" y="104" width="130" height="86" rx="10" fill="#123a86"/>
+            <circle cx="445" cy="147" r="22" fill="none" stroke="#bfe6ff" stroke-width="4"/>
+            <path d="M423 147 H467 M445 125 C430 140 430 154 445 169 M445 125 C460 140 460 154 445 169" fill="none" stroke="#bfe6ff" stroke-width="3"/>
+            <rect class="tile" x="90" y="204" width="130" height="86" rx="10" fill="#0f2f6e"/>
+            <rect class="tile" x="235" y="204" width="130" height="86" rx="10" fill="#0f2f6e"/>
+            <rect class="tile" x="380" y="204" width="130" height="86" rx="10" fill="#0f2f6e"/>
+            <rect x="110" y="270" width="70" height="8" rx="4" fill="#5da8ff" opacity=".6"/>
+            <rect x="255" y="270" width="70" height="8" rx="4" fill="#5da8ff" opacity=".6"/>
+            <rect x="400" y="270" width="70" height="8" rx="4" fill="#5da8ff" opacity=".6"/>
+          </g>
+          <rect class="scr-flash" x="70" y="58" width="460" height="262" fill="#bdf4ff"/>
+        </g>
+        <circle class="led" cx="300" cy="350" r="4"/>
+        <g class="usb">
+          <rect x="568" y="254" width="14" height="18" rx="1" fill="#c9d4e5"/>
+          <rect x="571" y="258" width="3" height="3" fill="#6b7a93"/><rect x="576" y="258" width="3" height="3" fill="#6b7a93"/>
+          <rect x="582" y="248" width="46" height="30" rx="6" fill="#2f7bff"/>
+          <rect x="590" y="258" width="22" height="10" rx="2" fill="#0b2a6b"/>
+          <circle cx="620" cy="263" r="3" fill="#22d3ee"/>
+        </g>
+      </svg>
+      <figcaption><span class="tag tag-inv">Visualización conceptual</span> Representa el objetivo tecnológico. No existe todavía una implementación validada en ningún televisor.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="transparencia" aria-labelledby="h-transp">
+  <div class="wrap">
+    <p class="eyebrow">Indicadores de transparencia</p>
+    <h2 id="h-transp">Dónde estamos realmente</h2>
+    <p class="lead">Estas cifras se calculan al generar el sitio a partir de la base de compatibilidad, los paquetes publicados y las listas del Guardian. No hay cifras escritas a mano. Datos en <a href="data/indicators.json">indicators.json</a>.</p>
+    <div class="kpi-grid">{{indicadores}}</div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="h-proceso">
+  <div class="wrap">
+    <p class="eyebrow">Proceso objetivo</p>
+    <h2 id="h-proceso">Así debería funcionar USBTV</h2>
+    <p class="lead">Este es el recorrido que buscamos. <strong>Hoy no está disponible en ningún televisor</strong>: los pasos 3, 4 y 5 dependen de encontrar y probar un mecanismo autorizado en cada modelo.</p>
+    <ol class="steps">
+      <li><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#download"></use></svg><h3>Descargar USBTV OS</h3><p>Desde esta web, con su SHA-256 para comprobar que el archivo está intacto.</p></li>
+      <li><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#usb"></use></svg><h3>Preparar el pendrive</h3><p>USBTV Installer copia los archivos correctos para tu modelo y verifica la copia.</p></li>
+      <li><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#plug"></use></svg><h3>Conectar el USB al televisor</h3><p>Directamente en el puerto USB del TV. Sin TV Box ni dispositivos HDMI.</p></li>
+      <li><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#power"></use></svg><h3>Iniciar en un equipo compatible</h3><p>Solo en modelos donde se haya comprobado un mecanismo seguro y reversible.</p></li>
+      <li><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#tv"></use></svg><h3>Disfrutar</h3><p>Las funciones inteligentes que el hardware de tu TV permita: TV abierta por Internet, listas M3U, multimedia.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="como-funciona" aria-labelledby="h-como">
+  <div class="wrap">
+    <p class="eyebrow">Cómo funciona</p>
+    <h2 id="h-como">Un puerto USB no basta: lo que hay que resolver</h2>
+    <p class="lead">USBTV OS es un proyecto de investigación y desarrollo basado en Android AOSP. Que un televisor tenga un puerto USB <strong>no significa</strong> que pueda arrancar un sistema desde él, ejecutar Android ni dar acceso a su procesador. Esa es la diferencia que el proyecto intenta cerrar, modelo por modelo.</p>
+
+    <div class="two-col">
+      <div class="card">
+        <h3><span class="tag tag-ok">Hecho</span> Lo que existe hoy</h3>
+        <ul class="check">
+          <li><strong>USBTV Core</strong> (motor de compatibilidad): base de datos con {{n_modelos}} registros de televisores, cuyo estado se deriva de la evidencia y no se escribe a mano.</li>
+          <li><strong>USBTV Guardian</strong>: verifica canales con decodificación real de video (ffmpeg), detecta caídas, duplicados y contenido protegido. Probado contra servidores locales.</li>
+          <li><strong>USBTV Installer</strong> (hoy una herramienta de línea de comandos): detecta pendrives de forma segura, copia los archivos y verifica sus SHA-256. No formatea.</li>
+          <li>App de TV para Samsung Tizen y LG webOS: 18 de 18 comprobaciones superadas <strong>en un navegador de escritorio</strong> (prueba simulada).</li>
+          <li>Programa de prueba nativo compilado para {{n_compiladas}} arquitecturas y probado en emulación QEMU para {{n_emuladas}}.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag tag-inv">Pendiente</span> Lo que falta</h3>
+        <ul class="cross">
+          <li><strong>USBTV OS</strong> (Android personalizado): todavía no existe una imagen.</li>
+          <li>Ninguna prueba en un televisor real. Ningún modelo verificado.</li>
+          <li>En televisores LCD <em>no smart</em> no se ha encontrado un mecanismo autorizado para ejecutar software desde USB. Lo único conocido es la actualización de firmware (permanente, el proyecto no la usa), la consola serie (hay que abrir el equipo) o vulnerabilidades (no se usan).</li>
+          <li>Muchos televisores no smart no tienen Ethernet ni Wi-Fi. Sin red no hay TV por Internet, aunque el sistema llegara a arrancar.</li>
+          <li><strong>USBTV Update</strong>: el manifiesto <a href="updates.json">updates.json</a> está listo, pero aún no hay un sistema en el TV que lo consulte.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="h-sub">Objetivos tecnológicos de USBTV OS</h3>
+    <p class="muted">Todos son <strong>objetivos</strong>. Ninguno está implementado en un televisor.</p>
+    <ul class="goal-grid">
+      <li>Sistema de bajo consumo</li><li>Arranque desde USB cuando el TV lo soporte</li><li>Detección de hardware</li>
+      <li>Identificación de procesador y arquitectura</li><li>Adaptación de resolución</li><li>Optimización de memoria</li>
+      <li>Compatibilidad con el control remoto</li><li>Reproducción multimedia</li><li>Listas M3U y M3U8</li>
+      <li>Televisión abierta por Internet</li><li>Red cuando exista hardware compatible</li><li>Actualizaciones verificadas</li>
+      <li>Mecanismos de recuperación</li><li>Protección del firmware original</li>
+    </ul>
+
+    <h3 class="h-sub">Versiones de USB: límites reales</h3>
+    <p class="muted">Velocidades de señalización y corriente por puerto según las especificaciones USB. La velocidad útil real es menor.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Comparación de versiones USB</caption>
+        <thead><tr><th scope="col">Versión</th><th scope="col">Velocidad máxima de señalización</th><th scope="col">Corriente por puerto (5 V)</th><th scope="col">Qué significa para USBTV</th></tr></thead>
+        <tbody>
+          <tr><td>USB 1.0 / 1.1</td><td>1,5 Mbit/s (baja) o 12 Mbit/s (completa)</td><td>hasta 500 mA</td><td>Leer cientos de MB toma minutos. Arrancar un sistema completo desde aquí es un desafío de investigación abierto.</td></tr>
+          <tr><td>USB 2.0</td><td>480 Mbit/s</td><td>hasta 500 mA</td><td>El caso más común en televisores LCD y LED. Velocidad razonable para leer un sistema liviano.</td></tr>
+          <tr><td>USB 3.0 (3.2 Gen 1)</td><td>5 Gbit/s</td><td>hasta 900 mA</td><td>Poco común en televisores antiguos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">La velocidad depende también del pendrive y del controlador del TV. La versión USB de cada modelo todavía no figura en la base de compatibilidad.</p>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="h-comp">
+  <div class="wrap">
+    <p class="eyebrow">Comparación</p>
+    <h2 id="h-comp">USBTV frente a otras opciones</h2>
+    <p class="lead">Las ventajas de USBTV son <strong>proyectadas</strong>: dependen de que el proyecto funcione en tu modelo. Las de las otras opciones son productos que ya existen.</p>
+    <div class="table-wrap">
+      <table class="compare">
+        <caption class="sr-only">Comparación entre USBTV, TV Box, Chromecast y un Smart TV nuevo</caption>
+        <thead><tr><th scope="col">Criterio</th><th scope="col">USBTV</th><th scope="col">TV Box</th><th scope="col">Chromecast u otro dispositivo HDMI</th><th scope="col">Smart TV nuevo</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">¿Funciona hoy en tu TV?</th><td><span class="tag tag-no">No verificado</span> Ningún modelo probado</td><td><span class="tag tag-ok">Sí</span> si el TV tiene HDMI</td><td><span class="tag tag-ok">Sí</span> si el TV tiene HDMI</td><td><span class="tag tag-ok">Sí</span></td></tr>
+          <tr><th scope="row">Hardware adicional</th><td><span class="tag tag-inv">Proyectado</span> Un pendrive convencional</td><td>Un equipo externo y su fuente de poder</td><td>Un dispositivo externo y su fuente de poder</td><td>Un televisor completo</td></tr>
+          <tr><th scope="row">Requiere puerto HDMI</th><td>No (usa el puerto USB)</td><td>Sí</td><td>Sí</td><td>No aplica</td></tr>
+          <tr><th scope="row">Residuos electrónicos</th><td><span class="tag tag-inv">Proyectado</span> Reaprovecha el TV existente</td><td>Suma un aparato</td><td>Suma un aparato</td><td>Suele reemplazar el TV anterior</td></tr>
+          <tr><th scope="row">Suscripción obligatoria</th><td>No para las funciones gratuitas del proyecto</td><td>Depende del equipo y servicio</td><td>Depende del servicio</td><td>Depende del fabricante y servicio</td></tr>
+          <tr><th scope="row">Usa el procesador del TV</th><td><span class="tag tag-inv">Proyectado</span> Sí, si el modelo lo permite</td><td>No, trae su propio procesador</td><td>No, trae su propio procesador</td><td>Sí</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-valor">
+  <div class="wrap">
+    <p class="eyebrow">Por qué existe USBTV</p>
+    <h2 id="h-valor">No es otro aparato. Es aprovechar el que ya tienes.</h2>
+    <div class="value-grid">
+      <div class="value"><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#recycle"></use></svg><h3>Economía circular</h3><p>Recuperar televisores que todavía encienden y reducir residuos electrónicos.</p></div>
+      <div class="value"><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#leaf"></use></svg><h3>Menos obsolescencia</h3><p>Evitar comprar un televisor nuevo solo porque el antiguo no tiene apps.</p></div>
+      <div class="value"><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#globe"></use></svg><h3>Acceso digital</h3><p>Televisión abierta por Internet, gratuita y sin suscripciones para las funciones del proyecto.</p></div>
+      <div class="value"><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#shield"></use></svg><h3>Seguro y reversible</h3><p>Sin tocar el firmware original. Si algo no funciona, retiras el pendrive.</p></div>
+      <div class="value"><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#lock"></use></svg><h3>Privacidad</h3><p>Sin cuentas, sin cookies, sin analítica. <a href="privacidad.html">Ver principios</a>.</p></div>
+      <div class="value"><svg class="ico-lg" aria-hidden="true"><use href="assets/icons/icons.svg#chip"></use></svg><h3>Independencia tecnológica</h3><p>Software libre y liviano que no depende de un fabricante ni de un servicio de pago.</p></div>
+    </div>
+    <p class="small muted">Estos son los principios y objetivos del proyecto. Su impacto real dependerá de cuántos modelos lleguen a ser compatibles.</p>
+  </div>
+</section>
+
+<section class="section section-alt cta-final">
+  <div class="wrap">
+    <h2>Un USB. Una nueva experiencia.</h2>
+    <p class="lead">Revisa si tu televisor ya está en la base de investigación y descarga el paquete actual si quieres ayudar a probarlo.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="compatibilidad.html">Buscar mi televisor</a>
+      <a class="btn btn-ghost" href="guia.html">Leer la guía</a>
+    </div>
+  </div>
+</section>
+</main>
+{{> footer}}

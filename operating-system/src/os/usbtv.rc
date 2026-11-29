@@ -1,0 +1,17 @@
+# USBTV OS: servicios propios
+on early-init
+    exec -- /system/bin/sh /system/bin/usbtv-devperm.sh
+
+service usbtv_devperm /system/bin/sh /system/bin/usbtv-devperm.sh loop
+    class core
+    user root
+    oneshot
+
+service usbtv_fbmirror /system/bin/usbtv-fbmirror 500
+    class main
+    user root
+    group graphics
+    oneshot
+
+on property:sys.boot_completed=1
+    exec -- /system/bin/sh /system/bin/usbtv-bootok.sh

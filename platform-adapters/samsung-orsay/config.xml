@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ReSmart TV para Samsung Smart TV Legacy (Orsay/Maple). Etiquetas tomadas de la plantilla oficial de Samsung
+     github.com/Samsung/cordova-sectv-orsay www/config.xml.tmpl (Apache-2.0) y de la FAQ de la plataforma legacy
+     (tamanos de iconos). ESTADO: no validado en un televisor. -->
+<widget>
+	<ThumbIcon>icon/thumb_106x86.png</ThumbIcon>
+	<BigThumbIcon>icon/bigthumb_115x95.png</BigThumbIcon>
+	<ListIcon>icon/list_85x70.png</ListIcon>
+	<BigListIcon>icon/biglist_95x78.png</BigListIcon>
+	<category>lifestyle</category>
+	<autoUpdate>n</autoUpdate>
+	<ver>0.3.0</ver>
+	<fullwidget>y</fullwidget>
+	<srcctl>y</srcctl>
+	<ticker>n</ticker>
+	<childlock>n</childlock>
+	<audiomute>n</audiomute>
+	<videomute>n</videomute>
+	<dcont>y</dcont>
+	<movie>y</movie>
+	<type>user</type>
+	<widgetname>ReSmart TV</widgetname>
+	<description>Television gratuita por internet (software libre)</description>
+	<mouse>n</mouse>
+	<width>960</width>
+	<height>540</height>
+	<author>
+		<name>ReSmart USB</name>
+		<email></email>
+		<link>https://usbtv.win</link>
+		<organization>ReSmart USB</organization>
+	</author>
+</widget>

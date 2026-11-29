@@ -1,0 +1,29 @@
+name: Firma (verificacion de la clave productiva)
+# Comprueba que el secreto USBTV_SIGNING_KEY corresponde a la clave publica del repositorio
+# (core/keys/usbtv-prod-ed25519.pub.b64): firma un archivo de prueba y lo verifica. La clave nunca se imprime.
+on:
+  pull_request:
+    paths: [".github/workflows/firma.yml", "core/keys/**", "core/sign/**"]
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  firma:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q cryptography==44.0.0
+      - name: Firmar y verificar con la clave publica versionada
+        env:
+          USBTV_SIGNING_KEY: ${{ secrets.USBTV_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${USBTV_SIGNING_KEY:-}" ]; then echo "::error::falta el secreto USBTV_SIGNING_KEY"; exit 1; fi
+          echo "fecha=$(date -u +%FT%TZ) commit=$GITHUB_SHA version=$(cat VERSION)" > prueba-firma.txt
+          python3 core/sign/usbtv_sign.py firmar prueba-firma.txt
+          python3 core/sign/usbtv_sign.py verificar --pub core/keys/usbtv-prod-ed25519.pub.b64 prueba-firma.txt
+          echo "alterado" >> prueba-firma.txt
+          if python3 core/sign/usbtv_sign.py verificar --pub core/keys/usbtv-prod-ed25519.pub.b64 prueba-firma.txt; then
+            echo "::error::un archivo alterado paso la verificacion"; exit 1; fi
+          echo "OK: el secreto firma y la clave publica del repositorio verifica; un archivo alterado se rechaza"

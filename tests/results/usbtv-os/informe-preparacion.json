@@ -1,0 +1,14 @@
+{
+ "fecha": "2026-11-27T15:33:04+00:00",
+ "modelo": "qemu-x86_64-q35",
+ "nombre": "Maquina virtual QEMU q35 (laboratorio)",
+ "perfil": "pc-x86_64-bios",
+ "laboratorio": true,
+ "imagen": "usbtv-os-0.4.0-x86_64.img",
+ "sha256_imagen": "20ffad64fcc93ede74d8cc4e6c1f2d23dbc751790527fc9a8e1ae1ba5a2f24b4",
+ "bytes": 2261778432,
+ "destino": "/home/user/work/usbtv-os/build/pendrive-virtual.img",
+ "sha256_leido": "20ffad64fcc93ede74d8cc4e6c1f2d23dbc751790527fc9a8e1ae1ba5a2f24b4",
+ "verificacion": "OK",
+ "instrucciones": "1. Conecte el pendrive al equipo x86_64 apagado.\n2. Encienda y abra el menu de arranque (F12, F11, F8 o Esc segun el fabricante); elija el pendrive USB en modo Legacy/CSM (esta version no arranca en UEFI puro).\n3. USBTV OS tarda unos minutos en el primer arranque. Flechas, Enter y Esc manejan la interfaz.\n4. Si una actualizacion no arranca 3 veces seguidas, el sistema vuelve solo a la version anterior.\n5. Menu de SYSLINUX: 'depuracion' abre consola root por puerto serie; 'recuperacion' abre una consola del initramfs."
+}

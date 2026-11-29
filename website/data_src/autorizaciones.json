@@ -1,0 +1,18 @@
+{
+ "_nota": "Registro de autorizaciones de USBTV Guardian. Un canal solo se publica en /listas/ si figura aqui con una autorizacion documentada por una persona Y el Guardian lo verifico como funcional. Que un enlace funcione no autoriza a redistribuirlo. Tipos validos: licencia_explicita, permiso_escrito, politica_publica_del_titular. Ver docs/GUARDIAN.md.",
+ "_ejemplo_no_publicado": {
+  "id": "ejemplo-canal",
+  "nombre": "Nombre del canal",
+  "url": "https://servidor-del-titular.example/stream.m3u8",
+  "pais": "CL",
+  "categorias": ["noticias"],
+  "autorizacion": {
+   "tipo": "permiso_escrito",
+   "descripcion": "Que documento autoriza la redistribucion y que alcance tiene",
+   "evidencia_url": "https://pagina-o-documento-que-lo-acredita.example/",
+   "revisado_por": "Nombre de quien reviso",
+   "fecha": "2026-01-01"
+  }
+ },
+ "canales": []
+}

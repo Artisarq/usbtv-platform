@@ -1,0 +1,839 @@
+{
+ "fecha": "2026-11-27T15:52:22.345Z",
+ "base": "http://127.0.0.1:8788",
+ "total": 166,
+ "pass": 166,
+ "fail": 0,
+ "resultados": [
+  {
+   "name": "cabecera CSP presente",
+   "ok": true,
+   "info": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+  },
+  {
+   "name": "cabecera X-Content-Type-Options",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "cabecera Referrer-Policy",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "cabecera X-Frame-Options",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "ruta inexistente devuelve 404",
+   "ok": true,
+   "info": "404"
+  },
+  {
+   "name": "[escritorio] / carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] / sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] / sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] / sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] / lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] / título",
+   "ok": true,
+   "info": "USBTV: convierte tu televisor antiguo en Smart TV con un pendrive"
+  },
+  {
+   "name": "[escritorio] / meta description",
+   "ok": true,
+   "info": "174"
+  },
+  {
+   "name": "[escritorio] / canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/"
+  },
+  {
+   "name": "[escritorio] / un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] / jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] / ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] / controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] / enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] / imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /descargas carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] /descargas sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /descargas sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /descargas sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /descargas lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /descargas título",
+   "ok": true,
+   "info": "Descargas de USBTV: versiones, SHA-256 e instalación"
+  },
+  {
+   "name": "[escritorio] /descargas meta description",
+   "ok": true,
+   "info": "122"
+  },
+  {
+   "name": "[escritorio] /descargas canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/descargas"
+  },
+  {
+   "name": "[escritorio] /descargas un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /descargas jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /descargas ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /descargas controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /descargas enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /descargas imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /compatibilidad carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] /compatibilidad sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /compatibilidad sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /compatibilidad sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /compatibilidad lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /compatibilidad título",
+   "ok": true,
+   "info": "Compatibilidad de USBTV con televisores antiguos: Samsung, LG, Sony y más"
+  },
+  {
+   "name": "[escritorio] /compatibilidad meta description",
+   "ok": true,
+   "info": "130"
+  },
+  {
+   "name": "[escritorio] /compatibilidad canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/compatibilidad"
+  },
+  {
+   "name": "[escritorio] /compatibilidad un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /compatibilidad jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /compatibilidad ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /compatibilidad controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /compatibilidad enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /compatibilidad imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /guia carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] /guia sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /guia sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /guia sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /guia lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /guia título",
+   "ok": true,
+   "info": "Guía de USBTV: modelo del TV, puerto USB, pendrive y recuperación"
+  },
+  {
+   "name": "[escritorio] /guia meta description",
+   "ok": true,
+   "info": "179"
+  },
+  {
+   "name": "[escritorio] /guia canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/guia"
+  },
+  {
+   "name": "[escritorio] /guia un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /guia jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /guia ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /guia controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /guia enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /guia imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /privacidad carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] /privacidad sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /privacidad sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /privacidad sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /privacidad lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /privacidad título",
+   "ok": true,
+   "info": "Privacidad en USBTV: sin cookies, sin analítica, sin rastreo"
+  },
+  {
+   "name": "[escritorio] /privacidad meta description",
+   "ok": true,
+   "info": "95"
+  },
+  {
+   "name": "[escritorio] /privacidad canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/privacidad"
+  },
+  {
+   "name": "[escritorio] /privacidad un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /privacidad jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /privacidad ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /privacidad controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /privacidad enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /privacidad imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /no-existe carga",
+   "ok": true,
+   "info": "404"
+  },
+  {
+   "name": "[escritorio] /no-existe sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /no-existe sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /no-existe sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /no-existe lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /no-existe título",
+   "ok": true,
+   "info": "Página no encontrada · USBTV"
+  },
+  {
+   "name": "[escritorio] /no-existe meta description",
+   "ok": true,
+   "info": "114"
+  },
+  {
+   "name": "[escritorio] /no-existe canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/"
+  },
+  {
+   "name": "[escritorio] /no-existe un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /no-existe jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /no-existe ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /no-existe controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /no-existe enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /no-existe imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] / carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] / sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] / sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] / sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[tablet] /descargas carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] /descargas sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /descargas sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /descargas sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[tablet] /compatibilidad carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] /compatibilidad sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /compatibilidad sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /compatibilidad sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[tablet] /guia carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] /guia sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /guia sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /guia sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[tablet] /privacidad carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] /privacidad sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /privacidad sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /privacidad sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[tablet] /no-existe carga",
+   "ok": true,
+   "info": "404"
+  },
+  {
+   "name": "[tablet] /no-existe sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /no-existe sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /no-existe sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] / carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] / sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] / sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] / sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] /descargas carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] /descargas sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /descargas sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /descargas sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] /compatibilidad carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] /compatibilidad sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /compatibilidad sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /compatibilidad sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] /guia carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] /guia sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /guia sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /guia sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] /privacidad carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] /privacidad sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /privacidad sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /privacidad sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] /no-existe carga",
+   "ok": true,
+   "info": "404"
+  },
+  {
+   "name": "[movil] /no-existe sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /no-existe sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /no-existe sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "enlaces internos sin errores (51 revisados)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "enlaces externos solo a fuentes de evidencia (no se cargan como recursos)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "compat: todas las fichas visibles al inicio",
+   "ok": true,
+   "info": "20"
+  },
+  {
+   "name": "compat: búsqueda \"samsung\"",
+   "ok": true,
+   "info": "samsung-internettv-2010,samsung-tizen-j-to-t,samsung-smarttv-2011-d,samsung-orsay-2012-e,samsung-orsay-2013-2014-f-h,samsung-un28f4000-piloto"
+  },
+  {
+   "name": "compat: \"sharp\" encuentra el grupo Varios",
+   "ok": true,
+   "info": "hisense-vidaa,philips-nettv,roku-tv-devmode,pend-otros"
+  },
+  {
+   "name": "compat: búsqueda sin distinguir mayúsculas",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "compat: filtro \"Compatible verificado\" devuelve 0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "compat: mensaje de sin resultados visible",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "compat: URL compartible",
+   "ok": true,
+   "info": "http://127.0.0.1:8788/compatibilidad?resultado=compatible_verificado"
+  },
+  {
+   "name": "compat: limpiar restaura todo",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "compat: año 2013 incluye LG NetCast y Samsung Orsay",
+   "ok": true,
+   "info": "mstar-generic-nonsmart,usbtv-os-pc-x86_64-lab,hisense-vidaa,lg-netcast-bootsdk,lg-netcast-usb-test,lg-webos-devmode,panasonic-firefoxos,philips-nettv,samsung-orsay-2013-2014-f-h,samsung-un28f4000-piloto,android-tv-sideload,roku-tv-devmode,pend-panasonic,pend-sony,pend-tcl,pend-otros"
+  },
+  {
+   "name": "compat: año 2013 excluye Samsung 2010",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "compat: filtro fabricante LG",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "compat: entrada maliciosa no ejecuta nada ni rompe la página",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "compat: filtros desde la URL",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "compat: datos de la página = compatibility.json",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "compat: ningún registro verificado sin prueba en TV real",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "descargas: hash en la página = updates.json",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "descargas: verificador acepta el archivo correcto",
+   "ok": true,
+   "info": "Coincide. El archivo está intacto. SHA-256: 737cf09e045dd81142f01a6c025b286b976e30fc1095bebf54b070ca5999f9a8"
+  },
+  {
+   "name": "descargas: verificador rechaza un archivo distinto",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "descargas: el ZIP servido coincide con su SHA-256",
+   "ok": true,
+   "info": "737cf09e045dd81142f01a6c025b286b976e30fc1095bebf54b070ca5999f9a8"
+  },
+  {
+   "name": "descargas: cada enlace de descarga apunta a un archivo real",
+   "ok": true,
+   "info": "downloads/ReSmartUSB-0.4.0.zip,downloads/ReSmartUSB-0.4.0.zip.sha256,downloads/ReSmartUSB-0.4.0.zip,downloads/ReSmartUSB-0.4.0.zip.sha256,downloads/ReSmartUSB-0.3.0.zip,downloads/ReSmartUSB-0.3.0.zip.sha256,downloads/ReSmartUSB-0.2.0.zip,downloads/ReSmartUSB-0.2.0.zip.sha256,downloads/ReSmartUSB-0.1.0.zip,downloads/ReSmartUSB-0.1.0.zip.sha256"
+  },
+  {
+   "name": "móvil: menú oculto al inicio",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "móvil: el botón abre el menú",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "móvil: Escape cierra el menú",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "teclado: el primer Tab llega a \"Saltar al contenido\"",
+   "ok": true,
+   "info": "skip|Saltar al contenido"
+  },
+  {
+   "name": "sin JS: las fichas de compatibilidad siguen visibles",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "sin JS: la navegación sigue visible",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "movimiento reducido: la animación se desactiva",
+   "ok": true,
+   "info": "none"
+  }
+ ]
+}

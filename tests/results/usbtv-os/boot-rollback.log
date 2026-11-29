@@ -1,0 +1,176 @@
+mount: mounting /usb/data on /newroot/data failed: No such file or directory
+switch_root: can't execute '/init': No such file or directory
+[    6.413001] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+[    6.413069] CPU: 1 PID: 1 Comm: switch_root Not tainted 6.8.0-151-generic #151-Ubuntu
+[    6.413069] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    6.413069] Call Trace:
+[    6.413069]  <TASK>
+[    6.413069]  dump_stack_lvl+0x27/0xa0
+[    6.413069]  dump_stack+0x10/0x20
+[    6.413069]  panic+0x366/0x3c0
+[    6.413069]  do_exit+0x513/0x530
+[    6.413069]  do_group_exit+0x35/0x90
+[    6.413069]  __x64_sys_exit_group+0x18/0x20
+[    6.413069]  x64_sys_call+0x259b/0x25a0
+[    6.413069]  do_syscall_64+0x87/0x180
+[    6.413069]  ? do_read_fault+0x112/0x200
+[    6.413069]  ? do_fault+0xf0/0x260
+[    6.413069]  ? handle_pte_fault+0x114/0x1d0
+[    6.413069]  ? __handle_mm_fault+0x58a/0x790
+[    6.413069]  ? __count_memcg_events+0x6b/0x120
+[    6.413069]  ? count_memcg_events.constprop.0+0x2a/0x50
+[    6.413069]  ? handle_mm_fault+0xad/0x380
+[    6.413069]  ? arch_exit_to_user_mode_prepare.isra.0+0x1a/0xe0
+[    6.413069]  ? irqentry_exit_to_user_mode+0x38/0x1e0
+[    6.413069]  ? irqentry_exit+0x43/0x50
+[    6.413069]  ? exc_page_fault+0x94/0x1b0
+[    6.413069]  entry_SYSCALL_64_after_hwframe+0x78/0x80
+[    6.413069] RIP: 0033:0x4474cd
+[    6.413069] Code: 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 00 f3 0f 1e fa 48 c7 c6 e0 ff ff ff ba e7 00 00 00 eb 07 66 0f 1f 44 00 00 f4 89 d0 0f 05 <48> 3d 00 f0 ff ff 76 f3 f7 d8 64 89 06 eb ec 0f 1f 40 00 f3 0f 1e
+[    6.413069] RSP: 002b:00007ffe37d9dd88 EFLAGS: 00000202 ORIG_RAX: 00000000000000e7
+[    6.413069] RAX: ffffffffffffffda RBX: 0000000000000001 RCX: 00000000004474cd
+[    6.413069] RDX: 00000000000000e7 RSI: ffffffffffffffe0 RDI: 0000000000000001
+[    6.413069] RBP: 00007ffe37d9dde0 R08: 0000000000000001 R09: 0000000000000007
+[    6.413069] R10: 0000000014ea6700 R11: 0000000000000202 R12: 0000000000000000
+[    6.413069] R13: 0000000000000001 R14: 0000000000000001 R15: 0000000000606720
+[    6.413069]  </TASK>
+[    6.413069] Kernel Offset: 0x15400000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+[    6.413069] Rebooting in 10 seconds..
+mount: mounting /usb/data on /newroot/data failed: No such file or directory
+switch_root: can't execute '/init': No such file or directory
+[    6.727863] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+[    6.728625] CPU: 2 PID: 1 Comm: switch_root Not tainted 6.8.0-151-generic #151-Ubuntu
+[    6.728625] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    6.728625] Call Trace:
+[    6.728625]  <TASK>
+[    6.728625]  dump_stack_lvl+0x27/0xa0
+[    6.728625]  dump_stack+0x10/0x20
+[    6.728625]  panic+0x366/0x3c0
+[    6.728625]  do_exit+0x513/0x530
+[    6.728625]  do_group_exit+0x35/0x90
+[    6.728625]  __x64_sys_exit_group+0x18/0x20
+[    6.728625]  x64_sys_call+0x259b/0x25a0
+[    6.728625]  do_syscall_64+0x87/0x180
+[    6.728625]  ? do_read_fault+0x112/0x200
+[    6.728625]  ? do_fault+0xf0/0x260
+[    6.728625]  ? handle_pte_fault+0x114/0x1d0
+[    6.728625]  ? __handle_mm_fault+0x58a/0x790
+[    6.728625]  ? __count_memcg_events+0x6b/0x120
+[    6.728625]  ? count_memcg_events.constprop.0+0x2a/0x50
+[    6.728625]  ? handle_mm_fault+0xad/0x380
+[    6.728625]  ? arch_exit_to_user_mode_prepare.isra.0+0x1a/0xe0
+[    6.728625]  ? irqentry_exit_to_user_mode+0x38/0x1e0
+[    6.728625]  ? irqentry_exit+0x43/0x50
+[    6.728625]  ? exc_page_fault+0x94/0x1b0
+[    6.728625]  entry_SYSCALL_64_after_hwframe+0x78/0x80
+[    6.728625] RIP: 0033:0x4474cd
+[    6.728625] Code: 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 00 f3 0f 1e fa 48 c7 c6 e0 ff ff ff ba e7 00 00 00 eb 07 66 0f 1f 44 00 00 f4 89 d0 0f 05 <48> 3d 00 f0 ff ff 76 f3 f7 d8 64 89 06 eb ec 0f 1f 40 00 f3 0f 1e
+[    6.728625] RSP: 002b:00007ffd3ffa08d8 EFLAGS: 00000202 ORIG_RAX: 00000000000000e7
+[    6.728625] RAX: ffffffffffffffda RBX: 0000000000000001 RCX: 00000000004474cd
+[    6.728625] RDX: 00000000000000e7 RSI: ffffffffffffffe0 RDI: 0000000000000001
+[    6.728625] RBP: 00007ffd3ffa0930 R08: 0000000000000001 R09: 0000000000000007
+[    6.728625] R10: 0000000001bab700 R11: 0000000000000202 R12: 0000000000000000
+[    6.728625] R13: 0000000000000001 R14: 0000000000000001 R15: 0000000000606720
+[    6.728625]  </TASK>
+[    6.728625] Kernel Offset: 0xd400000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+[    6.728625] Rebooting in 10 seconds..
+mount: mounting /usb/data on /newroot/data failed: No such file or directory
+switch_root: can't execute '/init': No such file or directory
+[    5.959589] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+[    5.960269] CPU: 3 PID: 1 Comm: switch_root Not tainted 6.8.0-151-generic #151-Ubuntu
+[    5.960269] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    5.960269] Call Trace:
+[    5.960269]  <TASK>
+[    5.960269]  dump_stack_lvl+0x27/0xa0
+[    5.960269]  dump_stack+0x10/0x20
+[    5.960269]  panic+0x366/0x3c0
+[    5.960269]  do_exit+0x513/0x530
+[    5.960269]  ? next_uptodate_folio+0xa9/0x320
+[    5.960269]  do_group_exit+0x35/0x90
+[    5.960269]  __x64_sys_exit_group+0x18/0x20
+[    5.960269]  x64_sys_call+0x259b/0x25a0
+[    5.960269]  do_syscall_64+0x87/0x180
+[    5.960269]  ? do_read_fault+0x112/0x200
+[    5.960269]  ? do_fault+0xf0/0x260
+[    5.960269]  ? handle_pte_fault+0x114/0x1d0
+[    5.960269]  ? sysvec_apic_timer_interrupt+0xa6/0xd0
+[    5.960269]  ? asm_sysvec_apic_timer_interrupt+0x1b/0x20
+[    5.960269]  ? __count_memcg_events+0x6b/0x120
+[    5.960269]  ? count_memcg_events.constprop.0+0x2a/0x50
+[    5.960269]  ? handle_mm_fault+0xad/0x380
+[    5.960269]  ? arch_exit_to_user_mode_prepare.isra.0+0x1a/0xe0
+[    5.960269]  ? irqentry_exit_to_user_mode+0x38/0x1e0
+[    5.960269]  ? irqentry_exit+0x43/0x50
+[    5.960269]  ? exc_page_fault+0x94/0x1b0
+[    5.960269]  entry_SYSCALL_64_after_hwframe+0x78/0x80
+[    5.960269] RIP: 0033:0x4474cd
+[    5.960269] Code: 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 00 f3 0f 1e fa 48 c7 c6 e0 ff ff ff ba e7 00 00 00 eb 07 66 0f 1f 44 00 00 f4 89 d0 0f 05 <48> 3d 00 f0 ff ff 76 f3 f7 d8 64 89 06 eb ec 0f 1f 40 00 f3 0f 1e
+[    5.960269] RSP: 002b:00007ffe8bc9c8f8 EFLAGS: 00000202 ORIG_RAX: 00000000000000e7
+[    5.960269] RAX: ffffffffffffffda RBX: 0000000000000001 RCX: 00000000004474cd
+[    5.960269] RDX: 00000000000000e7 RSI: ffffffffffffffe0 RDI: 0000000000000001
+[    5.960269] RBP: 00007ffe8bc9c950 R08: 0000000000000001 R09: 0000000000000007
+[    5.960269] R10: 00000000370f0700 R11: 0000000000000202 R12: 0000000000000000
+[    5.960269] R13: 0000000000000001 R14: 0000000000000001 R15: 0000000000606720
+[    5.960269]  </TASK>
+[    5.960269] Kernel Offset: 0x37800000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+[    5.960269] Rebooting in 10 seconds..
+console:/ $ :/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; getprop ro.boot.usbtv_s; getprop sys.boot_completed; getprop ro.boot.usbtv_s                         <lot; cat /usbtv/boot/slotted; getprop ro.boot.usbtv_slot; cat /usbtv/boot/slot                         <.env /usbtv/boot/update.lv_slot; cat /usbtv/boot/slot.env /usbtv/boot/update.l                         <og; echo X$((40+2))END
+X42BEGIN
+
+a
+ACTIVE=a
+PREVIOUS=b
+2026-11-27T15:18:12Z instalada 0.4.0 (20261127T1517Z) en ranura a
+2026-11-27T15:25:51+00:00 instalada 0.4.1-roto (401) en ranura b; anterior a queda de respaldo
+2026-11-27T15:26:54Z rollback b->a intentos=3
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+1
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; getprop ro.boot.usbtv_s; getprop sys.boot_completed; getprop ro.boot.usbtv_s                         <lot; cat /usbtv/boot/bootted; getprop ro.boot.usbtv_slot; cat /usbtv/boot/boot                         <.log; cat /usbtv/boot/triv_slot; cat /usbtv/boot/boot.log; cat /usbtv/boot/tri                         <es_a /usbtv/boot/tries_b;oot.log; cat /usbtv/boot/tries_a /usbtv/boot/tries_b;                         < echo X$((40+2))END
+X42BEGIN
+1
+a
+2026-11-27T15:20:25Z arranque correcto ranura=a version=0.4.0
+0
+3
+X42END
+:/ # echo X$((40+2))BEGIN; cat /usbtv/boot/boot.log; echo X$((40+2))END
+X42BEGIN
+2026-11-27T15:20:25Z arranque correcto ranura=a version=0.4.0
+2026-11-27T15:28:53Z arranque correcto ranura=a version=0.4.0
+X42END
+:/ # 

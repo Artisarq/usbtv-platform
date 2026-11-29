@@ -1,0 +1,126 @@
+{{> head}}
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Descargas</p>
+    <h1>Descargar USBTV</h1>
+    <p class="lead">USBTV OS para televisores <strong>todavía está en desarrollo</strong> y no tiene una versión descargable. Lo que sí puedes descargar es el paquete de investigación actual, pensado para personas técnicas que quieran ayudar a probarlo.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div class="card card-muted">
+      <h2 class="h3"><svg class="ico" aria-hidden="true"><use href="assets/icons/icons.svg#tv"></use></svg> USBTV OS</h2>
+      <dl class="specs">
+        <div><dt>Estado</dt><dd><span class="tag tag-inv">En desarrollo</span></dd></div>
+        <div><dt>Última versión</dt><dd>Ninguna todavía</dd></div>
+        <div><dt>Base</dt><dd>Android AOSP (objetivo)</dd></div>
+        <div><dt>Televisores verificados</dt><dd>0</dd></div>
+      </dl>
+      <p class="small muted">No mostramos un botón de descarga porque no existe una imagen. Cuando exista, aparecerá aquí con su tamaño real, su SHA-256 y en <a href="updates.json">updates.json</a>.</p>
+    </div>
+
+    <div class="card card-glow" id="ultima">
+      <h2 class="h3"><svg class="ico" aria-hidden="true"><use href="assets/icons/icons.svg#box"></use></svg> Paquete de investigación {{ultima_version}}</h2>
+      <dl class="specs">
+        <div><dt>Versión</dt><dd>{{ultima_version}} · {{ultima_titulo}}</dd></div>
+        <div><dt>Fecha de lanzamiento</dt><dd>{{ultima_fecha}}</dd></div>
+        <div><dt>Tamaño</dt><dd>{{ultima_tam}} ({{ultima_bytes}} bytes)</dd></div>
+        <div><dt>Estado</dt><dd><span class="tag tag-inv">Experimental</span> sin pruebas en un televisor real</dd></div>
+        <div><dt>Nombre anterior</dt><dd>ReSmart USB (por eso el archivo conserva ese nombre)</dd></div>
+        <div class="wide"><dt>SHA-256</dt><dd><code class="hash" id="hash-ultima">{{ultima_sha256}}</code></dd></div>
+      </dl>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="downloads/{{ultima_archivo}}" download><svg class="ico" aria-hidden="true"><use href="assets/icons/icons.svg#download"></use></svg>Descargar ZIP ({{ultima_tam}})</a>
+        <a class="btn btn-ghost" href="downloads/{{ultima_archivo}}.sha256">Archivo .sha256</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="verificar">
+  <div class="wrap">
+    <h2>Verifica el archivo descargado</h2>
+    <p class="lead">Selecciona el ZIP que descargaste. Tu navegador calcula su SHA-256 en tu propio equipo: el archivo <strong>no se sube</strong> a ningún servidor.</p>
+    <div class="card verify" data-expected="{{ultima_sha256}}">
+      <label for="archivo-verificar" class="label">Archivo a verificar</label>
+      <input type="file" id="archivo-verificar" class="file">
+      <p class="verify-out" id="verify-out" role="status" aria-live="polite">Requiere JavaScript. También puedes verificar desde la terminal, como se explica abajo.</p>
+    </div>
+    <div class="three-col">
+      <div class="card"><h3 class="h4">Windows (PowerShell)</h3><pre><code>Get-FileHash .\{{ultima_archivo}} -Algorithm SHA256</code></pre></div>
+      <div class="card"><h3 class="h4">macOS</h3><pre><code>shasum -a 256 {{ultima_archivo}}</code></pre></div>
+      <div class="card"><h3 class="h4">Linux</h3><pre><code>sha256sum -c {{ultima_archivo}}.sha256</code></pre></div>
+    </div>
+    <p class="small muted">El resultado debe ser exactamente <code class="hash">{{ultima_sha256}}</code>. Si no coincide, borra el archivo y descárgalo de nuevo.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Qué contiene y qué necesita</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Arquitecturas</h3>
+        <p>El programa de prueba nativo está compilado para <strong>{{arqs_compiladas}}</strong>.</p>
+        <p>Superó la prueba <strong>emulada</strong> (QEMU) en {{arqs_emuladas}}.</p>
+        <p class="small muted">Ninguna arquitectura se ha probado en un televisor. La app de TV es web (HTML y JavaScript) y no depende de la arquitectura, pero no está firmada ni probada en un TV.</p>
+      </div>
+      <div class="card">
+        <h3>Requisitos técnicos</h3>
+        <ul>
+          <li>Un computador con Python 3.8 o superior.</li>
+          <li>ffmpeg, para que el Guardian verifique canales.</li>
+          <li>Un pendrive en FAT32 sin datos importantes.</li>
+          <li>Para Samsung Tizen: Tizen Studio y un certificado (gratuitos, requieren cuenta Samsung).</li>
+          <li>Para LG NetCast 2012-2013: cuenta de LG Developer y el servicio App Test, que no sabemos si sigue activo.</li>
+          <li>Para el laboratorio de pruebas: qemu-user-static y Node.js con Playwright.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="instalacion">
+  <div class="wrap">
+    <h2>Instalación (experimental)</h2>
+    <p class="lead">No hay televisores verificados, así que esto es una <strong>prueba</strong>, no una instalación de uso diario. Hazla solo en un televisor propio.</p>
+    <ol class="numbered">
+      <li>Descarga el ZIP y verifica su SHA-256.</li>
+      <li>Descomprímelo y anota la marca y el modelo exacto de tu TV (etiqueta trasera).</li>
+      <li>Busca tu modelo: <code>python3 compatibility/engine.py match &lt;Marca&gt; &lt;Modelo&gt;</code>, o usa el <a href="compatibilidad.html">buscador de compatibilidad</a>.</li>
+      <li>Si aparece en investigación con un mecanismo conocido, sigue la ruta correspondiente de <code>documentation/hello-world-validacion.md</code> dentro del ZIP (A Samsung Tizen, C LG NetCast, D LG webOS).</li>
+      <li>Lista los pendrives conectados: <code>python3 usb-creator/resmart_creator.py dispositivos</code>.</li>
+      <li>Prepara el pendrive: <code>python3 usb-creator/resmart_creator.py preparar --modelo-id &lt;id&gt; --destino &lt;unidad&gt;</code>. La herramienta no formatea y verifica cada archivo copiado.</li>
+      <li>Registra el resultado con el formulario de evidencia del mismo documento. Una prueba fallida también sirve.</li>
+    </ol>
+    <p class="small muted">Más detalle para personas sin conocimientos técnicos en la <a href="guia.html">guía</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="recuperacion">
+  <div class="wrap">
+    <h2>Procedimiento de recuperación</h2>
+    <ul class="check">
+      <li><strong>App instalada (Samsung, Android TV):</strong> desinstálala desde el menú de aplicaciones del televisor, retira el pendrive y reinicia.</li>
+      <li><strong>LG NetCast:</strong> la app corre desde el pendrive sin instalarse (según la documentación). Retira el pendrive y reinicia.</li>
+      <li><strong>Programa de prueba nativo:</strong> termina solo a los 20 segundos y restaura la imagen. Si la pantalla queda alterada, apaga el TV o desenchúfalo. No escribe en la memoria interna.</li>
+      <li><strong>Pendrive dañado:</strong> <code>python3 usb-creator/resmart_creator.py verificar --destino &lt;unidad&gt;</code> indica qué archivo no coincide.</li>
+    </ul>
+    <p class="note"><strong>USBTV nunca te pedirá</strong> actualizar o reemplazar el firmware del televisor, ni copiar un archivo <code>*upgrade*.bin</code> al pendrive. Si alguien te lo pide en nombre de USBTV, no lo hagas.</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="historial">
+  <div class="wrap">
+    <h2>Historial de versiones y registro de cambios</h2>
+    <div class="release-list">{{historial}}</div>
+    <p class="small muted">Manifiesto de actualizaciones legible por máquinas: <a href="updates.json">updates.json</a>.</p>
+  </div>
+</section>
+</main>
+{{> footer}}

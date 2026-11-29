@@ -1,0 +1,44 @@
+{
+ "actualizado": "2026-11-28T13:06:22+00:00",
+ "bloqueos": [
+  {
+   "id": "B01",
+   "tarea": "T03",
+   "herramienta": "herramientas GitHub de la sesion (mcp github + add_repo)",
+   "operacion": "crear repositorio",
+   "recurso": "github.com/Artisarq/usbtv-platform",
+   "permiso": "crear repositorios (la sesion solo puede adjuntar repositorios existentes)",
+   "mensaje": "Instruccion del entorno: 'This session can't create a GitHub repository'; list_repos muestra 4 repos de Artisarq, ninguno de USBTV",
+   "accion": "Manuel crea el repositorio vacio y publico Artisarq/usbtv-platform",
+   "estado": "resuelto",
+   "desde": "2026-11-28T13:06:22+00:00",
+   "resuelto": "2026-11-28T14:53:54+00:00",
+   "resolucion": "Manuel creo Artisarq/usbtv-platform; adjuntado y pusheado"
+  },
+  {
+   "id": "B02",
+   "tarea": "T05",
+   "herramienta": "curl a api.cloudflare.com",
+   "operacion": "GET /client/v4/user/tokens/verify",
+   "recurso": "cuenta Cloudflare de usbtv.win",
+   "permiso": "API token de Cloudflare (Pages, Workers, D1, DNS de usbtv.win)",
+   "mensaje": "Token valido (D1 y Pages creados). (1) wrangler pages deploy: \"/pages/assets/check-missing Authorization failed [code: 8000013]\" porque el proxy del laboratorio reemplaza el JWT de subida (comprobado: un Bearer falso tambien da token valido). (2) GET zones/<usbtv.win>/dns_records: Authentication error 10000. (3) Crear secretos de Actions desde la sesion: HTTP 403 del proxy.",
+   "accion": "Manuel agrega CLOUDFLARE_API_TOKEN en github.com/Artisarq/usbtv-platform/settings/secrets/actions y da al token el permiso Zone > DNS > Edit sobre usbtv.win",
+   "estado": "parcial",
+   "desde": "2026-11-28T13:06:22+00:00",
+   "actualizado": "2026-11-28T14:53:54+00:00"
+  },
+  {
+   "id": "B03",
+   "tarea": "T10/T09",
+   "herramienta": "curl",
+   "operacion": "GET https://usbtv.win/",
+   "recurso": "usbtv.win",
+   "permiso": "-",
+   "mensaje": "HTTP/1.1 502 Bad Gateway (desde el laboratorio, 2026-11-28)",
+   "accion": "Se resuelve al publicar el sitio (T05)",
+   "estado": "abierto",
+   "desde": "2026-11-28T13:06:22+00:00"
+  }
+ ]
+}

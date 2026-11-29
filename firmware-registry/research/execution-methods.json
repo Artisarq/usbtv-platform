@@ -1,0 +1,9 @@
+{"methods":[
+ {"id":"usb_app_loader","priority":1,"permanent_change":false,"name":"Cargador de aplicaciones desde USB","description":"El firmware instala o ejecuta apps desde una carpeta del pendrive (p. ej. Samsung 2012 USB widget, LG NetCast lgapps)."},
+ {"id":"extension_interface","priority":2,"permanent_change":false,"name":"Interfaz de extension documentada","description":"SDK o modo desarrollador oficial que acepta paquetes del usuario."},
+ {"id":"media_runtime","priority":3,"permanent_change":false,"name":"Entorno multimedia extensible","description":"Navegador, HbbTV, DLNA o reproductor que interpreta contenido activo."},
+ {"id":"usb_boot","priority":4,"permanent_change":false,"name":"Arranque USB nativo","description":"El cargador de arranque busca un sistema en USB."},
+ {"id":"recovery_boot","priority":5,"permanent_change":false,"name":"Carga temporal por recuperacion","description":"Modo de recuperacion que ejecuta una imagen sin grabarla."},
+ {"id":"chainload","priority":6,"permanent_change":false,"name":"Chainloading autorizado","description":"Cargador oficial que permite encadenar otra imagen."},
+ {"id":"firmware_update","priority":99,"permanent_change":true,"name":"Actualizacion de firmware","description":"Graba firmware firmado del fabricante. Permanente: no es una via de ejecucion temporal."},
+ {"id":"media_playback_only","priority":100,"permanent_change":false,"name":"Solo reproduccion de archivos","description":"El USB solo reproduce fotos, musica y video. No ejecuta codigo."}]}
