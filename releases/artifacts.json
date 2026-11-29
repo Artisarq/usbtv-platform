@@ -156,6 +156,78 @@
      "verificado": "2026-11-28T13:05:40+00:00"
     }
    ]
+  },
+  {
+   "id": "usbtv-os-0.4.1-x86_64.img.zst@0.4.1",
+   "nombre": "usbtv-os-0.4.1-x86_64.img.zst",
+   "version": "0.4.1",
+   "tipo": "img.zst",
+   "arquitectura": "x86_64",
+   "plataforma": "pc-x86_64-bios",
+   "bytes": 528913154,
+   "sha256": "5fe5805ee2c3dbf59b63a1e2df9a1daff17c673819ecd3b8248de3b608849448",
+   "creado": "2026-11-28T15:01:37+00:00",
+   "registrado": "2026-11-28T15:06:27+00:00",
+   "fuente": "operating-system/ @63c19a0",
+   "commit": "63c19a0a7dbfce9f8446e3a2486fc43eb100f784",
+   "licencia": "Apache-2.0 (AOSP/redroid) + GPL-2.0 (Linux) + componentes USBTV",
+   "validacion": "emulada",
+   "pruebas": "laboratory: QEMU TCG; operating-system/docs/diagnostico-video.md; tests/results/usbtv-os/video-0.4.1",
+   "firma": {
+    "algoritmo": "ed25519",
+    "sig": "HQZkvfn20HEBhflIAQda66eC9jH3WPyvTo4DxmAhkj2rHFZbSlUbDhorKSglK/0ZQC/MXzFN+g1GhjIVQjQdAQ==",
+    "sobre": "sha256 (32 bytes binarios)",
+    "clave_publica": "1nJWQYKbB62ppYZcyVYodBBnJDBrplOsUoNthFU64OM="
+   },
+   "ubicaciones": [
+    {
+     "tipo": "partes",
+     "ruta": "/mnt/project-files/USBTV-entrega/usbtv-os-0.4.1",
+     "partes": [
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part00",
+       "bytes": 67108864,
+       "sha256": "8fd9856aa56cb078c545f438c9fac7a7c25a2385c704a9714bc4d7c9d673d3e2"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part01",
+       "bytes": 67108864,
+       "sha256": "17639a125baa8b607f9af5a6ad61f927f5e077d9ace99c81bd64e40704af5670"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part02",
+       "bytes": 67108864,
+       "sha256": "78d18208e554d56aa3294d3b57f273ed14c029319e944fc85094764c806c9fed"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part03",
+       "bytes": 67108864,
+       "sha256": "952576ab2898e5e2f3a9e165de394a5f1602f2f91043b04cf287be5a6ca8348f"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part04",
+       "bytes": 67108864,
+       "sha256": "dd996ad93cd0a0351c41c480138a6a1cc6cf2adaf5c96276fb1e472f0d3ad91d"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part05",
+       "bytes": 67108864,
+       "sha256": "6f5ec1b306a7d2426f4880fe4fa804b955fa7b9b1c04fc05bb6ba105c1881226"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part06",
+       "bytes": 67108864,
+       "sha256": "3f32fadb223a8e0279fc5c8f5227d4c3a643e12f98b8bb1c2e9efd96217b7026"
+      },
+      {
+       "archivo": "usbtv-os-0.4.1-x86_64.img.zst.part07",
+       "bytes": 59151106,
+       "sha256": "8e3b3b9142e7bd8f7bd74a26d0cece13cfd8eb4603be1d8b548812ad09b0f307"
+      }
+     ],
+     "verificado": "2026-11-28T15:06:32+00:00"
+    }
+   ]
   }
  ]
 }
