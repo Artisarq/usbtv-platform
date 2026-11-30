@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-27T15:52:22.345Z",
+ "fecha": "2026-11-30T12:52:23.636Z",
  "base": "http://127.0.0.1:8788",
  "total": 166,
  "pass": 166,
@@ -691,7 +691,7 @@
    "info": "0px"
   },
   {
-   "name": "enlaces internos sin errores (51 revisados)",
+   "name": "enlaces internos sin errores (50 revisados)",
    "ok": true,
    "info": ""
   },
@@ -831,9 +831,9 @@
    "info": ""
   },
   {
-   "name": "movimiento reducido: la animación se desactiva",
+   "name": "movimiento reducido: sin animaciones ni transiciones",
    "ok": true,
-   "info": "none"
+   "info": ""
   }
  ]
 }

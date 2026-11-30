@@ -205,8 +205,9 @@ async function newPage(browser, vp, opts = {}) {
   {
     const { ctx, page } = await newPage(browser, VIEWPORTS.escritorio, { reducedMotion: 'reduce' });
     await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-    const an = await page.$eval('.tv-anim .usb', e => getComputedStyle(e).animationName);
-    check('movimiento reducido: la animación se desactiva', an === 'none', an);
+    // DESIGN.md (Motion): el portal no tiene animaciones; solo transiciones de color de 120 ms, desactivadas aquí
+    const an = await page.$$eval('*', els => els.filter(e => { const c = getComputedStyle(e); return c.animationName !== 'none' || (c.transitionDuration.split(',').some(d => parseFloat(d) > 0)); }).map(e => e.tagName + '.' + e.className));
+    check('movimiento reducido: sin animaciones ni transiciones', an.length === 0, an.slice(0, 5).join(','));
     await ctx.close();
   }
 
