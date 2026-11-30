@@ -1,0 +1,52 @@
+{{> head}}
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Preguntas frecuentes</h1>
+    <p class="lead">Respuestas cortas sobre qué es USBTV, qué funciona hoy y cómo se mide el avance.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-p1">
+  <div class="wrap">
+    <h2 id="h-p1">El proyecto</h2>
+    <dl class="faq">
+      <div><dt>¿Qué busca USBTV?</dt><dd>Que un televisor LCD o LED antiguo, que no es Smart TV, arranque un sistema Android (USBTV OS) desde un pendrive común conectado a su puerto USB, sin TV Box, sin Chromecast y sin abrir el equipo.</dd></div>
+      <div><dt>¿USBTV ya funciona?</dt><dd>No en un televisor. USBTV OS arranca y muestra su interfaz en un PC emulado, y ningún modelo de televisor está verificado todavía. El avance por hito está en <a href="estado.html">Estado del desarrollo</a>.</dd></div>
+      <div><dt>¿Qué es USBTV OS hoy?</dt><dd>Una imagen de Android 12 (AOSP) con kernel Linux, arranque A/B con vuelta atrás y el launcher de USBTV. Se compila para PC x86_64 y se prueba en QEMU; todavía no existe una versión para el procesador de un televisor.</dd></div>
+      <div><dt>¿Las apps para Samsung y LG convierten mi TV en Smart TV?</dt><dd>No. Son apps complementarias para televisores que ya son Smart TV. Sirven para desarrollar piezas que luego usa USBTV OS, pero no cuentan como transformar un televisor no Smart.</dd></div>
+      <div><dt>¿Necesito un TV Box o un Chromecast?</dt><dd>No. El objetivo del proyecto es justamente no necesitarlos y usar solo un pendrive conectado al televisor.</dd></div>
+      <div><dt>¿Por qué Android?</dt><dd>Porque es abierto (AOSP), funciona en procesadores ARM y tiene un ecosistema multimedia maduro. Si se adaptará a la memoria de los televisores antiguos es algo que todavía hay que demostrar. Además, el kit de desarrollo nativo de Android dejó de soportar MIPS en 2018, y algunos televisores antiguos usan esa arquitectura.</dd></div>
+      <div><dt>¿Funcionará con USB 1.0?</dt><dd>Es un objetivo de investigación. Con 12 Mbit/s como máximo, leer un sistema de cientos de MB toma minutos; por eso se estudian la compresión, la carga bajo demanda y los sistemas de archivos de solo lectura.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="h-p2">
+  <div class="wrap">
+    <h2 id="h-p2">Seguridad, costo y privacidad</h2>
+    <dl class="faq">
+      <div><dt>¿Puede dañar mi televisor?</dt><dd>Los procedimientos de USBTV no modifican el firmware y se pueden revertir. Aun así, cualquier prueba en hardware tiene algún riesgo: hazla solo en un televisor propio y sigue la <a href="guia.html#recuperar">guía de recuperación</a>.</dd></div>
+      <div><dt>¿USBTV me pedirá actualizar el firmware del TV?</dt><dd>Nunca. Si alguien te pide copiar un archivo de actualización de firmware en nombre de USBTV, no lo hagas.</dd></div>
+      <div><dt>¿Es gratis?</dt><dd>Sí. Las funciones gratuitas del proyecto no exigen suscripción ni cuenta.</dd></div>
+      <div><dt>¿Qué datos recoge?</dt><dd>Ninguno: sin cookies, sin analítica, sin cuentas. Detalle en <a href="privacidad.html">Privacidad</a>.</dd></div>
+      <div><dt>¿Es legal ver los canales?</dt><dd>USBTV solo publica canales con autorización documentada para su distribución. Ver <a href="listas.html">Listas verificadas</a>.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-p3">
+  <div class="wrap">
+    <h2 id="h-p3">Cifras y pruebas</h2>
+    <dl class="faq">
+      <div><dt>¿Cómo se calculan los indicadores?</dt><dd>Se cuentan al generar el sitio, a partir de archivos del repositorio y de pruebas ejecutadas al publicar. Ninguna cifra se escribe a mano y no hay porcentajes globales.</dd></div>
+      <div><dt>¿Qué diferencia hay entre una prueba simulada, emulada y real?</dt><dd>Simulada: el software corre en un navegador o un computador común. Emulada: corre en un procesador o un equipo imitado por QEMU. Real: corre en un televisor físico. Solo la real permite marcar un televisor como compatible.</dd></div>
+      <div><dt>Mi televisor no aparece, ¿significa que no sirve?</dt><dd>No. Significa que todavía no hay información suficiente. La <a href="guia.html#modelo">guía</a> explica cómo identificar el modelo.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+{{> footer}}

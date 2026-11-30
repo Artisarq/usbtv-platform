@@ -25,6 +25,15 @@ jobs:
       - name: Paquetes publicados (GitHub Releases)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release download --repo "$GITHUB_REPOSITORY" --pattern 'ReSmartUSB-*.zip' --pattern 'ReSmartUSB-*.zip.sha256' --dir releases --skip-existing
+      - name: Compilar el programa nativo y probarlo en QEMU (indicadores de emulacion)
+        run: |
+          set -euo pipefail
+          pip install -q ziglang==0.17.1
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q qemu-user-static bc >/dev/null
+          bash launcher/build.sh
+          { echo "zig: $(python3 -m ziglang version)"; echo "qemu: $(qemu-arm-static --version | head -1)"; echo "commit: $GITHUB_SHA"
+            bash tests/launcher/test_launcher_qemu.sh launcher/build "$RUNNER_TEMP/qemu" || echo "QEMU: hay fallos (se publican tal cual)"; } | tee launcher/build/qemu-resultados.txt
+          cat launcher/build/SHA256SUMS
       - name: Construir sitio con listas firmadas
         env: { USBTV_SIGNING_KEY: "${{ secrets.USBTV_SIGNING_KEY }}" }
         run: |
