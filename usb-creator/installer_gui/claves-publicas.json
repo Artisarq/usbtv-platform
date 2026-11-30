@@ -1,0 +1,6 @@
+{
+ "_nota": "Claves publicas Ed25519 con las que el instalador acepta preparar.json.sig. Solo claves PUBLICAS; las privadas nunca van aqui ni al repositorio. La de produccion es la misma de ReSmartUSB-claves/prod/usbtv-prod-ed25519.pub.b64. Para pruebas de laboratorio se agrega la publica de laboratorio cuando se firme con ella.",
+ "claves": [
+  {"id": "usbtv-prod-2026", "uso": "produccion", "publica_b64": "1nJWQYKbB62ppYZcyVYodBBnJDBrplOsUoNthFU64OM="}
+ ]
+}

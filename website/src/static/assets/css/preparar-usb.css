@@ -1,0 +1,34 @@
+/* Bloque "Preparar un pendrive" (DESIGN.md v1.0). Acotado a .preparar-usb para no chocar con el CSS del portal. */
+.preparar-usb {
+  --pu-vidrio: #1B1D1C; --pu-carcasa: #2A2C2A; --pu-linea: #4A4D49; --pu-fosforo: #E6E6E1;
+  --pu-apagado: #A9ABA5; --pu-foco: #BFBF00; --pu-info: #00BFBF; --pu-alerta: #F47A73;
+  background: var(--pu-vidrio); color: var(--pu-fosforo);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; font-size: 17px; line-height: 1.6;
+  padding: 48px 0;
+}
+.preparar-usb .pu-envoltura { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.preparar-usb h2 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 16px; }
+.preparar-usb h3 { font-size: 1.2rem; margin: 0 0 8px; }
+.preparar-usb p { margin: 0 0 16px; max-width: 70ch; }
+.preparar-usb .pu-lead, .preparar-usb .pu-nota { color: var(--pu-apagado); }
+.preparar-usb .pu-nota { font-size: 15px; }
+.preparar-usb a { color: var(--pu-info); }
+.preparar-usb code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; overflow-wrap: anywhere; }
+.preparar-usb .pu-estado { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 8px; border: 1px solid currentColor; border-radius: 2px; line-height: 1.5; white-space: nowrap; margin-right: 8px; }
+.preparar-usb .pu-e-investigacion { color: var(--pu-info); }
+.preparar-usb .pu-e-alerta { color: var(--pu-alerta); }
+.preparar-usb .pu-detectado { background: var(--pu-carcasa); border: 1px solid var(--pu-linea); border-radius: 2px; padding: 24px; margin: 0 0 32px; }
+.preparar-usb .pu-opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0 0 24px; }
+.preparar-usb .pu-opcion { background: var(--pu-carcasa); border: 1px solid var(--pu-linea); border-radius: 2px; padding: 24px; }
+.preparar-usb .pu-opcion-actual { border-color: var(--pu-apagado); }
+.preparar-usb .pu-boton { display: inline-block; padding: 12px 20px; border-radius: 4px; font-weight: 700; font-size: 16px; text-decoration: none; margin: 0 0 16px; }
+.preparar-usb .pu-boton-primario { background: var(--pu-foco); color: var(--pu-vidrio); }
+.preparar-usb .pu-boton-primario:hover { background: #D4D41A; }
+.preparar-usb .pu-boton-secundario { border: 2px solid var(--pu-linea); color: var(--pu-fosforo); padding: 10px 18px; }
+.preparar-usb .pu-boton-secundario:hover { border-color: var(--pu-apagado); }
+.preparar-usb :focus-visible { outline: 3px solid var(--pu-foco); outline-offset: 2px; }
+.preparar-usb [hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .preparar-usb a, .preparar-usb .pu-boton { transition: color .12s, background-color .12s, border-color .12s; }
+}
+@media (max-width: 900px) { .preparar-usb .pu-opciones { grid-template-columns: 1fr; } }

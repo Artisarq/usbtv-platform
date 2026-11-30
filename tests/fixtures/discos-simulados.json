@@ -1,0 +1,71 @@
+{
+ "_nota": "Discos SIMULADOS para probar la interfaz. 'archivos' redirige la grabacion a un archivo: nunca se toca un disco real.",
+ "discos": {
+  "blockdevices": [
+   {
+    "name": "nvme0n1",
+    "path": "/dev/nvme0n1",
+    "type": "disk",
+    "rm": false,
+    "hotplug": false,
+    "tran": "nvme",
+    "size": 512000000000,
+    "model": "Samsung SSD 980",
+    "mountpoint": null,
+    "children": [
+     {
+      "path": "/dev/nvme0n1p2",
+      "type": "part",
+      "mountpoint": "/"
+     }
+    ]
+   },
+   {
+    "name": "sdb",
+    "path": "/dev/sdb",
+    "type": "disk",
+    "rm": true,
+    "hotplug": true,
+    "tran": "usb",
+    "size": 16000000000,
+    "model": "SanDisk Cruzer",
+    "mountpoint": null,
+    "children": []
+   },
+   {
+    "name": "sdc",
+    "path": "/dev/sdc",
+    "type": "disk",
+    "rm": true,
+    "hotplug": true,
+    "tran": "usb",
+    "size": 2000000000000,
+    "model": "WD Elements",
+    "mountpoint": null,
+    "children": []
+   },
+   {
+    "name": "sde",
+    "path": "/dev/sde",
+    "type": "disk",
+    "rm": true,
+    "hotplug": true,
+    "tran": "usb",
+    "size": 16000000000,
+    "model": "Kingston DataTraveler",
+    "mountpoint": null,
+    "children": [
+     {
+      "path": "/dev/sde1",
+      "type": "part",
+      "mountpoint": "/home"
+     }
+    ]
+   }
+  ]
+ },
+ "archivos": {
+  "/dev/sdb": "pendrive-sdb-simulado.img"
+ },
+ "volumenes": []
+}

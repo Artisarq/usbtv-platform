@@ -1,0 +1,22 @@
+USBTV Installer (USBTV OS 0.4.0)
+
+ESTADO: USBTV OS 0.4.0 solo arranco en una maquina virtual (QEMU). Ningun PC ni televisor real lo ha arrancado.
+La imagen es para un PC x86_64 con BIOS o modo Legacy/CSM (no UEFI puro). Hoy no arranca en televisores.
+
+INTERFAZ GRAFICA (recomendada; necesita Python 3.8+)
+  macOS:   clic derecho en USBTV-Installer.command > Abrir   (grabacion EXPERIMENTAL: sin prueba en un Mac real)
+  Linux:   sh usbtv-installer.sh
+  Windows: doble clic en USBTV-Installer.cmd   (graba con Rufus; sin Python abre el asistente de Rufus)
+  Se abre en el navegador, solo en este computador (127.0.0.1 con codigo de sesion). Pasos: fabricante, modelo,
+  perfil de hardware y compatibilidad, version, firma y SHA-256, pendrive, confirmacion, grabacion y verificacion,
+  instrucciones personalizadas. Botones Diagnostico y Recuperacion arriba.
+
+SIN INTERFAZ
+  Windows: windows\Preparar-USBTV.cmd   (Rufus 4.16 con la imagen cargada; ver AVISO-RUFUS.txt)
+  macOS:   preparar-usbtv.command        Linux: sh preparar-usbtv.sh
+
+PROTECCIONES
+  Solo se ofrecen pendrives USB extraibles, sin particiones del sistema, de al menos el tamano de la imagen y de
+  no mas de 256 GB. Los discos internos no aparecen como opcion. Hay que escribir exactamente "BORRAR <disco>".
+  Las descargas se comprueban con SHA-256 y, si existe preparar.json.sig, con firma Ed25519.
+  Despues de grabar se relee todo el pendrive y se compara (en Windows lo hace Rufus).

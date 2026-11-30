@@ -1,0 +1,22 @@
+{
+ "_nota": "Manifiesto del asistente 'Preparar USB'. Lo leen preparar_usb.py (Mac/Linux) y windows/preparar-usbtv.ps1. Las URL de imagen aun NO existen: usbtv.win no esta publicado y Cloudflare Pages no acepta archivos de mas de 25 MiB (la imagen comprimida pesa 530 MB). Ver docs PREPARAR-USB.md.",
+ "version": "0.4.0",
+ "modelo": "pc-x86_64-bios-usb",
+ "imagen": {
+  "url": "https://usbtv.win/descargas/usbtv-os-0.4.0-x86_64.img.zst",
+  "archivo": "usbtv-os-0.4.0-x86_64.img.zst",
+  "sha256_comprimida": "d8088f86c129520e7557b453364d898b1ed891f744789b9b6cb430e4cd917392",
+  "bytes_comprimida": 529769911,
+  "sha256_img": "20ffad64fcc93ede74d8cc4e6c1f2d23dbc751790527fc9a8e1ae1ba5a2f24b4",
+  "bytes_img": 2261778432
+ },
+ "rufus": {
+  "version": "4.16",
+  "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe",
+  "sha256": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+  "bytes": 1985016,
+  "licencia": "GPL-3.0-or-later",
+  "fuente": "https://github.com/pbatard/rufus/tree/v4.16",
+  "git_ref_tag_v4.16": "bed2c33669048a432c7135441d8cbcae72fd315f"
+ }
+}

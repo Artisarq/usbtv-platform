@@ -1,22 +1,48 @@
 {
- "_nota": "Catalogo de imagenes de USBTV OS y modelos. estado_arranque: real = arranque desde USB comprobado en ese equipo fisico; emulado = solo en QEMU (requiere --laboratorio); ninguno = sin via conocida (no se graba).",
+ "_nota": "Catalogo de imagenes de USBTV OS y modelos. estado_arranque: real = arranque desde USB comprobado en ese equipo fisico; emulado = solo en QEMU (requiere --laboratorio); ninguno = sin via conocida (no se graba). compat_id enlaza con el registro de USBTV Core (compatibility/compat.json).",
  "perfil_laboratorio": "pc-x86_64-bios",
  "perfiles": {
   "pc-x86_64-bios": {
-   "version": "0.4.0", "arquitectura": "x86_64", "arranque": "BIOS/CSM + SYSLINUX (MBR)",
+   "version": "0.4.0",
+   "arquitectura": "x86_64",
+   "arranque": "BIOS/CSM + SYSLINUX (MBR)",
    "url": "https://usbtv.win/descargas/usbtv-os-0.4.0-x86_64.img",
    "sha256": "20ffad64fcc93ede74d8cc4e6c1f2d23dbc751790527fc9a8e1ae1ba5a2f24b4",
    "instrucciones": "1. Conecte el pendrive al equipo x86_64 apagado.\n2. Encienda y abra el menu de arranque (F12, F11, F8 o Esc segun el fabricante); elija el pendrive USB en modo Legacy/CSM (esta version no arranca en UEFI puro).\n3. USBTV OS tarda unos minutos en el primer arranque. Flechas, Enter y Esc manejan la interfaz.\n4. Si una actualizacion no arranca 3 veces seguidas, el sistema vuelve solo a la version anterior.\n5. Menu de SYSLINUX: 'depuracion' abre consola root por puerto serie; 'recuperacion' abre una consola del initramfs."
   }
  },
  "modelos": [
-  {"id": "qemu-x86_64-q35", "nombre": "Maquina virtual QEMU q35 (laboratorio)", "perfil": "pc-x86_64-bios", "estado_arranque": "emulado",
-   "motivo": "arranque comprobado solo en emulacion (QEMU 8.2, SeaBIOS, xHCI usb-storage)"},
-  {"id": "pc-x86_64-bios-usb", "nombre": "PC x86_64 con BIOS/CSM y arranque USB (no es un TV)", "perfil": "pc-x86_64-bios", "estado_arranque": "emulado",
-   "motivo": "sin prueba en un PC fisico todavia; mismo perfil que la maquina QEMU"},
-  {"id": "samsung-un28f4000ag", "nombre": "Samsung UN28F4000AG (TV piloto 2013, no Smart)", "perfil": null, "estado_arranque": "ninguno",
-   "motivo": "sin mecanismo documentado de arranque o ejecucion desde USB; el USB solo reproduce archivos y actualiza firmware oficial (documentation/tv-piloto-UN28F4000AG.md)"},
-  {"id": "tv-lcd-no-smart-generico", "nombre": "TV LCD/LED no Smart (generico)", "perfil": null, "estado_arranque": "ninguno",
-   "motivo": "no se conoce via autorizada de ejecucion desde USB (documentation/investigacion-ciclo1.md)"}
+  {
+   "id": "qemu-x86_64-q35",
+   "nombre": "Maquina virtual QEMU q35 (laboratorio)",
+   "perfil": "pc-x86_64-bios",
+   "estado_arranque": "emulado",
+   "motivo": "arranque comprobado solo en emulacion (QEMU 8.2, SeaBIOS, xHCI usb-storage)",
+   "compat_id": "usbtv-os-pc-x86_64-lab"
+  },
+  {
+   "id": "pc-x86_64-bios-usb",
+   "nombre": "PC x86_64 con BIOS/CSM y arranque USB (no es un TV)",
+   "perfil": "pc-x86_64-bios",
+   "estado_arranque": "emulado",
+   "motivo": "sin prueba en un PC fisico todavia; mismo perfil que la maquina QEMU",
+   "compat_id": "usbtv-os-pc-x86_64-lab"
+  },
+  {
+   "id": "samsung-un28f4000ag",
+   "nombre": "Samsung UN28F4000AG (TV piloto 2013, no Smart)",
+   "perfil": null,
+   "estado_arranque": "ninguno",
+   "motivo": "sin mecanismo documentado de arranque o ejecucion desde USB; el USB solo reproduce archivos y actualiza firmware oficial (documentation/tv-piloto-UN28F4000AG.md)",
+   "compat_id": "samsung-un28f4000-piloto"
+  },
+  {
+   "id": "tv-lcd-no-smart-generico",
+   "nombre": "TV LCD/LED no Smart (generico)",
+   "perfil": null,
+   "estado_arranque": "ninguno",
+   "motivo": "no se conoce via autorizada de ejecucion desde USB (documentation/investigacion-ciclo1.md)",
+   "compat_id": null
+  }
  ]
 }

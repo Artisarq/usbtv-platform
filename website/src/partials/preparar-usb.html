@@ -1,0 +1,42 @@
+<!-- Bloque "Preparar un pendrive". Autocontenido: estilos en assets/css/preparar-usb.css (acotados a .preparar-usb)
+     y deteccion del sistema en assets/js/preparar-usb.js. Sin JavaScript se ven las tres opciones.
+     avoid-ai-design-ignore: K7 (el estilo :focus-visible está en assets/css/preparar-usb.css, que el escáner no lee junto al HTML) -->
+<link rel="stylesheet" href="assets/css/preparar-usb.css">
+<section class="preparar-usb" id="preparar-usb" aria-labelledby="preparar-usb-titulo">
+  <div class="pu-envoltura">
+    <h2 id="preparar-usb-titulo">Preparar un pendrive con USBTV OS {{preparar_version}}</h2>
+    <p class="pu-estado-linea"><span class="pu-estado pu-e-investigacion">En investigación</span> Probado solo en una máquina virtual (QEMU). Ningún PC ni televisor real lo ha arrancado todavía.</p>
+    <p class="pu-estado-linea"><span class="pu-estado pu-e-alerta">Pendiente</span> La imagen de USBTV OS aún no está publicada en este sitio. El instalador ya funciona con una imagen descargada antes (opción <code>--imagen</code>) y la bajará solo cuando esté publicada.</p>
+    <p class="pu-lead">El navegador no puede borrar ni grabar un pendrive: lo impide por seguridad. Por eso descargas un asistente pequeño que hace el trabajo en tu equipo. Comprueba cada descarga con su SHA-256, muestra solo pendrives USB y no toca nada hasta que confirmas el disco.</p>
+
+    <div class="pu-detectado" id="pu-detectado" hidden>
+      <p class="pu-nota" id="pu-detectado-texto"></p>
+      <a class="pu-boton pu-boton-primario" id="pu-boton-principal" href="#pu-opciones"></a>
+    </div>
+
+    <div class="pu-opciones" id="pu-opciones">
+      <article class="pu-opcion" data-so="windows">
+        <h3>Windows 10 u 11</h3>
+        <p>Descarga Rufus {{rufus_version}} desde su sitio oficial, comprueba su SHA-256 y lo abre con la imagen de USBTV ya cargada. Tú eliges el pendrive en Rufus y pulsas EMPEZAR; Rufus te pide confirmar antes de borrar.</p>
+        <a class="pu-boton pu-boton-secundario" href="downloads/{{preparar_zip_windows}}" download>Descargar asistente para Windows ({{preparar_tam_windows}})</a>
+        <p class="pu-nota">Descomprime el ZIP y haz doble clic en <code>USBTV-Installer.cmd</code> (interfaz gráfica, necesita Python 3.8 o superior). Sin Python, usa <code>windows\Preparar-USBTV.cmd</code>.</p>
+      </article>
+      <article class="pu-opcion" data-so="macos">
+        <h3>macOS</h3>
+        <p>Lista solo pendrives USB externos; el disco interno y el que contiene el sistema quedan fuera. Eliges tu televisor, ves su perfil y compatibilidad, eliges el pendrive y escribes <code>BORRAR disk4</code> (con tu disco) para confirmar. Pide la contraseña del Mac.</p>
+        <p class="pu-aviso"><span class="pu-estado pu-e-alerta">Sin probar</span> La grabación en macOS no se ha probado en un Mac real.</p>
+        <a class="pu-boton pu-boton-secundario" href="downloads/{{preparar_zip_macos}}" download>Descargar asistente para macOS ({{preparar_tam_macos}})</a>
+        <p class="pu-nota">Descomprime el ZIP, haz clic derecho en <code>USBTV-Installer.command</code> y elige Abrir (macOS avisa porque el archivo no está firmado). Necesita Python 3 y <code>zstd</code> (<code>brew install zstd</code>).</p>
+      </article>
+      <article class="pu-opcion" data-so="linux">
+        <h3>Linux</h3>
+        <p>Mismo asistente que en macOS, con <code>lsblk</code>. Excluye discos que no sean USB, los que montan <code>/</code>, <code>/boot</code> o <code>/home</code>, y los de más de 256 GB.</p>
+        <a class="pu-boton pu-boton-secundario" href="downloads/{{preparar_zip_linux}}" download>Descargar asistente para Linux ({{preparar_tam_linux}})</a>
+        <p class="pu-nota">Descomprime el ZIP y ejecuta <code>sh usbtv-installer.sh</code> (interfaz gráfica en el navegador).</p>
+      </article>
+    </div>
+
+    <p class="pu-nota">El pendrive resultante arranca en un PC con BIOS o modo Legacy/CSM, no en UEFI puro, y no en televisores: ningún modelo de TV tiene hoy una vía de arranque desde USB comprobada. Rufus es software libre (GPL-3.0) de Pete Batard; el asistente lo descarga sin modificar desde <a href="https://github.com/pbatard/rufus/releases/tag/v{{rufus_version}}">su repositorio</a>, donde está su código fuente.</p>
+  </div>
+</section>
+<script src="assets/js/preparar-usb.js" defer></script>
