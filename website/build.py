@@ -278,12 +278,15 @@ def tarjeta_modelo(m: dict, cats: dict) -> str:
 
 
 def bloque_indicadores(ind: dict) -> str:
-    tiles = []
+    filas = []
     for t in ind["tarjetas"]:
-        tiles.append(f'<div class="kpi"><p class="kpi-label">{E(t["etiqueta"])}</p>'
-                     f'<p class="kpi-value{"" if isinstance(t["valor"], int) else " kpi-text"}">{E(str(t["valor"]))}</p>'
-                     f'<p class="kpi-note">{E(t["detalle"])}</p></div>')
-    return "".join(tiles)
+        v = t["valor"]
+        clase = "valor" if isinstance(v, int) else "valor valor-texto"
+        if v == 0 and isinstance(v, int):
+            clase += " cero"
+        filas.append(f'<div class="fila"><dt>{E(t["etiqueta"])}</dt><dd class="{clase}">{E(str(v))}</dd>'
+                     f'<dd class="detalle">{E(t["detalle"])}</dd></div>')
+    return "".join(filas)
 
 
 def bloque_historial(rels: list[dict]) -> str:

@@ -5,7 +5,6 @@
 <main id="contenido">
 <section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow">Guía</p>
     <h1>Guía de USBTV paso a paso</h1>
     <p class="lead">Escrita para cualquier persona, sin conocimientos de informática. Todos los procedimientos son reversibles y ninguno modifica el firmware de tu televisor.</p>
   </div>
@@ -31,7 +30,7 @@
 
   <div class="guide">
     <section id="modelo" class="g-sec">
-      <h2><span class="num-badge">1</span> Cómo identificar el modelo del televisor</h2>
+      <h2>1. Cómo identificar el modelo del televisor</h2>
       <ol class="numbered">
         <li>Apaga el televisor y busca la <strong>etiqueta trasera</strong>. Suele ser un adhesivo blanco o plateado con las palabras «Model», «Modelo» o «Model No.».</li>
         <li>Anota el código completo, con letras y números, tal como aparece. Por ejemplo, un código de Samsung tiene una forma parecida a <code>UE40ES6800</code>. Cada letra importa.</li>
@@ -43,7 +42,7 @@
     </section>
 
     <section id="puerto" class="g-sec">
-      <h2><span class="num-badge">2</span> Cómo identificar el tipo de puerto USB</h2>
+      <h2>2. Cómo identificar el tipo de puerto USB</h2>
       <ul class="check">
         <li>Mira el texto impreso junto al puerto. Es común ver algo como «USB 5V 0.5A». Eso indica la corriente que entrega, <strong>no</strong> la versión USB.</li>
         <li>Un interior azul o el logotipo «SS» suelen indicar USB 3.x. En televisores antiguos lo habitual es USB 2.0, pero no siempre.</li>
@@ -54,7 +53,7 @@
     </section>
 
     <section id="arranque" class="g-sec">
-      <h2><span class="num-badge">3</span> Cómo saber si admite arranque externo</h2>
+      <h2>3. Cómo saber si admite arranque externo</h2>
       <p>La respuesta honesta hoy: <strong>no conocemos una forma segura de que una persona lo compruebe por su cuenta</strong>. Los televisores no muestran una opción de «arrancar desde USB» como un computador.</p>
       <ul class="check">
         <li>El único mecanismo de arranque por USB que traen casi todos es la <strong>actualización de firmware del fabricante</strong>. Esa vía reemplaza el software del TV de forma permanente. USBTV no la usa.</li>
@@ -64,7 +63,7 @@
     </section>
 
     <section id="pendrive" class="g-sec">
-      <h2><span class="num-badge">4</span> Cómo preparar un pendrive</h2>
+      <h2>4. Cómo preparar un pendrive</h2>
       <p>Usa un pendrive <strong>sin datos importantes</strong>: formatearlo borra todo. Uno de 8 a 32 GB es suficiente y fácil de formatear en FAT32.</p>
       <div class="three-col">
         <div class="card"><h3 class="h4">Windows</h3><p>Explorador de archivos, clic derecho sobre el pendrive, <em>Formatear</em>, sistema de archivos <em>FAT32</em>. Windows no ofrece FAT32 en este menú para unidades de más de 32 GB.</p></div>
@@ -75,7 +74,7 @@
     </section>
 
     <section id="verificar" class="g-sec">
-      <h2><span class="num-badge">5</span> Cómo verificar el archivo descargado</h2>
+      <h2>5. Cómo verificar el archivo descargado</h2>
       <p>El SHA-256 es como una huella digital del archivo: si cambia un solo byte, la huella cambia por completo. Comprobarlo te asegura que descargaste exactamente lo que publicamos.</p>
       <ol class="numbered">
         <li>Ve a <a href="descargas.html#verificar">Descargas, sección «Verifica el archivo descargado»</a>.</li>
@@ -85,7 +84,7 @@
     </section>
 
     <section id="instalar" class="g-sec">
-      <h2><span class="num-badge">6</span> Cómo instalar USBTV en equipos compatibles</h2>
+      <h2>6. Cómo instalar USBTV en equipos compatibles</h2>
       <p class="note"><strong>Todavía no hay equipos compatibles verificados.</strong> Lo que existe son rutas experimentales para personas técnicas que quieran probar en un televisor propio.</p>
       <div class="table-wrap">
         <table>
@@ -102,7 +101,7 @@
     </section>
 
     <section id="recuperar" class="g-sec">
-      <h2><span class="num-badge">7</span> Cómo recuperar el estado original</h2>
+      <h2>7. Cómo recuperar el estado original</h2>
       <ol class="numbered">
         <li>Si se instaló una app, desinstálala desde el menú de aplicaciones del televisor.</li>
         <li>Retira el pendrive.</li>
@@ -113,7 +112,7 @@
     </section>
 
     <section id="problemas" class="g-sec">
-      <h2><span class="num-badge">8</span> Solución de problemas</h2>
+      <h2>8. Solución de problemas</h2>
       <dl class="faq">
         <div><dt>El televisor no reconoce el pendrive</dt><dd>Prueba otro puerto USB, confirma que el formato es FAT32 y prueba con un pendrive de menor capacidad. Algunos televisores antiguos solo leen ciertos pendrives.</dd></div>
         <div><dt>La app no aparece</dt><dd>En Samsung Tizen, la carga por USB puede no estar soportada (la documentación oficial lo dice). Anótalo como resultado: también es evidencia útil.</dd></div>
@@ -124,7 +123,7 @@
     </section>
 
     <section id="faq" class="g-sec">
-      <h2><span class="num-badge">9</span> Preguntas frecuentes</h2>
+      <h2>9. Preguntas frecuentes</h2>
       <dl class="faq">
         <div><dt>¿USBTV ya funciona?</dt><dd>No en un televisor. Hay prototipos probados en simulación y emulación, y ningún modelo verificado.</dd></div>
         <div><dt>¿Es gratis?</dt><dd>Sí. Las funciones gratuitas del proyecto no exigen suscripción ni cuenta.</dd></div>
@@ -137,7 +136,7 @@
     </section>
 
     <section id="advertencias" class="g-sec">
-      <h2><span class="num-badge">10</span> Advertencias de seguridad</h2>
+      <h2>10. Advertencias de seguridad</h2>
       <ul class="warn-list">
         <li>Nunca aceptes actualizar o reemplazar el firmware del televisor para usar USBTV.</li>
         <li>No copies archivos <code>*upgrade*.bin</code> ni similares al pendrive. No forman parte del proyecto.</li>
@@ -149,7 +148,7 @@
     </section>
 
     <section id="guardian" class="g-sec">
-      <h2><span class="num-badge">11</span> Canales y USBTV Guardian</h2>
+      <h2>11. Canales y USBTV Guardian</h2>
       <p>USBTV Guardian revisa periódicamente cada canal: que el servidor responda, que la lista M3U o M3U8 sea válida, que el video realmente se decodifique, que no esté duplicado y que no esté protegido con DRM. Además, cada canal debe tener una <strong>autorización documentada</strong> para su distribución. Solo los que cumplen ambas cosas se publican.</p>
       <p>Los televisores consumen las listas administradas por usbtv.win, no las de terceros. Hoy hay <strong>{{canales_publicados}} canales publicados</strong>.</p>
       <div class="table-wrap">

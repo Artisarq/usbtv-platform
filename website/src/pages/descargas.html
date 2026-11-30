@@ -5,7 +5,6 @@
 <main id="contenido">
 <section class="page-hero">
   <div class="wrap">
-    <p class="eyebrow">Descargas</p>
     <h1>Descargar USBTV</h1>
     <p class="lead">USBTV OS para televisores <strong>todavía está en desarrollo</strong> y no tiene una versión descargable. Lo que sí puedes descargar es el paquete de investigación actual, pensado para personas técnicas que quieran ayudar a probarlo.</p>
   </div>
@@ -14,7 +13,7 @@
 <section class="section">
   <div class="wrap two-col">
     <div class="card card-muted">
-      <h2 class="h3"><svg class="ico" aria-hidden="true"><use href="assets/icons/icons.svg#tv"></use></svg> USBTV OS</h2>
+      <h2 class="h3">USBTV OS</h2>
       <dl class="specs">
         <div><dt>Estado</dt><dd><span class="tag tag-inv">En desarrollo</span></dd></div>
         <div><dt>Última versión</dt><dd>Ninguna todavía</dd></div>
@@ -24,8 +23,8 @@
       <p class="small muted">No mostramos un botón de descarga porque no existe una imagen. Cuando exista, aparecerá aquí con su tamaño real, su SHA-256 y en <a href="updates.json">updates.json</a>.</p>
     </div>
 
-    <div class="card card-glow" id="ultima">
-      <h2 class="h3"><svg class="ico" aria-hidden="true"><use href="assets/icons/icons.svg#box"></use></svg> Paquete de investigación {{ultima_version}}</h2>
+    <div class="card card-principal" id="ultima">
+      <h2 class="h3">Paquete de investigación {{ultima_version}}</h2>
       <dl class="specs">
         <div><dt>Versión</dt><dd>{{ultima_version}} · {{ultima_titulo}}</dd></div>
         <div><dt>Fecha de lanzamiento</dt><dd>{{ultima_fecha}}</dd></div>
@@ -35,7 +34,7 @@
         <div class="wide"><dt>SHA-256</dt><dd><code class="hash" id="hash-ultima">{{ultima_sha256}}</code></dd></div>
       </dl>
       <div class="cta-row">
-        <a class="btn btn-primary" href="downloads/{{ultima_archivo}}" download><svg class="ico" aria-hidden="true"><use href="assets/icons/icons.svg#download"></use></svg>Descargar ZIP ({{ultima_tam}})</a>
+        <a class="btn btn-primary" href="downloads/{{ultima_archivo}}" download>Descargar ZIP ({{ultima_tam}})</a>
         <a class="btn btn-ghost" href="downloads/{{ultima_archivo}}.sha256">Archivo .sha256</a>
       </div>
     </div>
