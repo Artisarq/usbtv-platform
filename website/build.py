@@ -481,7 +481,11 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
 
     # paginas
     ultima = rels[0]
+    def huella(rel: str) -> str:  # cambia la URL del recurso cuando cambia su contenido (cache de 1 dia en /assets/*)
+        with open(os.path.join(HERE, "src", "static", rel), "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()[:12]
     ctx_base = {
+        "v_css": huella("assets/css/style.css"), "v_js": huella("assets/js/main.js"),
         "build_fecha": fecha_es(hoy), "build_iso": hoy, "dominio": DOMAIN, "base": BASE,
         "ultima_version": ultima["version"], "ultima_fecha": fecha_es(ultima["fecha"]),
         "ultima_archivo": ultima["archivo"], "ultima_sha256": ultima["sha256"],
