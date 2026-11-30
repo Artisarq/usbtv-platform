@@ -54,6 +54,8 @@ def page_tarballs(url: str, text: str | None = None) -> list[str]:
     out = []
     for h in p.links:
         full = urllib.parse.urljoin(url, h)
+        sp = urllib.parse.urlsplit(full)
+        full = urllib.parse.urlunsplit(sp._replace(path=urllib.parse.quote(urllib.parse.unquote(sp.path))))
         name = full.rsplit("/", 1)[-1].lower()
         if re.search(r"\.(tar\.gz|tgz|tar\.bz2|tar\.xz|tar)$", name) and re.match(r"(linux|kernel|u-boot|uboot)", name):
             out.append(full)
@@ -76,13 +78,25 @@ def _strip_top(name: str) -> str:
     return "/".join(parts[1:]) if len(parts) > 1 else name
 
 
-def analyze_tar(fileobj) -> dict:
-    """Recorre el tar en flujo y devuelve hallazgos. Pura respecto a la red: recibe un archivo."""
-    rep = {"arch_dirs": set(), "mach_dirs": set(), "defconfigs": [], "kconfig_machs": [], "uboot_configs": [],
-           "uboot_hallazgos": {}, "kernel_version": None, "defconfig_hallazgos": {}, "miembros": 0}
+NESTED = re.compile(r"\.(tar\.gz|tgz|tar\.bz2|tbz2|tar\.xz|txz|tar)$", re.I)
+
+
+def analyze_tar(fileobj, rep: dict | None = None, depth: int = 0, prefix: str = "") -> dict:
+    """Recorre el tar en flujo y devuelve hallazgos. Pura respecto a la red: recibe un archivo.
+    Los fabricantes suelen empaquetar el tar del kernel dentro de otro tar ('-archive'): se
+    recorre de forma anidada hasta 3 niveles."""
+    top = rep is None
+    if top:
+        rep = {"arch_dirs": set(), "mach_dirs": set(), "defconfigs": [], "kconfig_machs": [], "uboot_configs": [],
+               "uboot_hallazgos": {}, "kernel_version": None, "defconfig_hallazgos": {}, "miembros": 0,
+               "anidados": []}
     with tarfile.open(fileobj=fileobj, mode="r|*") as tf:
         for m in tf:
             rep["miembros"] += 1
+            if m.isfile() and NESTED.search(m.name) and depth < 3:
+                rep["anidados"].append(prefix + m.name)
+                analyze_tar(tf.extractfile(m), rep, depth + 1, prefix + m.name + "!/")
+                continue
             n = _strip_top(m.name)
             mm = re.match(r"(?:.*/)?arch/([a-z0-9_]+)/", n)
             if mm:
@@ -114,8 +128,9 @@ def analyze_tar(fileobj) -> dict:
                 v = dict(re.findall(r"^(VERSION|PATCHLEVEL|SUBLEVEL)\s*=\s*(\d+)", data, re.M))
                 if len(v) == 3:
                     rep["kernel_version"] = f"{v['VERSION']}.{v['PATCHLEVEL']}.{v['SUBLEVEL']}"
-    rep["arch_dirs"] = sorted(rep["arch_dirs"])
-    rep["mach_dirs"] = sorted(rep["mach_dirs"])
+    if top:
+        rep["arch_dirs"] = sorted(rep["arch_dirs"])
+        rep["mach_dirs"] = sorted(rep["mach_dirs"])
     return rep
 
 

@@ -198,6 +198,21 @@ class SondaGPL(unittest.TestCase):
         self.assertEqual(set(rep["uboot_hallazgos"]["include/configs/tv.h"]), {"CONFIG_CMD_USB", "CONFIG_CMD_FAT"})
         self.assertTrue(any("mt53xx" in x for x in gpl_probe.resumen(rep)))
 
+    def test_tar_anidado(self):
+        interno = self.tar().getvalue()
+        b = io.BytesIO()
+        with tarfile.open(fileobj=b, mode="w:gz") as t:
+            i = tarfile.TarInfo("linux-3.10-archive/linux-3.10.tar.gz"); i.size = len(interno)
+            t.addfile(i, io.BytesIO(interno))
+        b.seek(0)
+        rep = gpl_probe.analyze_tar(b)
+        self.assertEqual(rep["kernel_version"], "3.10.0")
+        self.assertEqual(rep["anidados"], ["linux-3.10-archive/linux-3.10.tar.gz"])
+
+    def test_url_con_espacios(self):
+        got = gpl_probe.page_tarballs("https://oss.example/x.html", '<a href="/download/TV/Asia Pacific/linux-3.0-archive.tar.gz">k</a>')
+        self.assertEqual(got, ["https://oss.example/download/TV/Asia%20Pacific/linux-3.0-archive.tar.gz"])
+
     def test_enlaces_de_pagina(self):
         html = '<a href="/dl/linux-3.10-archive.tar.gz">k</a><a href="busybox-1.15.3.tar.gz">b</a><a href="u-boot-2011.12-archive.tar.gz">u</a>'
         got = gpl_probe.page_tarballs("https://oss.example/Products/TV/x.html", html)
