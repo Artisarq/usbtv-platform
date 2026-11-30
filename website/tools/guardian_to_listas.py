@@ -4,7 +4,9 @@
 Cruza dos fuentes y publica SOLO los canales que cumplen ambas condiciones:
 
   1. Disponibilidad: el informe del Channel Guardian (informe-*.json) marca el canal como
-     "funcional" o "solo_audio" (decodificacion real con ffmpeg) y la revision no es antigua.
+     "funcional" o "solo_audio" (decodificacion real con ffmpeg, imagen no negra/congelada o sonido
+     no silencioso; ver channel-guardian/calidad.py), no es duplicado de otro canal y la revision
+     no es antigua.
   2. Autorizacion: el canal figura en data_src/autorizaciones.json con una autorizacion
      documentada por una persona (tipo, descripcion, URL de evidencia, revisor y fecha).
 
@@ -135,12 +137,19 @@ def cruzar(canales: list[dict], informe: dict | None, ahora: dt.datetime, max_di
         if t is None or (ahora - t).total_seconds() > max_dias * 86400:
             descartes.append((c["id"], "revision del Guardian ausente o antigua"))
             continue
-        if c["url"] in urls:
+        if r.get("duplicado_de"):
+            descartes.append((c["id"], f"duplicado ({r.get('duplicado_por', '?')}) de {r['duplicado_de']}"))
+            continue
+        clave = r.get("url_normalizada") or c["url"]
+        if clave in urls:
             descartes.append((c["id"], "url duplicada"))
             continue
-        urls.add(c["url"])
+        urls.add(clave)
+        v = ((r.get("medios") or {}).get("video") or {})
         publicables.append(dict(c, verificado=t.astimezone(dt.timezone.utc).isoformat(timespec="seconds"),
-                                estado_guardian=r["status"]))
+                                estado_guardian=r["status"], calidad=r.get("calidad") or "desconocida",
+                                resolucion=f"{v['ancho']}x{v['alto']}" if v.get("ancho") else "",
+                                avisos=list(r.get("avisos") or [])))
     return publicables, descartes
 
 
@@ -171,8 +180,12 @@ def escribir_listas(publicables: list[dict], out: str, ahora: dt.datetime, infor
         if not sel:
             lines.append("# Todavia no hay canales con disponibilidad y autorizacion verificadas para esta lista.")
         for c in sel:
+            extra = "".join(f' usbtv-{k}="{_attr(str(c[k]))}"' for k in ("calidad", "resolucion", "verificado")
+                            if c.get(k))
+            if c.get("avisos"):
+                extra += f' usbtv-avisos="{_attr(",".join(c["avisos"]))}"'
             lines.append(f'#EXTINF:-1 tvg-id="{_attr(c["id"])}" tvg-country="{c["pais"]}" '
-                         f'group-title="{_attr(c["categorias"][0])}",{_attr(c["nombre"])}')
+                         f'group-title="{_attr(c["categorias"][0])}"{extra},{_attr(c["nombre"])}')
             lines.append(c["url"])
         path = os.path.join(out, f"{nombre}.m3u")
         with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as f:

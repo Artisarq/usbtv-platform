@@ -3,7 +3,7 @@
    El volumen lo maneja el propio TV (no se registran las teclas de volumen). */
 (function () {
   'use strict';
-  var VERSION = '0.2.0';
+  var VERSION = '0.5.0'; /* se reemplaza por app_version de config.json */
   var K = { LEFT: 37, UP: 38, RIGHT: 39, DOWN: 40, OK: 13, BACK: 10009, BACK_LAB: 27, BACKSPACE: 8, BACK_LG: 461,
             CH_UP: 427, CH_DOWN: 428, RED: 403 };
   var COLS = 4;
@@ -58,7 +58,7 @@
       byUrl[key] = 1;
       nk = RSM3U.normName(c.name);
       if (nk && byName[nk]) { byName[nk].alts.push(c.url); continue; }
-      c = { name: c.name, url: c.url, group: c.group || '', logo: c.logo || '', alts: [] };
+      c = { name: c.name, url: c.url, group: c.group || '', logo: c.logo || '', calidad: c.calidad || '', alts: [] };
       c.category = classify(c);
       if (nk) byName[nk] = c;
       out.push(c);
@@ -82,6 +82,7 @@
   function loadData(done) {
     xhr('config.json', function (err, txt) {
       try { S.config = err ? {} : JSON.parse(txt); } catch (e) { S.config = {}; }
+      if (S.config.app_version) VERSION = S.config.app_version;
       xhr('channels.json', function (err2, txt2) {
         var bundled = [];
         try { bundled = err2 ? [] : JSON.parse(txt2); } catch (e) { bundled = []; }
@@ -92,6 +93,7 @@
         log('lista empaquetada: ' + bundled.length + ' canales; cache: ' + ((cache.channels || []).length));
         done();
         refreshRemote();
+        refreshUpdate();
       });
     });
   }
@@ -119,6 +121,20 @@
     if (!S.refreshTimer) S.refreshTimer = setInterval(refreshRemote, (c.refresh_hours || 6) * 3600 * 1000);
   }
 
+  /* USBTV Update + Core (js/usbtv-update.js): solo informa en Diagnostico; nunca instala nada por su cuenta. */
+  function refreshUpdate() {
+    var c = S.config;
+    if (typeof USBTVUpdate === 'undefined') return;
+    S.platform = USBTVUpdate.detectarPlataforma(window);
+    if (!c.update_url) { S.update = { estado: 'sin update_url en config.json', resultado: { accion: 'sin_datos' } }; return; }
+    USBTVUpdate.comprobar({ base: c.update_url, pubkeys: c.pubkeys || [], version: VERSION, plataforma: S.platform, componente: 'usbtv-app-web' },
+      xhr, store, function (r) {
+        S.update = r;
+        log('actualizaciones: ' + r.estado + ' -> ' + r.resultado.accion);
+        if (S.screen === 'home' && CATS[S.cat].id === 'diag') render();
+      });
+  }
+
   function buildView() {
     var id = CATS[S.cat].id;
     if (id === 'todos') S.view = S.channels.slice();
@@ -133,6 +149,7 @@
     for (i = 0; i < CATS.length; i++)
       m += '<li class="' + (i === S.cat ? 'sel ' : '') + (S.focus === 'menu' && i === S.cat ? 'focus' : '') + '">' + esc(CATS[i].name) + '</li>';
     $('menu').innerHTML = m;
+    $('help').style.display = CATS[S.cat].id === 'diag' ? 'none' : '';  /* el diagnostico usa toda la altura */
     if (CATS[S.cat].id === 'diag') { $('grid').innerHTML = diagHtml(); $('title').textContent = 'Diagnóstico'; return; }
     $('title').textContent = CATS[S.cat].name + ' (' + S.view.length + ')';
     if (!S.view.length) { $('grid').innerHTML = '<p class="empty">' + (CATS[S.cat].id === 'favoritos' ? 'Sin favoritos. En un canal, pulse OK y elija Favorito.' : 'No hay canales en esta categoría.') + '</p>'; return; }
@@ -141,7 +158,7 @@
       var c = S.view[i], fav = S.favorites.indexOf(c.url) >= 0;
       g += '<div class="card' + (S.focus === 'grid' && i === S.idx ? ' focus' : '') + '" data-i="' + i + '">' +
            '<span class="num">' + (i + 1) + '</span>' + (fav ? '<span class="fav">&#9733;</span>' : '') +
-           '<span class="name">' + esc(c.name) + '</span><span class="grp">' + esc(c.group || c.category) + '</span></div>';
+           '<span class="name">' + esc(c.name) + '</span><span class="grp">' + esc(c.group || c.category) + (c.calidad ? ' · ' + esc(c.calidad) : '') + '</span></div>';
     }
     $('grid').innerHTML = g;
   }
@@ -150,11 +167,23 @@
     var rows = [['Versión', VERSION], ['Reproductor', { avplay: 'Samsung AVPlay (Tizen)', orsay: 'Samsung INFOLINK (Orsay)', html5: 'HTML5 video' }[RSPlayer.mode()]],
       ['Agente de usuario', navigator.userAgent.slice(0, 90)], ['Canales cargados', S.channels.length],
       ['Favoritos', S.favorites.length], ['Pantalla', window.innerWidth + 'x' + window.innerHeight],
-      ['Conexión (navigator.onLine)', String(navigator.onLine)]];
+      ['Conexión (navigator.onLine)', String(navigator.onLine)],
+      ['Plataforma (USBTV Core)', S.platform || 'sin detectar']];
+    if (S.update) {
+      var u = S.update.resultado || {};
+      rows.push(['Actualización', (USBTVUpdate.TEXTO[u.accion] || u.accion) + (u.vigente ? ' (publicada: ' + u.vigente + ')' : '')]);
+      rows.push(['Catálogo de actualizaciones', S.update.estado]);
+    }
     var h = '<table class="diag">';
     rows.forEach(function (r) { h += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
-    S.sources.forEach(function (s) { h += '<tr><td>Fuente</td><td>' + esc(s.url) + ' : ' + esc(s.estado) + ' (' + s.canales + ')</td></tr>'; });
-    h += '</table><pre id="log">' + esc(S.log.slice(0, 12).join('\n')) + '</pre>';
+    /* el indice va en su fila; las listas .m3u se resumen en una sola fila para que quepa en 720p */
+    var resumen = [];
+    S.sources.forEach(function (s) {
+      if (/\.m3u$/.test(s.url)) resumen.push(s.url.replace(/^.*\//, '').replace(/\.m3u$/, '') + ' ' + s.canales + ' (' + s.estado + ')');
+      else h += '<tr><td>Fuente</td><td>' + esc(s.url) + ' : ' + esc(s.estado) + ' (' + s.canales + ')</td></tr>';
+    });
+    if (resumen.length) h += '<tr><td>Listas</td><td>' + esc(resumen.join(' · ')) + '</td></tr>';
+    h += '</table><pre id="log">' + esc(S.log.slice(0, 4).join('\n')) + '</pre>';
     return h;
   }
 

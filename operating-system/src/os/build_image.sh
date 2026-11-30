@@ -81,7 +81,7 @@ printf 'ACTIVE=a\nPREVIOUS=\n' > $P/boot/slot.env
 echo "$(date -u +%FT%TZ) instalada $VER ($BUILD) en ranura a" > $P/boot/update.log
 echo "$VER" > $P/slots/a/VERSION
 CODE=$(echo $VER | awk -F. "{print \$1*10000+\$2*100+\$3}")
-printf "{\"arquitectura\": \"x86_64\", \"version\": \"%s\", \"version_code\": %s}\n" $VER $CODE > $P/boot/device.json
+printf "{\"arquitectura\": \"x86_64\", \"perfil\": \"pc-x86_64-bios\", \"version\": \"%s\", \"version_code\": %s}\n" $VER $CODE > $P/boot/device.json
 SZ=$(( $(du -sm $P | cut -f1) + 1600 ))
 mke2fs -q -t ext4 -L USBTV -d $P -E root_owner=0:0 "$WORK/part.img" ${SZ}M
 echo "== 7. imagen de pendrive"

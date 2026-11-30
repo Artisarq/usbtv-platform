@@ -15,13 +15,17 @@ Reglas que aplica (cada una tiene prueba en tests/updater):
   - version instalada >= min_version_code
   - se escribe en la ranura INACTIVA, se vuelve a leer y comparar, y solo entonces se cambia la ranura activa
   - si el sistema nuevo no termina de arrancar 3 veces, el initramfs vuelve solo a la ranura anterior
+  - con --catalogo (catalogo firmado de usbtv.win/update, core/update/catalogo.py): se rechaza instalar una
+    version revocada o en un perfil de pendrive (boot/device.json "perfil") no soportado o bloqueado, y la
+    vuelta manual se niega si la version anterior fue revocada
+  - si el manifiesto trae "perfiles", el perfil del pendrive debe estar en esa lista
   - todo queda en boot/update.log
 
 Comandos:
   usbtv_update.py firmar    --clave PRIV.pem --dir CARPETA --version V --code N --arch A [--min N]
-  usbtv_update.py verificar --pub CLAVE.pub --dir CARPETA --usb RAIZ_PARTICION_USBTV
-  usbtv_update.py instalar  --pub CLAVE.pub --dir CARPETA --usb RAIZ_PARTICION_USBTV
-  usbtv_update.py volver    --usb RAIZ_PARTICION_USBTV        (vuelta manual a la version anterior)
+  usbtv_update.py verificar --pub CLAVE.pub --dir CARPETA --usb RAIZ_PARTICION_USBTV [--catalogo catalogo.json]
+  usbtv_update.py instalar  --pub CLAVE.pub --dir CARPETA --usb RAIZ_PARTICION_USBTV [--catalogo catalogo.json]
+  usbtv_update.py volver    --usb RAIZ_PARTICION_USBTV [--pub CLAVE.pub --catalogo catalogo.json]  (vuelta manual)
   usbtv_update.py estado    --usb RAIZ_PARTICION_USBTV
 """
 from __future__ import annotations
@@ -120,7 +124,46 @@ def arquitectura(usb: str) -> str | None:
     return json.load(open(p)).get("arquitectura") if os.path.exists(p) else None
 
 
-def verificar(dir_: str, pubs: list[bytes], usb: str | None = None) -> dict:
+def perfil(usb: str) -> str | None:
+    p = os.path.join(usb, "boot", "device.json")
+    return json.load(open(p)).get("perfil") if os.path.exists(p) else None
+
+
+def leer_catalogo(path: str, pubs: list[bytes]) -> dict:
+    """Catalogo firmado de componentes (core/update/catalogo.py). Se exige firma valida."""
+    sys.path.insert(0, os.path.join(HERE, "..", "update"))
+    import catalogo
+    raw = open(path, "rb").read()
+    sig = open(path + ".sig").read() if os.path.exists(path + ".sig") else ""
+    try:
+        return catalogo.verificar_bytes(raw, sig, pubs)
+    except catalogo.CatalogoInvalido as e:
+        raise RechazoActualizacion(f"catalogo: {e}")
+
+
+def _comp_os(cat: dict | None) -> dict | None:
+    if not cat:
+        return None
+    return next((c for c in cat.get("componentes", []) if c.get("id") == "usbtv-os"), None)
+
+
+def bloqueos_catalogo(cat: dict | None, code: int, perfil_usb: str | None) -> str | None:
+    """Motivo de bloqueo segun el catalogo, o None si se permite."""
+    c = _comp_os(cat)
+    if not c:
+        return None
+    if int(code) in (c.get("versiones_revocadas") or []):
+        return f"la version {code} fue revocada en el catalogo de USBTV"
+    if perfil_usb:
+        if c.get("plataformas") and perfil_usb not in c["plataformas"]:
+            return f"perfil {perfil_usb} no soportado por usbtv-os segun el catalogo"
+        motivo = (c.get("plataformas_bloqueadas") or {}).get(perfil_usb)
+        if motivo:
+            return f"perfil {perfil_usb} bloqueado: {motivo}"
+    return None
+
+
+def verificar(dir_: str, pubs: list[bytes], usb: str | None = None, cat: dict | None = None) -> dict:
     mf = os.path.join(dir_, "manifest.json")
     raw = open(mf, "rb").read()
     try:
@@ -151,12 +194,22 @@ def verificar(dir_: str, pubs: list[bytes], usb: str | None = None) -> dict:
                                        f"{cur.get('version')} ({cur.get('version_code')}): reversion bloqueada")
         if int(cur.get("version_code", 0)) < int(m.get("min_version_code", 0)):
             raise RechazoActualizacion(f"hace falta tener al menos la version {m['min_version_code']} antes de esta")
+        pf = perfil(usb)
+        if pf and m.get("perfiles") and pf not in m["perfiles"]:
+            raise RechazoActualizacion(f"perfil incompatible: la actualizacion es para {m['perfiles']} y el pendrive es {pf}")
+        motivo = bloqueos_catalogo(cat, m["version_code"], pf)
+        if motivo:
+            raise RechazoActualizacion(motivo)
+    elif cat:
+        motivo = bloqueos_catalogo(cat, m["version_code"], None)
+        if motivo:
+            raise RechazoActualizacion(motivo)
     return m
 
 
-def instalar(dir_: str, pubs: list[bytes], usb: str) -> dict:
+def instalar(dir_: str, pubs: list[bytes], usb: str, cat: dict | None = None) -> dict:
     try:
-        m = verificar(dir_, pubs, usb)
+        m = verificar(dir_, pubs, usb, cat)
     except RechazoActualizacion as e:
         log(usb, f"RECHAZADA {dir_}: {e}")
         raise
@@ -186,10 +239,16 @@ def instalar(dir_: str, pubs: list[bytes], usb: str) -> dict:
     return {"ranura": dst, "anterior": act, "version": m["version"]}
 
 
-def volver(usb: str) -> dict:
+def volver(usb: str, cat: dict | None = None) -> dict:
     s = leer_slot(usb)
     if not s.get("PREVIOUS") or not os.path.exists(os.path.join(usb, "slots", s["PREVIOUS"], "system.img")):
         raise RechazoActualizacion("no hay version anterior guardada")
+    mp = os.path.join(usb, "slots", s["PREVIOUS"], "manifest.json")
+    if cat and os.path.exists(mp):
+        motivo = bloqueos_catalogo(cat, json.load(open(mp)).get("version_code", 0), None)
+        if motivo:
+            log(usb, f"vuelta manual RECHAZADA: {motivo}")
+            raise RechazoActualizacion(f"no se vuelve a la version anterior: {motivo}")
     escribir_slot(usb, s["PREVIOUS"], s["ACTIVE"])
     with open(os.path.join(usb, "boot", f"tries_{s['PREVIOUS']}"), "w") as f:
         f.write("0\n")
@@ -197,7 +256,7 @@ def volver(usb: str) -> dict:
     return {"ranura": s["PREVIOUS"]}
 
 
-def firmar(clave: str, dir_: str, version: str, code: int, arch: str, minimo: int = 0) -> str:
+def firmar(clave: str, dir_: str, version: str, code: int, arch: str, minimo: int = 0, perfiles: list[str] | None = None) -> str:
     from cryptography.hazmat.primitives import serialization
     k = serialization.load_pem_private_key(open(clave, "rb").read(), password=None)
     arch_files = [f for f in sorted(os.listdir(dir_)) if not f.startswith("manifest.json")]
@@ -205,6 +264,8 @@ def firmar(clave: str, dir_: str, version: str, code: int, arch: str, minimo: in
          "min_version_code": minimo, "fecha": _now(),
          "archivos": [{"nombre": f, "sha256": sha256_file(os.path.join(dir_, f)),
                        "bytes": os.path.getsize(os.path.join(dir_, f))} for f in arch_files]}
+    if perfiles:
+        m["perfiles"] = sorted(perfiles)
     raw = json.dumps(m, indent=1).encode()
     open(os.path.join(dir_, "manifest.json"), "wb").write(raw)
     open(os.path.join(dir_, "manifest.json.sig"), "w").write(base64.b64encode(k.sign(raw)).decode() + "\n")
@@ -217,17 +278,20 @@ def main(argv=None) -> int:
     ap.add_argument("--clave"); ap.add_argument("--pub", action="append", default=[])
     ap.add_argument("--dir"); ap.add_argument("--usb")
     ap.add_argument("--version"); ap.add_argument("--code", type=int); ap.add_argument("--arch"); ap.add_argument("--min", type=int, default=0)
+    ap.add_argument("--perfil", action="append", default=[], help="firmar: perfil del instalador al que va dirigida")
+    ap.add_argument("--catalogo", help="catalogo.json firmado (con catalogo.json.sig al lado) de usbtv.win/update")
     a = ap.parse_args(argv)
     try:
+        cat = leer_catalogo(a.catalogo, leer_pubs(a.pub)) if a.catalogo else None
         if a.comando == "firmar":
-            print(firmar(a.clave, a.dir, a.version, a.code, a.arch, a.min))
+            print(firmar(a.clave, a.dir, a.version, a.code, a.arch, a.min, a.perfil))
         elif a.comando == "verificar":
-            print(json.dumps(verificar(a.dir, leer_pubs(a.pub), a.usb), indent=1, ensure_ascii=False))
+            print(json.dumps(verificar(a.dir, leer_pubs(a.pub), a.usb, cat), indent=1, ensure_ascii=False))
             print("OK: actualizacion valida")
         elif a.comando == "instalar":
-            print(json.dumps(instalar(a.dir, leer_pubs(a.pub), a.usb), ensure_ascii=False))
+            print(json.dumps(instalar(a.dir, leer_pubs(a.pub), a.usb, cat), ensure_ascii=False))
         elif a.comando == "volver":
-            print(json.dumps(volver(a.usb), ensure_ascii=False))
+            print(json.dumps(volver(a.usb, cat), ensure_ascii=False))
         else:
             s = leer_slot(a.usb)
             print(json.dumps({"slot": s, "instalado": instalado(a.usb)}, indent=1, ensure_ascii=False))

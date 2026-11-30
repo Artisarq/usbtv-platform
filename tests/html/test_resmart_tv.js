@@ -57,7 +57,16 @@ function serve(roots) {
   };
   const remota = fs.readFileSync(path.join(mediaDir, 'lista_remota.m3u'), 'utf8');
   publicar(remota, 10, false);
-  fs.writeFileSync(path.join(appDir, 'config.json'), JSON.stringify({ lists_base: `${base}/media/listas/`, pubkeys: [pub], refresh_hours: 6 }));
+  // catalogo de USBTV Update de prueba (mismo formato que core/update/catalogo.py), firmado con la misma clave
+  const updDir = path.join(mediaDir, 'update'); fs.mkdirSync(updDir, { recursive: true });
+  const cat = Buffer.from(JSON.stringify({ formato: 1, serial: 7, generado: '2026-11-30T00:00:00+00:00', producto: 'USBTV', componentes: [
+    { id: 'usbtv-app-web', nombre: 'app', version: '0.5.0', version_code: 500, min_version_code: 0,
+      plataformas: ['samsung-tizen', 'samsung-orsay', 'lg-webos', 'android-tv', 'navegador'], arquitecturas: null,
+      versiones_revocadas: [], plataformas_bloqueadas: {}, paquete: { arbol_sha256: 'a'.repeat(64), bytes: 1, archivos: 1, url: null } }] }, null, 1));
+  fs.writeFileSync(path.join(updDir, 'catalogo.json'), cat);
+  fs.writeFileSync(path.join(updDir, 'catalogo.json.sig'), crypto.sign(null, cat, privateKey).toString('base64'));
+  fs.writeFileSync(path.join(appDir, 'config.json'), JSON.stringify({ app_version: '0.4.0', update_url: `${base}/media/update/`,
+    lists_base: `${base}/media/listas/`, pubkeys: [pub], refresh_hours: 6 }));
 
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
@@ -132,6 +141,9 @@ function serve(roots) {
   await key('ArrowUp', 2); s = await st();
   const diag = await p.textContent('#grid');
   check('pantalla de diagnostico', s.cat === 10 && /Canales cargados/.test(diag) && /index.json/.test(diag));
+  check('USBTV Core identifica la plataforma (navegador de escritorio)', /Plataforma \(USBTV Core\)navegador/.test(diag));
+  check('USBTV Update: catalogo firmado verificado y version nueva informada',
+    /verificado \(serial 7\)/.test(diag) && /Hay una versión nueva \(publicada: 0\.5\.0\)/.test(diag));
   if (shot) await p.screenshot({ path: shot + '-diagnostico.png' });
 
   // listas usbtv: lista manipulada (hash distinto) -> se conserva la ultima valida

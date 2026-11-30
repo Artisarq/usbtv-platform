@@ -123,5 +123,63 @@ class T(unittest.TestCase):
         self.assertEqual(r.returncode, 3); self.assertIn("RECHAZADA", r.stderr)
 
 
+    # --- catalogo firmado (core/update/catalogo.py): revocacion, perfiles y vuelta atras bloqueada ---
+    def catalogo(self, revocadas=(), plataformas=("pc-x86_64-bios",), bloqueadas=None, clave=None):
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "core", "update"))
+        import catalogo as C
+        cat = {"formato": 1, "serial": 1, "generado": "2026-11-30T00:00:00+00:00", "producto": "USBTV", "componentes": [
+            {"id": "usbtv-os", "nombre": "os", "version": "0.4.2", "version_code": 402, "min_version_code": 400,
+             "plataformas": list(plataformas), "arquitecturas": ["x86_64"], "versiones_revocadas": list(revocadas),
+             "plataformas_bloqueadas": bloqueadas or {}, "paquete": {"sha256": "0" * 64, "bytes": 1, "url": None}}]}
+        p = os.path.join(self.d, "catalogo.json")
+        json.dump(cat, open(p, "w"))
+        C.firmar(clave or self.pem, p)
+        return p
+
+    def con_perfil(self, perfil):
+        dj = json.load(open(self.usb + "/boot/device.json")); dj["perfil"] = perfil
+        json.dump(dj, open(self.usb + "/boot/device.json", "w"))
+
+    def test_13_catalogo_bloquea_version_revocada(self):
+        cat = U.leer_catalogo(self.catalogo(revocadas=[401]), self.pubs())
+        with self.assertRaisesRegex(U.RechazoActualizacion, "revocada"):
+            U.instalar(self.paquete("0.4.1", 401), self.pubs(), self.usb, cat)
+        self.assertEqual(U.leer_slot(self.usb)["ACTIVE"], "a")
+        self.assertIn("RECHAZADA", open(self.usb + "/boot/update.log").read())
+
+    def test_14_catalogo_bloquea_perfil(self):
+        self.con_perfil("pc-x86_64-uefi")
+        cat = U.leer_catalogo(self.catalogo(), self.pubs())
+        with self.assertRaisesRegex(U.RechazoActualizacion, "no soportado"):
+            U.instalar(self.paquete("0.4.1", 401), self.pubs(), self.usb, cat)
+        self.con_perfil("pc-x86_64-bios")
+        cat = U.leer_catalogo(self.catalogo(bloqueadas={"pc-x86_64-bios": "falla de arranque reportada"}), self.pubs())
+        with self.assertRaisesRegex(U.RechazoActualizacion, "bloqueado: falla"):
+            U.instalar(self.paquete("0.4.1", 401), self.pubs(), self.usb, cat)
+        cat = U.leer_catalogo(self.catalogo(), self.pubs())
+        self.assertEqual(U.instalar(self.paquete("0.4.1", 401), self.pubs(), self.usb, cat)["ranura"], "b")
+
+    def test_15_manifiesto_con_perfiles(self):
+        self.con_perfil("pc-x86_64-bios")
+        p = os.path.join(self.d, "upd-perf"); os.makedirs(p)
+        open(os.path.join(p, "system.img"), "wb").write(b"hsqs" + b"C" * 500)
+        U.firmar(self.pem, p, "0.4.1", 401, "x86_64", 0, ["otro-perfil"])
+        with self.assertRaisesRegex(U.RechazoActualizacion, "perfil incompatible"):
+            U.verificar(p, self.pubs(), self.usb)
+
+    def test_16_vuelta_atras_a_version_revocada(self):
+        U.instalar(self.paquete("0.4.1", 401), self.pubs(), self.usb)
+        U.instalar(self.paquete("0.4.2", 402, contenido=b"hsqs" + b"D" * 2000), self.pubs(), self.usb)
+        cat = U.leer_catalogo(self.catalogo(revocadas=[401]), self.pubs())
+        with self.assertRaisesRegex(U.RechazoActualizacion, "revocada"):
+            U.volver(self.usb, cat)
+        self.assertEqual(U.leer_slot(self.usb)["ACTIVE"], "a")  # 0.4.2 sigue activa (a)
+        self.assertEqual(U.volver(self.usb, U.leer_catalogo(self.catalogo(), self.pubs()))["ranura"], "b")
+
+    def test_17_catalogo_con_firma_ajena(self):
+        with self.assertRaisesRegex(U.RechazoActualizacion, "catalogo: firma"):
+            U.leer_catalogo(self.catalogo(clave=self.pem2), self.pubs())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

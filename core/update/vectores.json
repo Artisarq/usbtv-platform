@@ -1,0 +1,166 @@
+{
+ "_nota": "Vectores compartidos por core/update/catalogo.py y platform-adapters/web-tv/app/js/usbtv-update.js. Datos de prueba, no un catalogo publicado.",
+ "catalogo": {
+  "formato": 1,
+  "serial": 100,
+  "generado": "2026-11-30T00:00:00+00:00",
+  "producto": "USBTV",
+  "componentes": [
+   {
+    "id": "usbtv-app-web",
+    "nombre": "app",
+    "version": "0.5.0",
+    "version_code": 500,
+    "min_version_code": 300,
+    "plataformas": [
+     "samsung-tizen",
+     "samsung-orsay",
+     "lg-webos",
+     "android-tv"
+    ],
+    "arquitecturas": null,
+    "versiones_revocadas": [
+     420
+    ],
+    "plataformas_bloqueadas": {
+     "samsung-orsay": "vector de prueba: plataforma bloqueada"
+    },
+    "paquete": {
+     "arbol_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "bytes": 1,
+     "archivos": 1,
+     "url": null
+    }
+   },
+   {
+    "id": "usbtv-os",
+    "nombre": "os",
+    "version": "0.4.1",
+    "version_code": 401,
+    "min_version_code": 400,
+    "plataformas": [
+     "pc-x86_64-bios"
+    ],
+    "arquitecturas": [
+     "x86_64"
+    ],
+    "versiones_revocadas": [],
+    "plataformas_bloqueadas": {},
+    "paquete": {
+     "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "bytes": 1,
+     "url": null
+    }
+   },
+   {
+    "id": "paquete",
+    "nombre": "zip",
+    "version": "0.4.0",
+    "version_code": 400,
+    "min_version_code": 0,
+    "plataformas": null,
+    "arquitecturas": null,
+    "versiones_revocadas": [],
+    "plataformas_bloqueadas": {},
+    "paquete": {
+     "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "bytes": 1,
+     "url": null
+    }
+   }
+  ]
+ },
+ "casos": [
+  {
+   "componente": "usbtv-app-web",
+   "plataforma": "samsung-tizen",
+   "instalada": 400,
+   "arquitectura": null,
+   "esperado": "actualizar"
+  },
+  {
+   "componente": "usbtv-app-web",
+   "plataforma": "lg-webos",
+   "instalada": 500,
+   "arquitectura": null,
+   "esperado": "al_dia"
+  },
+  {
+   "componente": "usbtv-app-web",
+   "plataforma": "android-tv",
+   "instalada": 501,
+   "arquitectura": null,
+   "esperado": "mas_nueva_que_catalogo"
+  },
+  {
+   "componente": "usbtv-app-web",
+   "plataforma": "samsung-tizen",
+   "instalada": 420,
+   "arquitectura": null,
+   "esperado": "revocada"
+  },
+  {
+   "componente": "usbtv-app-web",
+   "plataforma": "samsung-tizen",
+   "instalada": 200,
+   "arquitectura": null,
+   "esperado": "requiere_intermedia"
+  },
+  {
+   "componente": "usbtv-app-web",
+   "plataforma": "samsung-orsay",
+   "instalada": 400,
+   "arquitectura": null,
+   "esperado": "incompatible"
+  },
+  {
+   "componente": "usbtv-app-web",
+   "plataforma": "navegador",
+   "instalada": 400,
+   "arquitectura": null,
+   "esperado": "incompatible"
+  },
+  {
+   "componente": "usbtv-app-web",
+   "plataforma": null,
+   "instalada": 400,
+   "arquitectura": null,
+   "esperado": "incompatible"
+  },
+  {
+   "componente": "usbtv-os",
+   "plataforma": "pc-x86_64-bios",
+   "instalada": 400,
+   "arquitectura": "x86_64",
+   "esperado": "actualizar"
+  },
+  {
+   "componente": "usbtv-os",
+   "plataforma": "pc-x86_64-bios",
+   "instalada": 400,
+   "arquitectura": "aarch64",
+   "esperado": "incompatible"
+  },
+  {
+   "componente": "usbtv-os",
+   "plataforma": "pc-x86_64-bios",
+   "instalada": 300,
+   "arquitectura": "x86_64",
+   "esperado": "requiere_intermedia"
+  },
+  {
+   "componente": "paquete",
+   "plataforma": "cualquiera",
+   "instalada": 400,
+   "arquitectura": null,
+   "esperado": "al_dia"
+  },
+  {
+   "componente": "no-existe",
+   "plataforma": "samsung-tizen",
+   "instalada": 1,
+   "arquitectura": null,
+   "esperado": "sin_datos"
+  }
+ ]
+}

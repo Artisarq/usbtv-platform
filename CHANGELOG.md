@@ -1,5 +1,11 @@
 # Changelog
 
+## Sin versión (2026-11-30): Guardian, Update y apps
+- Guardian: decodificación con medición de imagen negra, imagen congelada y audio en silencio (ffmpeg: blackdetect, freezedetect, volumedetect, silencedetect), codecs y resolución con ffprobe, calidad SD/HD/FHD/UHD, duplicados por URL normalizada y por huella de imagen (dHash). Estado nuevo `sin_contenido`. Las listas descartan duplicados y llevan `usbtv-calidad`, `usbtv-resolucion`, `usbtv-verificado` y `usbtv-avisos`. 7 pruebas nuevas (simuladas). Canales publicados: 0 (no hay autorizaciones).
+- Update: catálogo firmado de componentes (`core/update/catalogo.py`, `usbtv.win/update/catalogo.json`) con SHA-256 de archivos reales, anti-reproducción por serial, versiones revocadas, plataformas bloqueadas y versión mínima. El actualizador de USBTV OS acepta `--catalogo`: bloquea versiones revocadas, perfiles no soportados y la vuelta atrás a una versión revocada. `deploy.yml` firma y verifica el catálogo con la clave productiva.
+- Apps (Tizen, Orsay, webOS, Android TV) 0.5.0: identifican su plataforma con los ids de USBTV Core, verifican el catálogo de USBTV Update y lo muestran en Diagnóstico, y muestran la calidad verificada de cada canal. Siguen sin probarse en un televisor.
+- Detalle: `documentation/guardian-update-apps.md`.
+
 ## 0.4.0 (2026-11-27), ciclo 3: USBTV OS y listas firmadas
 - USBTV OS 0.4.0 x86_64: imagen de disco arrancable desde pendrive (MBR + SYSLINUX, kernel 6.8, initramfs propio, Android 12 AOSP de redroid en squashfs con overlay). Ranuras A/B con vuelta automática tras 3 arranques fallidos. Launcher de TV propio como HOME. Probado en QEMU (emulado): arranque, interfaz, teclado, red, listas y recuperación. Video no funciona en el emulador.
 - Listas: solo `https://usbtv.win/listas/`. Índice formato 2 con serial, SHA-256 por lista y firma Ed25519; caché, última lista válida y rechazo de serial anterior. Implementado en Java (launcher), JS (app web, TweetNaCl) y en el sitio. m3u.cl eliminado.

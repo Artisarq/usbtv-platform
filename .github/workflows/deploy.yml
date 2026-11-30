@@ -37,7 +37,11 @@ jobs:
           open(sys.argv[1], "wb").write(k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
           PY
           (cd website && USBTV_LISTAS_CLAVE="$K" python3 build.py --resmart .. --out usbtv && python3 tools/verify_site.py usbtv)
+          # USBTV Update: catalogo de componentes generado desde archivos reales y firmado con la clave productiva
+          python3 core/update/catalogo.py generar --out website/usbtv/update/catalogo.json
+          python3 core/update/catalogo.py firmar --clave "$K" website/usbtv/update/catalogo.json
           rm -f "$K"
+          python3 core/update/catalogo.py verificar --pub core/keys/usbtv-prod-ed25519.pub.b64 website/usbtv/update/catalogo.json
           python3 core/sign/usbtv_sign.py verificar --pub core/keys/usbtv-prod-ed25519.pub.b64 website/usbtv/listas/index.json website/usbtv/listas/index.json.sig
       - name: D1 (migraciones + sincronizacion desde el repositorio)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
@@ -66,3 +70,5 @@ jobs:
           python3 -c "import json;d=json.load(open('estado.json'));assert d['modelos']>0, d"
           curl -sf -m 20 https://usbtv-5da.pages.dev/listas/index.json -o i.json && curl -sf -m 20 https://usbtv-5da.pages.dev/listas/index.json.sig -o i.sig
           python3 core/sign/usbtv_sign.py verificar --pub core/keys/usbtv-prod-ed25519.pub.b64 i.json i.sig
+          curl -sf -m 20 https://usbtv-5da.pages.dev/update/catalogo.json -o c.json && curl -sf -m 20 https://usbtv-5da.pages.dev/update/catalogo.json.sig -o c.json.sig
+          python3 core/update/catalogo.py verificar --pub core/keys/usbtv-prod-ed25519.pub.b64 c.json
