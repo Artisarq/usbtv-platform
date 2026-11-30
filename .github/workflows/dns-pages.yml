@@ -1,6 +1,6 @@
 name: DNS usbtv.win (CNAME a Pages)
 # Crea, si falta, el CNAME usbtv.win -> usbtv-5da.pages.dev (proxied) con el token del repo.
-# Idempotente. Requiere que CLOUDFLARE_API_TOKEN tenga Zone > DNS > Edit en usbtv.win.
+# Idempotente (reintento 30-nov). Requiere que CLOUDFLARE_API_TOKEN tenga Zone > DNS > Edit en usbtv.win.
 on:
   push: { branches: [claude/project-thread-t82itz], paths: [.github/workflows/dns-pages.yml] }
   workflow_dispatch:
