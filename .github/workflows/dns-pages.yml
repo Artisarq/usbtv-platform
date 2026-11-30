@@ -1,0 +1,32 @@
+name: DNS usbtv.win (CNAME a Pages)
+# Crea, si falta, el CNAME usbtv.win -> usbtv-5da.pages.dev (proxied) con el token del repo.
+# Idempotente. Requiere que CLOUDFLARE_API_TOKEN tenga Zone > DNS > Edit en usbtv.win.
+on:
+  push: { branches: [claude/project-thread-t82itz], paths: [.github/workflows/dns-pages.yml] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  cname:
+    runs-on: ubuntu-24.04
+    env:
+      T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      ZONA: c16f9899922a70baec4b653d3ee4b74f
+      CUENTA: 1ad700f24242f1550bce5f6f257e2a59
+    steps:
+      - run: |
+          set -uo pipefail
+          api() { curl -sS -H "Authorization: Bearer $T" -H 'Content-Type: application/json' "$@"; }
+          echo "-- permisos del token sobre la zona (lectura DNS)"
+          L=$(api "https://api.cloudflare.com/client/v4/zones/$ZONA/dns_records?name=usbtv.win")
+          echo "$L" | python3 -c "import json,sys;d=json.load(sys.stdin);print('success',d['success'],d.get('errors'));[print(r['type'],r['name'],r['content'],r['proxied']) for r in (d.get('result') or [])]"
+          if echo "$L" | python3 -c "import json,sys;d=json.load(sys.stdin);sys.exit(0 if any(r['type']=='CNAME' and r['content']=='usbtv-5da.pages.dev' for r in d.get('result') or []) else 1)"; then
+            echo "CNAME ya existe"
+          else
+            echo "-- creando CNAME"
+            api -X POST "https://api.cloudflare.com/client/v4/zones/$ZONA/dns_records" \
+              -d '{"type":"CNAME","name":"usbtv.win","content":"usbtv-5da.pages.dev","proxied":true,"comment":"Cloudflare Pages usbtv"}' \
+              | python3 -c "import json,sys;d=json.load(sys.stdin);print('success',d['success'],d.get('errors'));sys.exit(0 if d['success'] else 1)"
+          fi
+          echo "-- dominio en Pages"
+          api -X PATCH "https://api.cloudflare.com/client/v4/accounts/$CUENTA/pages/projects/usbtv/domains/usbtv.win" -d '{}' | python3 -c "import json,sys;d=json.load(sys.stdin);r=d.get('result') or {};print(d['success'],r.get('status'),r.get('verification_data'),d.get('errors'))"
+          sleep 30; curl -sS -o /dev/null -w 'https://usbtv.win/ -> %{http_code}\n' -m 20 https://usbtv.win/ || true
