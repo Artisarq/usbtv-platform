@@ -1,6 +1,6 @@
 {
  "id": "sony-2015-gn1s",
- "nombre": "Sony BRAVIA 2015 (paquete GPL 'GN1S_Salvia_FY15', R-series)",
+ "nombre": "Sony BRAVIA 2015 R-series (SoC MediaTek MT53xx/MT58xx según su código GPL)",
  "campos": {
   "kernel_compatible": {
    "v": "Linux 3.0 / 3.10 (código publicado por Sony por modelo)",
@@ -17,6 +17,27 @@
     "sony-oss-r320c",
     "sony-oss-r500c"
    ]
+  },
+  "arquitectura": {
+   "v": "arm",
+   "src": [
+    "gpl-sony-r300c-leido",
+    "gpl-sony-r500c-leido"
+   ]
+  },
+  "procesador": {
+   "v": "MediaTek serie MT53xx/MT58xx; chip exacto sin determinar",
+   "src": [
+    "gpl-sony-r300c-leido",
+    "gpl-sony-r500c-leido"
+   ]
+  },
+  "controladores": {
+   "v": "Kernel del fabricante con CONFIG_FB_MT53XX, CONFIG_USB_MTK53xx_HCD y variantes Android (binder)",
+   "src": [
+    "gpl-sony-r300c-leido",
+    "gpl-sony-r500c-leido"
+   ]
   }
  },
  "mecanismos": [
@@ -32,22 +53,32 @@
    "metodo": "usb_boot",
    "estado": "no_identificado",
    "src": [],
-   "nota": null
+   "nota": "El U-Boot publicado por Sony tiene USB y FAT compilados (igual que el de Vizio), pero no se encontró un disparador documentado para el usuario."
   }
  ],
  "lineas_investigacion": [
   {
-   "id": "sony-gn1s-soc",
-   "titulo": "Identificar el SoC leyendo el kernel publicado por Sony",
-   "causa": "Las páginas de Sony no nombran el SoC; el tarball del kernel sí lo revela (arch/*/mach-*, defconfig).",
+   "id": "sony-chip-exacto",
+   "titulo": "Determinar el chip exacto del KDL-32R300C",
+   "causa": "El código publicado soporta varios chips MediaTek a la vez.",
    "componentes": [
-    "linux-3.10-archive.tar.gz",
-    "u-boot-2011.12-archive.tar.gz"
+    "linux-3.10.79",
+    "u-boot-2011.12"
    ],
-   "siguiente_paso": "Workflow research-gpl.yml en GitHub Actions descarga el tarball (el proxy de las sesiones bloquea oss.sony.net) y extrae arquitectura, SoC, defconfig y opciones USB del U-Boot.",
-   "reutilizacion": "Todos los modelos Sony que comparten el paquete"
+   "siguiente_paso": "Buscar en el paquete de Sony archivos de configuración de placa o de build que nombren el chip (Makefile de producto, .config incluido) y, si no existe, la lectura del menú de servicio de un TV real.",
+   "reutilizacion": "Familia MediaTek MT53xx completa"
+  },
+  {
+   "id": "sony-uboot-flujo",
+   "titulo": "Analizar el flujo de arranque del U-Boot de Sony",
+   "causa": "Mismo U-Boot MediaTek 2011.12 que Vizio, con USB y FAT.",
+   "componentes": [
+    "u-boot-2011.12"
+   ],
+   "siguiente_paso": "Extender gpl_probe.py para guardar el código de board/ de MediaTek y revisar si al encender lee algún archivo del pendrive. Sin eludir protecciones.",
+   "reutilizacion": "Sony y Vizio con MT53xx"
   }
  ],
- "notas": null,
+ "notas": "Resuelto el 30-nov: el SoC es MediaTek de la familia MT53xx/MT58xx (código leído en GitHub Actions). Comparte bootloader y kernel con la familia mediatek-mt53xx.",
  "ultima_revision": "2026-11-30"
 }

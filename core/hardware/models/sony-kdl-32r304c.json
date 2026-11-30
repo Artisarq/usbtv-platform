@@ -1,6 +1,7 @@
 {
  "familia": "sony-2015-gn1s",
  "vinculo_src": [
+  "gpl-sony-r300c-leido",
   "sony-oss-r300c"
  ],
  "smart": {
@@ -83,9 +84,9 @@
    "src": []
   },
   "kernel_compatible": {
-   "v": "Linux 3.10 (paquete compartido con KDL-32R300C)",
+   "v": "Linux 3.10.79 (paquete compartido con KDL-32R300C, kernel MediaTek MT53xx)",
    "src": [
-    "sony-oss-r300c"
+    "gpl-sony-r300c-leido"
    ]
   },
   "controladores": {

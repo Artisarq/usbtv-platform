@@ -1,6 +1,7 @@
 {
  "familia": "sony-2015-gn1s",
  "vinculo_src": [
+  "gpl-sony-r300c-leido",
   "sony-oss-r300c"
  ],
  "patrones": [
@@ -88,9 +89,9 @@
    ]
   },
   "kernel_compatible": {
-   "v": "Linux 3.10 (código publicado por Sony para este modelo)",
+   "v": "Linux 3.10.79 publicado por Sony para este modelo (kernel MediaTek MT53xx)",
    "src": [
-    "sony-oss-r300c"
+    "gpl-sony-r300c-leido"
    ]
   },
   "controladores": {

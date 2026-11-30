@@ -22,9 +22,9 @@
      "texto": "Hay un kernel conocido (versión o código) para el modelo o su familia"
     },
     {
-     "cumple": false,
+     "cumple": true,
      "id": "arquitectura_con_fuente",
-     "puntos": 0,
+     "puntos": 2,
      "texto": "La arquitectura de CPU está identificada con fuente"
     },
     {
@@ -48,7 +48,7 @@
    ],
    "modelo": "sony-kdl-32r300c",
    "nivel": "parcialmente_identificado",
-   "puntos": 8
+   "puntos": 10
   },
   {
    "arranque": "desconocida",
@@ -72,9 +72,9 @@
      "texto": "Hay un kernel conocido (versión o código) para el modelo o su familia"
     },
     {
-     "cumple": false,
+     "cumple": true,
      "id": "arquitectura_con_fuente",
-     "puntos": 0,
+     "puntos": 2,
      "texto": "La arquitectura de CPU está identificada con fuente"
     },
     {
@@ -98,7 +98,7 @@
    ],
    "modelo": "sony-kdl-32r304c",
    "nivel": "parcialmente_identificado",
-   "puntos": 8
+   "puntos": 10
   },
   {
    "arranque": "desconocida",
@@ -537,6 +537,13 @@
   },
   "sony-2015-gn1s": {
    "campos": {
+    "arquitectura": {
+     "src": [
+      "gpl-sony-r300c-leido",
+      "gpl-sony-r500c-leido"
+     ],
+     "v": "arm"
+    },
     "bootloader": {
      "src": [
       "sony-oss-r300c",
@@ -545,6 +552,13 @@
      ],
      "v": "U-Boot 2011.12 (código publicado por Sony)"
     },
+    "controladores": {
+     "src": [
+      "gpl-sony-r300c-leido",
+      "gpl-sony-r500c-leido"
+     ],
+     "v": "Kernel del fabricante con CONFIG_FB_MT53XX, CONFIG_USB_MTK53xx_HCD y variantes Android (binder)"
+    },
     "kernel_compatible": {
      "src": [
       "sony-oss-r300c",
@@ -552,20 +566,37 @@
       "sony-oss-r500c"
      ],
      "v": "Linux 3.0 / 3.10 (código publicado por Sony por modelo)"
+    },
+    "procesador": {
+     "src": [
+      "gpl-sony-r300c-leido",
+      "gpl-sony-r500c-leido"
+     ],
+     "v": "MediaTek serie MT53xx/MT58xx; chip exacto sin determinar"
     }
    },
    "id": "sony-2015-gn1s",
    "lineas_investigacion": [
     {
-     "causa": "Las páginas de Sony no nombran el SoC; el tarball del kernel sí lo revela (arch/*/mach-*, defconfig).",
+     "causa": "El código publicado soporta varios chips MediaTek a la vez.",
      "componentes": [
-      "linux-3.10-archive.tar.gz",
-      "u-boot-2011.12-archive.tar.gz"
+      "linux-3.10.79",
+      "u-boot-2011.12"
      ],
-     "id": "sony-gn1s-soc",
-     "reutilizacion": "Todos los modelos Sony que comparten el paquete",
-     "siguiente_paso": "Workflow research-gpl.yml en GitHub Actions descarga el tarball (el proxy de las sesiones bloquea oss.sony.net) y extrae arquitectura, SoC, defconfig y opciones USB del U-Boot.",
-     "titulo": "Identificar el SoC leyendo el kernel publicado por Sony"
+     "id": "sony-chip-exacto",
+     "reutilizacion": "Familia MediaTek MT53xx completa",
+     "siguiente_paso": "Buscar en el paquete de Sony archivos de configuración de placa o de build que nombren el chip (Makefile de producto, .config incluido) y, si no existe, la lectura del menú de servicio de un TV real.",
+     "titulo": "Determinar el chip exacto del KDL-32R300C"
+    },
+    {
+     "causa": "Mismo U-Boot MediaTek 2011.12 que Vizio, con USB y FAT.",
+     "componentes": [
+      "u-boot-2011.12"
+     ],
+     "id": "sony-uboot-flujo",
+     "reutilizacion": "Sony y Vizio con MT53xx",
+     "siguiente_paso": "Extender gpl_probe.py para guardar el código de board/ de MediaTek y revisar si al encender lee algún archivo del pendrive. Sin eludir protecciones.",
+     "titulo": "Analizar el flujo de arranque del U-Boot de Sony"
     }
    ],
    "mecanismos": [
@@ -580,12 +611,12 @@
     {
      "estado": "no_identificado",
      "metodo": "usb_boot",
-     "nota": null,
+     "nota": "El U-Boot publicado por Sony tiene USB y FAT compilados (igual que el de Vizio), pero no se encontró un disparador documentado para el usuario.",
      "src": []
     }
    ],
-   "nombre": "Sony BRAVIA 2015 (paquete GPL 'GN1S_Salvia_FY15', R-series)",
-   "notas": null,
+   "nombre": "Sony BRAVIA 2015 R-series (SoC MediaTek MT53xx/MT58xx según su código GPL)",
+   "notas": "Resuelto el 30-nov: el SoC es MediaTek de la familia MT53xx/MT58xx (código leído en GitHub Actions). Comparte bootloader y kernel con la familia mediatek-mt53xx.",
    "ultima_revision": "2026-11-30"
   }
  },
@@ -622,6 +653,31 @@
    "leido": "completo",
    "tipo": "comunidad",
    "url": "https://fullspecs.net/compare/samsung-ua28f4000arlxl-vs-samsung-ua28f4100arlxl/"
+  },
+  "gpl-sony-r300c-leido": {
+   "afirma": "Leído por USBTV (gpl_probe.py en GitHub Actions, run 46433750189) del código que Sony enlaza para KDL-32R300C/KDL-32R304C: kernel Linux 3.10.79 con arch/arm/mach-mt53xx agregado por el fabricante y 53 defconfig MediaTek (MT5398, MT5399, MT5861, MT5880, MT5882, MT5883, MT5890, MT5891; variantes Android con binder). U-Boot 2011.12 con include/configs para mt5389/5396/5398/5399/5880/5881/5882/5883/5890/5891, todos con CMD_USB, CMD_FAT y USB_STORAGE. El código no indica cuál de esos chips lleva el KDL-32R300C.",
+   "consultado": "2026-11-30",
+   "id": "gpl-sony-r300c-leido",
+   "leido": "extracto",
+   "modelos": [
+    "sony-kdl-32r300c",
+    "sony-kdl-32r304c"
+   ],
+   "registro": "documentation/research/core-ciclo4/gpl-sony-kdl-32r300c.json",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://prodgpl.blob.core.windows.net/download/TV/Tandem_Asia_v9_137/linux-3.10-archive.tar.gz"
+  },
+  "gpl-sony-r500c-leido": {
+   "afirma": "Leído por USBTV (run 46433750189) del código que Sony enlaza para KDL-32R500C: Linux 3.0.13 con arch/arm/mach-mt53xx y 32 defconfig MediaTek (MT5369, MT5396, MT5398, MT5399, MT5880, MT5881); U-Boot 2011.12 con configs mt53xx/mt58xx con CMD_USB y CMD_FAT. El chip exacto del modelo no se puede deducir del código.",
+   "consultado": "2026-11-30",
+   "id": "gpl-sony-r500c-leido",
+   "leido": "extracto",
+   "modelos": [
+    "sony-kdl-32r500c"
+   ],
+   "registro": "documentation/research/core-ciclo4/gpl-sony-kdl-32r500c.json",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://prodgpl.blob.core.windows.net/download/TV/GN1S_Salvia_FY15/Asia%20Pacific/linux-3.0-archive.tar.gz"
   },
   "lge-opensource": {
    "afirma": "LG Open Source tiene categoría TV/AV → TV y buscador por 'Model' o 'Description'.",
@@ -797,7 +853,7 @@
   ],
   "fabricantes_investigados": 2,
   "familias_hardware": 9,
-  "fuentes": 24,
+  "fuentes": 26,
   "mecanismos_identificados_familia": 6,
   "mecanismos_verificados_tv_real": 0,
   "modelos_con_via_documentada": 0,
@@ -1257,8 +1313,8 @@
     "sistema_archivos": "FAT32 (recomendación general; sin fuente específica para este modelo)"
    },
    "os": {
-    "arquitectura": null,
-    "arquitectura_origen": "desconocido",
+    "arquitectura": "arm",
+    "arquitectura_origen": "heredado de familia sony-2015-gn1s",
     "aviso": "Una imagen de la misma arquitectura NO arranca por eso en el TV: además hace falta una vía de ejecución, kernel con los controladores del SoC y salida de video.",
     "controladores": {
      "origen": "modelo",
@@ -1276,9 +1332,9 @@
     "kernel": {
      "origen": "modelo",
      "src": [
-      "sony-oss-r300c"
+      "gpl-sony-r300c-leido"
      ],
-     "v": "Linux 3.10 (código publicado por Sony para este modelo)"
+     "v": "Linux 3.10.79 publicado por Sony para este modelo (kernel MediaTek MT53xx)"
     },
     "modelo": "sony-kdl-32r300c",
     "nivel_validacion": "parcialmente_identificado",
@@ -1304,7 +1360,7 @@
        "estado": "no_identificado",
        "metodo": "usb_boot",
        "nombre": "Arranque USB del bootloader",
-       "nota": null,
+       "nota": "El U-Boot publicado por Sony tiene USB y FAT compilados (igual que el de Vizio), pero no se encontró un disparador documentado para el usuario.",
        "src": []
       }
      ]
@@ -1318,9 +1374,14 @@
       "v": 2015
      },
      "arquitectura": {
-      "origen": "desconocido",
-      "src": [],
-      "v": null
+      "origen": "heredado de familia sony-2015-gn1s",
+      "src": [
+       "gpl-sony-r300c-leido",
+       "gpl-sony-r500c-leido",
+       "gpl-sony-r300c-leido",
+       "sony-oss-r300c"
+      ],
+      "v": "arm"
      },
      "audio": {
       "origen": "desconocido",
@@ -1373,9 +1434,9 @@
      "kernel_compatible": {
       "origen": "modelo",
       "src": [
-       "sony-oss-r300c"
+       "gpl-sony-r300c-leido"
       ],
-      "v": "Linux 3.10 (código publicado por Sony para este modelo)"
+      "v": "Linux 3.10.79 publicado por Sony para este modelo (kernel MediaTek MT53xx)"
      },
      "marca": {
       "origen": "modelo",
@@ -1414,9 +1475,14 @@
       "v": null
      },
      "procesador": {
-      "origen": "desconocido",
-      "src": [],
-      "v": null
+      "origen": "heredado de familia sony-2015-gn1s",
+      "src": [
+       "gpl-sony-r300c-leido",
+       "gpl-sony-r500c-leido",
+       "gpl-sony-r300c-leido",
+       "sony-oss-r300c"
+      ],
+      "v": "MediaTek serie MT53xx/MT58xx; chip exacto sin determinar"
      },
      "ram_mb": {
       "origen": "desconocido",
@@ -1430,6 +1496,8 @@
      }
     },
     "evidencia": [
+     "gpl-sony-r300c-leido",
+     "gpl-sony-r500c-leido",
      "sony-oss-r300c",
      "sony-r300c-manual"
     ],
@@ -1437,15 +1505,25 @@
     "id": "sony-kdl-32r300c",
     "lineas_investigacion": [
      {
-      "causa": "Las páginas de Sony no nombran el SoC; el tarball del kernel sí lo revela (arch/*/mach-*, defconfig).",
+      "causa": "El código publicado soporta varios chips MediaTek a la vez.",
       "componentes": [
-       "linux-3.10-archive.tar.gz",
-       "u-boot-2011.12-archive.tar.gz"
+       "linux-3.10.79",
+       "u-boot-2011.12"
       ],
-      "id": "sony-gn1s-soc",
-      "reutilizacion": "Todos los modelos Sony que comparten el paquete",
-      "siguiente_paso": "Workflow research-gpl.yml en GitHub Actions descarga el tarball (el proxy de las sesiones bloquea oss.sony.net) y extrae arquitectura, SoC, defconfig y opciones USB del U-Boot.",
-      "titulo": "Identificar el SoC leyendo el kernel publicado por Sony"
+      "id": "sony-chip-exacto",
+      "reutilizacion": "Familia MediaTek MT53xx completa",
+      "siguiente_paso": "Buscar en el paquete de Sony archivos de configuración de placa o de build que nombren el chip (Makefile de producto, .config incluido) y, si no existe, la lectura del menú de servicio de un TV real.",
+      "titulo": "Determinar el chip exacto del KDL-32R300C"
+     },
+     {
+      "causa": "Mismo U-Boot MediaTek 2011.12 que Vizio, con USB y FAT.",
+      "componentes": [
+       "u-boot-2011.12"
+      ],
+      "id": "sony-uboot-flujo",
+      "reutilizacion": "Sony y Vizio con MT53xx",
+      "siguiente_paso": "Extender gpl_probe.py para guardar el código de board/ de MediaTek y revisar si al encender lee algún archivo del pendrive. Sin eludir protecciones.",
+      "titulo": "Analizar el flujo de arranque del U-Boot de Sony"
      }
     ],
     "motivo_nivel": "hardware con fuente: bootloader",
@@ -1479,13 +1557,18 @@
     "sistema_archivos": "FAT32 (recomendación general; sin fuente específica para este modelo)"
    },
    "os": {
-    "arquitectura": null,
-    "arquitectura_origen": "desconocido",
+    "arquitectura": "arm",
+    "arquitectura_origen": "heredado de familia sony-2015-gn1s",
     "aviso": "Una imagen de la misma arquitectura NO arranca por eso en el TV: además hace falta una vía de ejecución, kernel con los controladores del SoC y salida de video.",
     "controladores": {
-     "origen": "desconocido",
-     "src": [],
-     "v": null
+     "origen": "heredado de familia sony-2015-gn1s",
+     "src": [
+      "gpl-sony-r300c-leido",
+      "gpl-sony-r500c-leido",
+      "gpl-sony-r300c-leido",
+      "sony-oss-r300c"
+     ],
+     "v": "Kernel del fabricante con CONFIG_FB_MT53XX, CONFIG_USB_MTK53xx_HCD y variantes Android (binder)"
     },
     "edicion": {
      "base": "Parámetros de DISEÑO de USBTV, provisionales. No son requisitos oficiales de Google ni de AOSP. Se ajustarán con mediciones reales de USBTV OS (consumo de RAM medido en QEMU y en hardware).",
@@ -1496,9 +1579,9 @@
     "kernel": {
      "origen": "modelo",
      "src": [
-      "sony-oss-r300c"
+      "gpl-sony-r300c-leido"
      ],
-     "v": "Linux 3.10 (paquete compartido con KDL-32R300C)"
+     "v": "Linux 3.10.79 (paquete compartido con KDL-32R300C, kernel MediaTek MT53xx)"
     },
     "modelo": "sony-kdl-32r304c",
     "nivel_validacion": "parcialmente_identificado",
@@ -1524,7 +1607,7 @@
        "estado": "no_identificado",
        "metodo": "usb_boot",
        "nombre": "Arranque USB del bootloader",
-       "nota": null,
+       "nota": "El U-Boot publicado por Sony tiene USB y FAT compilados (igual que el de Vizio), pero no se encontró un disparador documentado para el usuario.",
        "src": []
       }
      ]
@@ -1538,9 +1621,14 @@
       "v": 2015
      },
      "arquitectura": {
-      "origen": "desconocido",
-      "src": [],
-      "v": null
+      "origen": "heredado de familia sony-2015-gn1s",
+      "src": [
+       "gpl-sony-r300c-leido",
+       "gpl-sony-r500c-leido",
+       "gpl-sony-r300c-leido",
+       "sony-oss-r300c"
+      ],
+      "v": "arm"
      },
      "audio": {
       "origen": "desconocido",
@@ -1569,9 +1657,14 @@
       "v": "USB: foto, música y video desde almacenamiento USB"
      },
      "controladores": {
-      "origen": "desconocido",
-      "src": [],
-      "v": null
+      "origen": "heredado de familia sony-2015-gn1s",
+      "src": [
+       "gpl-sony-r300c-leido",
+       "gpl-sony-r500c-leido",
+       "gpl-sony-r300c-leido",
+       "sony-oss-r300c"
+      ],
+      "v": "Kernel del fabricante con CONFIG_FB_MT53XX, CONFIG_USB_MTK53xx_HCD y variantes Android (binder)"
      },
      "firmware": {
       "origen": "desconocido",
@@ -1591,9 +1684,9 @@
      "kernel_compatible": {
       "origen": "modelo",
       "src": [
-       "sony-oss-r300c"
+       "gpl-sony-r300c-leido"
       ],
-      "v": "Linux 3.10 (paquete compartido con KDL-32R300C)"
+      "v": "Linux 3.10.79 (paquete compartido con KDL-32R300C, kernel MediaTek MT53xx)"
      },
      "marca": {
       "origen": "modelo",
@@ -1630,9 +1723,14 @@
       "v": null
      },
      "procesador": {
-      "origen": "desconocido",
-      "src": [],
-      "v": null
+      "origen": "heredado de familia sony-2015-gn1s",
+      "src": [
+       "gpl-sony-r300c-leido",
+       "gpl-sony-r500c-leido",
+       "gpl-sony-r300c-leido",
+       "sony-oss-r300c"
+      ],
+      "v": "MediaTek serie MT53xx/MT58xx; chip exacto sin determinar"
      },
      "ram_mb": {
       "origen": "desconocido",
@@ -1646,6 +1744,8 @@
      }
     },
     "evidencia": [
+     "gpl-sony-r300c-leido",
+     "gpl-sony-r500c-leido",
      "sony-oss-r300c",
      "sony-r300c-manual"
     ],
@@ -1653,15 +1753,25 @@
     "id": "sony-kdl-32r304c",
     "lineas_investigacion": [
      {
-      "causa": "Las páginas de Sony no nombran el SoC; el tarball del kernel sí lo revela (arch/*/mach-*, defconfig).",
+      "causa": "El código publicado soporta varios chips MediaTek a la vez.",
       "componentes": [
-       "linux-3.10-archive.tar.gz",
-       "u-boot-2011.12-archive.tar.gz"
+       "linux-3.10.79",
+       "u-boot-2011.12"
       ],
-      "id": "sony-gn1s-soc",
-      "reutilizacion": "Todos los modelos Sony que comparten el paquete",
-      "siguiente_paso": "Workflow research-gpl.yml en GitHub Actions descarga el tarball (el proxy de las sesiones bloquea oss.sony.net) y extrae arquitectura, SoC, defconfig y opciones USB del U-Boot.",
-      "titulo": "Identificar el SoC leyendo el kernel publicado por Sony"
+      "id": "sony-chip-exacto",
+      "reutilizacion": "Familia MediaTek MT53xx completa",
+      "siguiente_paso": "Buscar en el paquete de Sony archivos de configuración de placa o de build que nombren el chip (Makefile de producto, .config incluido) y, si no existe, la lectura del menú de servicio de un TV real.",
+      "titulo": "Determinar el chip exacto del KDL-32R300C"
+     },
+     {
+      "causa": "Mismo U-Boot MediaTek 2011.12 que Vizio, con USB y FAT.",
+      "componentes": [
+       "u-boot-2011.12"
+      ],
+      "id": "sony-uboot-flujo",
+      "reutilizacion": "Sony y Vizio con MT53xx",
+      "siguiente_paso": "Extender gpl_probe.py para guardar el código de board/ de MediaTek y revisar si al encender lee algún archivo del pendrive. Sin eludir protecciones.",
+      "titulo": "Analizar el flujo de arranque del U-Boot de Sony"
      }
     ],
     "motivo_nivel": "hardware con fuente: bootloader",
@@ -1695,13 +1805,19 @@
     "sistema_archivos": "FAT32 (recomendación general; sin fuente específica para este modelo)"
    },
    "os": {
-    "arquitectura": null,
-    "arquitectura_origen": "desconocido",
+    "arquitectura": "arm",
+    "arquitectura_origen": "heredado de familia sony-2015-gn1s",
     "aviso": "Una imagen de la misma arquitectura NO arranca por eso en el TV: además hace falta una vía de ejecución, kernel con los controladores del SoC y salida de video.",
     "controladores": {
-     "origen": "desconocido",
-     "src": [],
-     "v": null
+     "origen": "heredado de familia sony-2015-gn1s",
+     "src": [
+      "gpl-sony-r300c-leido",
+      "gpl-sony-r500c-leido",
+      "gpl-sony-r500c-leido",
+      "sony-oss-r320c",
+      "sony-oss-r500c"
+     ],
+     "v": "Kernel del fabricante con CONFIG_FB_MT53XX, CONFIG_USB_MTK53xx_HCD y variantes Android (binder)"
     },
     "edicion": {
      "base": "Parámetros de DISEÑO de USBTV, provisionales. No son requisitos oficiales de Google ni de AOSP. Se ajustarán con mediciones reales de USBTV OS (consumo de RAM medido en QEMU y en hardware).",
@@ -1712,9 +1828,9 @@
     "kernel": {
      "origen": "modelo",
      "src": [
-      "sony-oss-r500c"
+      "gpl-sony-r500c-leido"
      ],
-     "v": "Linux 3.0 (código publicado por Sony)"
+     "v": "Linux 3.0.13 publicado por Sony (kernel MediaTek MT53xx)"
     },
     "modelo": "sony-kdl-32r500c",
     "nivel_validacion": "parcialmente_identificado",
@@ -1740,7 +1856,7 @@
        "estado": "no_identificado",
        "metodo": "usb_boot",
        "nombre": "Arranque USB del bootloader",
-       "nota": null,
+       "nota": "El U-Boot publicado por Sony tiene USB y FAT compilados (igual que el de Vizio), pero no se encontró un disparador documentado para el usuario.",
        "src": []
       }
      ]
@@ -1752,9 +1868,15 @@
       "v": null
      },
      "arquitectura": {
-      "origen": "desconocido",
-      "src": [],
-      "v": null
+      "origen": "heredado de familia sony-2015-gn1s",
+      "src": [
+       "gpl-sony-r300c-leido",
+       "gpl-sony-r500c-leido",
+       "gpl-sony-r500c-leido",
+       "sony-oss-r320c",
+       "sony-oss-r500c"
+      ],
+      "v": "arm"
      },
      "audio": {
       "origen": "desconocido",
@@ -1779,9 +1901,15 @@
       "v": null
      },
      "controladores": {
-      "origen": "desconocido",
-      "src": [],
-      "v": null
+      "origen": "heredado de familia sony-2015-gn1s",
+      "src": [
+       "gpl-sony-r300c-leido",
+       "gpl-sony-r500c-leido",
+       "gpl-sony-r500c-leido",
+       "sony-oss-r320c",
+       "sony-oss-r500c"
+      ],
+      "v": "Kernel del fabricante con CONFIG_FB_MT53XX, CONFIG_USB_MTK53xx_HCD y variantes Android (binder)"
      },
      "firmware": {
       "origen": "desconocido",
@@ -1801,9 +1929,9 @@
      "kernel_compatible": {
       "origen": "modelo",
       "src": [
-       "sony-oss-r500c"
+       "gpl-sony-r500c-leido"
       ],
-      "v": "Linux 3.0 (código publicado por Sony)"
+      "v": "Linux 3.0.13 publicado por Sony (kernel MediaTek MT53xx)"
      },
      "marca": {
       "origen": "modelo",
@@ -1840,9 +1968,15 @@
       "v": null
      },
      "procesador": {
-      "origen": "desconocido",
-      "src": [],
-      "v": null
+      "origen": "heredado de familia sony-2015-gn1s",
+      "src": [
+       "gpl-sony-r300c-leido",
+       "gpl-sony-r500c-leido",
+       "gpl-sony-r500c-leido",
+       "sony-oss-r320c",
+       "sony-oss-r500c"
+      ],
+      "v": "MediaTek serie MT53xx/MT58xx; chip exacto sin determinar"
      },
      "ram_mb": {
       "origen": "desconocido",
@@ -1856,21 +1990,34 @@
      }
     },
     "evidencia": [
+     "gpl-sony-r300c-leido",
+     "gpl-sony-r500c-leido",
+     "sony-oss-r320c",
      "sony-oss-r500c"
     ],
     "familia": "sony-2015-gn1s",
     "id": "sony-kdl-32r500c",
     "lineas_investigacion": [
      {
-      "causa": "Las páginas de Sony no nombran el SoC; el tarball del kernel sí lo revela (arch/*/mach-*, defconfig).",
+      "causa": "El código publicado soporta varios chips MediaTek a la vez.",
       "componentes": [
-       "linux-3.10-archive.tar.gz",
-       "u-boot-2011.12-archive.tar.gz"
+       "linux-3.10.79",
+       "u-boot-2011.12"
       ],
-      "id": "sony-gn1s-soc",
-      "reutilizacion": "Todos los modelos Sony que comparten el paquete",
-      "siguiente_paso": "Workflow research-gpl.yml en GitHub Actions descarga el tarball (el proxy de las sesiones bloquea oss.sony.net) y extrae arquitectura, SoC, defconfig y opciones USB del U-Boot.",
-      "titulo": "Identificar el SoC leyendo el kernel publicado por Sony"
+      "id": "sony-chip-exacto",
+      "reutilizacion": "Familia MediaTek MT53xx completa",
+      "siguiente_paso": "Buscar en el paquete de Sony archivos de configuración de placa o de build que nombren el chip (Makefile de producto, .config incluido) y, si no existe, la lectura del menú de servicio de un TV real.",
+      "titulo": "Determinar el chip exacto del KDL-32R300C"
+     },
+     {
+      "causa": "Mismo U-Boot MediaTek 2011.12 que Vizio, con USB y FAT.",
+      "componentes": [
+       "u-boot-2011.12"
+      ],
+      "id": "sony-uboot-flujo",
+      "reutilizacion": "Sony y Vizio con MT53xx",
+      "siguiente_paso": "Extender gpl_probe.py para guardar el código de board/ de MediaTek y revisar si al encender lee algún archivo del pendrive. Sin eludir protecciones.",
+      "titulo": "Analizar el flujo de arranque del U-Boot de Sony"
      }
     ],
     "motivo_nivel": "hardware con fuente: bootloader",

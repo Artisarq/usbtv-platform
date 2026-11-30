@@ -1,8 +1,9 @@
 {
  "familia": "sony-2015-gn1s",
  "vinculo_src": [
-  "sony-oss-r500c",
-  "sony-oss-r320c"
+  "gpl-sony-r500c-leido",
+  "sony-oss-r320c",
+  "sony-oss-r500c"
  ],
  "smart": {
   "v": null,
@@ -76,9 +77,9 @@
    "src": []
   },
   "kernel_compatible": {
-   "v": "Linux 3.0 (código publicado por Sony)",
+   "v": "Linux 3.0.13 publicado por Sony (kernel MediaTek MT53xx)",
    "src": [
-    "sony-oss-r500c"
+    "gpl-sony-r500c-leido"
    ]
   },
   "controladores": {

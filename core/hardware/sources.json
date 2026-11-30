@@ -197,6 +197,31 @@
    "consultado": "2026-11-27",
    "leido": "completo",
    "afirma": "Etiqueta del TV fotografiada por el propietario: Samsung UN28F4000AG, Model Code UN28F4000AGXZS, versión LS02, 2013, fabricado en México; el propietario confirma que NO es Smart TV."
+  },
+  {
+   "id": "gpl-sony-r300c-leido",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://prodgpl.blob.core.windows.net/download/TV/Tandem_Asia_v9_137/linux-3.10-archive.tar.gz",
+   "consultado": "2026-11-30",
+   "leido": "extracto",
+   "afirma": "Leído por USBTV (gpl_probe.py en GitHub Actions, run 46433750189) del código que Sony enlaza para KDL-32R300C/KDL-32R304C: kernel Linux 3.10.79 con arch/arm/mach-mt53xx agregado por el fabricante y 53 defconfig MediaTek (MT5398, MT5399, MT5861, MT5880, MT5882, MT5883, MT5890, MT5891; variantes Android con binder). U-Boot 2011.12 con include/configs para mt5389/5396/5398/5399/5880/5881/5882/5883/5890/5891, todos con CMD_USB, CMD_FAT y USB_STORAGE. El código no indica cuál de esos chips lleva el KDL-32R300C.",
+   "registro": "documentation/research/core-ciclo4/gpl-sony-kdl-32r300c.json",
+   "modelos": [
+    "sony-kdl-32r300c",
+    "sony-kdl-32r304c"
+   ]
+  },
+  {
+   "id": "gpl-sony-r500c-leido",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://prodgpl.blob.core.windows.net/download/TV/GN1S_Salvia_FY15/Asia%20Pacific/linux-3.0-archive.tar.gz",
+   "consultado": "2026-11-30",
+   "leido": "extracto",
+   "afirma": "Leído por USBTV (run 46433750189) del código que Sony enlaza para KDL-32R500C: Linux 3.0.13 con arch/arm/mach-mt53xx y 32 defconfig MediaTek (MT5369, MT5396, MT5398, MT5399, MT5880, MT5881); U-Boot 2011.12 con configs mt53xx/mt58xx con CMD_USB y CMD_FAT. El chip exacto del modelo no se puede deducir del código.",
+   "registro": "documentation/research/core-ciclo4/gpl-sony-kdl-32r500c.json",
+   "modelos": [
+    "sony-kdl-32r500c"
+   ]
   }
  ]
 }

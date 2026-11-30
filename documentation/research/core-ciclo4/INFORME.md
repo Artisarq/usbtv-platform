@@ -9,11 +9,11 @@ proviene de un televisor físico.
 | Componente | Ruta | Qué hace |
 |---|---|---|
 | Motor de perfiles de Core | `core/profiles/usbtv_core.py` | Valida, resuelve y exporta perfiles. Comandos: `validar`, `perfil`, `instalador`, `os`, `buscar`, `candidatos`, `indicadores`, `exportar` |
-| Datos de hardware | `core/hardware/` | 24 fuentes, 12 SoC, 9 familias, 6 modelos, 8 mecanismos, ediciones y criterios |
+| Datos de hardware | `core/hardware/` | 26 fuentes, 12 SoC, 9 familias, 6 modelos, 8 mecanismos, ediciones y criterios |
 | Índice exportado | `core/hardware/core-index.json` | Perfil + perfil de Installer + perfil de OS de cada modelo; lo pueden leer el sitio, D1 y el Installer. CI verifica que esté al día |
 | Kit de caracterización USB | `core/research/probe_kit.py` | Genera una carpeta de videos, fotos y rutas de prueba para medir en un TV real qué lee su USB y hasta qué tasa de bits. No modifica el TV |
 | Sonda de código GPL | `core/research/gpl_probe.py` + `.github/workflows/research-gpl.yml` | Lee el kernel y U-Boot que publican los fabricantes y extrae SoC, arquitectura, defconfig y opciones USB de U-Boot |
-| Pruebas | `tests/core_profiles/test_core_profiles.py` | 23 pruebas [SIMULADA], incluidas en CI |
+| Pruebas | `tests/core_profiles/test_core_profiles.py` | 25 pruebas [SIMULADA], incluidas en CI |
 
 ### Reglas que el motor hace cumplir (no son convenciones: fallan la validación)
 - Cada dato es `{"v": valor, "src": [fuentes]}`. Un valor sin fuente es un error. `null` = desconocido.
@@ -50,12 +50,14 @@ Ranking del comando `candidatos` (criterios y puntos en `core/hardware/criteria.
 
 | Modelo | Puntos | Por qué |
 |---|---|---|
-| Sony KDL-32R300C (2015) | 8 | Manual: no Smart, sin red, USB reproduce foto/música/video. Sony publica **para este modelo** Linux 3.10 y U-Boot 2011.12 |
-| Sony KDL-32R304C (2015) | 8 | Variante del anterior, mismo manual y mismo paquete GPL |
+| Sony KDL-32R300C (2015) | 10 | Manual: no Smart, sin red, USB reproduce foto/música/video. Sony publica **para este modelo** Linux 3.10.79 y U-Boot 2011.12, y ese código es de **MediaTek MT53xx (ARM)** |
+| Sony KDL-32R304C (2015) | 10 | Variante del anterior, mismo manual y mismo paquete GPL |
 | Sony KDL-40R350C (2015) | 1 | Mismo manual; no se confirmó su paquete GPL |
 | Samsung UN28F4000AG (piloto, 2013) | 0 | Sin SoC, kernel ni bootloader conocidos; solo firmware T-MX13AUSC y reproducción USB |
 
-Ningún candidato tiene una vía de arranque documentada. La ventaja de los Sony es concreta: su kernel y su bootloader son públicos, así que su SoC y las capacidades USB del bootloader se pueden leer del código, igual que en 2.1. **El piloto se mantiene** (sección 13); su investigación sigue en `documentation/tv-piloto-UN28F4000AG.md`.
+**Resultado del workflow `research-gpl.yml` (run 46433750189, GitHub Actions):** el código que Sony enlaza para el KDL-32R300C es un kernel Linux 3.10.79 con `arch/arm/mach-mt53xx` y 53 defconfig MediaTek (MT5398, MT5399, MT5861, MT5880, MT5882, MT5883, MT5890, MT5891), varios con variante Android, más un U-Boot 2011.12 con configuraciones MediaTek que compilan `CMD_USB`, `CMD_FAT` y `USB_STORAGE`. El del KDL-32R500C es Linux 3.0.13 de la misma familia. Informes en `gpl-sony-kdl-32r300c.json` y `gpl-sony-kdl-32r500c.json`.
+
+Conclusión con evidencia: **un TV no Smart de 2015 (KDL-32R300C) usa la misma familia de SoC MediaTek MT53xx que la sección 2.1**, con kernel y bootloader públicos. El chip exacto no se puede deducir del código (soporta varios). Ningún candidato tiene todavía una vía de arranque documentada. **El piloto se mantiene** (sección 13); su investigación sigue en `documentation/tv-piloto-UN28F4000AG.md`.
 
 ### 2.3 Otras familias registradas
 | Familia | Estado | Fuente |
@@ -63,22 +65,22 @@ Ningún candidato tiene una vía de arranque documentada. La ventaja de los Sony
 | Broadcom BCM3548/3549/3556 (2008, anterior a 2010) | MIPS32 doble núcleo 400 MHz, 2 × USB 2.0, Ethernet en el SoC. Sin modelos de TV identificados | digitaltvnews 2008, design-reuse 2008 |
 | MediaTek MT5592 / MT5597 | ARM 32 bits con SGX543 / ARM64 con Mali y USB 3.0. Sin código GPL encontrado | mediatek.com |
 | MStar (MBoot) | Bootloader U-Boot 1.1.6 modificado; solo actualización permanente y consola serie documentadas | Introducción a MBoot (comunidad) |
-| Sony 2015 "GN1S_Salvia_FY15" | Linux 3.0/3.10 + U-Boot 2011.12 publicados por modelo; SoC pendiente de leer | oss.sony.net |
+| Sony 2015 R-series | MediaTek MT53xx/MT58xx (ARM), leído del código; chip exacto sin determinar | oss.sony.net + gpl_probe.py |
 | Samsung 2013 T-MX13 (piloto) y T-MST13 (F5000) | Solo firmware oficial. El prefijo "MST" no prueba MStar | samsung.com |
 | Novatek NT72xxx | Arquitectura sin fijar (solo se leyó un título) | blog de Arm |
 | Realtek RTD de TV | Sin fuente útil: las búsquedas solo dieron SoC de TV Box | — |
 
 ### 2.4 Indicadores (comando `indicadores`, tipo desarrollo/investigación)
 - Fabricantes con modelos registrados en Core: 2 (Samsung, Sony). Fabricantes de SoC con familia: MediaTek, Broadcom, MStar, Novatek, Realtek.
-- Modelos: investigado 3, parcialmente identificado 3 (los tres Sony con bootloader publicado), verificado físicamente 0.
+- Modelos: investigado 3, parcialmente identificado 3 (los tres Sony con código MediaTek leído), verificado físicamente 0.
 - Familias de hardware: 9. SoC documentados: 12. Arquitecturas en SoC documentados: arm, arm64, mips.
 - Mecanismos identificados por familia: 6. Verificados en TV real: 0. Modelos con vía documentada: 0.
 - Sin porcentaje global (sección 23).
 
 ## 3. Líneas de investigación abiertas (con siguiente paso concreto)
 Están dentro de cada familia en `core/hardware/families/*.json` (campo `lineas_investigacion`) y salen en cada perfil.
-1. **SoC de los Sony 2015** — el workflow `research-gpl.yml` descarga el código de oss.sony.net en GitHub Actions (el proxy de las sesiones cloud bloquea ese sitio) y extrae SoC, defconfig y opciones USB de U-Boot.
-2. **Disparador de arranque USB en el U-Boot MT53xx** — análisis estático del U-Boot publicado (board/, drv_lib) para ver si el binario de producción lee algo del pendrive al encender. Sin eludir protecciones.
+1. **Chip exacto del KDL-32R300C** — buscar en el paquete de Sony archivos de producto que lo nombren; si no existen, se necesita el menú de servicio de un TV real.
+2. **Disparador de arranque USB en el U-Boot MT53xx (Vizio y Sony)** — análisis estático del U-Boot publicado (board/, drv_lib) para ver si el binario de producción lee algo del pendrive al encender. Sin eludir protecciones.
 3. **Kernel MT5396 Android para USBTV OS Lite** — compilarlo en CI con toolchain ARM libre y registrar el binario.
 4. **TV anteriores a 2010 con Broadcom BCM35xx** — buscar código GPL de 2008-2010 que los mencione.
 5. **Caracterización USB del piloto** — el kit `probe_kit.py` permite medir el piloto y cualquier TV sin riesgo en cuanto alguien tenga acceso a uno.

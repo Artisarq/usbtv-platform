@@ -139,8 +139,9 @@ class Arranque(unittest.TestCase):
 
     def test_os_profile_imagen_misma_arquitectura_lleva_aviso(self):
         p = core.os_profile(self.db, "sony-kdl-32r300c")
-        self.assertIsNone(p["arquitectura"])
-        self.assertEqual(p["imagenes_misma_arquitectura"], [])
+        self.assertEqual(p["arquitectura"], "arm")  # heredada de la familia, leída del código de Sony
+        self.assertTrue(p["arquitectura_origen"].startswith("heredado"))
+        self.assertEqual(p["imagenes_misma_arquitectura"], [])  # aún no hay imagen ARM de USBTV OS
         self.assertIn("NO arranca", p["aviso"])
 
 
