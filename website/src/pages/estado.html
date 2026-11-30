@@ -1,0 +1,61 @@
+{{> head}}
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Estado del desarrollo</h1>
+    <p class="lead">El objetivo es que un televisor LCD o LED antiguo, que no es Smart TV, arranque USBTV OS (Android) desde un pendrive conectado a su puerto USB. Esta página muestra cuánto del camino está hecho y con qué tipo de prueba: <strong>desarrollo</strong>, <strong>emulación</strong>, <strong>hardware real</strong> o <strong>funcionamiento integral</strong>.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-hitos">
+  <div class="wrap">
+    <h2 id="h-hitos">Hitos de USBTV OS</h2>
+    <p class="lead">Cada hito se marca con el nivel de prueba más alto que tiene evidencia. Las capturas y registros están en el repositorio.</p>
+    <div class="table-wrap">
+      <table class="recorrido">
+        <thead><tr><th scope="col">Hito</th><th scope="col">Qué se busca</th><th scope="col">Evidencia hoy</th><th scope="col">Nivel</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td><strong>Ejecución nativa.</strong> Un programa propio compilado para una arquitectura de televisor.</td><td>Compilado para {{n_compiladas}} arquitecturas; imagen idéntica a la de referencia en QEMU para {{n_emuladas}} ({{arqs_emuladas}}). Detalle abajo.</td><td><span class="tag tag-inv">Emulación</span></td></tr>
+          <tr><td class="num">2</td><td><strong>Arranque externo.</strong> Iniciar desde USB.</td><td>USBTV OS arranca desde un USB emulado en un PC x86_64 (BIOS y SYSLINUX). Captura evid-01.</td><td><span class="tag tag-inv">Emulación</span></td></tr>
+          <tr><td class="num">3</td><td><strong>Kernel.</strong> Arrancar un kernel Linux.</td><td>Kernel x86_64 de USBTV OS arrancado en QEMU, con su SHA-256 registrado.</td><td><span class="tag tag-inv">Emulación</span></td></tr>
+          <tr><td class="num">4</td><td><strong>Sistema mínimo.</strong> Sistema de archivos y procesos.</td><td>Initramfs propio, particiones A/B y vuelta atrás automática probada (boot-rollback.log).</td><td><span class="tag tag-inv">Emulación</span></td></tr>
+          <tr><td class="num">5</td><td><strong>Salida gráfica.</strong></td><td>Launcher de USBTV en pantalla (evid-03). Video 426×240 visible desde 0.4.1, con muchos cuadros descartados por la lentitud de la emulación.</td><td><span class="tag tag-inv">Emulación</span></td></tr>
+          <tr><td class="num">6</td><td><strong>Interacción.</strong> Control remoto u otro mecanismo.</td><td>Navegación con teclado por las listas (evid-10). El control remoto de un TV no se ha probado.</td><td><span class="tag tag-inv">Emulación</span></td></tr>
+          <tr><td class="num">7</td><td><strong>Android.</strong> Componentes esenciales de AOSP.</td><td>Android 12 llega al selector de inicio y al launcher (evid-02).</td><td><span class="tag tag-inv">Emulación</span></td></tr>
+          <tr><td class="num">8</td><td><strong>Smart TV.</strong> Interfaz, multimedia y red.</td><td>Listas verificadas desde un servidor local (evid-04) y canal caído marcado como no disponible (evid-05).</td><td><span class="tag tag-inv">Emulación parcial</span></td></tr>
+          <tr><td class="num">9</td><td><strong>Instalación reproducible.</strong></td><td>USBTV Installer graba la imagen en un disco de laboratorio y la verifica (evid-08).</td><td><span class="tag tag-inv">Laboratorio</span></td></tr>
+          <tr><td class="num">10</td><td><strong>Distribución.</strong> Imagen, documentación y actualizaciones en usbtv.win.</td><td>La web distribuye el paquete de investigación con SHA-256. La imagen de USBTV OS todavía no se publica aquí.</td><td><span class="tag tag-none">Pendiente</span></td></tr>
+        </tbody>
+        <caption>Todos los hitos 2 a 9 se cumplieron en un PC x86_64 emulado, no en el procesador de un televisor. Ningún hito tiene todavía una prueba en un televisor real. Evidencia en <a href="https://github.com/Artisarq/usbtv-platform/tree/main/tests/results/usbtv-os">tests/results/usbtv-os</a>.</caption>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="indicadores" aria-labelledby="h-ind">
+  <div class="wrap">
+    <h2 id="h-ind">Indicadores</h2>
+    <p class="lead">Separados por tipo de prueba. Cada cifra se cuenta a partir de un archivo del repositorio o de una prueba ejecutada al publicar; no hay porcentajes globales porque no existe una forma verificable de calcularlos. Datos en <a href="data/indicators.json">indicators.json</a>.</p>
+    <div class="grupos">{{indicadores_grupos}}</div>
+  </div>
+</section>
+
+<section class="section" id="auditoria" aria-labelledby="h-aud">
+  <div class="wrap">
+    <h2 id="h-aud">Auditoría del programa nativo de prueba</h2>
+    <p class="lead">El programa <code>resmart-hello</code> es código propio de USBTV (<a href="https://github.com/Artisarq/usbtv-platform/tree/main/launcher/src">launcher/src</a>): dibuja una pantalla de prueba en el framebuffer y escribe un registro. Se compila estático con <code>zig cc</code> y musl, sin bibliotecas del sistema. {{fuente_qemu}}</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Arquitectura</th><th scope="col">Destino del compilador</th><th scope="col">Ejecución</th><th scope="col" class="num">Bytes</th><th scope="col">SHA-256</th><th scope="col">Resultado</th></tr></thead>
+        <tbody>{{auditoria_binario}}</tbody>
+        <caption>Compilador: zig {{zig}}. Formato: ELF estático. Compilación: <code>bash launcher/build.sh</code>. Prueba: <code>bash tests/launcher/test_launcher_qemu.sh launcher/build</code> (QEMU en modo usuario; dibuja 1280×720 en ARGB8888, RGB565 y RGB888 y compara la imagen con la de x86_64). QEMU modo usuario no tiene pantalla: no prueba el framebuffer real ni un televisor.</caption>
+      </table>
+    </div>
+    <p class="small muted">Por qué antes decía "compilado para 0": los binarios no se guardan en el repositorio y la web contaba solo los presentes al publicar, mientras que el resultado de QEMU venía de un registro guardado. Desde el 30 de noviembre de 2026 cada publicación compila y prueba los binarios. La compilación es reproducible: al recompilar el 30 de noviembre, el SHA-256 de los 5 binarios coincidió con el de la compilación guardada antes.</p>
+  </div>
+</section>
+</main>
+{{> footer}}

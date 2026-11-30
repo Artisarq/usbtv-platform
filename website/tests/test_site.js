@@ -9,7 +9,7 @@ const BASE = (process.argv[2] || 'http://127.0.0.1:8788').replace(/\/$/, '');
 const OUT = path.join(__dirname, 'results');
 const SITE = path.join(__dirname, '..', 'usbtv');
 fs.mkdirSync(OUT, { recursive: true });
-const PAGES = ['/', '/descargas', '/compatibilidad', '/guia', '/privacidad'];
+const PAGES = ['/', '/descargas', '/compatibilidad', '/guia', '/privacidad', '/estado', '/investigacion', '/versiones', '/listas', '/faq', '/sostenibilidad'];
 const VIEWPORTS = { escritorio: { width: 1366, height: 900 }, tablet: { width: 820, height: 1180 }, movil: { width: 390, height: 844 } };
 const results = [];
 let fails = 0;

@@ -1,8 +1,8 @@
 {
- "fecha": "2026-11-30T12:52:23.636Z",
+ "fecha": "2026-11-30T13:56:34.257Z",
  "base": "http://127.0.0.1:8788",
- "total": 166,
- "pass": 166,
+ "total": 298,
+ "pass": 298,
  "fail": 0,
  "resultados": [
   {
@@ -381,6 +381,426 @@
    "info": ""
   },
   {
+   "name": "[escritorio] /estado carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] /estado sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /estado sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /estado sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /estado lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /estado título",
+   "ok": true,
+   "info": "Estado del desarrollo de USBTV: hitos e indicadores verificables"
+  },
+  {
+   "name": "[escritorio] /estado meta description",
+   "ok": true,
+   "info": "169"
+  },
+  {
+   "name": "[escritorio] /estado canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/estado"
+  },
+  {
+   "name": "[escritorio] /estado un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /estado jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /estado ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /estado controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /estado enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /estado imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /investigacion carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] /investigacion sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /investigacion sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /investigacion sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /investigacion lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /investigacion título",
+   "ok": true,
+   "info": "Resultados de investigación de USBTV: mecanismos, televisores y USBTV OS"
+  },
+  {
+   "name": "[escritorio] /investigacion meta description",
+   "ok": true,
+   "info": "133"
+  },
+  {
+   "name": "[escritorio] /investigacion canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/investigacion"
+  },
+  {
+   "name": "[escritorio] /investigacion un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /investigacion jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /investigacion ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /investigacion controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /investigacion enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /investigacion imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /versiones carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] /versiones sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /versiones sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /versiones sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /versiones lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /versiones título",
+   "ok": true,
+   "info": "Historial de versiones y actualizaciones de USBTV"
+  },
+  {
+   "name": "[escritorio] /versiones meta description",
+   "ok": true,
+   "info": "105"
+  },
+  {
+   "name": "[escritorio] /versiones canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/versiones"
+  },
+  {
+   "name": "[escritorio] /versiones un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /versiones jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /versiones ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /versiones controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /versiones enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /versiones imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /listas carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] /listas sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /listas sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /listas sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /listas lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /listas título",
+   "ok": true,
+   "info": "Guía de USBTV: modelo del TV, puerto USB, pendrive y recuperación"
+  },
+  {
+   "name": "[escritorio] /listas meta description",
+   "ok": true,
+   "info": "179"
+  },
+  {
+   "name": "[escritorio] /listas canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/guia"
+  },
+  {
+   "name": "[escritorio] /listas un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /listas jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /listas ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /listas controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /listas enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /listas imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /faq carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] /faq sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /faq sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /faq sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /faq lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /faq título",
+   "ok": true,
+   "info": "Preguntas frecuentes sobre USBTV"
+  },
+  {
+   "name": "[escritorio] /faq meta description",
+   "ok": true,
+   "info": "98"
+  },
+  {
+   "name": "[escritorio] /faq canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/faq"
+  },
+  {
+   "name": "[escritorio] /faq un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /faq jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /faq ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /faq controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /faq enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /faq imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /sostenibilidad carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[escritorio] /sostenibilidad sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /sostenibilidad sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /sostenibilidad sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[escritorio] /sostenibilidad lang es",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /sostenibilidad título",
+   "ok": true,
+   "info": "Sostenibilidad y reutilización de televisores con USBTV"
+  },
+  {
+   "name": "[escritorio] /sostenibilidad meta description",
+   "ok": true,
+   "info": "102"
+  },
+  {
+   "name": "[escritorio] /sostenibilidad canonical y Open Graph",
+   "ok": true,
+   "info": "https://usbtv.win/sostenibilidad"
+  },
+  {
+   "name": "[escritorio] /sostenibilidad un solo h1",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "name": "[escritorio] /sostenibilidad jerarquía de títulos sin saltos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /sostenibilidad ids únicos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /sostenibilidad controles con etiqueta",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[escritorio] /sostenibilidad enlaces y botones con nombre",
+   "ok": true,
+   "info": "0/0"
+  },
+  {
+   "name": "[escritorio] /sostenibilidad imágenes con alternativa",
+   "ok": true,
+   "info": ""
+  },
+  {
    "name": "[escritorio] /no-existe carga",
    "ok": true,
    "info": "404"
@@ -551,6 +971,126 @@
    "info": "0px"
   },
   {
+   "name": "[tablet] /estado carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] /estado sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /estado sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /estado sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[tablet] /investigacion carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] /investigacion sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /investigacion sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /investigacion sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[tablet] /versiones carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] /versiones sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /versiones sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /versiones sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[tablet] /listas carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] /listas sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /listas sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /listas sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[tablet] /faq carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] /faq sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /faq sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /faq sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[tablet] /sostenibilidad carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[tablet] /sostenibilidad sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /sostenibilidad sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[tablet] /sostenibilidad sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
    "name": "[tablet] /no-existe carga",
    "ok": true,
    "info": "404"
@@ -671,6 +1211,126 @@
    "info": "0px"
   },
   {
+   "name": "[movil] /estado carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] /estado sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /estado sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /estado sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] /investigacion carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] /investigacion sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /investigacion sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /investigacion sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] /versiones carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] /versiones sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /versiones sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /versiones sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] /listas carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] /listas sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /listas sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /listas sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] /faq carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] /faq sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /faq sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /faq sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
+   "name": "[movil] /sostenibilidad carga",
+   "ok": true,
+   "info": "200"
+  },
+  {
+   "name": "[movil] /sostenibilidad sin errores ni avisos de consola (incluye CSP)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /sostenibilidad sin recursos externos",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "[movil] /sostenibilidad sin desplazamiento horizontal",
+   "ok": true,
+   "info": "0px"
+  },
+  {
    "name": "[movil] /no-existe carga",
    "ok": true,
    "info": "404"
@@ -691,7 +1351,7 @@
    "info": "0px"
   },
   {
-   "name": "enlaces internos sin errores (50 revisados)",
+   "name": "enlaces internos sin errores (63 revisados)",
    "ok": true,
    "info": ""
   },
