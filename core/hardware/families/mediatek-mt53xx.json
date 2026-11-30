@@ -1,0 +1,67 @@
+{
+ "id": "mediatek-mt53xx",
+ "nombre": "MediaTek MT53xx/MT588x (TV 2011-2014 aprox., ARM)",
+ "campos": {
+  "arquitectura": {
+   "v": "arm",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  },
+  "kernel_compatible": {
+   "v": "Linux 3.0.13 del fabricante (código publicado por Vizio)",
+   "src": [
+    "vizio-oss-repo",
+    "vizio-oss-anuncio"
+   ]
+  },
+  "bootloader": {
+   "v": "U-Boot 2011.12 del fabricante (MediaTek), con soporte USB y FAT compilado",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  }
+ },
+ "mecanismos": [
+  {
+   "metodo": "usb_boot",
+   "estado": "no_identificado",
+   "src": [],
+   "nota": "El U-Boot publicado incluye lectura USB+FAT y un entorno 'usbfile_env', pero el arranque por defecto es desde NAND/eMMC con BOOTDELAY 0. No se encontró un disparador documentado para el usuario (tecla, archivo) que active el arranque USB sin consola serie."
+  },
+  {
+   "metodo": "recovery_boot",
+   "estado": "no_identificado",
+   "src": [],
+   "nota": "Existe 'recovery_cmd' (nboot/eboot recovery) que arranca una partición interna, no un USB."
+  }
+ ],
+ "lineas_investigacion": [
+  {
+   "id": "mt53xx-disparador-usb",
+   "titulo": "¿El U-Boot de producción ofrece un disparador de arranque USB sin abrir el TV?",
+   "causa": "El código tiene USB+FAT, pero no sabemos si el binario de producción expone un disparador accesible por el usuario.",
+   "componentes": [
+    "U-Boot 2011.12 MediaTek",
+    "entorno usbfile_env",
+    "CONFIG_ZERO_BOOTDELAY_CHECK"
+   ],
+   "siguiente_paso": "Compilar el U-Boot publicado para mt5396 y QEMU-ARM no sirve (sin periféricos MT53xx); en su lugar, analizar estáticamente el flujo de arranque del U-Boot publicado (board/mt5880, drv_lib) buscando lectura de archivos en USB y documentarlo. Sin eludir protecciones.",
+   "reutilizacion": "Todos los TV con MT5368/5369/5389/5396/5398/5880/5881 (Vizio, y otras marcas si se confirman)"
+  },
+  {
+   "id": "mt53xx-kernel-android",
+   "titulo": "Reutilizar el kernel Android del fabricante para USBTV OS Lite",
+   "causa": "Hay un defconfig Android para MT5396 con binder/ashmem/logger, del que USBTV OS puede partir.",
+   "componentes": [
+    "linux-3.0.13",
+    "mt5396_android_mod_defconfig",
+    "FB_MT53XX"
+   ],
+   "siguiente_paso": "Compilar ese kernel con una toolchain ARM libre en CI y registrar el binario (hito 3 en emulación parcial).",
+   "reutilizacion": "Familia MT53xx"
+  }
+ ],
+ "notas": "Los TV de Vizio de esta familia son Smart TV; sirven para identificar la familia de hardware. Falta encontrar modelos NO Smart con estos SoC.",
+ "ultima_revision": "2026-11-30"
+}

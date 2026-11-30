@@ -1,0 +1,27 @@
+{
+ "id": "mediatek-mt5389",
+ "vendor": "MediaTek",
+ "nombre": "MT5389",
+ "familia": "mediatek-mt53xx",
+ "campos": {
+  "arquitectura": {
+   "v": "arm",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  },
+  "procesador": {
+   "v": "ARM11 (ARMv6)",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  },
+  "kernel_compatible": {
+   "v": "Linux 3.0.13 del fabricante (arch/arm/mach-mt53xx)",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  }
+ },
+ "ultima_revision": "2026-11-30"
+}

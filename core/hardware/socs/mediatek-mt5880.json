@@ -1,0 +1,27 @@
+{
+ "id": "mediatek-mt5880",
+ "vendor": "MediaTek",
+ "nombre": "MT5880",
+ "familia": "mediatek-mt53xx",
+ "campos": {
+  "arquitectura": {
+   "v": "arm",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  },
+  "procesador": {
+   "v": "Cortex-A9 ('Viper')",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  },
+  "kernel_compatible": {
+   "v": "Linux 3.0.13 del fabricante; board/mt5880 en U-Boot",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  }
+ },
+ "ultima_revision": "2026-11-30"
+}

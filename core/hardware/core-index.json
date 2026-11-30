@@ -1,0 +1,2458 @@
+{
+ "candidatos": [
+  {
+   "arranque": "desconocida",
+   "criterios": [
+    {
+     "cumple": false,
+     "id": "via_no_permanente",
+     "puntos": 0,
+     "texto": "Tiene una vía de ejecución desde USB documentada y no permanente"
+    },
+    {
+     "cumple": true,
+     "id": "codigo_fuente_por_modelo",
+     "puntos": 4,
+     "texto": "El fabricante publica el código GPL (kernel, bootloader) de ese modelo exacto"
+    },
+    {
+     "cumple": true,
+     "id": "kernel_publico_familia",
+     "puntos": 3,
+     "texto": "Hay un kernel conocido (versión o código) para el modelo o su familia"
+    },
+    {
+     "cumple": false,
+     "id": "arquitectura_con_fuente",
+     "puntos": 0,
+     "texto": "La arquitectura de CPU está identificada con fuente"
+    },
+    {
+     "cumple": false,
+     "id": "ram_conocida",
+     "puntos": 0,
+     "texto": "La RAM está identificada con fuente"
+    },
+    {
+     "cumple": false,
+     "id": "red_integrada",
+     "puntos": 0,
+     "texto": "Tiene Ethernet o Wi-Fi integrados (necesario para TV por Internet)"
+    },
+    {
+     "cumple": true,
+     "id": "usb_reproduce_video",
+     "puntos": 1,
+     "texto": "El USB reproduce video según documentación oficial (permite caracterizar la interfaz)"
+    }
+   ],
+   "modelo": "sony-kdl-32r300c",
+   "nivel": "parcialmente_identificado",
+   "puntos": 8
+  },
+  {
+   "arranque": "desconocida",
+   "criterios": [
+    {
+     "cumple": false,
+     "id": "via_no_permanente",
+     "puntos": 0,
+     "texto": "Tiene una vía de ejecución desde USB documentada y no permanente"
+    },
+    {
+     "cumple": true,
+     "id": "codigo_fuente_por_modelo",
+     "puntos": 4,
+     "texto": "El fabricante publica el código GPL (kernel, bootloader) de ese modelo exacto"
+    },
+    {
+     "cumple": true,
+     "id": "kernel_publico_familia",
+     "puntos": 3,
+     "texto": "Hay un kernel conocido (versión o código) para el modelo o su familia"
+    },
+    {
+     "cumple": false,
+     "id": "arquitectura_con_fuente",
+     "puntos": 0,
+     "texto": "La arquitectura de CPU está identificada con fuente"
+    },
+    {
+     "cumple": false,
+     "id": "ram_conocida",
+     "puntos": 0,
+     "texto": "La RAM está identificada con fuente"
+    },
+    {
+     "cumple": false,
+     "id": "red_integrada",
+     "puntos": 0,
+     "texto": "Tiene Ethernet o Wi-Fi integrados (necesario para TV por Internet)"
+    },
+    {
+     "cumple": true,
+     "id": "usb_reproduce_video",
+     "puntos": 1,
+     "texto": "El USB reproduce video según documentación oficial (permite caracterizar la interfaz)"
+    }
+   ],
+   "modelo": "sony-kdl-32r304c",
+   "nivel": "parcialmente_identificado",
+   "puntos": 8
+  },
+  {
+   "arranque": "desconocida",
+   "criterios": [
+    {
+     "cumple": false,
+     "id": "via_no_permanente",
+     "puntos": 0,
+     "texto": "Tiene una vía de ejecución desde USB documentada y no permanente"
+    },
+    {
+     "cumple": false,
+     "id": "codigo_fuente_por_modelo",
+     "puntos": 0,
+     "texto": "El fabricante publica el código GPL (kernel, bootloader) de ese modelo exacto"
+    },
+    {
+     "cumple": false,
+     "id": "kernel_publico_familia",
+     "puntos": 0,
+     "texto": "Hay un kernel conocido (versión o código) para el modelo o su familia"
+    },
+    {
+     "cumple": false,
+     "id": "arquitectura_con_fuente",
+     "puntos": 0,
+     "texto": "La arquitectura de CPU está identificada con fuente"
+    },
+    {
+     "cumple": false,
+     "id": "ram_conocida",
+     "puntos": 0,
+     "texto": "La RAM está identificada con fuente"
+    },
+    {
+     "cumple": false,
+     "id": "red_integrada",
+     "puntos": 0,
+     "texto": "Tiene Ethernet o Wi-Fi integrados (necesario para TV por Internet)"
+    },
+    {
+     "cumple": true,
+     "id": "usb_reproduce_video",
+     "puntos": 1,
+     "texto": "El USB reproduce video según documentación oficial (permite caracterizar la interfaz)"
+    }
+   ],
+   "modelo": "sony-kdl-40r350c",
+   "nivel": "investigado",
+   "puntos": 1
+  },
+  {
+   "arranque": "desconocida",
+   "criterios": [
+    {
+     "cumple": false,
+     "id": "via_no_permanente",
+     "puntos": 0,
+     "texto": "Tiene una vía de ejecución desde USB documentada y no permanente"
+    },
+    {
+     "cumple": false,
+     "id": "codigo_fuente_por_modelo",
+     "puntos": 0,
+     "texto": "El fabricante publica el código GPL (kernel, bootloader) de ese modelo exacto"
+    },
+    {
+     "cumple": false,
+     "id": "kernel_publico_familia",
+     "puntos": 0,
+     "texto": "Hay un kernel conocido (versión o código) para el modelo o su familia"
+    },
+    {
+     "cumple": false,
+     "id": "arquitectura_con_fuente",
+     "puntos": 0,
+     "texto": "La arquitectura de CPU está identificada con fuente"
+    },
+    {
+     "cumple": false,
+     "id": "ram_conocida",
+     "puntos": 0,
+     "texto": "La RAM está identificada con fuente"
+    },
+    {
+     "cumple": false,
+     "id": "red_integrada",
+     "puntos": 0,
+     "texto": "Tiene Ethernet o Wi-Fi integrados (necesario para TV por Internet)"
+    },
+    {
+     "cumple": false,
+     "id": "usb_reproduce_video",
+     "puntos": 0,
+     "texto": "El USB reproduce video según documentación oficial (permite caracterizar la interfaz)"
+    }
+   ],
+   "modelo": "samsung-un28f4000ag",
+   "nivel": "investigado",
+   "puntos": 0
+  }
+ ],
+ "familias": {
+  "broadcom-bcm35xx": {
+   "campos": {
+    "anio": {
+     "src": [
+      "bcm3556"
+     ],
+     "v": 2008
+    },
+    "arquitectura": {
+     "src": [
+      "bcm3556",
+      "bcm3548-3549"
+     ],
+     "v": "mips"
+    },
+    "conectividad": {
+     "src": [
+      "bcm3556",
+      "bcm3548-3549"
+     ],
+     "v": "Ethernet MAC+PHY integrados en el SoC (el TV puede no tener el conector)"
+    },
+    "controlador_usb": {
+     "src": [
+      "bcm3556",
+      "bcm3548-3549"
+     ],
+     "v": "2 × USB 2.0"
+    }
+   },
+   "id": "broadcom-bcm35xx",
+   "lineas_investigacion": [
+    {
+     "causa": "Las fuentes describen el chip, no los televisores que lo usan.",
+     "componentes": [
+      "SoC MIPS32 400 MHz",
+      "USB 2.0"
+     ],
+     "id": "bcm35xx-modelos",
+     "reutilizacion": "Generación MIPS 2008-2010",
+     "siguiente_paso": "Buscar códigos GPL de TV 2008-2010 (Sony, LG, Panasonic) que mencionen bcm35xx.",
+     "titulo": "Identificar televisores anteriores a 2010 con BCM3548/3549/3556"
+    },
+    {
+     "causa": "Edición Nano: hay que medir si un Android mínimo cabe y responde.",
+     "componentes": [
+      "MIPS32",
+      "RAM desconocida"
+     ],
+     "id": "bcm35xx-android",
+     "reutilizacion": "Cualquier TV MIPS",
+     "siguiente_paso": "Medir en QEMU MIPS (malta) un userspace mínimo; el launcher USBTV ya corre en mipsel (ciclo 1).",
+     "titulo": "Viabilidad de Android en MIPS32 a 400 MHz"
+    }
+   ],
+   "mecanismos": [],
+   "nombre": "Broadcom BCM35xx DTV (2008-2009, MIPS)",
+   "notas": "Familia anterior a 2010, incluida por la sección 9.",
+   "ultima_revision": "2026-11-30"
+  },
+  "mediatek-mt53xx": {
+   "campos": {
+    "arquitectura": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "arm"
+    },
+    "bootloader": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "U-Boot 2011.12 del fabricante (MediaTek), con soporte USB y FAT compilado"
+    },
+    "kernel_compatible": {
+     "src": [
+      "vizio-oss-repo",
+      "vizio-oss-anuncio"
+     ],
+     "v": "Linux 3.0.13 del fabricante (código publicado por Vizio)"
+    }
+   },
+   "id": "mediatek-mt53xx",
+   "lineas_investigacion": [
+    {
+     "causa": "El código tiene USB+FAT, pero no sabemos si el binario de producción expone un disparador accesible por el usuario.",
+     "componentes": [
+      "U-Boot 2011.12 MediaTek",
+      "entorno usbfile_env",
+      "CONFIG_ZERO_BOOTDELAY_CHECK"
+     ],
+     "id": "mt53xx-disparador-usb",
+     "reutilizacion": "Todos los TV con MT5368/5369/5389/5396/5398/5880/5881 (Vizio, y otras marcas si se confirman)",
+     "siguiente_paso": "Compilar el U-Boot publicado para mt5396 y QEMU-ARM no sirve (sin periféricos MT53xx); en su lugar, analizar estáticamente el flujo de arranque del U-Boot publicado (board/mt5880, drv_lib) buscando lectura de archivos en USB y documentarlo. Sin eludir protecciones.",
+     "titulo": "¿El U-Boot de producción ofrece un disparador de arranque USB sin abrir el TV?"
+    },
+    {
+     "causa": "Hay un defconfig Android para MT5396 con binder/ashmem/logger, del que USBTV OS puede partir.",
+     "componentes": [
+      "linux-3.0.13",
+      "mt5396_android_mod_defconfig",
+      "FB_MT53XX"
+     ],
+     "id": "mt53xx-kernel-android",
+     "reutilizacion": "Familia MT53xx",
+     "siguiente_paso": "Compilar ese kernel con una toolchain ARM libre en CI y registrar el binario (hito 3 en emulación parcial).",
+     "titulo": "Reutilizar el kernel Android del fabricante para USBTV OS Lite"
+    }
+   ],
+   "mecanismos": [
+    {
+     "estado": "no_identificado",
+     "metodo": "usb_boot",
+     "nota": "El U-Boot publicado incluye lectura USB+FAT y un entorno 'usbfile_env', pero el arranque por defecto es desde NAND/eMMC con BOOTDELAY 0. No se encontró un disparador documentado para el usuario (tecla, archivo) que active el arranque USB sin consola serie.",
+     "src": []
+    },
+    {
+     "estado": "no_identificado",
+     "metodo": "recovery_boot",
+     "nota": "Existe 'recovery_cmd' (nboot/eboot recovery) que arranca una partición interna, no un USB.",
+     "src": []
+    }
+   ],
+   "nombre": "MediaTek MT53xx/MT588x (TV 2011-2014 aprox., ARM)",
+   "notas": "Los TV de Vizio de esta familia son Smart TV; sirven para identificar la familia de hardware. Falta encontrar modelos NO Smart con estos SoC.",
+   "ultima_revision": "2026-11-30"
+  },
+  "mediatek-mt55xx": {
+   "campos": {
+    "arquitectura": {
+     "src": [],
+     "v": null
+    }
+   },
+   "id": "mediatek-mt55xx",
+   "lineas_investigacion": [
+    {
+     "causa": "No se encontró en este ciclo.",
+     "componentes": [
+      "kernel",
+      "bootloader"
+     ],
+     "id": "mt55xx-kernel",
+     "reutilizacion": "TV 4K 2014-2017",
+     "siguiente_paso": "Buscar en oss.sony.net, opensource.lge.com y portales de Philips/TPV modelos con estos SoC.",
+     "titulo": "Buscar código GPL publicado de TV con MT5592/MT5597"
+    }
+   ],
+   "mecanismos": [],
+   "nombre": "MediaTek MT55xx (TV 4K, ARM/ARM64)",
+   "notas": "Arquitectura distinta por chip (MT5592 ARM 32 bits, MT5597 ARM64): se registra a nivel SoC.",
+   "ultima_revision": "2026-11-30"
+  },
+  "mstar-mboot": {
+   "campos": {
+    "bootloader": {
+     "src": [
+      "mboot-intro"
+     ],
+     "v": "MBoot (U-Boot 1.1.6 modificado)"
+    }
+   },
+   "id": "mstar-mboot",
+   "lineas_investigacion": [
+    {
+     "causa": "Solo se documentan actualización (permanente) y consola serie.",
+     "componentes": [
+      "MBoot",
+      "U-Boot 1.1.6"
+     ],
+     "id": "mstar-arranque-temporal",
+     "reutilizacion": "Muchas marcas OEM de TV económicos",
+     "siguiente_paso": "Buscar código GPL de MBoot publicado por fabricantes de TV y documentar sus comandos de USB, sin usar vulnerabilidades.",
+     "titulo": "¿MBoot ofrece una carga temporal desde USB documentada?"
+    }
+   ],
+   "mecanismos": [
+    {
+     "estado": "documentado",
+     "metodo": "firmware_update",
+     "nota": "Actualización por USB: escritura permanente; USBTV no la usa como vía de arranque.",
+     "src": [
+      "mboot-intro"
+     ]
+    },
+    {
+     "estado": "documentado",
+     "metodo": "uart_console",
+     "nota": "Requiere abrir el TV; no cumple 'solo un pendrive'.",
+     "src": [
+      "mboot-intro"
+     ]
+    },
+    {
+     "estado": "no_identificado",
+     "metodo": "usb_boot",
+     "nota": null,
+     "src": []
+    }
+   ],
+   "nombre": "MStar con bootloader MBoot (varias generaciones, MIPS o ARM)",
+   "notas": null,
+   "ultima_revision": "2026-11-30"
+  },
+  "novatek-nt72": {
+   "campos": {
+    "arquitectura": {
+     "src": [],
+     "v": null
+    }
+   },
+   "id": "novatek-nt72",
+   "lineas_investigacion": [
+    {
+     "causa": "Solo se leyó el título de un blog de Arm.",
+     "componentes": [],
+     "id": "novatek-fuentes",
+     "reutilizacion": "Philips/TPV, Sony y otras marcas que usen Novatek (por confirmar)",
+     "siguiente_paso": "Buscar código GPL de TV con 'nt72' en portales de fabricantes.",
+     "titulo": "Conseguir documentación de Novatek NT72xxx"
+    }
+   ],
+   "mecanismos": [],
+   "nombre": "Novatek NT72xxx (SoC DTV, ARM)",
+   "notas": "El blog de Arm (solo título) indica uso de IP Arm, pero no basta para fijar la arquitectura de cada chip.",
+   "ultima_revision": "2026-11-30"
+  },
+  "realtek-rtd-tv": {
+   "campos": {
+    "arquitectura": {
+     "src": [],
+     "v": null
+    }
+   },
+   "id": "realtek-rtd-tv",
+   "lineas_investigacion": [
+    {
+     "causa": "Las búsquedas de este ciclo solo devolvieron SoC Realtek de TV Box (RTD1295/1395), que no son televisores.",
+     "componentes": [],
+     "id": "realtek-fuentes",
+     "reutilizacion": "Desconocida",
+     "siguiente_paso": "Buscar código GPL de TV con 'rtd2' o 'rtk' en portales de fabricantes.",
+     "titulo": "Conseguir documentación verificable de SoC de TV Realtek"
+    }
+   ],
+   "mecanismos": [],
+   "nombre": "Realtek RTD (SoC de TV)",
+   "notas": null,
+   "ultima_revision": "2026-11-30"
+  },
+  "samsung-2013-mst": {
+   "campos": {
+    "firmware": {
+     "src": [
+      "samsung-uk-f5000"
+     ],
+     "v": "T-MST13DEUC"
+    }
+   },
+   "id": "samsung-2013-mst",
+   "lineas_investigacion": [],
+   "mecanismos": [
+    {
+     "estado": "documentado",
+     "metodo": "firmware_update",
+     "nota": null,
+     "src": [
+      "samsung-uk-f5000"
+     ]
+    },
+    {
+     "estado": "no_identificado",
+     "metodo": "usb_boot",
+     "nota": null,
+     "src": []
+    }
+   ],
+   "nombre": "Samsung 2013, firmware T-MST13 (F5000 Europa)",
+   "notas": "El prefijo 'MST' no prueba que el SoC sea MStar: no hay fuente que lo diga.",
+   "ultima_revision": "2026-11-30"
+  },
+  "samsung-2013-mx": {
+   "campos": {
+    "firmware": {
+     "src": [
+      "samsung-mx-f4000",
+      "samsung-2013-fw-instr"
+     ],
+     "v": "T-MX13AUSC"
+    }
+   },
+   "id": "samsung-2013-mx",
+   "lineas_investigacion": [
+    {
+     "causa": "Samsung no publica la placa ni el SoC; no se encontró código GPL de este modelo.",
+     "componentes": [
+      "firmware T-MX13AUSC"
+     ],
+     "id": "samsung-mx13-soc",
+     "reutilizacion": "Samsung 2013 de gama básica con T-MX13",
+     "siguiente_paso": "Buscar en opensource.samsung.com (Release Center) por 'T-MX13' o 'F4000'; si existe, analizarlo con research-gpl.yml.",
+     "titulo": "Identificar SoC y kernel del piloto"
+    }
+   ],
+   "mecanismos": [
+    {
+     "estado": "documentado",
+     "metodo": "firmware_update",
+     "nota": null,
+     "src": [
+      "samsung-mx-f4000",
+      "samsung-2013-fw-instr"
+     ]
+    },
+    {
+     "estado": "documentado",
+     "metodo": "media_playback",
+     "nota": null,
+     "src": [
+      "fullspecs-ua28f4000"
+     ]
+    },
+    {
+     "estado": "no_identificado",
+     "metodo": "usb_boot",
+     "nota": null,
+     "src": []
+    }
+   ],
+   "nombre": "Samsung 2013, firmware T-MX13 (piloto)",
+   "notas": null,
+   "ultima_revision": "2026-11-30"
+  },
+  "sony-2015-gn1s": {
+   "campos": {
+    "bootloader": {
+     "src": [
+      "sony-oss-r300c",
+      "sony-oss-r320c",
+      "sony-oss-r500c"
+     ],
+     "v": "U-Boot 2011.12 (código publicado por Sony)"
+    },
+    "kernel_compatible": {
+     "src": [
+      "sony-oss-r300c",
+      "sony-oss-r320c",
+      "sony-oss-r500c"
+     ],
+     "v": "Linux 3.0 / 3.10 (código publicado por Sony por modelo)"
+    }
+   },
+   "id": "sony-2015-gn1s",
+   "lineas_investigacion": [
+    {
+     "causa": "Las páginas de Sony no nombran el SoC; el tarball del kernel sí lo revela (arch/*/mach-*, defconfig).",
+     "componentes": [
+      "linux-3.10-archive.tar.gz",
+      "u-boot-2011.12-archive.tar.gz"
+     ],
+     "id": "sony-gn1s-soc",
+     "reutilizacion": "Todos los modelos Sony que comparten el paquete",
+     "siguiente_paso": "Workflow research-gpl.yml en GitHub Actions descarga el tarball (el proxy de las sesiones bloquea oss.sony.net) y extrae arquitectura, SoC, defconfig y opciones USB del U-Boot.",
+     "titulo": "Identificar el SoC leyendo el kernel publicado por Sony"
+    }
+   ],
+   "mecanismos": [
+    {
+     "estado": "documentado",
+     "metodo": "media_playback",
+     "nota": null,
+     "src": [
+      "sony-r300c-manual"
+     ]
+    },
+    {
+     "estado": "no_identificado",
+     "metodo": "usb_boot",
+     "nota": null,
+     "src": []
+    }
+   ],
+   "nombre": "Sony BRAVIA 2015 (paquete GPL 'GN1S_Salvia_FY15', R-series)",
+   "notas": null,
+   "ultima_revision": "2026-11-30"
+  }
+ },
+ "formato": 1,
+ "fuentes": {
+  "bcm3548-3549": {
+   "afirma": "15-sep-2008: Broadcom BCM3548 (WXGA) y BCM3549 (1080p), SoC de TV de un chip con CPU MIPS32/MIPS16e doble núcleo CMT a 400 MHz, gráficos OpenGL ES 1.0, Ethernet MAC+PHY, dos USB 2.0, dos receptores HDMI 1.3a, ATSC/QAM. Basados en BCM3556.",
+   "consultado": "2026-11-30",
+   "id": "bcm3548-3549",
+   "leido": "completo",
+   "tipo": "fuente_secundaria",
+   "url": "https://www.digitaltvnews.net/?p=4062"
+  },
+  "bcm3556": {
+   "afirma": "28-ago-2008 (IFA): Broadcom BCM3556, SoC DTV con CPU MIPS32 doble núcleo CMT a 400 MHz, demodulador DVB-T, Ethernet MAC+PHY, dos USB 2.0, dos HDMI 1.3a.",
+   "consultado": "2026-11-30",
+   "id": "bcm3556",
+   "leido": "completo",
+   "tipo": "fuente_secundaria",
+   "url": "https://www.design-reuse.com/news/18958/dtv-system-on-a-chip-dvb.html"
+  },
+  "etiqueta-piloto": {
+   "afirma": "Etiqueta del TV fotografiada por el propietario: Samsung UN28F4000AG, Model Code UN28F4000AGXZS, versión LS02, 2013, fabricado en México; el propietario confirma que NO es Smart TV.",
+   "consultado": "2026-11-27",
+   "id": "etiqueta-piloto",
+   "leido": "completo",
+   "tipo": "dato_propietario",
+   "url": "https://claude.ai/code/project/chan_01TFCoqdSSy3jW1PcswAP6qr"
+  },
+  "fullspecs-ua28f4000": {
+   "afirma": "UA28F4000: USB 2.0 'ConnectShare (USB 2.0): Movie'; video DivX, MP4, 3GP, AVI, ASF, MKV, MOV, FLV; audio MP3, AAC, WMA; foto JPG. No lista Wi-Fi, LAN ni Smart Hub.",
+   "consultado": "2026-11-27",
+   "id": "fullspecs-ua28f4000",
+   "leido": "completo",
+   "tipo": "comunidad",
+   "url": "https://fullspecs.net/compare/samsung-ua28f4000arlxl-vs-samsung-ua28f4100arlxl/"
+  },
+  "lge-opensource": {
+   "afirma": "LG Open Source tiene categoría TV/AV → TV y buscador por 'Model' o 'Description'.",
+   "consultado": "2026-11-30",
+   "id": "lge-opensource",
+   "leido": "completo",
+   "tipo": "documentacion_oficial",
+   "url": "https://opensource.lge.com/product"
+  },
+  "mboot-intro": {
+   "afirma": "MBoot, bootloader de MStar, se basa en U-Boot 1.1.6; tiene consola serie y servicios de actualización (oad/net/usb). Menciona CPU MIPS o ARM según generación y un 8051 de gestión de energía.",
+   "consultado": "2026-11-26",
+   "id": "mboot-intro",
+   "leido": "completo",
+   "tipo": "comunidad",
+   "url": "https://cdn.hackaday.io/files/1929198253846496/Introduction-to-MBoot.pdf"
+  },
+  "mtk-mt5396": {
+   "afirma": "MT5396: Arm Cortex-A9, 32 bits, 2 núcleos, 900 MHz; decodifica AVS, H.264, MPEG-1/2/4, RMVB, VC-1, VP8; orientado a 'Full-HD 120Hz & Smart/3D TV'. No indica USB ni GPU ni año.",
+   "consultado": "2026-11-30",
+   "id": "mtk-mt5396",
+   "leido": "completo",
+   "tipo": "documentacion_oficial",
+   "url": "https://www.mediatek.jp/products/digital-tv/mt5396"
+  },
+  "mtk-mt5592": {
+   "afirma": "MT5592: ARM Cortex-A9 doble núcleo, 1 GHz, GPU IMG SGX543, decodificación 4K AVC. No indica USB ni año.",
+   "consultado": "2026-11-30",
+   "id": "mtk-mt5592",
+   "leido": "completo",
+   "tipo": "documentacion_oficial",
+   "url": "https://www.mediatek.com/products/digital-tv/mt5592"
+  },
+  "mtk-mt5597": {
+   "afirma": "MT5597: 4 × Cortex-A53 a 1 GHz, 64 bits, GPU Mali, un puerto USB 3.0 y dos USB 2.0, HEVC/VP9, 'Linux-based platform', DDR3.",
+   "consultado": "2026-11-30",
+   "id": "mtk-mt5597",
+   "leido": "completo",
+   "tipo": "documentacion_oficial",
+   "url": "https://www.mediatek.com/products/digital-tv/mt5597"
+  },
+  "novatek-arm-pop": {
+   "afirma": "Título: Novatek usa IP de Arm (POP) en SoC de televisión digital en TSMC 22 nm ULP. No se leyó el cuerpo.",
+   "consultado": "2026-11-30",
+   "id": "novatek-arm-pop",
+   "leido": "solo_titulo",
+   "tipo": "fuente_secundaria",
+   "url": "https://developer.arm.com/community/arm-community-blogs/b/soc-design-and-simulation-blog/posts/novatek-advancing-digital-television-with-arm-pop-ip-on-tsmc-22nm-ulp"
+  },
+  "panasonic-2008-linux": {
+   "afirma": "Agosto 2008, lista CLUG: hilo 'interesting embedded Linux on my TV' sobre un TV Panasonic; menciona que a 'los hackers de linux mips' les interesaría. No nombra modelo ni CPU.",
+   "consultado": "2026-11-30",
+   "id": "panasonic-2008-linux",
+   "leido": "completo",
+   "tipo": "comunidad",
+   "url": "https://lists.samba.org/archive/linux/2008-August/020606.html"
+  },
+  "samsung-2013-fw-instr": {
+   "afirma": "Existe la guía oficial '2013 TV Firmware Upgrade Instruction T-MX13AUSC' (actualización de firmware por USB). Solo se leyó el título.",
+   "consultado": "2026-11-27",
+   "id": "samsung-2013-fw-instr",
+   "leido": "solo_titulo",
+   "tipo": "documentacion_oficial",
+   "url": "https://downloadcenter.samsung.com/content/FM/201412/20141231125136322/2013_TV_Firmware_Upgrade_Instruction_T-MX13AUSC.pdf"
+  },
+  "samsung-mx-f4000": {
+   "afirma": "Soporte Samsung México UN28F4000AF: 'Archivo de mejora (tipo USB)' T-MX13AUSC.zip.",
+   "consultado": "2026-11-27",
+   "id": "samsung-mx-f4000",
+   "leido": "extracto",
+   "tipo": "documentacion_oficial",
+   "url": "https://www.samsung.com/mx/support/model/UN28F4000AFXZX"
+  },
+  "samsung-uk-f5000": {
+   "afirma": "Samsung UE50F5000AK (Series 5, Full HD LED): ofrece 'T-MST13DEUC_1024.2.exe' como 'Upgrade File(USB type)' y '2013_TV_Firmware_Upgrade_Instruction.pdf' (nombres de archivo leídos de un resumen de la página).",
+   "consultado": "2026-11-30",
+   "id": "samsung-uk-f5000",
+   "leido": "extracto",
+   "tipo": "documentacion_oficial",
+   "url": "https://www.samsung.com/uk/support/model/UE50F5000AKXXU/"
+  },
+  "samygo-wiki": {
+   "afirma": "SamyGO es un proyecto de firmware personalizado para Smart TV Samsung; menciona reproducción desde USB y uso de adaptadores Wi-Fi no autorizados por Samsung. No nombra CPU ni series.",
+   "consultado": "2026-11-30",
+   "id": "samygo-wiki",
+   "leido": "completo",
+   "tipo": "fuente_secundaria",
+   "url": "https://en.wikipedia.org/wiki/SamyGO"
+  },
+  "sfc-samsung-tu7000": {
+   "afirma": "Samsung entregó código fuente del UN50TU7000FXZA tras una solicitud GPL: incluye kernel_source/linux-4.1.10 con arch/arm/boot/dts y un compilador; la revisión de SFC no encontró cómo construir el sistema de archivos raíz.",
+   "consultado": "2026-11-30",
+   "id": "sfc-samsung-tu7000",
+   "leido": "completo",
+   "tipo": "comunidad",
+   "url": "https://sfconservancy.org/usethesource/candidate/samsung-un50tu7000-tv-round-1-of-n/"
+  },
+  "sony-oss-r300c": {
+   "afirma": "Sony publica para 'KDL-32R300C/KDL-32R304C/...' (Ver.9.137): linux-3.10-archive.tar.gz, u-boot-2011.12-archive.tar.gz, busybox-1.15.3, glibc-2.18, directFb-1.5.3, qt-everywhere-opensource-4.8.3, libusb, ntfsprogs, e2fsprogs, mtd-utils, wpa_supplicant, entre otros. No nombra SoC ni arquitectura.",
+   "consultado": "2026-11-30",
+   "id": "sony-oss-r300c",
+   "leido": "completo",
+   "modelos": [
+    "sony-kdl-32r300c",
+    "sony-kdl-32r304c"
+   ],
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://oss.sony.net/Products/Linux/TV/KDL-32R300C_Ver9137.html"
+  },
+  "sony-oss-r320c": {
+   "afirma": "Sony publica para 'KDL-32R320C/KDL-32R500C/KDL-40R510C/...': linux-3.0-archive.tar.gz, u-boot-2011.12-archive.tar.gz, busybox-1.15.3, glibc-2.18, directFb-1.5.3, libVLC, samba. Ruta de descarga con 'GN1S_Salvia_FY15'. No nombra SoC.",
+   "consultado": "2026-11-30",
+   "id": "sony-oss-r320c",
+   "leido": "completo",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://oss.sony.net/Products/Linux/TV/KDL-32R320C.html"
+  },
+  "sony-oss-r500c": {
+   "afirma": "Sony publica para 'KDL-32R500C/KDL-40R550C/KDL-48R550C/KLV-32R302C/...': linux-3.0, u-boot-2011.12, busybox-1.15.3, glibc-2.18, libusb, ntfsprogs. Ruta con 'GN1S_Salvia_FY15'. No nombra SoC.",
+   "consultado": "2026-11-30",
+   "id": "sony-oss-r500c",
+   "leido": "completo",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://oss.sony.net/Products/Linux/TV/KDL-32R500C.html"
+  },
+  "sony-oss-w660e": {
+   "afirma": "Sony publica para 'KDL-49W660E/KDL-40W660E/KDL-32W610E/...': linux-3.10-patched, u-boot-2011.12-patched, gstreamer, alsa-lib, mozjs-24.2.0. Ruta con 'GN3UN_2K_20210730_FY17'. No nombra SoC.",
+   "consultado": "2026-11-30",
+   "id": "sony-oss-w660e",
+   "leido": "completo",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://oss.sony.net/Products/Linux/TV/KDL-49W660E.html"
+  },
+  "sony-r300c-manual": {
+   "afirma": "Manual Sony KDL-40R350C/32R304C/32R300C (©2015): el USB reproduce foto, música y video desde almacenamiento USB; 'Operations are not guaranteed for all USB devices'. No documenta Ethernet, Wi-Fi ni funciones de red (la parte final se leyó resumida).",
+   "consultado": "2026-11-30",
+   "id": "sony-r300c-manual",
+   "leido": "extracto",
+   "tipo": "documentacion_oficial",
+   "url": "https://content.abt.com/documents/67814/KDL32R300C_manual.pdf"
+  },
+  "usbtv-os-qemu-041": {
+   "afirma": "USBTV OS 0.4.1 x86_64 arranca en QEMU desde un USB emulado. Es emulación de PC, no un televisor.",
+   "consultado": "2026-11-28",
+   "id": "usbtv-os-qemu-041",
+   "leido": "completo",
+   "tipo": "prueba_emulada",
+   "url": "https://github.com/Artisarq/usbtv-platform/blob/main/releases/artifacts.json"
+  },
+  "vizio-oss-anuncio": {
+   "afirma": "Junio 2016: el código de kernel y U-Boot entregado por Vizio para TV LED 'Smart' con MediaTek MT53xx/MT588x (Linux 3.0.13) está en github.com/spartan263/vizio_oss. Lista MT5368, MT5369, MT5389, MT5396, MT5398, MT5880, MT5881.",
+   "consultado": "2026-11-30",
+   "id": "vizio-oss-anuncio",
+   "leido": "completo",
+   "tipo": "comunidad",
+   "url": "https://lists.infradead.org/pipermail/linux-arm-kernel/2016-June/438296.html"
+  },
+  "vizio-oss-repo": {
+   "afirma": "Leído por USBTV en el commit 74270002: linux-3.0 (VERSION 3, SUBLEVEL 13) con arch/arm/mach-mt53xx; Kconfig declara MT5368/MT5369 Cortex-A9 single-core, MT5396/MT5398 Cortex-A9 dual-core, MT5880 Cortex-A9, MT5389/MT5881 ARM11 (ARMv6). Existe arch/arm/configs/mt5396_android_mod_defconfig con CONFIG_ANDROID_BINDER_IPC, CONFIG_ASHMEM, CONFIG_ANDROID_LOGGER, CONFIG_ANDROID_LOW_MEMORY_KILLER, CONFIG_FB_MT53XX, CONFIG_USB_MTK53xx_HCD, CONFIG_USB_STORAGE, CONFIG_VFAT_FS, CONFIG_EXT4_FS, CONFIG_SQUASHFS. El U-Boot 2011.12 del fabricante (include/configs/mt5396.h) define CONFIG_CMD_USB, CONFIG_CMD_FAT, CONFIG_USB_STORAGE, CONFIG_BOOTDELAY 0, CONFIG_ZERO_BOOTDELAY_CHECK, CONFIG_SILENT_CONSOLE, un entorno 'usbfile_env' (root=/dev/ram) y 'recovery_cmd'. El bootcmd por defecto arranca desde NAND o eMMC.",
+   "consultado": "2026-11-30",
+   "id": "vizio-oss-repo",
+   "leido": "extracto",
+   "registro": "documentation/research/core-ciclo4/vizio_oss_extracto.txt",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://github.com/spartan263/vizio_oss/tree/74270002d874391148119b48882db6816e7deedc"
+  }
+ },
+ "indicadores": {
+  "arquitecturas_en_soc_documentados": [
+   "arm",
+   "arm64",
+   "mips"
+  ],
+  "fabricantes_investigados": 2,
+  "familias_hardware": 9,
+  "fuentes": 24,
+  "mecanismos_identificados_familia": 6,
+  "mecanismos_verificados_tv_real": 0,
+  "modelos_con_via_documentada": 0,
+  "modelos_por_nivel": {
+   "investigado": 3,
+   "parcialmente_identificado": 3,
+   "verificado_fisicamente": 0
+  },
+  "nota": "Sin porcentaje global: no existe una metodología verificable para calcularlo (sección 23).",
+  "soc_documentados": 12,
+  "tipo": "desarrollo/investigación (no son pruebas en hardware)"
+ },
+ "modelos": {
+  "samsung-ue50f5000ak": {
+   "instalador": {
+    "advertencia": "Este pendrive NO convierte el TV en Smart TV: no hay una vía de arranque probada para este modelo.",
+    "arranque": "desconocida",
+    "contenido": [
+     "kit de caracterización USB (core/research/probe_kit.py)"
+    ],
+    "modelo": "samsung-ue50f5000ak",
+    "modo": "caracterizacion",
+    "motivo": "no hay vía no permanente documentada; no es incompatibilidad demostrada",
+    "nivel_validacion": "investigado",
+    "recuperacion": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "sistema_archivos": "FAT32 (recomendación general; sin fuente específica para este modelo)"
+   },
+   "os": {
+    "arquitectura": null,
+    "arquitectura_origen": "desconocido",
+    "aviso": "Una imagen de la misma arquitectura NO arranca por eso en el TV: además hace falta una vía de ejecución, kernel con los controladores del SoC y salida de video.",
+    "controladores": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "edicion": {
+     "base": "Parámetros de DISEÑO de USBTV, provisionales. No son requisitos oficiales de Google ni de AOSP. Se ajustarán con mediciones reales de USBTV OS (consumo de RAM medido en QEMU y en hardware).",
+     "edicion": null,
+     "motivo": "faltan arquitectura o RAM con fuente; no se puede elegir edición"
+    },
+    "imagenes_misma_arquitectura": [],
+    "kernel": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "modelo": "samsung-ue50f5000ak",
+    "nivel_validacion": "investigado",
+    "ram_mb": null
+   },
+   "perfil": {
+    "arranque": {
+     "estado": "desconocida",
+     "motivo": "no hay vía no permanente documentada; no es incompatibilidad demostrada",
+     "vias": [
+      {
+       "cambio_permanente": true,
+       "estado": "documentado",
+       "metodo": "firmware_update",
+       "nombre": "Actualización oficial de firmware por USB",
+       "nota": null,
+       "src": [
+        "samsung-uk-f5000"
+       ]
+      },
+      {
+       "cambio_permanente": false,
+       "estado": "no_identificado",
+       "metodo": "usb_boot",
+       "nombre": "Arranque USB del bootloader",
+       "nota": null,
+       "src": []
+      }
+     ]
+    },
+    "campos": {
+     "anio": {
+      "origen": "modelo",
+      "src": [
+       "samsung-uk-f5000"
+      ],
+      "v": 2013
+     },
+     "arquitectura": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "audio": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "bootloader": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "conectividad": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "controlador_usb": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "controladores": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "firmware": {
+      "origen": "modelo",
+      "src": [
+       "samsung-uk-f5000"
+      ],
+      "v": "T-MST13DEUC 1024.2"
+     },
+     "flash": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "imagen_usbtv_os": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "kernel_compatible": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "marca": {
+      "origen": "modelo",
+      "src": [
+       "samsung-uk-f5000"
+      ],
+      "v": "Samsung"
+     },
+     "mecanismos_arranque": {
+      "origen": "modelo",
+      "src": [
+       "samsung-uk-f5000"
+      ],
+      "v": "Actualización oficial de firmware por USB"
+     },
+     "modelo": {
+      "origen": "modelo",
+      "src": [
+       "samsung-uk-f5000"
+      ],
+      "v": "UE50F5000AK"
+     },
+     "placa_principal": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_instalacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_recuperacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procesador": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "ram_mb": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "subsistema_grafico": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     }
+    },
+    "evidencia": [
+     "samsung-uk-f5000"
+    ],
+    "familia": "samsung-2013-mst",
+    "id": "samsung-ue50f5000ak",
+    "lineas_investigacion": [],
+    "motivo_nivel": "solo datos comerciales o de firmware; hardware sin identificar",
+    "nivel_validacion": "investigado",
+    "notas": "Año inferido del nombre del firmware y de la guía '2013_TV_Firmware_Upgrade_Instruction' de la misma página. Smart: desconocido.",
+    "smart": {
+     "src": [],
+     "v": null
+    },
+    "soc": null
+   }
+  },
+  "samsung-un28f4000ag": {
+   "instalador": {
+    "advertencia": "Este pendrive NO convierte el TV en Smart TV: no hay una vía de arranque probada para este modelo.",
+    "arranque": "desconocida",
+    "contenido": [
+     "kit de caracterización USB (core/research/probe_kit.py)"
+    ],
+    "modelo": "samsung-un28f4000ag",
+    "modo": "caracterizacion",
+    "motivo": "no hay vía no permanente documentada; no es incompatibilidad demostrada",
+    "nivel_validacion": "investigado",
+    "recuperacion": {
+     "origen": "modelo",
+     "src": [
+      "samsung-mx-f4000"
+     ],
+     "v": "Reinstalar firmware oficial T-MX13AUSC por USB o servicio técnico"
+    },
+    "sistema_archivos": "FAT32 (recomendación general; sin fuente específica para este modelo)"
+   },
+   "os": {
+    "arquitectura": null,
+    "arquitectura_origen": "desconocido",
+    "aviso": "Una imagen de la misma arquitectura NO arranca por eso en el TV: además hace falta una vía de ejecución, kernel con los controladores del SoC y salida de video.",
+    "controladores": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "edicion": {
+     "base": "Parámetros de DISEÑO de USBTV, provisionales. No son requisitos oficiales de Google ni de AOSP. Se ajustarán con mediciones reales de USBTV OS (consumo de RAM medido en QEMU y en hardware).",
+     "edicion": null,
+     "motivo": "faltan arquitectura o RAM con fuente; no se puede elegir edición"
+    },
+    "imagenes_misma_arquitectura": [],
+    "kernel": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "modelo": "samsung-un28f4000ag",
+    "nivel_validacion": "investigado",
+    "ram_mb": null
+   },
+   "perfil": {
+    "arranque": {
+     "estado": "desconocida",
+     "motivo": "no hay vía no permanente documentada; no es incompatibilidad demostrada",
+     "vias": [
+      {
+       "cambio_permanente": true,
+       "estado": "documentado",
+       "metodo": "firmware_update",
+       "nombre": "Actualización oficial de firmware por USB",
+       "nota": null,
+       "src": [
+        "samsung-mx-f4000",
+        "samsung-2013-fw-instr"
+       ]
+      },
+      {
+       "cambio_permanente": false,
+       "estado": "documentado",
+       "metodo": "media_playback",
+       "nombre": "Reproducción multimedia desde USB",
+       "nota": null,
+       "src": [
+        "fullspecs-ua28f4000"
+       ]
+      },
+      {
+       "cambio_permanente": false,
+       "estado": "no_identificado",
+       "metodo": "usb_boot",
+       "nombre": "Arranque USB del bootloader",
+       "nota": null,
+       "src": []
+      }
+     ]
+    },
+    "campos": {
+     "anio": {
+      "origen": "modelo",
+      "src": [
+       "etiqueta-piloto"
+      ],
+      "v": 2013
+     },
+     "arquitectura": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "audio": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "bootloader": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "conectividad": {
+      "origen": "modelo",
+      "src": [
+       "fullspecs-ua28f4000"
+      ],
+      "v": "ninguna documentada (sin Wi-Fi, LAN ni Smart Hub)"
+     },
+     "controlador_usb": {
+      "origen": "modelo",
+      "src": [
+       "fullspecs-ua28f4000"
+      ],
+      "v": "USB 2.0 (ConnectShare Movie)"
+     },
+     "controladores": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "firmware": {
+      "origen": "modelo",
+      "src": [
+       "samsung-mx-f4000"
+      ],
+      "v": "T-MX13AUSC (publicado para la variante UN28F4000AF; se asume la misma familia de firmware)"
+     },
+     "flash": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "imagen_usbtv_os": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "kernel_compatible": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "marca": {
+      "origen": "modelo",
+      "src": [
+       "etiqueta-piloto"
+      ],
+      "v": "Samsung"
+     },
+     "mecanismos_arranque": {
+      "origen": "modelo",
+      "src": [
+       "samsung-mx-f4000",
+       "fullspecs-ua28f4000"
+      ],
+      "v": "Solo actualización oficial de firmware (permanente) y reproducción multimedia"
+     },
+     "modelo": {
+      "origen": "modelo",
+      "src": [
+       "etiqueta-piloto"
+      ],
+      "v": "UN28F4000AG"
+     },
+     "placa_principal": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_instalacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_recuperacion": {
+      "origen": "modelo",
+      "src": [
+       "samsung-mx-f4000"
+      ],
+      "v": "Reinstalar firmware oficial T-MX13AUSC por USB o servicio técnico"
+     },
+     "procesador": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "ram_mb": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "subsistema_grafico": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     }
+    },
+    "evidencia": [
+     "etiqueta-piloto",
+     "fullspecs-ua28f4000",
+     "samsung-2013-fw-instr",
+     "samsung-mx-f4000"
+    ],
+    "familia": "samsung-2013-mx",
+    "id": "samsung-un28f4000ag",
+    "lineas_investigacion": [
+     {
+      "causa": "Samsung no publica la placa ni el SoC; no se encontró código GPL de este modelo.",
+      "componentes": [
+       "firmware T-MX13AUSC"
+      ],
+      "id": "samsung-mx13-soc",
+      "reutilizacion": "Samsung 2013 de gama básica con T-MX13",
+      "siguiente_paso": "Buscar en opensource.samsung.com (Release Center) por 'T-MX13' o 'F4000'; si existe, analizarlo con research-gpl.yml.",
+      "titulo": "Identificar SoC y kernel del piloto"
+     }
+    ],
+    "motivo_nivel": "solo datos comerciales o de firmware; hardware sin identificar",
+    "nivel_validacion": "investigado",
+    "notas": "TV piloto (UN28F4000AGXZS, versión LS02, México). Se mantiene como piloto según la directriz; su investigación sigue en documentation/tv-piloto-UN28F4000AG.md. Kit de caracterización USB aplicable sin riesgo.",
+    "smart": {
+     "src": [
+      "fullspecs-ua28f4000",
+      "etiqueta-piloto"
+     ],
+     "v": false
+    },
+    "soc": null
+   }
+  },
+  "sony-kdl-32r300c": {
+   "instalador": {
+    "advertencia": "Este pendrive NO convierte el TV en Smart TV: no hay una vía de arranque probada para este modelo.",
+    "arranque": "desconocida",
+    "contenido": [
+     "kit de caracterización USB (core/research/probe_kit.py)"
+    ],
+    "modelo": "sony-kdl-32r300c",
+    "modo": "caracterizacion",
+    "motivo": "no hay vía no permanente documentada; no es incompatibilidad demostrada",
+    "nivel_validacion": "parcialmente_identificado",
+    "recuperacion": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "sistema_archivos": "FAT32 (recomendación general; sin fuente específica para este modelo)"
+   },
+   "os": {
+    "arquitectura": null,
+    "arquitectura_origen": "desconocido",
+    "aviso": "Una imagen de la misma arquitectura NO arranca por eso en el TV: además hace falta una vía de ejecución, kernel con los controladores del SoC y salida de video.",
+    "controladores": {
+     "origen": "modelo",
+     "src": [
+      "sony-oss-r300c"
+     ],
+     "v": "Paquetes publicados: libusb, ntfsprogs, e2fsprogs, mtd-utils, directFb 1.5.3, Qt 4.8.3"
+    },
+    "edicion": {
+     "base": "Parámetros de DISEÑO de USBTV, provisionales. No son requisitos oficiales de Google ni de AOSP. Se ajustarán con mediciones reales de USBTV OS (consumo de RAM medido en QEMU y en hardware).",
+     "edicion": null,
+     "motivo": "faltan arquitectura o RAM con fuente; no se puede elegir edición"
+    },
+    "imagenes_misma_arquitectura": [],
+    "kernel": {
+     "origen": "modelo",
+     "src": [
+      "sony-oss-r300c"
+     ],
+     "v": "Linux 3.10 (código publicado por Sony para este modelo)"
+    },
+    "modelo": "sony-kdl-32r300c",
+    "nivel_validacion": "parcialmente_identificado",
+    "ram_mb": null
+   },
+   "perfil": {
+    "arranque": {
+     "estado": "desconocida",
+     "motivo": "no hay vía no permanente documentada; no es incompatibilidad demostrada",
+     "vias": [
+      {
+       "cambio_permanente": false,
+       "estado": "documentado",
+       "metodo": "media_playback",
+       "nombre": "Reproducción multimedia desde USB",
+       "nota": null,
+       "src": [
+        "sony-r300c-manual"
+       ]
+      },
+      {
+       "cambio_permanente": false,
+       "estado": "no_identificado",
+       "metodo": "usb_boot",
+       "nombre": "Arranque USB del bootloader",
+       "nota": null,
+       "src": []
+      }
+     ]
+    },
+    "campos": {
+     "anio": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": 2015
+     },
+     "arquitectura": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "audio": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "bootloader": {
+      "origen": "modelo",
+      "src": [
+       "sony-oss-r300c"
+      ],
+      "v": "U-Boot 2011.12 (código publicado por Sony para este modelo)"
+     },
+     "conectividad": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "ninguna documentada en el manual"
+     },
+     "controlador_usb": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "USB: foto, música y video desde almacenamiento USB"
+     },
+     "controladores": {
+      "origen": "modelo",
+      "src": [
+       "sony-oss-r300c"
+      ],
+      "v": "Paquetes publicados: libusb, ntfsprogs, e2fsprogs, mtd-utils, directFb 1.5.3, Qt 4.8.3"
+     },
+     "firmware": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "flash": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "imagen_usbtv_os": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "kernel_compatible": {
+      "origen": "modelo",
+      "src": [
+       "sony-oss-r300c"
+      ],
+      "v": "Linux 3.10 (código publicado por Sony para este modelo)"
+     },
+     "marca": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "Sony"
+     },
+     "mecanismos_arranque": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "Reproducción multimedia por USB documentada; arranque USB no identificado"
+     },
+     "modelo": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "KDL-32R300C"
+     },
+     "placa_principal": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_instalacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_recuperacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procesador": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "ram_mb": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "subsistema_grafico": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     }
+    },
+    "evidencia": [
+     "sony-oss-r300c",
+     "sony-r300c-manual"
+    ],
+    "familia": "sony-2015-gn1s",
+    "id": "sony-kdl-32r300c",
+    "lineas_investigacion": [
+     {
+      "causa": "Las páginas de Sony no nombran el SoC; el tarball del kernel sí lo revela (arch/*/mach-*, defconfig).",
+      "componentes": [
+       "linux-3.10-archive.tar.gz",
+       "u-boot-2011.12-archive.tar.gz"
+      ],
+      "id": "sony-gn1s-soc",
+      "reutilizacion": "Todos los modelos Sony que comparten el paquete",
+      "siguiente_paso": "Workflow research-gpl.yml en GitHub Actions descarga el tarball (el proxy de las sesiones bloquea oss.sony.net) y extrae arquitectura, SoC, defconfig y opciones USB del U-Boot.",
+      "titulo": "Identificar el SoC leyendo el kernel publicado por Sony"
+     }
+    ],
+    "motivo_nivel": "hardware con fuente: bootloader",
+    "nivel_validacion": "parcialmente_identificado",
+    "notas": "Candidato a primera prueba física: TV no Smart con Linux y U-Boot cuyo código publica Sony por modelo. Año tomado del copyright ©2015 del manual.",
+    "smart": {
+     "src": [
+      "sony-r300c-manual"
+     ],
+     "v": false
+    },
+    "soc": null
+   }
+  },
+  "sony-kdl-32r304c": {
+   "instalador": {
+    "advertencia": "Este pendrive NO convierte el TV en Smart TV: no hay una vía de arranque probada para este modelo.",
+    "arranque": "desconocida",
+    "contenido": [
+     "kit de caracterización USB (core/research/probe_kit.py)"
+    ],
+    "modelo": "sony-kdl-32r304c",
+    "modo": "caracterizacion",
+    "motivo": "no hay vía no permanente documentada; no es incompatibilidad demostrada",
+    "nivel_validacion": "parcialmente_identificado",
+    "recuperacion": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "sistema_archivos": "FAT32 (recomendación general; sin fuente específica para este modelo)"
+   },
+   "os": {
+    "arquitectura": null,
+    "arquitectura_origen": "desconocido",
+    "aviso": "Una imagen de la misma arquitectura NO arranca por eso en el TV: además hace falta una vía de ejecución, kernel con los controladores del SoC y salida de video.",
+    "controladores": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "edicion": {
+     "base": "Parámetros de DISEÑO de USBTV, provisionales. No son requisitos oficiales de Google ni de AOSP. Se ajustarán con mediciones reales de USBTV OS (consumo de RAM medido en QEMU y en hardware).",
+     "edicion": null,
+     "motivo": "faltan arquitectura o RAM con fuente; no se puede elegir edición"
+    },
+    "imagenes_misma_arquitectura": [],
+    "kernel": {
+     "origen": "modelo",
+     "src": [
+      "sony-oss-r300c"
+     ],
+     "v": "Linux 3.10 (paquete compartido con KDL-32R300C)"
+    },
+    "modelo": "sony-kdl-32r304c",
+    "nivel_validacion": "parcialmente_identificado",
+    "ram_mb": null
+   },
+   "perfil": {
+    "arranque": {
+     "estado": "desconocida",
+     "motivo": "no hay vía no permanente documentada; no es incompatibilidad demostrada",
+     "vias": [
+      {
+       "cambio_permanente": false,
+       "estado": "documentado",
+       "metodo": "media_playback",
+       "nombre": "Reproducción multimedia desde USB",
+       "nota": null,
+       "src": [
+        "sony-r300c-manual"
+       ]
+      },
+      {
+       "cambio_permanente": false,
+       "estado": "no_identificado",
+       "metodo": "usb_boot",
+       "nombre": "Arranque USB del bootloader",
+       "nota": null,
+       "src": []
+      }
+     ]
+    },
+    "campos": {
+     "anio": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": 2015
+     },
+     "arquitectura": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "audio": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "bootloader": {
+      "origen": "modelo",
+      "src": [
+       "sony-oss-r300c"
+      ],
+      "v": "U-Boot 2011.12 (paquete compartido con KDL-32R300C)"
+     },
+     "conectividad": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "ninguna documentada en el manual"
+     },
+     "controlador_usb": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "USB: foto, música y video desde almacenamiento USB"
+     },
+     "controladores": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "firmware": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "flash": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "imagen_usbtv_os": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "kernel_compatible": {
+      "origen": "modelo",
+      "src": [
+       "sony-oss-r300c"
+      ],
+      "v": "Linux 3.10 (paquete compartido con KDL-32R300C)"
+     },
+     "marca": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "Sony"
+     },
+     "mecanismos_arranque": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "modelo": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "KDL-32R304C"
+     },
+     "placa_principal": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_instalacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_recuperacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procesador": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "ram_mb": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "subsistema_grafico": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     }
+    },
+    "evidencia": [
+     "sony-oss-r300c",
+     "sony-r300c-manual"
+    ],
+    "familia": "sony-2015-gn1s",
+    "id": "sony-kdl-32r304c",
+    "lineas_investigacion": [
+     {
+      "causa": "Las páginas de Sony no nombran el SoC; el tarball del kernel sí lo revela (arch/*/mach-*, defconfig).",
+      "componentes": [
+       "linux-3.10-archive.tar.gz",
+       "u-boot-2011.12-archive.tar.gz"
+      ],
+      "id": "sony-gn1s-soc",
+      "reutilizacion": "Todos los modelos Sony que comparten el paquete",
+      "siguiente_paso": "Workflow research-gpl.yml en GitHub Actions descarga el tarball (el proxy de las sesiones bloquea oss.sony.net) y extrae arquitectura, SoC, defconfig y opciones USB del U-Boot.",
+      "titulo": "Identificar el SoC leyendo el kernel publicado por Sony"
+     }
+    ],
+    "motivo_nivel": "hardware con fuente: bootloader",
+    "nivel_validacion": "parcialmente_identificado",
+    "notas": "Variante del KDL-32R300C; figura en el mismo manual y en el mismo paquete GPL.",
+    "smart": {
+     "src": [
+      "sony-r300c-manual"
+     ],
+     "v": false
+    },
+    "soc": null
+   }
+  },
+  "sony-kdl-32r500c": {
+   "instalador": {
+    "advertencia": "Este pendrive NO convierte el TV en Smart TV: no hay una vía de arranque probada para este modelo.",
+    "arranque": "desconocida",
+    "contenido": [
+     "kit de caracterización USB (core/research/probe_kit.py)"
+    ],
+    "modelo": "sony-kdl-32r500c",
+    "modo": "caracterizacion",
+    "motivo": "no hay vía no permanente documentada; no es incompatibilidad demostrada",
+    "nivel_validacion": "parcialmente_identificado",
+    "recuperacion": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "sistema_archivos": "FAT32 (recomendación general; sin fuente específica para este modelo)"
+   },
+   "os": {
+    "arquitectura": null,
+    "arquitectura_origen": "desconocido",
+    "aviso": "Una imagen de la misma arquitectura NO arranca por eso en el TV: además hace falta una vía de ejecución, kernel con los controladores del SoC y salida de video.",
+    "controladores": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "edicion": {
+     "base": "Parámetros de DISEÑO de USBTV, provisionales. No son requisitos oficiales de Google ni de AOSP. Se ajustarán con mediciones reales de USBTV OS (consumo de RAM medido en QEMU y en hardware).",
+     "edicion": null,
+     "motivo": "faltan arquitectura o RAM con fuente; no se puede elegir edición"
+    },
+    "imagenes_misma_arquitectura": [],
+    "kernel": {
+     "origen": "modelo",
+     "src": [
+      "sony-oss-r500c"
+     ],
+     "v": "Linux 3.0 (código publicado por Sony)"
+    },
+    "modelo": "sony-kdl-32r500c",
+    "nivel_validacion": "parcialmente_identificado",
+    "ram_mb": null
+   },
+   "perfil": {
+    "arranque": {
+     "estado": "desconocida",
+     "motivo": "no hay vía no permanente documentada; no es incompatibilidad demostrada",
+     "vias": [
+      {
+       "cambio_permanente": false,
+       "estado": "documentado",
+       "metodo": "media_playback",
+       "nombre": "Reproducción multimedia desde USB",
+       "nota": null,
+       "src": [
+        "sony-r300c-manual"
+       ]
+      },
+      {
+       "cambio_permanente": false,
+       "estado": "no_identificado",
+       "metodo": "usb_boot",
+       "nombre": "Arranque USB del bootloader",
+       "nota": null,
+       "src": []
+      }
+     ]
+    },
+    "campos": {
+     "anio": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "arquitectura": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "audio": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "bootloader": {
+      "origen": "modelo",
+      "src": [
+       "sony-oss-r500c"
+      ],
+      "v": "U-Boot 2011.12 (código publicado por Sony)"
+     },
+     "conectividad": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "controlador_usb": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "controladores": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "firmware": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "flash": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "imagen_usbtv_os": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "kernel_compatible": {
+      "origen": "modelo",
+      "src": [
+       "sony-oss-r500c"
+      ],
+      "v": "Linux 3.0 (código publicado por Sony)"
+     },
+     "marca": {
+      "origen": "modelo",
+      "src": [
+       "sony-oss-r500c"
+      ],
+      "v": "Sony"
+     },
+     "mecanismos_arranque": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "modelo": {
+      "origen": "modelo",
+      "src": [
+       "sony-oss-r500c"
+      ],
+      "v": "KDL-32R500C"
+     },
+     "placa_principal": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_instalacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_recuperacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procesador": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "ram_mb": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "subsistema_grafico": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     }
+    },
+    "evidencia": [
+     "sony-oss-r500c"
+    ],
+    "familia": "sony-2015-gn1s",
+    "id": "sony-kdl-32r500c",
+    "lineas_investigacion": [
+     {
+      "causa": "Las páginas de Sony no nombran el SoC; el tarball del kernel sí lo revela (arch/*/mach-*, defconfig).",
+      "componentes": [
+       "linux-3.10-archive.tar.gz",
+       "u-boot-2011.12-archive.tar.gz"
+      ],
+      "id": "sony-gn1s-soc",
+      "reutilizacion": "Todos los modelos Sony que comparten el paquete",
+      "siguiente_paso": "Workflow research-gpl.yml en GitHub Actions descarga el tarball (el proxy de las sesiones bloquea oss.sony.net) y extrae arquitectura, SoC, defconfig y opciones USB del U-Boot.",
+      "titulo": "Identificar el SoC leyendo el kernel publicado por Sony"
+     }
+    ],
+    "motivo_nivel": "hardware con fuente: bootloader",
+    "nivel_validacion": "parcialmente_identificado",
+    "notas": "No se consultó su manual: se desconoce si es Smart.",
+    "smart": {
+     "src": [],
+     "v": null
+    },
+    "soc": null
+   }
+  },
+  "sony-kdl-40r350c": {
+   "instalador": {
+    "advertencia": "Este pendrive NO convierte el TV en Smart TV: no hay una vía de arranque probada para este modelo.",
+    "arranque": "desconocida",
+    "contenido": [
+     "kit de caracterización USB (core/research/probe_kit.py)"
+    ],
+    "modelo": "sony-kdl-40r350c",
+    "modo": "caracterizacion",
+    "motivo": "familia de hardware sin identificar",
+    "nivel_validacion": "investigado",
+    "recuperacion": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "sistema_archivos": "FAT32 (recomendación general; sin fuente específica para este modelo)"
+   },
+   "os": {
+    "arquitectura": null,
+    "arquitectura_origen": "desconocido",
+    "aviso": "Una imagen de la misma arquitectura NO arranca por eso en el TV: además hace falta una vía de ejecución, kernel con los controladores del SoC y salida de video.",
+    "controladores": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "edicion": {
+     "base": "Parámetros de DISEÑO de USBTV, provisionales. No son requisitos oficiales de Google ni de AOSP. Se ajustarán con mediciones reales de USBTV OS (consumo de RAM medido en QEMU y en hardware).",
+     "edicion": null,
+     "motivo": "faltan arquitectura o RAM con fuente; no se puede elegir edición"
+    },
+    "imagenes_misma_arquitectura": [],
+    "kernel": {
+     "origen": "desconocido",
+     "src": [],
+     "v": null
+    },
+    "modelo": "sony-kdl-40r350c",
+    "nivel_validacion": "investigado",
+    "ram_mb": null
+   },
+   "perfil": {
+    "arranque": {
+     "estado": "desconocida",
+     "motivo": "familia de hardware sin identificar",
+     "vias": []
+    },
+    "campos": {
+     "anio": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": 2015
+     },
+     "arquitectura": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "audio": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "bootloader": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "conectividad": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "ninguna documentada en el manual"
+     },
+     "controlador_usb": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "USB: foto, música y video desde almacenamiento USB"
+     },
+     "controladores": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "firmware": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "flash": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "imagen_usbtv_os": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "kernel_compatible": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "marca": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "Sony"
+     },
+     "mecanismos_arranque": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "modelo": {
+      "origen": "modelo",
+      "src": [
+       "sony-r300c-manual"
+      ],
+      "v": "KDL-40R350C"
+     },
+     "placa_principal": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_instalacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procedimiento_recuperacion": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "procesador": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "ram_mb": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     },
+     "subsistema_grafico": {
+      "origen": "desconocido",
+      "src": [],
+      "v": null
+     }
+    },
+    "evidencia": [
+     "sony-r300c-manual"
+    ],
+    "familia": null,
+    "id": "sony-kdl-40r350c",
+    "lineas_investigacion": [],
+    "motivo_nivel": "solo datos comerciales o de firmware; hardware sin identificar",
+    "nivel_validacion": "investigado",
+    "notas": "Comparte manual con KDL-32R300C. No se confirmó que comparta el paquete GPL: no se vincula a la familia.",
+    "smart": {
+     "src": [
+      "sony-r300c-manual"
+     ],
+     "v": false
+    },
+    "soc": null
+   }
+  }
+ },
+ "socs": {
+  "broadcom-bcm3548": {
+   "campos": {
+    "anio": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": 2008
+    },
+    "arquitectura": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": "mips"
+    },
+    "conectividad": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": "Ethernet MAC+PHY integrados"
+    },
+    "controlador_usb": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": "2 × USB 2.0"
+    },
+    "procesador": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": "MIPS32 doble núcleo CMT, 400 MHz"
+    },
+    "subsistema_grafico": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": "OpenGL ES 1.0"
+    }
+   },
+   "familia": "broadcom-bcm35xx",
+   "id": "broadcom-bcm3548",
+   "nombre": "BCM3548",
+   "ultima_revision": "2026-11-30",
+   "vendor": "Broadcom"
+  },
+  "broadcom-bcm3549": {
+   "campos": {
+    "anio": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": 2008
+    },
+    "arquitectura": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": "mips"
+    },
+    "conectividad": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": "Ethernet MAC+PHY integrados"
+    },
+    "controlador_usb": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": "2 × USB 2.0"
+    },
+    "procesador": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": "MIPS32 doble núcleo CMT, 400 MHz"
+    },
+    "subsistema_grafico": {
+     "src": [
+      "bcm3548-3549"
+     ],
+     "v": "OpenGL ES 1.0"
+    }
+   },
+   "familia": "broadcom-bcm35xx",
+   "id": "broadcom-bcm3549",
+   "nombre": "BCM3549",
+   "ultima_revision": "2026-11-30",
+   "vendor": "Broadcom"
+  },
+  "broadcom-bcm3556": {
+   "campos": {
+    "anio": {
+     "src": [
+      "bcm3556"
+     ],
+     "v": 2008
+    },
+    "arquitectura": {
+     "src": [
+      "bcm3556"
+     ],
+     "v": "mips"
+    },
+    "conectividad": {
+     "src": [
+      "bcm3556"
+     ],
+     "v": "Ethernet MAC+PHY integrados"
+    },
+    "controlador_usb": {
+     "src": [
+      "bcm3556"
+     ],
+     "v": "2 × USB 2.0"
+    },
+    "procesador": {
+     "src": [
+      "bcm3556"
+     ],
+     "v": "MIPS32 doble núcleo CMT, 400 MHz"
+    }
+   },
+   "familia": "broadcom-bcm35xx",
+   "id": "broadcom-bcm3556",
+   "nombre": "BCM3556",
+   "ultima_revision": "2026-11-30",
+   "vendor": "Broadcom"
+  },
+  "mediatek-mt5368": {
+   "campos": {
+    "arquitectura": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "arm"
+    },
+    "kernel_compatible": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Linux 3.0.13 del fabricante (arch/arm/mach-mt53xx)"
+    },
+    "procesador": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Cortex-A9 un núcleo"
+    }
+   },
+   "familia": "mediatek-mt53xx",
+   "id": "mediatek-mt5368",
+   "nombre": "MT5368",
+   "ultima_revision": "2026-11-30",
+   "vendor": "MediaTek"
+  },
+  "mediatek-mt5369": {
+   "campos": {
+    "arquitectura": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "arm"
+    },
+    "kernel_compatible": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Linux 3.0.13 del fabricante (arch/arm/mach-mt53xx)"
+    },
+    "procesador": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Cortex-A9 un núcleo"
+    }
+   },
+   "familia": "mediatek-mt53xx",
+   "id": "mediatek-mt5369",
+   "nombre": "MT5369",
+   "ultima_revision": "2026-11-30",
+   "vendor": "MediaTek"
+  },
+  "mediatek-mt5389": {
+   "campos": {
+    "arquitectura": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "arm"
+    },
+    "kernel_compatible": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Linux 3.0.13 del fabricante (arch/arm/mach-mt53xx)"
+    },
+    "procesador": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "ARM11 (ARMv6)"
+    }
+   },
+   "familia": "mediatek-mt53xx",
+   "id": "mediatek-mt5389",
+   "nombre": "MT5389",
+   "ultima_revision": "2026-11-30",
+   "vendor": "MediaTek"
+  },
+  "mediatek-mt5396": {
+   "campos": {
+    "arquitectura": {
+     "src": [
+      "mtk-mt5396",
+      "vizio-oss-repo"
+     ],
+     "v": "arm"
+    },
+    "bootloader": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "U-Boot 2011.12 del fabricante con CMD_USB, CMD_FAT y USB_STORAGE compilados"
+    },
+    "controladores": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "CONFIG_USB_MTK53xx_HCD, CONFIG_FB_MT53XX, CONFIG_MT5396_DRIVERS (módulo)"
+    },
+    "kernel_compatible": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Linux 3.0.13 del fabricante con mt5396_android_mod_defconfig (binder, ashmem, logger)"
+    },
+    "procesador": {
+     "src": [
+      "mtk-mt5396"
+     ],
+     "v": "Cortex-A9 doble núcleo, 900 MHz"
+    }
+   },
+   "familia": "mediatek-mt53xx",
+   "id": "mediatek-mt5396",
+   "nombre": "MT5396",
+   "ultima_revision": "2026-11-30",
+   "vendor": "MediaTek"
+  },
+  "mediatek-mt5398": {
+   "campos": {
+    "arquitectura": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "arm"
+    },
+    "kernel_compatible": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Linux 3.0.13 del fabricante (arch/arm/mach-mt53xx)"
+    },
+    "procesador": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Cortex-A9 doble núcleo ('Cobra')"
+    }
+   },
+   "familia": "mediatek-mt53xx",
+   "id": "mediatek-mt5398",
+   "nombre": "MT5398",
+   "ultima_revision": "2026-11-30",
+   "vendor": "MediaTek"
+  },
+  "mediatek-mt5592": {
+   "campos": {
+    "arquitectura": {
+     "src": [
+      "mtk-mt5592"
+     ],
+     "v": "arm"
+    },
+    "procesador": {
+     "src": [
+      "mtk-mt5592"
+     ],
+     "v": "Cortex-A9 doble núcleo, 1 GHz"
+    },
+    "subsistema_grafico": {
+     "src": [
+      "mtk-mt5592"
+     ],
+     "v": "IMG SGX543"
+    }
+   },
+   "familia": "mediatek-mt55xx",
+   "id": "mediatek-mt5592",
+   "nombre": "MT5592",
+   "ultima_revision": "2026-11-30",
+   "vendor": "MediaTek"
+  },
+  "mediatek-mt5597": {
+   "campos": {
+    "arquitectura": {
+     "src": [
+      "mtk-mt5597"
+     ],
+     "v": "arm64"
+    },
+    "controlador_usb": {
+     "src": [
+      "mtk-mt5597"
+     ],
+     "v": "1 × USB 3.0 + 2 × USB 2.0"
+    },
+    "procesador": {
+     "src": [
+      "mtk-mt5597"
+     ],
+     "v": "4 × Cortex-A53, 1 GHz, 64 bits"
+    },
+    "subsistema_grafico": {
+     "src": [
+      "mtk-mt5597"
+     ],
+     "v": "Arm Mali"
+    }
+   },
+   "familia": "mediatek-mt55xx",
+   "id": "mediatek-mt5597",
+   "nombre": "MT5597",
+   "ultima_revision": "2026-11-30",
+   "vendor": "MediaTek"
+  },
+  "mediatek-mt5880": {
+   "campos": {
+    "arquitectura": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "arm"
+    },
+    "kernel_compatible": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Linux 3.0.13 del fabricante; board/mt5880 en U-Boot"
+    },
+    "procesador": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Cortex-A9 ('Viper')"
+    }
+   },
+   "familia": "mediatek-mt53xx",
+   "id": "mediatek-mt5880",
+   "nombre": "MT5880",
+   "ultima_revision": "2026-11-30",
+   "vendor": "MediaTek"
+  },
+  "mediatek-mt5881": {
+   "campos": {
+    "arquitectura": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "arm"
+    },
+    "kernel_compatible": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "Linux 3.0.13 del fabricante (arch/arm/mach-mt53xx)"
+    },
+    "procesador": {
+     "src": [
+      "vizio-oss-repo"
+     ],
+     "v": "ARM11 (ARMv6)"
+    }
+   },
+   "familia": "mediatek-mt53xx",
+   "id": "mediatek-mt5881",
+   "nombre": "MT5881",
+   "ultima_revision": "2026-11-30",
+   "vendor": "MediaTek"
+  }
+ }
+}

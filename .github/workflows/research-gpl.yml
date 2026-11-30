@@ -1,0 +1,29 @@
+name: USBTV Research - codigo GPL de televisores
+# Descarga el codigo GPL que publican los fabricantes y extrae SoC, arquitectura y opciones
+# de U-Boot (core/research/gpl_probe.py). Corre en GitHub Actions porque el proxy de las
+# sesiones cloud bloquea los portales de codigo de los fabricantes. Gratis en repos publicos.
+on:
+  pull_request:
+    paths: ["core/research/gpl_probe.py", "core/research/gpl-targets.json", ".github/workflows/research-gpl.yml"]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  sondear:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analizar paginas GPL
+        run: |
+          mkdir -p informes
+          python3 - <<'PY'
+          import json, subprocess
+          t = json.load(open("core/research/gpl-targets.json"))
+          for p in t["paginas"]:
+              out = f"informes/{p['modelo']}.json"
+              print(f"== {p['modelo']} {p['url']}", flush=True)
+              subprocess.run(["python3", "core/research/gpl_probe.py", "pagina", p["url"], "--salida", out], check=False)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: informes-gpl, path: informes/, retention-days: 90 }

@@ -1,0 +1,10 @@
+{"methods": [
+ {"id": "usb_app_loader", "nombre": "Cargador de aplicaciones desde USB", "cambio_permanente": false, "ejecuta_codigo": true, "descripcion": "El firmware instala o ejecuta apps desde el pendrive (Samsung 2012 USB widget, LG NetCast lgapps). No arranca otro sistema: sirve a USBTV Apps."},
+ {"id": "usb_boot", "nombre": "Arranque USB del bootloader", "cambio_permanente": false, "ejecuta_codigo": true, "descripcion": "El bootloader del TV carga kernel/imagen desde un pendrive. Es la vía que necesita USBTV OS."},
+ {"id": "recovery_boot", "nombre": "Carga temporal por recuperación", "cambio_permanente": false, "ejecuta_codigo": true, "descripcion": "Modo de recuperación que ejecuta una imagen desde USB sin grabarla."},
+ {"id": "chainload", "nombre": "Encadenado autorizado", "cambio_permanente": false, "ejecuta_codigo": true, "descripcion": "Un cargador oficial permite pasar el control a otra imagen."},
+ {"id": "dev_mode", "nombre": "Modo desarrollador oficial", "cambio_permanente": false, "ejecuta_codigo": true, "descripcion": "SDK o modo de desarrollo del fabricante (webOS Dev Mode, Tizen Studio). Ejecuta apps, no un sistema operativo."},
+ {"id": "uart_console", "nombre": "Consola serie del bootloader", "cambio_permanente": false, "ejecuta_codigo": true, "descripcion": "Acceso por UART. Exige abrir el TV y conectar hardware: no cumple 'solo un pendrive'."},
+ {"id": "firmware_update", "nombre": "Actualización oficial de firmware por USB", "cambio_permanente": true, "ejecuta_codigo": false, "descripcion": "Graba firmware firmado por el fabricante. Permanente; no es una vía de ejecución temporal."},
+ {"id": "media_playback", "nombre": "Reproducción multimedia desde USB", "cambio_permanente": false, "ejecuta_codigo": false, "descripcion": "Reproduce foto, música y video. No ejecuta código; sirve para caracterizar el USB y los decodificadores."}
+]}

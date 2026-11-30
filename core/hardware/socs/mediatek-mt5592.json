@@ -1,0 +1,27 @@
+{
+ "id": "mediatek-mt5592",
+ "vendor": "MediaTek",
+ "nombre": "MT5592",
+ "familia": "mediatek-mt55xx",
+ "campos": {
+  "arquitectura": {
+   "v": "arm",
+   "src": [
+    "mtk-mt5592"
+   ]
+  },
+  "procesador": {
+   "v": "Cortex-A9 doble núcleo, 1 GHz",
+   "src": [
+    "mtk-mt5592"
+   ]
+  },
+  "subsistema_grafico": {
+   "v": "IMG SGX543",
+   "src": [
+    "mtk-mt5592"
+   ]
+  }
+ },
+ "ultima_revision": "2026-11-30"
+}

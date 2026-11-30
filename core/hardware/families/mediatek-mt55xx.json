@@ -1,0 +1,26 @@
+{
+ "id": "mediatek-mt55xx",
+ "nombre": "MediaTek MT55xx (TV 4K, ARM/ARM64)",
+ "campos": {
+  "arquitectura": {
+   "v": null,
+   "src": []
+  }
+ },
+ "mecanismos": [],
+ "lineas_investigacion": [
+  {
+   "id": "mt55xx-kernel",
+   "titulo": "Buscar código GPL publicado de TV con MT5592/MT5597",
+   "causa": "No se encontró en este ciclo.",
+   "componentes": [
+    "kernel",
+    "bootloader"
+   ],
+   "siguiente_paso": "Buscar en oss.sony.net, opensource.lge.com y portales de Philips/TPV modelos con estos SoC.",
+   "reutilizacion": "TV 4K 2014-2017"
+  }
+ ],
+ "notas": "Arquitectura distinta por chip (MT5592 ARM 32 bits, MT5597 ARM64): se registra a nivel SoC.",
+ "ultima_revision": "2026-11-30"
+}

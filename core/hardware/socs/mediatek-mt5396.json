@@ -1,0 +1,40 @@
+{
+ "id": "mediatek-mt5396",
+ "vendor": "MediaTek",
+ "nombre": "MT5396",
+ "familia": "mediatek-mt53xx",
+ "campos": {
+  "arquitectura": {
+   "v": "arm",
+   "src": [
+    "mtk-mt5396",
+    "vizio-oss-repo"
+   ]
+  },
+  "procesador": {
+   "v": "Cortex-A9 doble núcleo, 900 MHz",
+   "src": [
+    "mtk-mt5396"
+   ]
+  },
+  "kernel_compatible": {
+   "v": "Linux 3.0.13 del fabricante con mt5396_android_mod_defconfig (binder, ashmem, logger)",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  },
+  "bootloader": {
+   "v": "U-Boot 2011.12 del fabricante con CMD_USB, CMD_FAT y USB_STORAGE compilados",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  },
+  "controladores": {
+   "v": "CONFIG_USB_MTK53xx_HCD, CONFIG_FB_MT53XX, CONFIG_MT5396_DRIVERS (módulo)",
+   "src": [
+    "vizio-oss-repo"
+   ]
+  }
+ },
+ "ultima_revision": "2026-11-30"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "novatek-nt72",
+ "nombre": "Novatek NT72xxx (SoC DTV, ARM)",
+ "campos": {
+  "arquitectura": {
+   "v": null,
+   "src": []
+  }
+ },
+ "mecanismos": [],
+ "lineas_investigacion": [
+  {
+   "id": "novatek-fuentes",
+   "titulo": "Conseguir documentación de Novatek NT72xxx",
+   "causa": "Solo se leyó el título de un blog de Arm.",
+   "componentes": [],
+   "siguiente_paso": "Buscar código GPL de TV con 'nt72' en portales de fabricantes.",
+   "reutilizacion": "Philips/TPV, Sony y otras marcas que usen Novatek (por confirmar)"
+  }
+ ],
+ "notas": "El blog de Arm (solo título) indica uso de IP Arm, pero no basta para fijar la arquitectura de cada chip.",
+ "ultima_revision": "2026-11-30"
+}

@@ -1,0 +1,118 @@
+{
+ "familia": "sony-2015-gn1s",
+ "vinculo_src": [
+  "sony-oss-r300c"
+ ],
+ "patrones": [
+  "kdl32r30[04]c"
+ ],
+ "smart": {
+  "v": false,
+  "src": [
+   "sony-r300c-manual"
+  ]
+ },
+ "campos": {
+  "marca": {
+   "v": "Sony",
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "modelo": {
+   "v": "KDL-32R300C",
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "anio": {
+   "v": 2015,
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "placa_principal": {
+   "v": null,
+   "src": []
+  },
+  "procesador": {
+   "v": null,
+   "src": []
+  },
+  "arquitectura": {
+   "v": null,
+   "src": []
+  },
+  "ram_mb": {
+   "v": null,
+   "src": []
+  },
+  "flash": {
+   "v": null,
+   "src": []
+  },
+  "firmware": {
+   "v": null,
+   "src": []
+  },
+  "bootloader": {
+   "v": "U-Boot 2011.12 (código publicado por Sony para este modelo)",
+   "src": [
+    "sony-oss-r300c"
+   ]
+  },
+  "controlador_usb": {
+   "v": "USB: foto, música y video desde almacenamiento USB",
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "subsistema_grafico": {
+   "v": null,
+   "src": []
+  },
+  "audio": {
+   "v": null,
+   "src": []
+  },
+  "conectividad": {
+   "v": "ninguna documentada en el manual",
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "mecanismos_arranque": {
+   "v": "Reproducción multimedia por USB documentada; arranque USB no identificado",
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "kernel_compatible": {
+   "v": "Linux 3.10 (código publicado por Sony para este modelo)",
+   "src": [
+    "sony-oss-r300c"
+   ]
+  },
+  "controladores": {
+   "v": "Paquetes publicados: libusb, ntfsprogs, e2fsprogs, mtd-utils, directFb 1.5.3, Qt 4.8.3",
+   "src": [
+    "sony-oss-r300c"
+   ]
+  },
+  "imagen_usbtv_os": {
+   "v": null,
+   "src": []
+  },
+  "procedimiento_instalacion": {
+   "v": null,
+   "src": []
+  },
+  "procedimiento_recuperacion": {
+   "v": null,
+   "src": []
+  }
+ },
+ "notas": "Candidato a primera prueba física: TV no Smart con Linux y U-Boot cuyo código publica Sony por modelo. Año tomado del copyright ©2015 del manual.",
+ "id": "sony-kdl-32r300c",
+ "ultima_revision": "2026-11-30"
+}

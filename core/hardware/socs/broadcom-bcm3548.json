@@ -1,0 +1,45 @@
+{
+ "id": "broadcom-bcm3548",
+ "vendor": "Broadcom",
+ "nombre": "BCM3548",
+ "familia": "broadcom-bcm35xx",
+ "campos": {
+  "arquitectura": {
+   "v": "mips",
+   "src": [
+    "bcm3548-3549"
+   ]
+  },
+  "procesador": {
+   "v": "MIPS32 doble núcleo CMT, 400 MHz",
+   "src": [
+    "bcm3548-3549"
+   ]
+  },
+  "controlador_usb": {
+   "v": "2 × USB 2.0",
+   "src": [
+    "bcm3548-3549"
+   ]
+  },
+  "subsistema_grafico": {
+   "v": "OpenGL ES 1.0",
+   "src": [
+    "bcm3548-3549"
+   ]
+  },
+  "conectividad": {
+   "v": "Ethernet MAC+PHY integrados",
+   "src": [
+    "bcm3548-3549"
+   ]
+  },
+  "anio": {
+   "v": 2008,
+   "src": [
+    "bcm3548-3549"
+   ]
+  }
+ },
+ "ultima_revision": "2026-11-30"
+}

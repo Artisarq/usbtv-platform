@@ -1,0 +1,202 @@
+{
+ "nota": "Catálogo de fuentes de USBTV Core. 'afirma' resume SOLO lo que la fuente dice. 'leido' indica cómo se leyó: completo, extracto o solo_titulo.",
+ "sources": [
+  {
+   "id": "mtk-mt5396",
+   "tipo": "documentacion_oficial",
+   "url": "https://www.mediatek.jp/products/digital-tv/mt5396",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "MT5396: Arm Cortex-A9, 32 bits, 2 núcleos, 900 MHz; decodifica AVS, H.264, MPEG-1/2/4, RMVB, VC-1, VP8; orientado a 'Full-HD 120Hz & Smart/3D TV'. No indica USB ni GPU ni año."
+  },
+  {
+   "id": "mtk-mt5592",
+   "tipo": "documentacion_oficial",
+   "url": "https://www.mediatek.com/products/digital-tv/mt5592",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "MT5592: ARM Cortex-A9 doble núcleo, 1 GHz, GPU IMG SGX543, decodificación 4K AVC. No indica USB ni año."
+  },
+  {
+   "id": "mtk-mt5597",
+   "tipo": "documentacion_oficial",
+   "url": "https://www.mediatek.com/products/digital-tv/mt5597",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "MT5597: 4 × Cortex-A53 a 1 GHz, 64 bits, GPU Mali, un puerto USB 3.0 y dos USB 2.0, HEVC/VP9, 'Linux-based platform', DDR3."
+  },
+  {
+   "id": "vizio-oss-anuncio",
+   "tipo": "comunidad",
+   "url": "https://lists.infradead.org/pipermail/linux-arm-kernel/2016-June/438296.html",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "Junio 2016: el código de kernel y U-Boot entregado por Vizio para TV LED 'Smart' con MediaTek MT53xx/MT588x (Linux 3.0.13) está en github.com/spartan263/vizio_oss. Lista MT5368, MT5369, MT5389, MT5396, MT5398, MT5880, MT5881."
+  },
+  {
+   "id": "vizio-oss-repo",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://github.com/spartan263/vizio_oss/tree/74270002d874391148119b48882db6816e7deedc",
+   "consultado": "2026-11-30",
+   "leido": "extracto",
+   "afirma": "Leído por USBTV en el commit 74270002: linux-3.0 (VERSION 3, SUBLEVEL 13) con arch/arm/mach-mt53xx; Kconfig declara MT5368/MT5369 Cortex-A9 single-core, MT5396/MT5398 Cortex-A9 dual-core, MT5880 Cortex-A9, MT5389/MT5881 ARM11 (ARMv6). Existe arch/arm/configs/mt5396_android_mod_defconfig con CONFIG_ANDROID_BINDER_IPC, CONFIG_ASHMEM, CONFIG_ANDROID_LOGGER, CONFIG_ANDROID_LOW_MEMORY_KILLER, CONFIG_FB_MT53XX, CONFIG_USB_MTK53xx_HCD, CONFIG_USB_STORAGE, CONFIG_VFAT_FS, CONFIG_EXT4_FS, CONFIG_SQUASHFS. El U-Boot 2011.12 del fabricante (include/configs/mt5396.h) define CONFIG_CMD_USB, CONFIG_CMD_FAT, CONFIG_USB_STORAGE, CONFIG_BOOTDELAY 0, CONFIG_ZERO_BOOTDELAY_CHECK, CONFIG_SILENT_CONSOLE, un entorno 'usbfile_env' (root=/dev/ram) y 'recovery_cmd'. El bootcmd por defecto arranca desde NAND o eMMC.",
+   "registro": "documentation/research/core-ciclo4/vizio_oss_extracto.txt"
+  },
+  {
+   "id": "bcm3548-3549",
+   "tipo": "fuente_secundaria",
+   "url": "https://www.digitaltvnews.net/?p=4062",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "15-sep-2008: Broadcom BCM3548 (WXGA) y BCM3549 (1080p), SoC de TV de un chip con CPU MIPS32/MIPS16e doble núcleo CMT a 400 MHz, gráficos OpenGL ES 1.0, Ethernet MAC+PHY, dos USB 2.0, dos receptores HDMI 1.3a, ATSC/QAM. Basados en BCM3556."
+  },
+  {
+   "id": "bcm3556",
+   "tipo": "fuente_secundaria",
+   "url": "https://www.design-reuse.com/news/18958/dtv-system-on-a-chip-dvb.html",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "28-ago-2008 (IFA): Broadcom BCM3556, SoC DTV con CPU MIPS32 doble núcleo CMT a 400 MHz, demodulador DVB-T, Ethernet MAC+PHY, dos USB 2.0, dos HDMI 1.3a."
+  },
+  {
+   "id": "novatek-arm-pop",
+   "tipo": "fuente_secundaria",
+   "url": "https://developer.arm.com/community/arm-community-blogs/b/soc-design-and-simulation-blog/posts/novatek-advancing-digital-television-with-arm-pop-ip-on-tsmc-22nm-ulp",
+   "consultado": "2026-11-30",
+   "leido": "solo_titulo",
+   "afirma": "Título: Novatek usa IP de Arm (POP) en SoC de televisión digital en TSMC 22 nm ULP. No se leyó el cuerpo."
+  },
+  {
+   "id": "sony-oss-r300c",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://oss.sony.net/Products/Linux/TV/KDL-32R300C_Ver9137.html",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "Sony publica para 'KDL-32R300C/KDL-32R304C/...' (Ver.9.137): linux-3.10-archive.tar.gz, u-boot-2011.12-archive.tar.gz, busybox-1.15.3, glibc-2.18, directFb-1.5.3, qt-everywhere-opensource-4.8.3, libusb, ntfsprogs, e2fsprogs, mtd-utils, wpa_supplicant, entre otros. No nombra SoC ni arquitectura.",
+   "modelos": [
+    "sony-kdl-32r300c",
+    "sony-kdl-32r304c"
+   ]
+  },
+  {
+   "id": "sony-oss-r320c",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://oss.sony.net/Products/Linux/TV/KDL-32R320C.html",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "Sony publica para 'KDL-32R320C/KDL-32R500C/KDL-40R510C/...': linux-3.0-archive.tar.gz, u-boot-2011.12-archive.tar.gz, busybox-1.15.3, glibc-2.18, directFb-1.5.3, libVLC, samba. Ruta de descarga con 'GN1S_Salvia_FY15'. No nombra SoC."
+  },
+  {
+   "id": "sony-oss-r500c",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://oss.sony.net/Products/Linux/TV/KDL-32R500C.html",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "Sony publica para 'KDL-32R500C/KDL-40R550C/KDL-48R550C/KLV-32R302C/...': linux-3.0, u-boot-2011.12, busybox-1.15.3, glibc-2.18, libusb, ntfsprogs. Ruta con 'GN1S_Salvia_FY15'. No nombra SoC."
+  },
+  {
+   "id": "sony-r300c-manual",
+   "tipo": "documentacion_oficial",
+   "url": "https://content.abt.com/documents/67814/KDL32R300C_manual.pdf",
+   "consultado": "2026-11-30",
+   "leido": "extracto",
+   "afirma": "Manual Sony KDL-40R350C/32R304C/32R300C (©2015): el USB reproduce foto, música y video desde almacenamiento USB; 'Operations are not guaranteed for all USB devices'. No documenta Ethernet, Wi-Fi ni funciones de red (la parte final se leyó resumida)."
+  },
+  {
+   "id": "sony-oss-w660e",
+   "tipo": "codigo_fuente_publicado",
+   "url": "https://oss.sony.net/Products/Linux/TV/KDL-49W660E.html",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "Sony publica para 'KDL-49W660E/KDL-40W660E/KDL-32W610E/...': linux-3.10-patched, u-boot-2011.12-patched, gstreamer, alsa-lib, mozjs-24.2.0. Ruta con 'GN3UN_2K_20210730_FY17'. No nombra SoC."
+  },
+  {
+   "id": "samsung-uk-f5000",
+   "tipo": "documentacion_oficial",
+   "url": "https://www.samsung.com/uk/support/model/UE50F5000AKXXU/",
+   "consultado": "2026-11-30",
+   "leido": "extracto",
+   "afirma": "Samsung UE50F5000AK (Series 5, Full HD LED): ofrece 'T-MST13DEUC_1024.2.exe' como 'Upgrade File(USB type)' y '2013_TV_Firmware_Upgrade_Instruction.pdf' (nombres de archivo leídos de un resumen de la página)."
+  },
+  {
+   "id": "samsung-mx-f4000",
+   "tipo": "documentacion_oficial",
+   "url": "https://www.samsung.com/mx/support/model/UN28F4000AFXZX",
+   "consultado": "2026-11-27",
+   "leido": "extracto",
+   "afirma": "Soporte Samsung México UN28F4000AF: 'Archivo de mejora (tipo USB)' T-MX13AUSC.zip."
+  },
+  {
+   "id": "samsung-2013-fw-instr",
+   "tipo": "documentacion_oficial",
+   "url": "https://downloadcenter.samsung.com/content/FM/201412/20141231125136322/2013_TV_Firmware_Upgrade_Instruction_T-MX13AUSC.pdf",
+   "consultado": "2026-11-27",
+   "leido": "solo_titulo",
+   "afirma": "Existe la guía oficial '2013 TV Firmware Upgrade Instruction T-MX13AUSC' (actualización de firmware por USB). Solo se leyó el título."
+  },
+  {
+   "id": "fullspecs-ua28f4000",
+   "tipo": "comunidad",
+   "url": "https://fullspecs.net/compare/samsung-ua28f4000arlxl-vs-samsung-ua28f4100arlxl/",
+   "consultado": "2026-11-27",
+   "leido": "completo",
+   "afirma": "UA28F4000: USB 2.0 'ConnectShare (USB 2.0): Movie'; video DivX, MP4, 3GP, AVI, ASF, MKV, MOV, FLV; audio MP3, AAC, WMA; foto JPG. No lista Wi-Fi, LAN ni Smart Hub."
+  },
+  {
+   "id": "mboot-intro",
+   "tipo": "comunidad",
+   "url": "https://cdn.hackaday.io/files/1929198253846496/Introduction-to-MBoot.pdf",
+   "consultado": "2026-11-26",
+   "leido": "completo",
+   "afirma": "MBoot, bootloader de MStar, se basa en U-Boot 1.1.6; tiene consola serie y servicios de actualización (oad/net/usb). Menciona CPU MIPS o ARM según generación y un 8051 de gestión de energía."
+  },
+  {
+   "id": "sfc-samsung-tu7000",
+   "tipo": "comunidad",
+   "url": "https://sfconservancy.org/usethesource/candidate/samsung-un50tu7000-tv-round-1-of-n/",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "Samsung entregó código fuente del UN50TU7000FXZA tras una solicitud GPL: incluye kernel_source/linux-4.1.10 con arch/arm/boot/dts y un compilador; la revisión de SFC no encontró cómo construir el sistema de archivos raíz."
+  },
+  {
+   "id": "panasonic-2008-linux",
+   "tipo": "comunidad",
+   "url": "https://lists.samba.org/archive/linux/2008-August/020606.html",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "Agosto 2008, lista CLUG: hilo 'interesting embedded Linux on my TV' sobre un TV Panasonic; menciona que a 'los hackers de linux mips' les interesaría. No nombra modelo ni CPU."
+  },
+  {
+   "id": "lge-opensource",
+   "tipo": "documentacion_oficial",
+   "url": "https://opensource.lge.com/product",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "LG Open Source tiene categoría TV/AV → TV y buscador por 'Model' o 'Description'."
+  },
+  {
+   "id": "samygo-wiki",
+   "tipo": "fuente_secundaria",
+   "url": "https://en.wikipedia.org/wiki/SamyGO",
+   "consultado": "2026-11-30",
+   "leido": "completo",
+   "afirma": "SamyGO es un proyecto de firmware personalizado para Smart TV Samsung; menciona reproducción desde USB y uso de adaptadores Wi-Fi no autorizados por Samsung. No nombra CPU ni series."
+  },
+  {
+   "id": "usbtv-os-qemu-041",
+   "tipo": "prueba_emulada",
+   "url": "https://github.com/Artisarq/usbtv-platform/blob/main/releases/artifacts.json",
+   "consultado": "2026-11-28",
+   "leido": "completo",
+   "afirma": "USBTV OS 0.4.1 x86_64 arranca en QEMU desde un USB emulado. Es emulación de PC, no un televisor."
+  },
+  {
+   "id": "etiqueta-piloto",
+   "tipo": "dato_propietario",
+   "url": "https://claude.ai/code/project/chan_01TFCoqdSSy3jW1PcswAP6qr",
+   "consultado": "2026-11-27",
+   "leido": "completo",
+   "afirma": "Etiqueta del TV fotografiada por el propietario: Samsung UN28F4000AG, Model Code UN28F4000AGXZS, versión LS02, 2013, fabricado en México; el propietario confirma que NO es Smart TV."
+  }
+ ]
+}
