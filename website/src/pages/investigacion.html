@@ -1,0 +1,57 @@
+{{> head}}
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Resultados de investigación</h1>
+    <p class="lead">Cada televisor se agrupa por familia de hardware y por el mecanismo de ejecución que se conoce para ella. Así, lo que se logre en un modelo se puede reutilizar en los demás de su familia.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-mec">
+  <div class="wrap">
+    <h2 id="h-mec">Mecanismos de ejecución por familia</h2>
+    <p class="lead">El mecanismo es la vía por la que un televisor podría ejecutar software que no viene de fábrica. Sale de documentación oficial, fuentes secundarias o la comunidad; ninguno se ha probado todavía en un televisor.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Mecanismo</th><th scope="col">Familias</th><th scope="col">Estado según el motor</th><th scope="col" class="num">Registros</th></tr></thead>
+        <tbody>{{tabla_mecanismos}}</tbody>
+      </table>
+    </div>
+    <p class="small muted">Ficha completa de cada familia, con sus fuentes, en <a href="compatibilidad.html">Compatibilidad</a>. Datos abiertos en <a href="data/compatibility.json">compatibility.json</a>.</p>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="h-piloto">
+  <div class="wrap">
+    <h2 id="h-piloto">Televisor piloto: Samsung UN28F4000AG (2013)</h2>
+    <p class="lead">Un LED de 28 pulgadas que no es Smart TV, elegido justamente por eso. Estado según el motor de compatibilidad: <strong>{{piloto_estado}}</strong>. {{piloto_motivo}}.</p>
+    <p>Las líneas de investigación abiertas para este modelo y las fuentes consultadas están en <a href="https://github.com/Artisarq/usbtv-platform/blob/main/documentation/tv-piloto-UN28F4000AG.md">tv-piloto-UN28F4000AG.md</a>.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-os">
+  <div class="wrap">
+    <h2 id="h-os">USBTV OS en emulación</h2>
+    <p class="lead">Imágenes de Android 12 (AOSP) con kernel Linux, initramfs propio, particiones A/B y launcher de USBTV. Hoy se compilan para PC x86_64 y se prueban en QEMU; son la base sobre la que se adaptarán las familias de televisores.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Versión</th><th scope="col">Arquitectura y plataforma</th><th scope="col" class="num">Tamaño</th><th scope="col">Validación</th><th scope="col">SHA-256 (.img.zst)</th></tr></thead>
+        <tbody>{{tabla_imagenes}}</tbody>
+      </table>
+    </div>
+    <p class="small muted">Las imágenes pesan cientos de MB y todavía no se distribuyen desde esta web. El avance por hito está en <a href="estado.html">Estado del desarrollo</a>.</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="documentacion" aria-labelledby="h-docs">
+  <div class="wrap">
+    <h2 id="h-docs">Documentación técnica</h2>
+    <p class="lead">Manuales, informes por ciclo y diagnósticos, tal como están en el repositorio público.</p>
+    <ul class="docs">{{lista_docs}}</ul>
+  </div>
+</section>
+</main>
+{{> footer}}

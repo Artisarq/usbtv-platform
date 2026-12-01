@@ -1,0 +1,33 @@
+{{> head}}
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Versiones y actualizaciones</h1>
+    <p class="lead">Cada versión publicada, con su fecha, tamaño y huella SHA-256. Última: <strong>{{ultima_version}}</strong> del {{ultima_fecha}}.</p>
+  </div>
+</section>
+
+<section class="section" id="historial" aria-labelledby="h-hist">
+  <div class="wrap">
+    <h2 id="h-hist">Historial de versiones</h2>
+    <div class="release-list">{{historial}}</div>
+  </div>
+</section>
+
+<section class="section section-alt" id="actualizaciones" aria-labelledby="h-upd">
+  <div class="wrap">
+    <h2 id="h-upd">Cómo funcionan las actualizaciones</h2>
+    <p class="lead">USBTV Update publica un manifiesto legible por máquinas y firma lo que distribuye, para que un equipo pueda comprobar que un archivo viene de USBTV y no fue alterado.</p>
+    <dl class="principios">
+      <div><dt>Manifiesto</dt><dd><a href="updates.json">updates.json</a> lista cada versión con su tamaño y SHA-256.</dd></div>
+      <div><dt>Huella SHA-256</dt><dd>Si un solo byte cambia, la huella cambia. Se puede comprobar en el navegador desde <a href="descargas.html#verificar">Descargas</a>.</dd></div>
+      <div><dt>Firma Ed25519 de las listas</dt><dd>El índice de listas de canales va firmado ({{firma_listas}}). Clave pública: <a href="keys/usbtv-prod-ed25519.pub.b64">usbtv-prod-ed25519.pub.b64</a>.</dd></div>
+      <div><dt>Imágenes de USBTV OS</dt><dd>Cada imagen tiene su SHA-256 y una firma Ed25519 en el registro de artefactos del repositorio.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+{{> footer}}

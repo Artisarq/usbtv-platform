@@ -7,11 +7,12 @@
 <div class="wrap">
   <div class="inicio">
     <div>
-      <h1>Convierte tu antiguo televisor en el Smart TV del futuro.</h1>
-      <p class="lead">USBTV desarrolla una nueva forma de recuperar televisores antiguos mediante un sistema operativo Android personalizado, diseñado para funcionar desde USB en equipos compatibles.</p>
+      <h1>Tu televisor merece una segunda vida.</h1>
+      <p class="bajada">Un USB. Una nueva experiencia Smart TV.</p>
+      <p class="lead">USBTV desarrolla USBTV OS, un sistema Android pensado para arrancar desde un pendrive conectado al televisor y convertir un LCD o LED antiguo en Smart TV. Hoy arranca en emulación; el siguiente paso es el procesador de un televisor real.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="compatibilidad.html">Buscar mi televisor</a>
-        <a class="btn btn-ghost" href="descargas.html">Descargar paquete {{ultima_version}}</a>
+        <a class="btn btn-ghost" href="estado.html">Ver el estado del desarrollo</a>
       </div>
       <p class="small muted">Hoy la descarga es un paquete de investigación para personas técnicas. USBTV OS todavía no tiene una versión para televisores.</p>
     </div>
@@ -47,12 +48,13 @@
           <li><strong>USBTV Installer</strong> (hoy una herramienta de línea de comandos): detecta pendrives de forma segura, copia los archivos y verifica sus SHA-256. No formatea.</li>
           <li>App de TV para Samsung Tizen y LG webOS: 18 de 18 comprobaciones superadas <strong>en un navegador de escritorio</strong> (prueba simulada).</li>
           <li>Programa de prueba nativo compilado para {{n_compiladas}} arquitecturas y probado en emulación QEMU para {{n_emuladas}}.</li>
+          <li><strong>USBTV OS</strong> (Android 12 AOSP): arranca desde un USB emulado en QEMU y llega a su launcher. Detalle en <a href="estado.html">Estado del desarrollo</a>.</li>
         </ul>
       </div>
       <div>
         <h3><span class="tag tag-no">Pendiente</span> Lo que falta</h3>
         <ul>
-          <li><strong>USBTV OS</strong> (Android personalizado): todavía no existe una imagen.</li>
+          <li><strong>USBTV OS</strong> para el procesador de un televisor: las imágenes actuales son para PC x86_64 y se prueban en emulación.</li>
           <li>Ninguna prueba en un televisor real. Ningún modelo verificado.</li>
           <li>En televisores LCD <em>no smart</em> no se ha encontrado un mecanismo autorizado para ejecutar software desde USB. Lo único conocido es la actualización de firmware (permanente, el proyecto no la usa), la consola serie (hay que abrir el equipo) o vulnerabilidades (no se usan).</li>
           <li>Muchos televisores no smart no tienen Ethernet ni Wi-Fi. Sin red no hay TV por Internet, aunque el sistema llegara a arrancar.</li>

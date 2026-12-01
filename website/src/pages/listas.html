@@ -1,0 +1,51 @@
+{{> head}}
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Listas de canales verificadas</h1>
+    <p class="lead">USBTV OS y las apps de USBTV leen sus canales de estas listas, administradas por usbtv.win. Hoy hay <strong>{{canales_publicados}} canales publicados</strong>.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-l">
+  <div class="wrap">
+    <h2 id="h-l">Listas publicadas</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Archivo</th><th scope="col">Contenido</th><th scope="col" class="num">Canales</th></tr></thead>
+        <tbody>{{lista_listas}}</tbody>
+      </table>
+    </div>
+    <p class="small muted">Índice firmado: <a href="listas/index.json">index.json</a> y {{firma_listas}} (Ed25519, <a href="keys/usbtv-prod-ed25519.pub.b64">clave pública</a>).</p>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="h-regla">
+  <div class="wrap">
+    <h2 id="h-regla">Qué tiene que cumplir un canal</h2>
+    <p class="lead">Un canal entra en la lista solo si cumple las dos condiciones. Que un enlace funcione no significa que se pueda redistribuir.</p>
+    <div class="libro">
+      <div>
+        <h3>Disponibilidad verificada por USBTV Guardian</h3>
+        <ul>
+          <li>El servidor responde y la lista M3U o M3U8 es válida.</li>
+          <li>El video se decodifica de verdad (ffmpeg), no solo responde el enlace.</li>
+          <li>No está duplicado ni protegido con DRM.</li>
+          <li>Si deja de funcionar, se marca como no disponible.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Autorización documentada</h3>
+        <ul>
+          <li>Hay constancia de que el canal permite su distribución.</li>
+          <li>Sin esa constancia, el canal no se publica aunque funcione.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+{{> footer}}

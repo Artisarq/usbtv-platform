@@ -156,16 +156,64 @@ def leer_releases(rs: str, changelog: dict) -> list[dict]:
 
 
 def leer_arquitecturas(rs: str) -> tuple[list[str], list[str]]:
-    compiladas = sorted(os.path.basename(p)[len("resmart-hello-"):]
-                        for p in glob.glob(os.path.join(rs, "launcher", "build", "resmart-hello-*")))
-    resultados = sorted(glob.glob(os.path.join(rs, "tests", "results", "resultados-*.txt")))
-    emuladas = set()
-    if resultados:
-        with open(resultados[-1], encoding="utf-8") as f:
-            txt = f.read()
-        fails = set(re.findall(r"^FAIL emulada (\S+)", txt, re.M))
-        emuladas = set(re.findall(r"^PASS emulada (\S+)", txt, re.M)) - fails
-    return compiladas, sorted(emuladas)
+    a = auditar_binario(rs)
+    return [b["arquitectura"] for b in a["binarios"] if b["sha256_ok"]], a["emuladas"]
+
+
+def auditar_binario(rs: str) -> dict:
+    """Auditoria del programa nativo de prueba (resmart-hello): que se compilo, con que, y que paso en QEMU.
+
+    Solo cuenta un binario si existe en launcher/build/ y su SHA-256 coincide con launcher/build/SHA256SUMS.
+    Resultados de QEMU: launcher/build/qemu-resultados.txt (lo genera el despliegue en CI) o, si no existe,
+    el ultimo tests/results/resultados-*.txt (registro historico, se informa como tal).
+    """
+    lb = os.path.join(rs, "launcher")
+    sums = {}
+    p_sums = os.path.join(lb, "build", "SHA256SUMS")
+    if os.path.exists(p_sums):
+        for linea in open(p_sums, encoding="utf-8"):
+            if linea.strip():
+                h, n = linea.split()
+                sums[n] = h
+    objetivos = {}
+    try:
+        txt = open(os.path.join(lb, "build.sh"), encoding="utf-8").read()
+        for n, t, c in re.findall(r'^\s*"([\w-]+)\s+([\w-]+)\s+(\w+)"', txt, re.M):
+            objetivos[n] = (t, c)
+    except OSError:
+        pass
+    qemu_cpu = {}
+    try:
+        txt = open(os.path.join(rs, "tests", "launcher", "test_launcher_qemu.sh"), encoding="utf-8").read()
+        qemu_cpu = dict(re.findall(r'\[([\w-]+)\]="([^"]*)"', txt))
+    except OSError:
+        pass
+    p_ci = os.path.join(lb, "build", "qemu-resultados.txt")
+    if os.path.exists(p_ci):
+        fuente_qemu, p_q = "despliegue", p_ci
+    else:
+        hist = sorted(glob.glob(os.path.join(rs, "tests", "results", "resultados-*.txt")))
+        fuente_qemu, p_q = ("historico", hist[-1]) if hist else ("ninguna", None)
+    txt_q = open(p_q, encoding="utf-8").read() if p_q else ""
+    fails = set(re.findall(r"^FAIL emulada (\S+)", txt_q, re.M))
+    pasa = set(re.findall(r"^PASS emulada (\S+)", txt_q, re.M))
+    binarios = []
+    for nombre in sorted(objetivos) or sorted(n[len("resmart-hello-"):] for n in sums):
+        f = os.path.join(lb, "build", "resmart-hello-" + nombre)
+        real = hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else None
+        tgt, cpu = objetivos.get(nombre, (None, None))
+        binarios.append({"arquitectura": nombre, "target": tgt, "cpu": cpu, "archivo": f"launcher/build/resmart-hello-{nombre}",
+                         "bytes": os.path.getsize(f) if real else None, "sha256": real,
+                         "sha256_ok": bool(real) and sums.get("resmart-hello-" + nombre) == real,
+                         "qemu": (qemu_cpu.get(nombre) or "nativo (sin QEMU)") if nombre in qemu_cpu else None,
+                         "emulacion": "aprobada" if nombre in pasa - fails else ("fallida" if nombre in fails else "no ejecutada")})
+    zig = None
+    m = re.search(r"^zig: (\S+)", txt_q, re.M)
+    if m:
+        zig = m.group(1)
+    return {"binarios": binarios, "emuladas": sorted(pasa - fails), "fuente_qemu": fuente_qemu,
+            "archivo_qemu": os.path.relpath(p_q, rs) if p_q else None, "zig": zig,
+            "resumen_qemu": (re.findall(r"^RESUMEN .*", txt_q, re.M) or [None])[-1]}
 
 
 def leer_compat(rs: str) -> dict:
@@ -339,10 +387,24 @@ PAGINAS = [
      "volver al estado original. Guía para personas sin conocimientos técnicos.", "0.8"),
     ("privacidad", "/privacidad", "Privacidad en USBTV: sin cookies, sin analítica, sin rastreo",
      "USBTV no usa cookies, analítica ni recursos externos. Qué conexiones hace el sistema y por qué.", "0.5"),
+    ("estado", "/estado", "Estado del desarrollo de USBTV: hitos e indicadores verificables",
+     "Hitos de USBTV OS y su evidencia, indicadores separados por desarrollo, emulación, hardware real y funcionamiento "
+     "integral, y la auditoría del programa nativo compilado.", "0.9"),
+    ("investigacion", "/investigacion", "Resultados de investigación de USBTV: mecanismos, televisores y USBTV OS",
+     "Qué mecanismos de ejecución se conocen por familia de televisores, qué se probó en emulación y la documentación "
+     "técnica del proyecto.", "0.8"),
+    ("versiones", "/versiones", "Historial de versiones y actualizaciones de USBTV",
+     "Versiones publicadas de USBTV con fecha, tamaño y SHA-256, y cómo funcionan las actualizaciones firmadas.", "0.6"),
+    ("listas", "/listas", "Listas de canales verificadas de USBTV",
+     "Listas M3U administradas por usbtv.win: solo canales con disponibilidad verificada y autorización documentada.", "0.6"),
+    ("faq", "/faq", "Preguntas frecuentes sobre USBTV",
+     "Qué funciona hoy, qué es USBTV OS, si puede dañar tu televisor y cómo se calculan los indicadores.", "0.6"),
+    ("sostenibilidad", "/sostenibilidad", "Sostenibilidad y reutilización de televisores con USBTV",
+     "Por qué USBTV busca reutilizar televisores que ya existen y qué se puede afirmar hoy sobre su impacto.", "0.5"),
     ("404", None, "Página no encontrada · USBTV", "La página que buscas no existe en usbtv.win. Vuelve al inicio o busca tu televisor en la matriz de compatibilidad.", None),
 ]
-NAV = [("index", "Inicio"), ("descargas", "Descargas"), ("compatibilidad", "Compatibilidad"),
-       ("guia", "Guía"), ("privacidad", "Privacidad")]
+NAV = [("index", "Inicio"), ("estado", "Estado"), ("compatibilidad", "Compatibilidad"), ("descargas", "Descargas"),
+       ("guia", "Guía"), ("investigacion", "Investigación")]
 
 
 def nav_html(actual: str) -> str:
@@ -353,6 +415,174 @@ def nav_html(actual: str) -> str:
         out.append(f'<a href="{href}"{cur}>{t}</a>')
     return "".join(out)
 
+
+MEC_CORTO = {"usb_app_loader": "app cargada desde USB", "network_devmode": "modo desarrollador por red",
+             "chainload": "encadenar desde el bootloader (descartado por las reglas)", "navegador_web": "navegador web",
+             "usb_boot": "arranque desde USB", "recovery_boot": "arranque de recuperación"}
+
+GRUPOS = [
+    ("desarrollo", "Desarrollo", "Lo construido y probado en computadores: código, compilaciones, pruebas automatizadas."),
+    ("emulacion", "Emulación", "Lo que funcionó en un procesador o un equipo emulado con QEMU. No es un televisor."),
+    ("hardware", "Hardware real", "Pruebas en un televisor físico."),
+    ("integral", "Funcionamiento integral", "El recorrido completo en un televisor: pendrive, USBTV OS, interfaz, video y red."),
+]
+
+
+def _leer_json(p: str):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def indicadores_por_grupo(rs, compat, modelos, rels, listas, compiladas, emuladas) -> list[dict]:
+    tv = [m for m in compat["models"] if m["id"] not in NO_TV and not m["id"].startswith("usbtv-os-pc")]
+    tv_sitio = [m for m in modelos if m["id"] in {x["id"] for x in tv}]
+    con_ev = [m for m in tv_sitio if m["evidencias"]]
+    fabs = sorted({m["fabricante"] for m in con_ev if m["fabricante"] not in ("Generico", "Varios")})
+    familias = sorted({m["platform_id"] for m in tv if m.get("platform_id")})
+    mecs = sorted({m["exec_mechanism"] for m in tv if m.get("exec_mechanism") not in (None, "ninguno")})
+    reales = [e for m in tv for e in m["evidence"] if e.get("kind") == "prueba_tv_real"]
+    reales_ok = [e for e in reales if e.get("result") == "exito"]
+    arte = (_leer_json(os.path.join(rs, "releases", "artifacts.json")) or {}).get("artefactos", [])
+    imgs = [a for a in arte if a.get("tipo") == "img.zst"]
+    imgs_emu = [a for a in imgs if a.get("validacion") == "emulada"]
+    kern = []
+    try:
+        kern = [l.split()[0] for l in open(os.path.join(rs, "tests", "results", "usbtv-os", "SHA256SUMS-build.txt"))
+                if l.strip().endswith("vmlinuz")]
+    except OSError:
+        pass
+    apps = sorted(d for d in os.listdir(os.path.join(rs, "platform-adapters"))
+                  if d != "web-tv" and os.path.isdir(os.path.join(rs, "platform-adapters", d))) \
+        if os.path.isdir(os.path.join(rs, "platform-adapters")) else []
+    sitio = _leer_json(os.path.join(HERE, "tests", "results", "resultado-pruebas-sitio.json")) or {}
+    tr = (_leer_json(os.path.join(rs, "TEST_RESULTS.json")) or {}).get("resultados", [])
+    suites_sim = [t for t in tr if t.get("tipo") == "simulada"]
+    q = auditar_binario(rs)
+    q_pass = re.search(r"pass=(\d+) fail=(\d+)", q["resumen_qemu"] or "")
+    origen_q = "en este despliegue" if q["fuente_qemu"] == "despliegue" else "en el último registro guardado"
+    I = lambda g, i, et, v, d: {"grupo": g, "id": i, "etiqueta": et, "valor": v, "detalle": d}
+    filas = [
+        I("desarrollo", "fabricantes", "Fabricantes investigados", len(fabs), "Con evidencia documentada: " + (", ".join(fabs) or "ninguno") + "."),
+        I("desarrollo", "modelos", "Registros de televisores", len(tv_sitio),
+          f"Familias o grupos de modelos. Con evidencia: {len(con_ev)}. Modelos exactos: {sum(not m['es_familia'] for m in tv_sitio)}."),
+        I("desarrollo", "familias", "Familias de hardware identificadas", len(familias), ", ".join(familias) + "."),
+        I("desarrollo", "mecanismos", "Mecanismos de ejecución identificados", len(mecs),
+          "Según documentación o fuentes; ninguno probado en un TV: " + ", ".join(MEC_CORTO.get(x, x) for x in mecs) + "."),
+        I("desarrollo", "arquitecturas", "Arquitecturas compiladas", len(compiladas),
+          "Programa de prueba propio (launcher/src) compilado con zig cc y musl: " + (", ".join(compiladas) or "ninguna") + "."),
+        I("desarrollo", "imagenes", "Imágenes USBTV OS generadas", len(imgs),
+          "Android 12 para PC x86_64 (laboratorio), versiones " + ", ".join(a["version"] for a in imgs) + ". No hay imagen para un televisor."),
+        I("desarrollo", "apps", "Apps complementarias", len(apps),
+          ", ".join(apps) + ". Con pruebas simuladas o estructurales; no transforman un TV no Smart."),
+        I("desarrollo", "pruebas", "Pruebas automatizadas del sitio", sitio.get("pass", 0),
+          f"Aprobadas de {sitio.get('total', 0)} en Chromium (última ejecución guardada). Además {len(suites_sim)} suites de componentes (simuladas)."),
+        I("desarrollo", "versiones", "Versiones publicadas", len(rels), f"Paquetes de investigación hasta {rels[0]['version']}."),
+        I("desarrollo", "descargas", "Descargas disponibles", len(rels), "Paquetes ZIP con su SHA-256 en esta web."),
+        I("emulacion", "binarios", "Binarios ejecutados en QEMU", len(emuladas),
+          f"{', '.join(emuladas) or 'ninguno'}; imagen idéntica a la referencia x86_64 ({origen_q}"
+          + (f", {q_pass.group(1)} comprobaciones aprobadas, {q_pass.group(2)} fallidas" if q_pass else "") + ")."),
+        I("emulacion", "kernels", "Kernels arrancados", len(kern), "Linux x86_64 de USBTV OS en QEMU (PC emulado)."),
+        I("emulacion", "android", "Imágenes Android arrancadas", len(imgs_emu),
+          "Android llega al launcher de USBTV en QEMU. En 0.4.1 el video se ve, pero la emulación descarta muchos cuadros."),
+        I("hardware", "tv_probados", "Televisores probados físicamente", len(reales), "Pruebas registradas en un televisor real."),
+        I("hardware", "mec_verificados", "Mecanismos de arranque verificados", len({m["exec_mechanism"] for m in tv if any(e.get("kind") == "prueba_tv_real" and e.get("result") == "exito" for e in m["evidence"])}),
+          "Requiere una prueba exitosa en un televisor real."),
+        I("hardware", "arq_tv", "Arquitecturas verificadas en TV", len({m["arquitectura"] for m in modelos if m["pruebas_tv_real"]["exito"] and m["arquitectura"]}),
+          "Un binario propio ejecutado en el procesador de un televisor."),
+        I("integral", "transformados", "Televisores no Smart transformados", 0 if not reales_ok else len(reales_ok),
+          "USBTV OS iniciado desde un pendrive en un TV no Smart, con interfaz y video."),
+        I("integral", "canales", "Canales autorizados y verificados", listas["canales_publicados"],
+          "Disponibilidad verificada por el Guardian y autorización documentada."),
+    ]
+    out = []
+    for gid, nombre, desc in GRUPOS:
+        out.append({"id": gid, "nombre": nombre, "descripcion": desc, "indicadores": [f for f in filas if f["grupo"] == gid]})
+    return out
+
+
+def bloque_grupos(grupos: list[dict]) -> str:
+    h = []
+    for g in grupos:
+        filas = "".join(f'<div class="fila"><dt>{E(i["etiqueta"])}</dt>'
+                        f'<dd class="valor{" cero" if i["valor"] == 0 else ""}">{i["valor"]}</dd>'
+                        f'<dd class="detalle">{E(i["detalle"])}</dd></div>' for i in g["indicadores"])
+        h.append(f'<section class="ficha grupo" id="g-{g["id"]}" aria-labelledby="h-g-{g["id"]}">'
+                 f'<div class="ficha-titulo"><h3 id="h-g-{g["id"]}">{E(g["nombre"])}</h3></div>'
+                 f'<p class="ficha-pie ficha-desc">{E(g["descripcion"])}</p><dl>{filas}</dl></section>')
+    return "".join(h)
+
+
+def tam_b(n) -> str:
+    return f"{n:,}".replace(",", ".") if n else ""
+
+
+def bloque_auditoria(a: dict) -> str:
+    filas = []
+    for b in a["binarios"]:
+        if b["qemu"] == "nativo (sin QEMU)":
+            est = '<span class="tag tag-none">Referencia nativa</span>'
+        else:
+            est = {"aprobada": '<span class="tag tag-inv">Aprobada en QEMU</span>',
+                   "fallida": '<span class="tag tag-no">Falló en QEMU</span>'}.get(b["emulacion"], '<span class="tag tag-none">No ejecutada</span>')
+        sha = f'<code class="hash">{b["sha256"]}</code>' if b["sha256"] else '<span class="unk">No compilado en este despliegue</span>'
+        filas.append(f'<tr><th scope="row">{E(b["arquitectura"])}</th><td><code>{E(b["target"] or "")}</code><br>'
+                     f'<span class="small muted">cpu {E(b["cpu"] or "")}</span></td><td>{E(b["qemu"] or "")}</td>'
+                     f'<td class="num">{tam_b(b["bytes"])}</td>'
+                     f'<td>{sha}</td><td>{est}</td></tr>')
+    return "".join(filas)
+
+REPO = "https://github.com/Artisarq/usbtv-platform/blob/main/"
+
+
+def bloque_mecanismos(compat: dict, modelos: list[dict]) -> str:
+    por = {}
+    sit = {m["id"]: m for m in modelos}
+    for m in compat["models"]:
+        if m["id"] in NO_TV or m["id"].startswith("usbtv-os-pc"):
+            continue
+        por.setdefault(m.get("exec_mechanism") or "ninguno", []).append(m)
+    filas = []
+    for mec in sorted(por, key=lambda k: (k == "ninguno", k)):
+        ms = por[mec]
+        nombres = ", ".join(f'{E(sit[x["id"]]["fabricante"])} {E(sit[x["id"]]["modelo"] or "")}'.strip() for x in ms if x["id"] in sit)
+        estados = sorted({sit[x["id"]]["estado_motor"] for x in ms if x["id"] in sit})
+        filas.append(f'<tr><th scope="row">{E(MECANISMO.get(mec, mec))}</th><td>{nombres}</td>'
+                     f'<td>{E("; ".join(estados))}</td><td class="num">{len(ms)}</td></tr>')
+    return "".join(filas)
+
+
+def bloque_imagenes(rs: str) -> str:
+    arte = (_leer_json(os.path.join(rs, "releases", "artifacts.json")) or {}).get("artefactos", [])
+    filas = []
+    for a in arte:
+        if a.get("tipo") != "img.zst":
+            continue
+        filas.append(f'<tr><th scope="row">{E(a["version"])}</th><td>{E(a.get("arquitectura") or "")} · {E(a.get("plataforma") or "")}</td>'
+                     f'<td class="num">{tam(a["bytes"])}</td><td><span class="tag tag-inv">{E(a.get("validacion") or "")}</span></td>'
+                     f'<td><code class="hash">{E(a["sha256"])}</code></td></tr>')
+    return "".join(filas)
+
+
+def bloque_docs(rs: str) -> str:
+    docs = sorted(glob.glob(os.path.join(rs, "documentation", "*.md"))) + \
+        sorted(glob.glob(os.path.join(rs, "documentation", "informes", "*.md"))) + \
+        sorted(glob.glob(os.path.join(rs, "operating-system", "docs", "*.md")))
+    out = []
+    for d in docs:
+        rel = os.path.relpath(d, rs).replace(os.sep, "/")
+        titulo = rel
+        try:
+            for linea in open(d, encoding="utf-8"):
+                if linea.startswith("# "):
+                    titulo = linea[2:].strip()
+                    break
+        except OSError:
+            pass
+        out.append(f'<li><a href="{REPO}{E(rel)}">{E(titulo)}</a> <span class="small muted">{E(rel)}</span></li>')
+    return "".join(out)
 
 # ---------------------------------------------------------------- construccion
 def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
@@ -411,20 +641,21 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
         json.dump(compat_out, f, ensure_ascii=False, indent=1)
 
     # indicadores (solo datos verificables)
-    con_evidencia = sorted({m["fabricante"] for m in modelos if m["evidencias"]
+    solo_tv = [m for m in modelos if m["id"] not in NO_TV and not m["id"].startswith("usbtv-os-pc")]
+    con_evidencia = sorted({m["fabricante"] for m in solo_tv if m["evidencias"]
                             and m["fabricante"] not in ("Generico", "Varios")})
-    nombrados = sorted({m["fabricante"] for m in modelos if m["fabricante"] not in ("Generico", "Varios")})
+    nombrados = sorted({m["fabricante"] for m in solo_tv if m["fabricante"] not in ("Generico", "Varios")})
     pruebas_reales = sum(m["pruebas_tv_real"]["total"] for m in modelos)
     exactos = sum(not m["es_familia"] for m in modelos)
     verificados = resumen["compatible_verificado"]
-    con_ev = sum(bool(m["evidencias"]) for m in modelos)
+    con_ev = sum(bool(m["evidencias"]) for m in solo_tv)
     ind = {
         "generado": ahora.isoformat(),
         "fuentes": ["data/compatibility.json", "updates.json", "listas/index.json",
                     "ReSmartUSB/tests/results (pruebas emuladas)"],
         "tarjetas": [
             {"id": "tv_analizados", "etiqueta": "Televisores analizados", "valor": con_ev,
-             "detalle": f"Familias o grupos de modelos con evidencia documentada. Otros {len(modelos) - con_ev} "
+             "detalle": f"Familias o grupos de modelos con evidencia documentada. Otros {len(solo_tv) - con_ev} "
                         f"registros siguen abiertos sin evidencia. Modelos exactos: {exactos}. "
                         f"Pruebas en un TV real: {pruebas_reales}."},
             {"id": "compatibles_verificados", "etiqueta": "Compatibles verificados", "valor": verificados,
@@ -437,7 +668,9 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
              "detalle": f"Binario de prueba compilado para {len(compiladas)} y probado solo en emulación QEMU para "
                         f"{len(emuladas)} ({', '.join(emuladas)})."},
             {"id": "versiones", "etiqueta": "Versiones publicadas", "valor": len(rels),
-             "detalle": f"Paquetes de investigación (hasta {rels[0]['version']}). USBTV OS: ninguna versión todavía."},
+             "detalle": f"Paquetes de investigación (hasta {rels[0]['version']}). USBTV OS: "
+                        f"{sum(a.get('tipo') == 'img.zst' for a in (_leer_json(os.path.join(rs, 'releases', 'artifacts.json')) or {}).get('artefactos', []))} "
+                        f"imágenes de laboratorio para PC x86_64, ninguna para televisor."},
             {"id": "canales", "etiqueta": "Canales autorizados y operativos", "valor": listas["canales_publicados"],
              "detalle": "Se publican solo con disponibilidad verificada y autorización documentada."},
             {"id": "actualizacion", "etiqueta": "Última actualización", "valor": fecha_es(hoy),
@@ -446,6 +679,9 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
              "detalle": "Investigación y prototipos. Ningún componente se ha probado en un televisor."},
         ],
     }
+    ind["grupos"] = indicadores_por_grupo(rs, compat, modelos, rels, listas, compiladas, emuladas)
+    ind["metodologia"] = ("Cada cifra se cuenta a partir de un archivo del repositorio o de una prueba ejecutada al "
+                          "publicar. No hay porcentajes globales: no existe una metodologia verificable para ellos.")
     with open(os.path.join(out, "data", "indicators.json"), "w", encoding="utf-8") as f:
         json.dump(ind, f, ensure_ascii=False, indent=1)
 
@@ -503,6 +739,20 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
         "arqs_compiladas": ", ".join(compiladas), "arqs_emuladas": ", ".join(emuladas),
         "n_compiladas": len(compiladas), "n_emuladas": len(emuladas),
         "indicadores": bloque_indicadores(ind),
+        "indicadores_grupos": bloque_grupos(ind["grupos"]),
+        "tabla_mecanismos": bloque_mecanismos(compat, modelos),
+        "firma_listas": ('<a href="listas/index.json.sig">index.json.sig</a>' if os.path.exists(os.path.join(out, "listas", "index.json.sig"))
+                         else "index.json.sig (esta compilación no tenía la clave: sin firma)"),
+        "tabla_imagenes": bloque_imagenes(rs),
+        "lista_docs": bloque_docs(rs),
+        "piloto_motivo": E(next((m["motivo"] for m in modelos if m["id"] == "samsung-un28f4000-piloto"), "sin dato")),
+        "piloto_estado": E(next((m["estado_motor"] for m in modelos if m["id"] == "samsung-un28f4000-piloto"), "sin dato")),
+        "listas_generado": E(fecha_es(listas.get("generado", hoy)[:10]) if isinstance(listas.get("generado"), str) else fecha_es(hoy)),
+        "auditoria_binario": bloque_auditoria(auditar_binario(rs)),
+        "fuente_qemu": {"despliegue": "Compilado y probado en QEMU en este mismo despliegue.",
+                        "historico": "Resultado tomado del último registro guardado: el despliegue no compiló los binarios.",
+                        "ninguna": "No hay resultados de QEMU."}[auditar_binario(rs)["fuente_qemu"]],
+        "zig": E(auditar_binario(rs)["zig"] or "sin dato"),
         "historial": bloque_historial(rels),
         "n_modelos": len(modelos), "n_verificados": verificados,
         "modelos_html": "".join(tarjeta_modelo(m, cats) for m in modelos),
@@ -538,6 +788,8 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
             f.write(f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod><priority>{p}</priority></url>\n")
         f.write("</urlset>\n")
 
+    os.makedirs(os.path.join(out, "keys"), exist_ok=True)
+    shutil.copy2(os.path.join(rs, "core", "keys", "usbtv-prod-ed25519.pub.b64"), os.path.join(out, "keys", "usbtv-prod-ed25519.pub.b64"))
     for doc in ("README.md", "DEPLOY.md"):
         shutil.copy2(os.path.join(HERE, "docs", "site", doc), os.path.join(out, doc))
 
