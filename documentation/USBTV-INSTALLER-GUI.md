@@ -45,12 +45,15 @@ dependencias fuera de la biblioteca estándar de Python; la interfaz es HTML/CSS
 **No probado:** Windows (Get-Disk real, Rufus, `.cmd`), macOS real, ningún pendrive físico, ningún televisor.
 No sé si `Get-Disk` necesita permisos de administrador en todas las versiones de Windows.
 
-## Impedimentos reales que quedan
-1. **Firmar `preparar.json`.** El código verifica firmas, pero firmar requiere una clave privada que está en
-   `secrets/`, y tengo instrucción de no tocar esa carpeta. Acción mínima: `python3 website/tools/sign_updates.py sign --privada <clave> --archivo usb-creator/preparar.json`
-   (deja `preparar.json.sig`, mismo formato que verifica el instalador). Si se usa la clave de laboratorio, agregar su
-   clave pública a `installer_gui/claves-publicas.json`.
-2. **Alojar la imagen** (530 MB; Cloudflare Pages acepta hasta 25 MiB por archivo). Sin eso la descarga
-   automática da 404 y la interfaz lo dice; con la imagen ya descargada funciona.
-3. **Paquetes del modo archivos**: los ZIP no incluyen `releases/` ni `launcher/build/`, así que fuera de la carpeta
-   del proyecto ese modo muestra "Falta para poder prepararlo". Dentro del proyecto funciona (probado con `lab-linux-fb`).
+## Estado al 2026-12-01
+- **Versión:** el instalador usa USBTV OS **0.4.1** (la más reciente; corrige la reproducción de video). Partes unidas
+  y verificadas: comprimida `5fe5805e…849448` (528 913 154 bytes), descomprimida `6b60c40b…f75776` (2 261 778 432 bytes).
+- **Firma:** `usb-creator/preparar.json.sig` es una firma Ed25519 con la clave de producción `usbtv-prod-2026`, hecha en
+  local con autorización de Manuel (30-nov). La clave privada no está en el repositorio. La pública derivada coincide con
+  `core/keys/usbtv-prod-ed25519.pub.b64`. La prueba `test_09b` falla si alguien edita `preparar.json` sin volver a firmarlo.
+- **Alojamiento:** Manuel eligió GitHub Releases (etiqueta `usbtv-os-0.4.1`). Esta sesión no tiene permiso para crear
+  releases ("Creating, editing, or deleting releases is not permitted for this session type", HTTP 403). Queda preparado
+  `.github/workflows/publicar-imagen.yml` (Run workflow): une las partes de la rama temporal `artefactos/usbtv-os-0.4.1`,
+  verifica la firma y cada SHA-256, publica la prerelease, la descarga para comprobarla y borra la rama.
+- **Paquetes del modo archivos:** los ZIP no incluyen `releases/` ni `launcher/build/`, así que fuera de la carpeta del
+  proyecto ese modo muestra "Falta para poder prepararlo". Dentro del proyecto funciona (probado con `lab-linux-fb`).
