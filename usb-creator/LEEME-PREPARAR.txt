@@ -1,6 +1,6 @@
-USBTV Installer (USBTV OS 0.4.0)
+USBTV Installer (USBTV OS 0.4.1)
 
-ESTADO: USBTV OS 0.4.0 solo arranco en una maquina virtual (QEMU). Ningun PC ni televisor real lo ha arrancado.
+ESTADO: USBTV OS 0.4.1 solo arranco en una maquina virtual (QEMU). Ningun PC ni televisor real lo ha arrancado.
 La imagen es para un PC x86_64 con BIOS o modo Legacy/CSM (no UEFI puro). Hoy no arranca en televisores.
 
 INTERFAZ GRAFICA (recomendada; necesita Python 3.8+)

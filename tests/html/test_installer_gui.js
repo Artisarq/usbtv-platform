@@ -1,5 +1,5 @@
 // Prueba de punta a punta de la interfaz grafica de USBTV Installer en Chromium (Playwright). SIMULADO:
-// discos de un JSON y la grabacion de la imagen real 0.4.0 va a un archivo (pendrive virtual), nunca a un disco.
+// discos de un JSON y la grabacion de la imagen real 0.4.1 va a un archivo (pendrive virtual), nunca a un disco.
 // Uso: node tests/html/test_installer_gui.js <simulacion.json> [carpeta capturas]
 // Requiere USBTV_RAIZ y USBTV_CACHE (con la imagen ya descargada) en el entorno.
 const { chromium } = require("playwright");
@@ -42,7 +42,7 @@ const check = (c, m) => { if (c) { ok++; console.log("OK   " + m); } else { fall
       await pg.selectOption("#fabricante", "Generico (no es TV)");
       await pg.click("label[for='m-usbtv-os-pc-x86_64-lab']");
       await pg.waitForSelector("#paso-pendrive:not([hidden])");
-      check(await pg.locator("#descarga").innerText().then(t => /Sin firma/.test(t)), `${ancho}: estado de firma visible (sin firma)`);
+      check(await pg.locator("#descarga").innerText().then(t => /Firma válida/.test(t)), `${ancho}: estado de firma visible (firma válida)`);
       const aptos = await pg.locator("#pendrives input[name=destino]").evaluateAll(es => es.map(e => e.value));
       check(JSON.stringify(aptos) === '["/dev/sdb"]', `${ancho}: solo /dev/sdb es elegible (${aptos})`);
       check(await pg.locator("#excluidos li").count() === 3, `${ancho}: 3 discos excluidos con motivo`);
@@ -65,7 +65,7 @@ const check = (c, m) => { if (c) { ok++; console.log("OK   " + m); } else { fall
         await boton.click();
         await pg.waitForFunction(() => /Terminado|Detenido/.test(document.getElementById("estado-trabajo").textContent), null, { timeout: 300000 });
         const res = await pg.locator("#resultado").innerText();
-        check(/Verificación OK/.test(res), "grabación simulada verificada (imagen real 0.4.0 en archivo)");
+        check(/Verificación OK/.test(res), "grabación simulada verificada (imagen real 0.4.1 en archivo)");
         check(/PRUEBA EXPERIMENTAL/.test(res), "instrucciones personalizadas con aviso experimental");
         await shot(pg, `installer-gui-${ancho}-resultado.png`);
       }

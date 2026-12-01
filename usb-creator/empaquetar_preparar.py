@@ -15,7 +15,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FECHA = (2026, 11, 28, 0, 0, 0)
-COMUNES = ["preparar.json", "LEEME-PREPARAR.txt", "imagenes.json", "payloads.json", "usbtv_installer.py",
+COMUNES = ["preparar.json", "preparar.json.sig", "LEEME-PREPARAR.txt", "imagenes.json", "payloads.json", "usbtv_installer.py",
            "preparar_usb.py", "resmart_creator.py", "ed25519_puro.py",
            "installer_gui/motor.py", "installer_gui/servidor.py", "installer_gui/claves-publicas.json",
            "installer_gui/web/index.html", "installer_gui/web/app.css", "installer_gui/web/app.js"]

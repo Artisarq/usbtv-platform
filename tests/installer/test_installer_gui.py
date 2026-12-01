@@ -74,7 +74,7 @@ class Motor(unittest.TestCase):
 
     def test_03_imagen_experimental_para_pc_lab(self):
         p = self.m.plan("usbtv-os-pc-x86_64-lab")
-        self.assertEqual(p["tipo"], "imagen"); self.assertTrue(p["experimental"]); self.assertEqual(p["version"], "0.4.0")
+        self.assertEqual(p["tipo"], "imagen"); self.assertTrue(p["experimental"]); self.assertEqual(p["version"], "0.4.1")
 
     def test_04_paquete_con_archivos_faltantes_no_es_instalable(self):
         p = self.m.plan("samsung-tizen-j-to-t")
@@ -120,10 +120,16 @@ class Motor(unittest.TestCase):
         self.assertEqual(m.verificar_manifiesto()["firma"], "ausente")
         open(man + ".sig", "w").write(base64.b64encode(k.sign(raw)).decode())
         self.assertEqual(m.verificar_manifiesto()["firma"], "valida")
-        open(man, "wb").write(raw.replace(b"0.4.0", b"0.4.1"))          # manifiesto alterado
+        open(man, "wb").write(raw.replace(b"0.4.1", b"0.4.9"))          # manifiesto alterado
         self.assertEqual(m.verificar_manifiesto()["firma"], "invalida")
         with self.assertRaisesRegex(M.I.Bloqueo, "firma invalida"):
             m.iniciar("lab-linux-fb", os.path.join(tmp, "PENDRIVE"), "COPIAR", acepto_experimental=True)
+
+    def test_09b_manifiesto_publicado_firmado_con_la_clave_de_produccion(self):
+        """Si alguien cambia preparar.json sin volver a firmarlo, esta prueba falla."""
+        r = M.Motor(raiz=self.raiz, simulacion=simulacion(self.tmp)).verificar_manifiesto()
+        self.assertEqual(r["firma"], "valida", r)
+        self.assertEqual(r["clave"], "usbtv-prod-2026")
 
     def test_10_modo_archivos_copia_y_verifica(self):
         tmp = tempfile.mkdtemp()

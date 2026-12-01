@@ -10,7 +10,7 @@ Hace todo en orden y se detiene ante cualquier duda:
   4. Pide elegir uno por numero y escribir "BORRAR <disco>". Sin eso no toca nada.
   5. Graba con usbtv_installer.grabar (relee todo y compara el SHA-256) y deja un informe JSON.
 
-La imagen 0.4.0 solo arranco en emulacion (QEMU). Por eso el asistente la graba en modo laboratorio y lo dice.
+La imagen 0.4.1 solo arranco en emulacion (QEMU). Por eso el asistente la graba en modo laboratorio y lo dice.
 
 Uso:
   sudo python3 preparar_usb.py                       # descarga, elige pendrive y graba
