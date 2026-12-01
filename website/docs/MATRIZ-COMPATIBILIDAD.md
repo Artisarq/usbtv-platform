@@ -1,6 +1,6 @@
 # Matriz inicial de compatibilidad de USBTV
 
-Generada desde `data/compatibility.json` (2026-11-27T15:51:56+00:00), que a su vez viene de `ReSmartUSB/compatibility/compat.json` (2026-11-27T15:51:46+00:00).
+Generada desde `data/compatibility.json` (2026-12-01T16:09:47+00:00), que a su vez viene de `ReSmartUSB/compatibility/compat.json` (2026-11-27T15:51:46+00:00).
 
 Estado derivado de la evidencia. Ningún registro tiene pruebas en un televisor real. Los registros son familias o grupos de modelos, no modelos exactos. Un campo null significa 'sin dato', nunca 'no aplica'.
 
