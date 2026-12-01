@@ -1,0 +1,81 @@
+Bloblist at 0 not found (err=-2)
+alloc space exhausted ptr 400 limit 0
+Bloblist at 0 not found (err=-2)
+
+
+U-Boot 2025.10-0ubuntu0.24.04.4 (Oct 07 2026 - 20:58:59 +0000)
+
+DRAM:  512 MiB
+using memory 0x5e68b000-0x5f6cb000 for malloc()
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from Flash... *** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Register 8001040 NbrPorts 8
+Starting the controller
+USB XHCI 1.00
+Bus xhci_pci: 3 USB Device(s) found
+Net:   eth0: virtio-net#32
+[?25h
+Hit any key to stop autoboot:  2 Hit any key to stop autoboot: 1[KHit any key to stop autoboot: 0[K
+Scanning for bootflows in all bootdevs
+Seq  Method       State   Uclass    Part  Name                      Filename
+---  -----------  ------  --------  ----  ------------------------  ----------------
+Scanning global bootmeth 'efi_mgr':
+7[r[999;999H[6n8Cannot persist EFI variables without system partition
+Missing TPMv2 device for EFI_TCG_PROTOCOL
+Missing RNG device for EFI_RNG_PROTOCOL
+  0  efi_mgr      ready   (none)       0  <NULL>                    
+** Booting bootflow '<NULL>' with efi_mgr
+Loading Boot0000 'usb 0' failed
+EFI boot manager: Cannot load any image
+Boot failed (err=-14)
+Scanning bootdev 'fw-cfg@9020000.bootdev':
+fatal: no kernel available
+Scanning bootdev 'usb_mass_storage.lun0.bootdev':
+  1  script       ready   usb_mass_    1  usb_mass_storage.lun0.boo /boot.scr
+** Booting bootflow 'usb_mass_storage.lun0.bootdev.part_1' with script
+USBTV Boot: arch=arm cpu=armv7 placa=qemu-arm soc=
+USBTV Boot: perfil armv7
+13124096 bytes read in 344 ms (36.4 MiB/s)
+1242575 bytes read in 41 ms (28.9 MiB/s)
+USBTV Boot: kernel_addr_r=0x40400000 ramdisk_addr_r=0x44000000 fdt_addr=0x40000000 fdt_addr_r=
+Working FDT set to 43f00000
+USBTV Boot: arrancando kernel (DTB en 43f00000)
+Kernel image @ 0x40400000 [ 0x000000 - 0xc84200 ]
+## Flattened Device Tree blob at 43f00000
+   Booting using the fdt blob at 0x43f00000
+Working FDT set to 43f00000
+   Using Device Tree in place at 43f00000, end 44002fff
+Working FDT set to 43f00000
+
+Starting kernel ...
+
+[    0.066810] /cpus/cpu@0 missing clock-frequency property
+[    0.067171] /cpus/cpu@1 missing clock-frequency property
+[    0.302156] socfpga_setup_ocram_self_refresh: Unable to find mmio-sram in dtb
+USBTV-NANO hito3 kernel 6.8.0-151-generic armv7l perfil=armv7
+USBTV-NANO hito4 init PID 1, procesos: 67, memoria libre: 454776 kB
+USBTV-NANO pendrive /dev/sda1
+USBTV-NANO hito5 pantalla /dev/fb0 1280,800
+USBTV-NANO-UI pantalla=1280x800 bpp=32 entradas=1
+USBTV-NANO-UI Sistema: USBTV OS Nano
+USBTV-NANO-UI Arquitectura: armv7l, Linux 6.8.0-151-generic
+USBTV-NANO-UI Procesador: ARMv7 Processor rev 5 (v7l)
+USBTV-NANO-UI Memoria: 487052 kB
+USBTV-NANO-UI Perfil USBTV: armv7
+USBTV-NANO-UI Pendrive: USB 3.x, version 3.00
+USBTV-NANO-UI Pantalla: 1280x800, 32 bits por pixel
+USBTV-NANO-UI Tiempo encendido: 14.8 s desde el kernel
+USBTV-NANO-UI tecla 108
+USBTV-NANO-UI seleccion=1 (Prueba de lectura del pendrive)
+USBTV-NANO-UI tecla 28
+USBTV-NANO-UI Lectura: 32 MB a 32.8 MB/s
+USBTV-NANO-UI seleccion=1 (Prueba de lectura del pendrive)
+USBTV-NANO-UI tecla 108
+USBTV-NANO-UI seleccion=2 (Barras de color)
+USBTV-NANO prueba terminada
+[   78.337128] reboot: Power down

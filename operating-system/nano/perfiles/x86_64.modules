@@ -1,0 +1,5 @@
+# USBTV OS Nano, perfil x86_64 (PC con BIOS/CSM; referencia para pruebas en hardware equivalente)
+xhci-pci ehci-pci ohci-pci uhci-hcd
+usb-storage uas sd_mod nls_iso8859-1 nls_utf8
+bochs
+hid usbhid hid-generic

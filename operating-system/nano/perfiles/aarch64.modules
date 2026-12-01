@@ -1,0 +1,5 @@
+# USBTV OS Nano, perfil aarch64 (QEMU virt; SoC ARM de 64 bits de TV 2016 en adelante)
+xhci-pci
+usb-storage uas sd_mod nls_iso8859-1 nls_utf8
+virtio_gpu
+hid usbhid hid-generic virtio_input

@@ -1,0 +1,22 @@
+USBTV-NANO hito3 kernel 6.8.0-151-generic x86_64 perfil=x86_64
+USBTV-NANO hito4 init PID 1, procesos: 58, memoria libre: 420560 kB
+USBTV-NANO pendrive /dev/sda1
+USBTV-NANO hito5 pantalla /dev/fb0 1280,800
+USBTV-NANO-UI pantalla=1280x800 bpp=32 entradas=3
+USBTV-NANO-UI Sistema: USBTV OS Nano
+USBTV-NANO-UI Arquitectura: x86_64, Linux 6.8.0-151-generic
+USBTV-NANO-UI Procesador: QEMU Virtual CPU version 2.5+
+USBTV-NANO-UI Memoria: 469212 kB
+USBTV-NANO-UI Perfil USBTV: x86_64
+USBTV-NANO-UI Pendrive: USB 3.x, version 3.00
+USBTV-NANO-UI Pantalla: 1280x800, 32 bits por pixel
+USBTV-NANO-UI Tiempo encendido: 4.4 s desde el kernel
+USBTV-NANO-UI tecla 108
+USBTV-NANO-UI seleccion=1 (Prueba de lectura del pendrive)
+USBTV-NANO-UI tecla 28
+USBTV-NANO-UI Lectura: 32 MB a 139.9 MB/s
+USBTV-NANO-UI seleccion=1 (Prueba de lectura del pendrive)
+USBTV-NANO-UI tecla 108
+USBTV-NANO-UI seleccion=2 (Barras de color)
+USBTV-NANO prueba terminada
+[   64.926802] reboot: Power down

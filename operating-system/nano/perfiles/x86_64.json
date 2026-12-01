@@ -1,0 +1,3 @@
+{"perfil": "x86_64", "arquitectura": "x86-64", "edicion": "nano",
+ "kernel": "Linux 6.8.0-151-generic (Ubuntu 24.04, amd64)", "cargador": "SYSLINUX (BIOS/CSM)", "consola": "ttyS0",
+ "validado_en": "QEMU q35 (emulacion)", "nota": "Perfil de referencia para PC; los televisores probados no usan x86."}
