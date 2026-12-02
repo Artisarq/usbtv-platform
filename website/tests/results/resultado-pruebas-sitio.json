@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-01T16:07:19.282Z",
+ "fecha": "2026-12-01T16:10:22.630Z",
  "base": "http://127.0.0.1:8788",
  "total": 298,
  "pass": 298,
@@ -1351,7 +1351,7 @@
    "info": "0px"
   },
   {
-   "name": "enlaces internos sin errores (68 revisados)",
+   "name": "enlaces internos sin errores (64 revisados)",
    "ok": true,
    "info": ""
   },
@@ -1458,7 +1458,7 @@
   {
    "name": "descargas: cada enlace de descarga apunta a un archivo real",
    "ok": true,
-   "info": "downloads/ReSmartUSB-0.4.0.zip,downloads/ReSmartUSB-0.4.0.zip.sha256,downloads/usbtv-preparar-linux-0.4.1.zip,downloads/usbtv-preparar-windows-0.4.1.zip,downloads/usbtv-preparar-macos-0.4.1.zip,downloads/usbtv-preparar-linux-0.4.1.zip,downloads/ReSmartUSB-0.4.0.zip,downloads/ReSmartUSB-0.4.0.zip.sha256,downloads/ReSmartUSB-0.3.0.zip,downloads/ReSmartUSB-0.3.0.zip.sha256,downloads/ReSmartUSB-0.2.0.zip,downloads/ReSmartUSB-0.2.0.zip.sha256,downloads/ReSmartUSB-0.1.0.zip,downloads/ReSmartUSB-0.1.0.zip.sha256"
+   "info": "downloads/ReSmartUSB-0.4.0.zip,downloads/ReSmartUSB-0.4.0.zip.sha256,downloads/ReSmartUSB-0.4.0.zip,downloads/ReSmartUSB-0.4.0.zip.sha256,downloads/ReSmartUSB-0.3.0.zip,downloads/ReSmartUSB-0.3.0.zip.sha256,downloads/ReSmartUSB-0.2.0.zip,downloads/ReSmartUSB-0.2.0.zip.sha256,downloads/ReSmartUSB-0.1.0.zip,downloads/ReSmartUSB-0.1.0.zip.sha256"
   },
   {
    "name": "móvil: menú oculto al inicio",
