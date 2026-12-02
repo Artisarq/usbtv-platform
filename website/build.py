@@ -657,6 +657,14 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
         with open(os.path.join(out, "downloads", r["archivo"] + ".sha256"), "w") as f:
             f.write(f"{r['sha256']}  {r['archivo']}\n")
 
+    # USBTV Installer: un ZIP por sistema (interfaz grafica + asistentes). Se arma aqui para que el SHA-256 y el
+    # tamano que muestra la pagina correspondan siempre a los archivos publicados.
+    sys.path.insert(0, os.path.join(rs, "usb-creator"))
+    import empaquetar_preparar
+    vars_instalador = empaquetar_preparar.empaquetar(os.path.join(out, "downloads"), os.path.join(rs, "LICENSE"),
+                                                     os.path.join(rs, "compatibility", "compat.json"))
+    os.remove(os.path.join(out, "downloads", "preparar-usb.vars.json"))
+
     # listas del Guardian
     listas = guardian_to_listas.generar(os.path.join(HERE, "data_src", "autorizaciones.json"),
                                         informe_guardian, os.path.join(out, "listas"), ahora=ahora)
@@ -778,6 +786,7 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
         "ultima_archivo": ultima["archivo"], "ultima_sha256": ultima["sha256"],
         "ultima_tam": tam(ultima["bytes"]), "ultima_bytes": f"{ultima['bytes']:,}".replace(",", "."),
         "ultima_titulo": E(ultima["titulo"]),
+        **{k: E(str(v)) for k, v in vars_instalador.items()},
         "arqs_compiladas": ", ".join(compiladas), "arqs_emuladas": ", ".join(emuladas),
         "n_compiladas": len(compiladas), "n_emuladas": len(emuladas),
         "indicadores": bloque_indicadores(ind),

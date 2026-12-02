@@ -1,0 +1,20 @@
+Aviso sobre Rufus (software de terceros)
+
+El asistente de Windows de USBTV (windows/preparar-usbtv.ps1) usa Rufus para grabar el pendrive.
+
+- Programa: Rufus 4.16, de Pete Batard y colaboradores. https://rufus.ie
+- Licencia: GNU General Public License v3.0 o posterior (GPL-3.0-or-later).
+  Texto completo: https://www.gnu.org/licenses/gpl-3.0.html
+- Codigo fuente de esta version exacta: https://github.com/pbatard/rufus/tree/v4.16
+- Binario usado: https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe
+  SHA-256 8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc (1 985 016 bytes)
+
+USBTV NO incluye ni modifica Rufus: el asistente lo descarga desde el repositorio oficial la primera vez que se usa,
+comprueba ese SHA-256 y se detiene si no coincide. Rufus se ejecuta como un programa aparte, sin cambios, con
+las opciones de linea de comandos que el propio Rufus documenta (-g, -l, -i).
+
+Si en el futuro se decide distribuir rufus.exe dentro del paquete de USBTV, la GPL exige acompanarlo de este
+aviso, del texto de la licencia y de una forma de obtener el codigo fuente correspondiente.
+
+Nota de verificacion (2026-11-28): el SHA-256 se calculo sobre el archivo descargado de GitHub ese dia. No se
+comparo con un hash publicado por el autor ni se verifico su firma Authenticode (no hubo herramienta disponible).

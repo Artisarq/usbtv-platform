@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USBTV Installer</title>
+<link rel="stylesheet" href="app.css">
+<!-- avoid-ai-design-ignore: K7 (el estilo :focus-visible está en app.css, que el escáner no lee junto al HTML) -->
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="envoltura cabecera-fila">
+    <p class="marca">USBTV Installer</p>
+    <nav aria-label="Herramientas">
+      <button type="button" class="boton boton-secundario" id="abrir-diagnostico">Diagnóstico</button>
+      <button type="button" class="boton boton-secundario" id="abrir-recuperacion" disabled>Recuperación</button>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="envoltura">
+  <p class="error" id="error-global" role="alert" hidden></p>
+
+  <section class="paso" id="paso-tv" aria-labelledby="t-tv">
+    <h1 id="t-tv">1. Tu televisor</h1>
+    <div class="campos">
+      <label for="fabricante">Fabricante</label>
+      <select id="fabricante"><option value="">Cargando…</option></select>
+    </div>
+    <fieldset class="lista-modelos" id="lista-modelos" hidden>
+      <legend>Modelo o familia</legend>
+      <div id="modelos"></div>
+    </fieldset>
+  </section>
+
+  <section class="paso" id="paso-ficha" aria-labelledby="t-ficha" hidden>
+    <h2 id="t-ficha">2. Perfil de hardware y compatibilidad</h2>
+    <div id="ficha"></div>
+  </section>
+
+  <section class="paso" id="paso-descarga" aria-labelledby="t-descarga" hidden>
+    <h2 id="t-descarga">3. Versión y verificación</h2>
+    <div id="descarga"></div>
+  </section>
+
+  <section class="paso" id="paso-pendrive" aria-labelledby="t-pendrive" hidden>
+    <h2 id="t-pendrive">4. Pendrive</h2>
+    <p class="nota" id="pendrive-ayuda"></p>
+    <div id="pendrives"></div>
+    <button type="button" class="boton boton-secundario" id="buscar-pendrives">Buscar de nuevo</button>
+    <details class="excluidos" id="excluidos-caja" hidden>
+      <summary>Discos excluidos y por qué</summary>
+      <ul id="excluidos"></ul>
+    </details>
+  </section>
+
+  <section class="paso" id="paso-confirmar" aria-labelledby="t-confirmar" hidden>
+    <h2 id="t-confirmar">5. Confirmar</h2>
+    <p id="resumen"></p>
+    <p class="campo-check" id="caja-experimental" hidden>
+      <input type="checkbox" id="acepto-experimental">
+      <label for="acepto-experimental" id="texto-experimental"></label>
+    </p>
+    <div class="campos">
+      <label for="confirmacion" id="etiqueta-confirmacion"></label>
+      <input id="confirmacion" autocomplete="off" spellcheck="false">
+    </div>
+    <button type="button" class="boton boton-primario" id="preparar" disabled></button>
+  </section>
+
+  <section class="paso" id="paso-progreso" aria-labelledby="t-progreso" hidden>
+    <h2 id="t-progreso">6. Preparación</h2>
+    <p class="estado-linea" id="estado-trabajo" role="status" aria-live="polite"></p>
+    <ol class="registro" id="registro"></ol>
+    <div id="resultado"></div>
+  </section>
+
+  <section class="paso panel" id="panel-diagnostico" aria-labelledby="t-diag" hidden>
+    <h2 id="t-diag">Diagnóstico</h2>
+    <div id="diagnostico"></div>
+    <button type="button" class="boton boton-secundario" id="comprobar-descarga">Comprobar que la descarga responde</button>
+    <p class="nota" id="resultado-descarga" role="status"></p>
+  </section>
+
+  <section class="paso panel" id="panel-recuperacion" aria-labelledby="t-rec" hidden>
+    <h2 id="t-rec">Recuperación</h2>
+    <ol id="recuperacion"></ol>
+  </section>
+</main>
+</body>
+</html>

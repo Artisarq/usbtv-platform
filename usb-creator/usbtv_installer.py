@@ -5,7 +5,7 @@ Pasos que hace 'grabar':
   1. Identifica el modelo y su perfil de hardware (imagenes.json). Si el modelo NO tiene una via de arranque
      verificada, se niega (solo se permite con --laboratorio y lo deja escrito en el informe).
   2. Verifica la imagen: SHA-256 del catalogo y, si hay manifiesto firmado, la firma Ed25519.
-  3. Revisa el disco destino (solo Linux en esta version):
+  3. Revisa el disco destino (Linux; macOS solo con --macos-experimental, sin prueba en un Mac real):
        - debe ser un disco completo, conectado por USB y extraible;
        - no puede contener /, /boot, /home, swap ni ninguna particion del sistema;
        - debe tener espacio suficiente y no superar --max-gb (por defecto 256 GB, para no borrar discos externos grandes);
@@ -29,6 +29,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
@@ -114,6 +115,94 @@ def revisar_disco(info, ruta, tam_imagen, max_gb=256):
     return disco
 
 
+# ------------------------------------------------------------ revision del disco destino (macOS, experimental)
+def _plist(args):
+    import plistlib
+    out = subprocess.run(args, capture_output=True, timeout=30)
+    if out.returncode:
+        raise Bloqueo("no se pudo leer la lista de discos (" + " ".join(args) + "): " + out.stderr.decode(errors="replace").strip())
+    return plistlib.loads(out.stdout)
+
+
+def discos_sistema_macos(info_raiz):
+    """Discos fisicos que contienen el sistema en marcha (diskutil info -plist /). En APFS el volumen '/' vive en un
+    contenedor sintetizado; el disco fisico real esta en APFSPhysicalStores."""
+    s = set()
+    for k in ("ParentWholeDisk", "DeviceIdentifier"):
+        if info_raiz.get(k):
+            s.add(info_raiz[k])
+    for st in info_raiz.get("APFSPhysicalStores") or []:
+        d = st.get("APFSPhysicalStore", "") if isinstance(st, dict) else str(st)
+        m = re.match(r"(disk\d+)", d or "")
+        if m:
+            s.add(m.group(1))
+    return s
+
+
+def normalizar_macos(lista, infos, sistema):
+    """Convierte la salida de diskutil al mismo formato que lsblk para reutilizar revisar_disco.
+    lista = diskutil list -plist physical; infos = {diskN: diskutil info -plist diskN}; sistema = discos del sistema."""
+    devs = []
+    for d in lista.get("AllDisksAndPartitions", []):
+        ident = d.get("DeviceIdentifier", "")
+        inf = infos.get(ident, {})
+        usb = str(inf.get("BusProtocol", "")).upper() == "USB"
+        interno = bool(inf.get("Internal", True))
+        quitable = bool(inf.get("Removable") or inf.get("RemovableMedia") or inf.get("Ejectable"))
+        hijos = []
+        for p in d.get("Partitions") or []:
+            hijos.append({"path": "/dev/" + p.get("DeviceIdentifier", ""), "type": "part", "mountpoint": p.get("MountPoint")})
+        for v in d.get("APFSVolumes") or []:
+            hijos.append({"path": "/dev/" + v.get("DeviceIdentifier", ""), "type": "part", "mountpoint": v.get("MountPoint")})
+        dev = {"name": ident, "path": "/dev/" + ident, "type": "disk",
+               "tran": "usb" if (usb and not interno) else ("interno" if interno else str(inf.get("BusProtocol") or "")),
+               "rm": quitable and not interno, "hotplug": quitable and not interno,
+               "size": int(d.get("Size") or inf.get("TotalSize") or inf.get("Size") or 0),
+               "model": inf.get("MediaName") or "", "mountpoint": d.get("MountPoint"), "children": hijos}
+        if ident in sistema:
+            dev["children"].append({"path": "/dev/" + ident, "type": "part", "mountpoint": "/"})
+        devs.append(dev)
+    return {"blockdevices": devs}
+
+
+def discos_macos():
+    lista = _plist(["diskutil", "list", "-plist", "physical"])
+    infos = {d["DeviceIdentifier"]: _plist(["diskutil", "info", "-plist", d["DeviceIdentifier"]])
+             for d in lista.get("AllDisksAndPartitions", []) if d.get("DeviceIdentifier")}
+    return normalizar_macos(lista, infos, discos_sistema_macos(_plist(["diskutil", "info", "-plist", "/"])))
+
+
+def normalizar_windows(discos):
+    """Get-Disk (ConvertTo-Json) al formato de lsblk. El disco del sistema o de arranque se marca con '/'."""
+    devs = []
+    for d in discos if isinstance(discos, list) else [discos]:
+        n = d.get("Number")
+        usb = str(d.get("BusType")) in ("USB", "7")  # ConvertTo-Json puede entregar el enum como numero (USB = 7)
+        dev = {"name": f"PhysicalDrive{n}", "path": f"\\\\.\\PhysicalDrive{n}", "type": "disk",
+               "tran": "usb" if usb else str(d.get("BusType") or ""), "rm": usb, "hotplug": usb,
+               "size": int(d.get("Size") or 0), "model": d.get("FriendlyName") or "", "mountpoint": None, "children": []}
+        if d.get("IsSystem") or d.get("IsBoot"):
+            dev["children"].append({"path": dev["path"], "type": "part", "mountpoint": "/"})
+        devs.append(dev)
+    return {"blockdevices": devs}
+
+
+def discos_windows():
+    ps = "Get-Disk | Select-Object Number,FriendlyName,BusType,Size,IsBoot,IsSystem | ConvertTo-Json -Compress"
+    out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60)
+    if out.returncode:
+        raise Bloqueo("no se pudo leer la lista de discos (Get-Disk): " + out.stderr.strip())
+    return normalizar_windows(json.loads(out.stdout or "[]"))
+
+
+def leer_discos():
+    if sys.platform == "darwin":
+        return discos_macos()
+    if sys.platform == "win32":
+        return discos_windows()
+    return lsblk()
+
+
 def confirmar(disco, texto=None, entrada=input):
     esperado = f"BORRAR {os.path.basename(disco['path'])}"
     aviso = (f"\nSe BORRARA TODO el contenido de {disco['path']} ({(disco.get('model') or '').strip()}, "
@@ -144,7 +233,7 @@ def grabar_bytes(imagen, destino, es_dispositivo, out=print):
 
 
 def grabar(cat, modelo_id, imagen, disco=None, archivo=None, confirmacion=None, laboratorio=False, max_gb=256,
-           informe=None, out=print, entrada=input, info_discos=None):
+           informe=None, out=print, entrada=input, info_discos=None, macos_experimental=False):
     m, perfil = perfil_de(cat, modelo_id)
     if not perfil or m.get("estado_arranque") != "real":
         motivo = m.get("motivo", "sin via de arranque desde USB verificada en hardware real")
@@ -162,15 +251,22 @@ def grabar(cat, modelo_id, imagen, disco=None, archivo=None, confirmacion=None, 
     else:
         if not disco:
             raise Bloqueo("indique --disco /dev/sdX o --archivo-destino")
-        if sys.platform != "linux":
-            raise Bloqueo("la grabacion directa en disco solo esta habilitada en Linux en esta version "
-                          "(en Windows y macOS no se pudo probar y no se habilita sin prueba).")
-        d = revisar_disco(info_discos or lsblk(), disco, n, max_gb)
+        mac = sys.platform == "darwin"
+        if not (sys.platform == "linux" or (mac and macos_experimental)):
+            raise Bloqueo("la grabacion directa en disco solo esta habilitada en Linux en esta version. "
+                          "En macOS existe en modo experimental (--macos-experimental), sin prueba en un Mac real. "
+                          "En Windows se usa Rufus (windows/preparar-usbtv.ps1).")
+        d = revisar_disco(info_discos or leer_discos(), disco, n, max_gb)
         confirmar(d, confirmacion, entrada)
-        for c in d.get("children") or []:
-            if c.get("mountpoint"):
-                subprocess.run(["umount", c["path"]], check=True)
-        destino, es_dev = disco, True
+        if mac:
+            subprocess.run(["diskutil", "unmountDisk", disco], check=True)
+            destino = disco.replace("/dev/disk", "/dev/rdisk", 1)  # dispositivo sin cache: mucho mas rapido
+        else:
+            for c in d.get("children") or []:
+                if c.get("mountpoint"):
+                    subprocess.run(["umount", c["path"]], check=True)
+            destino = disco
+        es_dev = True
     out(f"grabando en {destino} ...")
     grabar_bytes(imagen, destino, es_dev, out)
     leido, _ = sha256_file(destino, limite=n)
@@ -211,6 +307,8 @@ def main(argv=None):
     ap.add_argument("--disco"); ap.add_argument("--archivo-destino"); ap.add_argument("--confirmar")
     ap.add_argument("--laboratorio", action="store_true"); ap.add_argument("--max-gb", type=float, default=256)
     ap.add_argument("--informe", default="informe-preparacion.json")
+    ap.add_argument("--macos-experimental", action="store_true",
+                    help="habilita la grabacion en macOS (diskutil + /dev/rdiskN). Sin prueba en un Mac real.")
     a = ap.parse_args(argv)
     cat = cargar(a.catalogo)
     try:
@@ -219,7 +317,7 @@ def main(argv=None):
                 est = {"real": "INSTALABLE", "emulado": "SOLO LAB"}.get(m.get("estado_arranque"), "NO INSTALABLE")
                 print(f"{m['id']:32} {est:14} {m['nombre']}  [{m.get('perfil') or '-'}]  {m.get('motivo', '')}")
         elif a.comando == "discos":
-            for d in lsblk().get("blockdevices", []):
+            for d in leer_discos().get("blockdevices", []):
                 try:
                     revisar_disco({"blockdevices": [d]}, d["path"], 0, a.max_gb); est = "apto"
                 except Bloqueo as e:
@@ -228,7 +326,8 @@ def main(argv=None):
         elif a.comando == "descargar":
             print(descargar(cat, a.perfil, a.cache))
         else:
-            grabar(cat, a.modelo, a.imagen, a.disco, a.archivo_destino, a.confirmar, a.laboratorio, a.max_gb, a.informe)
+            grabar(cat, a.modelo, a.imagen, a.disco, a.archivo_destino, a.confirmar, a.laboratorio, a.max_gb, a.informe,
+                   macos_experimental=a.macos_experimental)
     except Bloqueo as e:
         print("BLOQUEADO:", e, file=sys.stderr)
         return 4

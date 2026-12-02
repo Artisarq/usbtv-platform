@@ -1,0 +1,65 @@
+USBTV Installer GUI - pruebas 2026-11-30T13:51:29Z. Contenedor Linux en la nube. TODO SIMULADO (discos de un JSON; grabacion en archivo).
+== tests/installer/test_installer_gui.py
+Ran 18 tests in 0.762s
+
+OK
+== tests/installer/test_preparar.py
+Ran 15 tests in 3.957s
+
+OK
+== tests/installer/test_installer.py
+Ran 14 tests in 0.120s
+
+OK
+== tests/html/test_installer_gui.js (Chromium, punta a punta, imagen real 0.4.0 grabada en archivo)
+OK   390: el código de sesión no queda en la dirección
+OK   390: TV piloto sin paquete instalable
+OK   390: TV piloto no muestra descarga
+OK   390: datos desconocidos declarados
+OK   390: estado de firma visible (sin firma)
+OK   390: solo /dev/sdb es elegible (/dev/sdb)
+OK   390: 3 discos excluidos con motivo
+OK   390: botón deshabilitado sin confirmar
+OK   390: sigue deshabilitado sin aceptar que es experimental
+OK   390: confirmación en minúsculas no sirve
+OK   390: habilitado con confirmación exacta
+OK   390: el botón dice qué hará
+OK   390: acción primaria en amarillo de foco
+OK   390: diagnóstico informa simulación
+OK   390: pasos de recuperación
+OK   390: foco visible (solid 3px rgb(191, 191, 0))
+OK   390: sin desborde horizontal
+OK   390: sin errores de JavaScript 
+OK   1280: el código de sesión no queda en la dirección
+OK   1280: TV piloto sin paquete instalable
+OK   1280: TV piloto no muestra descarga
+OK   1280: datos desconocidos declarados
+OK   1280: estado de firma visible (sin firma)
+OK   1280: solo /dev/sdb es elegible (/dev/sdb)
+OK   1280: 3 discos excluidos con motivo
+OK   1280: botón deshabilitado sin confirmar
+OK   1280: sigue deshabilitado sin aceptar que es experimental
+OK   1280: confirmación en minúsculas no sirve
+OK   1280: habilitado con confirmación exacta
+OK   1280: el botón dice qué hará
+OK   1280: acción primaria en amarillo de foco
+OK   grabación simulada verificada (imagen real 0.4.0 en archivo)
+OK   instrucciones personalizadas con aviso experimental
+OK   1280: diagnóstico informa simulación
+OK   1280: pasos de recuperación
+OK   1280: foco visible (solid 3px rgb(191, 191, 0))
+OK   1280: sin desborde horizontal
+OK   1280: sin errores de JavaScript 
+
+38 correctas, 0 fallidas
+== tests/html/test_preparar_usb.js (bloque del portal)
+67 correctas, 0 fallidas
+== escaner avoid-ai-design v0.5.0
+0 findings  P0 0 · P1 0 · P2 0
+
+NO probado: Windows (Get-Disk, Rufus, USBTV-Installer.cmd), macOS real (diskutil, /dev/rdisk), ningun pendrive fisico, ningun televisor.
+
+== 2026-11-30T13:52:04Z se agrego test_19 (Get-Disk de Windows simulado); nueva corrida de tests/installer/test_installer_gui.py:
+Ran 19 tests in 0.745s
+
+OK

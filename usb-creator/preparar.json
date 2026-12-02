@@ -1,0 +1,22 @@
+{
+ "_nota": "Manifiesto del asistente 'Preparar USB' y de la interfaz grafica. Firmado con Ed25519 (preparar.json.sig, clave de produccion usbtv-prod-2026). La imagen se aloja en GitHub Releases (etiqueta usbtv-os-0.4.1).",
+ "version": "0.4.1",
+ "modelo": "pc-x86_64-bios-usb",
+ "imagen": {
+  "url": "https://github.com/Artisarq/usbtv-platform/releases/download/usbtv-os-0.4.1/usbtv-os-0.4.1-x86_64.img.zst",
+  "archivo": "usbtv-os-0.4.1-x86_64.img.zst",
+  "sha256_comprimida": "5fe5805ee2c3dbf59b63a1e2df9a1daff17c673819ecd3b8248de3b608849448",
+  "bytes_comprimida": 528913154,
+  "sha256_img": "6b60c40b6aac2d48a11271c0c7cb362717c482a19fdac8c5c57b4b63aaf75776",
+  "bytes_img": 2261778432
+ },
+ "rufus": {
+  "version": "4.16",
+  "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe",
+  "sha256": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+  "bytes": 1985016,
+  "licencia": "GPL-3.0-or-later",
+  "fuente": "https://github.com/pbatard/rufus/tree/v4.16",
+  "git_ref_tag_v4.16": "bed2c33669048a432c7135441d8cbcae72fd315f"
+ }
+}

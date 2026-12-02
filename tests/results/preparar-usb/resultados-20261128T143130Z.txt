@@ -1,0 +1,88 @@
+Pruebas Preparar USB - 2026-11-28T14:31:30Z (contenedor Linux en la nube; todo SIMULADO)
+
+== tests/installer/test_preparar.py
+Ran 15 tests in 3.996s
+
+OK
+== tests/installer/test_installer.py (existente, con el instalador modificado)
+Ran 14 tests in 0.285s
+
+OK
+== tests/html/test_preparar_usb.js (Chromium/Playwright)
+OK   windows 390px: sin errores de JavaScript 
+OK   windows 390px: sin desborde horizontal
+OK   windows 390px: letra mínima 13px (>= 13)
+OK   windows 390px: muestra el botón principal
+OK   windows 390px: el botón apunta a downloads/usbtv-preparar-windows-0.4.0.zip
+OK   windows 390px: la etiqueta nombra el sistema ("Descargar asistente para Windows (6 KB)")
+OK   windows 390px: solo la opción windows queda marcada
+OK   windows 390px: botón primario en amarillo de foco
+OK   windows 390px: foco de teclado visible (A: solid 3px rgb(191, 191, 0))
+OK   windows 1366px: sin errores de JavaScript 
+OK   windows 1366px: sin desborde horizontal
+OK   windows 1366px: letra mínima 13px (>= 13)
+OK   windows 1366px: muestra el botón principal
+OK   windows 1366px: el botón apunta a downloads/usbtv-preparar-windows-0.4.0.zip
+OK   windows 1366px: la etiqueta nombra el sistema ("Descargar asistente para Windows (6 KB)")
+OK   windows 1366px: solo la opción windows queda marcada
+OK   windows 1366px: botón primario en amarillo de foco
+OK   windows 1366px: foco de teclado visible (A: solid 3px rgb(191, 191, 0))
+OK   macos 390px: sin errores de JavaScript 
+OK   macos 390px: sin desborde horizontal
+OK   macos 390px: letra mínima 13px (>= 13)
+OK   macos 390px: muestra el botón principal
+OK   macos 390px: el botón apunta a downloads/usbtv-preparar-macos-0.4.0.zip
+OK   macos 390px: la etiqueta nombra el sistema ("Descargar asistente para macOS (13 KB)")
+OK   macos 390px: solo la opción macos queda marcada
+OK   macos 390px: botón primario en amarillo de foco
+OK   macos 390px: foco de teclado visible (A: solid 3px rgb(191, 191, 0))
+OK   macos 1366px: sin errores de JavaScript 
+OK   macos 1366px: sin desborde horizontal
+OK   macos 1366px: letra mínima 13px (>= 13)
+OK   macos 1366px: muestra el botón principal
+OK   macos 1366px: el botón apunta a downloads/usbtv-preparar-macos-0.4.0.zip
+OK   macos 1366px: la etiqueta nombra el sistema ("Descargar asistente para macOS (13 KB)")
+OK   macos 1366px: solo la opción macos queda marcada
+OK   macos 1366px: botón primario en amarillo de foco
+OK   macos 1366px: foco de teclado visible (A: solid 3px rgb(191, 191, 0))
+OK   linux 390px: sin errores de JavaScript 
+OK   linux 390px: sin desborde horizontal
+OK   linux 390px: letra mínima 13px (>= 13)
+OK   linux 390px: muestra el botón principal
+OK   linux 390px: el botón apunta a downloads/usbtv-preparar-linux-0.4.0.zip
+OK   linux 390px: la etiqueta nombra el sistema ("Descargar asistente para Linux (12 KB)")
+OK   linux 390px: solo la opción linux queda marcada
+OK   linux 390px: botón primario en amarillo de foco
+OK   linux 390px: foco de teclado visible (A: solid 3px rgb(191, 191, 0))
+OK   linux 1366px: sin errores de JavaScript 
+OK   linux 1366px: sin desborde horizontal
+OK   linux 1366px: letra mínima 13px (>= 13)
+OK   linux 1366px: muestra el botón principal
+OK   linux 1366px: el botón apunta a downloads/usbtv-preparar-linux-0.4.0.zip
+OK   linux 1366px: la etiqueta nombra el sistema ("Descargar asistente para Linux (12 KB)")
+OK   linux 1366px: solo la opción linux queda marcada
+OK   linux 1366px: botón primario en amarillo de foco
+OK   linux 1366px: foco de teclado visible (A: solid 3px rgb(191, 191, 0))
+OK   android 390px: sin errores de JavaScript 
+OK   android 390px: sin desborde horizontal
+OK   android 390px: letra mínima 13px (>= 13)
+OK   android 390px: en un teléfono no ofrece descarga destacada
+OK   android 390px: ninguna opción marcada como actual
+OK   android 390px: foco de teclado visible (A: solid 3px rgb(191, 191, 0))
+OK   android 1366px: sin errores de JavaScript 
+OK   android 1366px: sin desborde horizontal
+OK   android 1366px: letra mínima 13px (>= 13)
+OK   android 1366px: en un teléfono no ofrece descarga destacada
+OK   android 1366px: ninguna opción marcada como actual
+OK   android 1366px: foco de teclado visible (A: solid 3px rgb(191, 191, 0))
+OK   sin JavaScript: tres descargas visibles y sin bloque detectado
+
+67 correctas, 0 fallidas
+== escaner avoid-ai-design v0.5.0
+0 findings  P0 0 · P1 0 · P2 0
+== imagen real 0.4.0: .zst (8 partes unidas) -> descompresion con modulo zstandard -> SHA-256 img
+zst d8088f86c129520e... OK; img 20ffad64fcc93ede... OK (preparar_imagen)
+== grabacion en archivo (pendrive virtual) con usbtv_installer --archivo-destino --laboratorio: verificacion OK, sha256_leido 20ffad64fcc93ede
+== preparar_usb.py --listar en el contenedor: 7 discos, todos EXCLUIDOS (virtio/zram, ninguno USB)
+
+NO probado: preparar-usbtv.ps1 en Windows (no hay Windows ni PowerShell aqui), Rufus en ejecucion, preparar-usbtv.command en un Mac real, ningun pendrive fisico.
