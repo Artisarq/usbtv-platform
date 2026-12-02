@@ -221,7 +221,7 @@
   $("comprobar-descarga").addEventListener("click", function () {
     $("resultado-descarga").textContent = "Consultando…";
     api("comprobar-descarga", {}).then(function (r) {
-      $("resultado-descarga").textContent = r.estado === 200 ? "La imagen responde en " + r.url + "." : "No responde: " + r.url + " (" + (r.detalle || r.estado) + ").";
+      $("resultado-descarga").textContent = (r.estado === 200 || r.estado === 206) ? "La imagen responde en " + r.url + (r.bytes ? " (" + r.bytes + " bytes)." : ".") : "No responde: " + r.url + " (" + (r.detalle || r.estado) + ").";
     }).catch(function (e) { error(e.message); });
   });
   $("abrir-recuperacion").addEventListener("click", function () {

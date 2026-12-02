@@ -55,5 +55,10 @@ No sé si `Get-Disk` necesita permisos de administrador en todas las versiones d
   releases ("Creating, editing, or deleting releases is not permitted for this session type", HTTP 403). Queda preparado
   `.github/workflows/publicar-imagen.yml` (Run workflow): une las partes de la rama temporal `artefactos/usbtv-os-0.4.1`,
   verifica la firma y cada SHA-256, publica la prerelease, la descarga para comprobarla y borra la rama.
+- **Publicada (2026-12-02):** Manuel ejecutó el workflow (run 46935372131, verde). Prerelease
+  https://github.com/Artisarq/usbtv-platform/releases/tag/usbtv-os-0.4.1. Comprobado después desde fuera: la descarga
+  sin autenticación da el SHA-256 del manifiesto, `preparar.json` publicado es idéntico al firmado y
+  `preparar_usb.descargar()` baja y verifica la imagen. La comprobación de la URL en Diagnóstico usaba HEAD, que los
+  enlaces firmados de GitHub responden con 401; ahora pide solo el primer byte (GET con `Range`) y da 206.
 - **Paquetes del modo archivos:** los ZIP no incluyen `releases/` ni `launcher/build/`, así que fuera de la carpeta del
   proyecto ese modo muestra "Falta para poder prepararlo". Dentro del proyecto funciona (probado con `lab-linux-fb`).
