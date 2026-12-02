@@ -319,12 +319,16 @@ class Motor:
                            "modelos": len(self.modelos)}}
 
     def comprobar_descarga(self):
-        """HEAD a la URL de la imagen. No descarga nada."""
+        """Pide solo el primer byte de la imagen (GET con Range). No usa HEAD: los enlaces firmados a los que
+        redirige GitHub Releases responden 401 a HEAD aunque la descarga funcione."""
         url = self.manifiesto["imagen"]["url"]
         try:
-            req = urllib.request.Request(url, method="HEAD")
+            req = urllib.request.Request(url, headers={"Range": "bytes=0-0"})
             with urllib.request.urlopen(req, timeout=10) as r:
-                return {"url": url, "estado": r.status, "bytes": r.headers.get("Content-Length")}
+                rango = r.headers.get("Content-Range") or ""
+                total = rango.rsplit("/", 1)[-1] if "/" in rango else r.headers.get("Content-Length")
+                r.read(1)
+                return {"url": url, "estado": r.status, "bytes": total}
         except Exception as e:
             return {"url": url, "estado": "sin respuesta", "detalle": str(e)}
 
