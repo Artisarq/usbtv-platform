@@ -12,6 +12,7 @@ https://forum.samygo.tv/viewtopic.php?p=42647
 https://forums.plex.tv/t/nettv-plex-development-preview/26061
 https://fullspecs.net/compare/samsung-ua28f4000arlxl-vs-samsung-ua28f4100arlxl/
 https://github.com/Artisarq/usbtv-platform/blob/main/documentation/README-ReSmartUSB.md
+https://github.com/Artisarq/usbtv-platform/blob/main/documentation/auditoria-binario-nativo.md
 https://github.com/Artisarq/usbtv-platform/blob/main/documentation/hello-world-validacion.md
 https://github.com/Artisarq/usbtv-platform/blob/main/documentation/informes/INFORME-CICLO-1.md
 https://github.com/Artisarq/usbtv-platform/blob/main/documentation/informes/INFORME-CICLO-2-AMPLIADO.md

@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }  # historial completo: la linea de actividad del inicio sale de git log
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: pip install -q cryptography==44.0.0

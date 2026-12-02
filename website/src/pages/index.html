@@ -14,16 +14,29 @@
         <a class="btn btn-primary" href="compatibilidad.html">Buscar mi televisor</a>
         <a class="btn btn-ghost" href="estado.html">Ver el estado del desarrollo</a>
       </div>
-      <p class="small muted">Hoy la descarga es un paquete de investigación para personas técnicas. USBTV OS todavía no tiene una versión para televisores.</p>
+      <dl class="hechos">
+        <div><dt>Un pendrive</dt><dd>sin TV Box ni HDMI</dd></div>
+        <div><dt>Android 12</dt><dd>base AOSP</dd></div>
+        <div><dt>Sin cuentas</dt><dd>ni cookies ni analítica</dd></div>
+      </dl>
     </div>
 
-    <section class="ficha" id="transparencia" aria-labelledby="h-transp">
-      <div class="ficha-titulo"><h2 id="h-transp">Dónde estamos realmente</h2><span>{{build_fecha}}</span></div>
-      <dl>{{indicadores}}</dl>
-      <p class="ficha-pie">Cifras calculadas al generar el sitio a partir de la base de compatibilidad, los paquetes publicados y las listas del Guardian. Ninguna escrita a mano. Datos en <a href="data/indicators.json">indicators.json</a>.</p>
+    <section class="panel" aria-labelledby="h-panel">
+      <div class="panel-titulo"><h2 id="h-panel">Dónde estamos realmente</h2><span>Datos del {{build_fecha}}</span></div>
+      {{panel_actividad}}
+      <div class="panel-par">{{panel_par}}</div>
+      <p class="panel-pie">Calculado al generar el sitio desde git, la base de compatibilidad y las pruebas. Nada escrito a mano.</p>
     </section>
   </div>
 </div>
+
+<section class="section section-cerrada" id="transparencia" aria-labelledby="h-transp">
+  <div class="wrap">
+    <h2 id="h-transp">Todas las cifras</h2>
+    <p class="lead">Cada número sale de un archivo del repositorio o de una prueba ejecutada al publicar. Datos en <a href="data/indicators.json">indicators.json</a>. El desglose por tipo de prueba está en <a href="estado.html#indicadores">Estado del desarrollo</a>.</p>
+    <dl class="tablero">{{indicadores}}</dl>
+  </div>
+</section>
 
 <div class="buscador">
   <div class="wrap">

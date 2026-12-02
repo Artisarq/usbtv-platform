@@ -24,6 +24,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import zipfile
 
@@ -323,6 +324,56 @@ def tarjeta_modelo(m: dict, cats: dict) -> str:
             f'<p class="small muted">Motor de compatibilidad: {E(m["estado_motor"])}. {E(m["motivo"])[:1].upper()}{E(m["motivo"])[1:]}.</p>'
             f'<dl class="specs">{dl}</dl>{notas}{evid}'
             f'<p class="small muted">Última revisión: {E(m["revision"])}</p></article>')
+
+
+def serie_commits(raiz: str) -> list:
+    """Commits acumulados del repositorio, en orden de fecha. Dato real de git; vacío si no hay historial."""
+    try:
+        r = subprocess.run(["git", "-C", raiz, "log", "--format=%cI"], capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if r.returncode != 0:
+        return []
+    fechas = sorted(dt.datetime.fromisoformat(x.strip()) for x in r.stdout.splitlines() if x.strip())
+    if len(fechas) < 2 or os.path.exists(os.path.join(raiz, ".git", "shallow")):
+        return []  # clon superficial: la serie sería falsa
+    return [(f, i + 1) for i, f in enumerate(fechas)]
+
+
+def bloque_actividad(serie: list, ahora) -> str:
+    """Tarjeta grande del panel: commits acumulados con su línea. Sin historial no se dibuja nada inventado."""
+    if not serie:
+        return ('<div class="cifra cifra-grande"><p class="cifra-et">Actividad del repositorio</p>'
+                '<p class="cifra-v cifra-sin">Sin dato</p><p class="cifra-nota">Esta compilación no tenía el historial de git.</p></div>')
+    t0, t1 = serie[0][0].timestamp(), serie[-1][0].timestamp()
+    ancho, alto, m = 600, 150, 6
+    total = serie[-1][1]
+    pts = " ".join(f"{m + (f.timestamp() - t0) / max(t1 - t0, 1) * (ancho - 2 * m):.1f},"
+                   f"{alto - m - (n - 1) / max(total - 1, 1) * (alto - 2 * m):.1f}" for f, n in serie)
+    dia = sum(1 for f, _ in serie if (ahora - f).total_seconds() <= 86400)
+    ini, fin = (fecha_es(x[0].date().isoformat()).rsplit(" de ", 1)[0] for x in (serie[0], serie[-1]))
+    return (f'<div class="cifra cifra-grande"><p class="cifra-et">Cambios registrados en el repositorio</p>'
+            f'<p class="cifra-v num">{total}</p>'
+            f'<p class="cifra-nota"><span class="sube">+{dia} en las últimas 24 horas</span> · mide trabajo de desarrollo, no compatibilidad</p>'
+            f'<svg class="linea" viewBox="0 0 {ancho} {alto}" preserveAspectRatio="none" role="img" '
+            f'aria-label="Commits acumulados del {E(ini)} al {E(fin)}: de 1 a {total}">'
+            f'<title>Commits acumulados del {E(ini)} al {E(fin)}: de 1 a {total}</title>'
+            f'<line class="linea-base" x1="0" y1="{alto - m}" x2="{ancho}" y2="{alto - m}"/>'
+            f'<polyline class="linea-dato" points="{pts}"/></svg>'
+            f'<p class="linea-ejes"><span>{E(ini)}</span><span>{E(fin)}</span></p></div>')
+
+
+def bloque_par(ind: dict) -> str:
+    t = {x["id"]: x for x in ind["tarjetas"]}
+    out = []
+    cero = t["compatibles_verificados"]["valor"] == 0
+    for k, nota in (("compatibles_verificados", ("baja", "Falta la primera prueba en un TV real") if cero
+                     else ("sube", "Con prueba en un TV real")),
+                    ("tv_analizados", ("", "Familias o grupos con evidencia documentada"))):
+        x = t[k]
+        out.append(f'<div class="cifra"><p class="cifra-et">{E(x["etiqueta"])}</p><p class="cifra-v num">{E(str(x["valor"]))}</p>'
+                   f'<p class="cifra-nota{" " + nota[0] if nota[0] else ""}">{E(nota[1])}</p></div>')
+    return "".join(out)
 
 
 def bloque_indicadores(ind: dict) -> str:
@@ -730,6 +781,8 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
         "arqs_compiladas": ", ".join(compiladas), "arqs_emuladas": ", ".join(emuladas),
         "n_compiladas": len(compiladas), "n_emuladas": len(emuladas),
         "indicadores": bloque_indicadores(ind),
+        "panel_actividad": bloque_actividad(serie_commits(os.path.dirname(HERE)), ahora),
+        "panel_par": bloque_par(ind),
         "indicadores_grupos": bloque_grupos(ind["grupos"]),
         "tabla_mecanismos": bloque_mecanismos(compat, modelos),
         "firma_listas": ('<a href="listas/index.json.sig">index.json.sig</a>' if os.path.exists(os.path.join(out, "listas", "index.json.sig"))

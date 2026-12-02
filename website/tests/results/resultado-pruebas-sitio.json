@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-30T13:56:34.257Z",
+ "fecha": "2026-12-01T16:10:22.630Z",
  "base": "http://127.0.0.1:8788",
  "total": 298,
  "pass": 298,
@@ -1351,7 +1351,7 @@
    "info": "0px"
   },
   {
-   "name": "enlaces internos sin errores (63 revisados)",
+   "name": "enlaces internos sin errores (64 revisados)",
    "ok": true,
    "info": ""
   },
