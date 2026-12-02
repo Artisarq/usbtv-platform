@@ -13,5 +13,7 @@ jobs:
             echo "== $h"; dig +short "$h" A || true
             curl -sS -o /tmp/p.html -w 'http=%{http_code} ip=%{remote_ip}\n' -m 20 "https://$h/" || echo "curl fallo"
             grep -o '<title>[^<]*' /tmp/p.html | head -1 || true
+            echo "diseno panel: $(grep -c 'class=\"panel\"' /tmp/p.html || true) · linea: $(grep -o 'class=\"linea-dato\"' /tmp/p.html | wc -l) · cifra: $(grep -o '<p class=\"cifra-v num\">[0-9]*' /tmp/p.html | head -1)"
+            rm -f /tmp/p.html
             curl -sSI -m 20 "https://$h/" | grep -iE '^(server|cf-ray|location):' || true
           done
