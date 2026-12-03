@@ -36,11 +36,16 @@ from urllib.parse import urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "iptv-engine"))
+sys.path.insert(0, HERE)
 
 from resmart_iptv import hls  # noqa: E402
 from resmart_iptv.library import Library  # noqa: E402
 from resmart_iptv.m3u import to_m3u  # noqa: E402
 from resmart_iptv.net import HostRateLimiter, fetch  # noqa: E402
+from resmart_iptv.classify import classify  # noqa: E402
+
+import calidad  # noqa: E402
+import duplicados  # noqa: E402
 
 FFMPEG = shutil.which("ffmpeg")
 
@@ -60,44 +65,24 @@ def dns_check(url: str) -> tuple[bool, str, float]:
 
 
 def decode_check(url: str, seconds: float, timeout: float) -> dict:
-    """Decodifica 'seconds' segundos y cuenta fotogramas/muestras. Requiere ffmpeg."""
-    if not FFMPEG:
-        return {"decode": "sin_ffmpeg"}
-    cmd = [FFMPEG, "-hide_banner", "-nostdin", "-loglevel", "error", "-rw_timeout", str(int(timeout * 1e6)),
-           "-t", str(seconds), "-i", url, "-map", "0:v:0?", "-map", "0:a:0?",
-           "-f", "null", "-", "-progress", "pipe:1", "-stats_period", "1"]
-    t0 = time.monotonic()
-    try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + seconds + 10)
-    except subprocess.TimeoutExpired:
-        return {"decode": "timeout", "decode_ms": round((time.monotonic() - t0) * 1000)}
-    out = p.stdout
-    frames = [int(x) for x in re.findall(r"^frame=(\d+)", out, re.M)]
-    out_time = re.findall(r"^out_time_us=(\d+)", out, re.M)
-    res = {"decode_ms": round((time.monotonic() - t0) * 1000), "rc": p.returncode,
-           "video_frames": frames[-1] if frames else 0,
-           "decoded_us": int(out_time[-1]) if out_time and out_time[-1].isdigit() else 0,
-           "stderr": p.stderr.strip()[-400:]}
-    # ffprobe-lite: streams presentes
-    probe = subprocess.run([FFMPEG, "-hide_banner", "-nostdin", "-t", "0.5", "-i", url, "-f", "null", "-"],
-                           capture_output=True, text=True, timeout=timeout + 10) if p.returncode == 0 else None
-    streams = probe.stderr if probe else ""
-    vm = re.search(r"Stream #\S+.*Video: (\w+).*?, (\d{2,5})x(\d{2,5})", streams)
-    am = re.search(r"Stream #\S+.*Audio: (\w+)", streams)
-    res["video_codec"] = vm.group(1) if vm else ""
-    res["resolution"] = f"{vm.group(2)}x{vm.group(3)}" if vm else ""
-    res["audio_codec"] = am.group(1) if am else ""
-    has_v = res["video_frames"] > 0
-    has_a = bool(am) and res["decoded_us"] > 0
-    if p.returncode == 0 and (has_v or has_a):
-        res["decode"] = "ok" if (has_v and (has_a or not am)) else ("solo_audio" if has_a else "solo_video")
-    else:
-        res["decode"] = "fallo"
-    return res
+    """Decodifica 'seconds' segundos, mide imagen y sonido (calidad.py) y devuelve el detalle.
+    Conserva las claves de la version anterior (decode, video_frames, video_codec, resolution, audio_codec)."""
+    med = calidad.medir(url, seconds, timeout)
+    if med.get("decode") in ("sin_ffmpeg", "timeout"):
+        return med
+    pr = calidad.probe(url, timeout) if med.get("video_frames") or med.get("audio_muestras") else {}
+    estado, avisos = calidad.dictamen(med, pr)
+    v, au = pr.get("video") or {}, pr.get("audio") or {}
+    med.update(medios=pr, estado=estado, avisos=avisos,
+               video_codec=v.get("codec", ""), audio_codec=au.get("codec", ""),
+               resolution=f"{v['ancho']}x{v['alto']}" if v.get("ancho") else "",
+               calidad=calidad.calidad_por_alto(v.get("alto")))
+    med["decode"] = {"funcional": "ok"}.get(estado, estado)
+    return med
 
 
 def check_channel(ch, opts, limiter) -> dict:
-    r = {"name": ch.name, "url": ch.url, "group": ch.group, "category": ch.category, "checked": now_iso()}
+    r = {"name": ch.name, "url": ch.url, "group": ch.group, "category": ch.category or classify(ch), "checked": now_iso()}
     ok, err, ms = dns_check(ch.url)
     r["dns_ms"] = round(ms)
     if not ok:
@@ -136,10 +121,17 @@ def check_channel(ch, opts, limiter) -> dict:
         r["decode"] = d
         if d.get("decode") == "sin_ffmpeg":
             r["status"] = "responde_sin_verificar_reproduccion"
-        elif d.get("decode") in ("ok", "solo_audio", "solo_video"):
-            r["status"] = "funcional" if d["decode"] == "ok" else d["decode"]
+        elif d.get("decode") == "timeout":
+            r.update(status="no_reproduce", error="timeout al decodificar")
         else:
-            r.update(status="no_reproduce", error=d.get("stderr", "")[-200:])
+            r["status"] = d["estado"]
+            r["avisos"] = d.get("avisos", [])
+            r["medios"] = d.get("medios", {})
+            r["calidad"] = d.get("calidad")
+            if d["estado"] == "no_reproduce":
+                r["error"] = d.get("stderr", "")[-200:]
+            elif d["estado"] in ("funcional", "solo_video", "sin_contenido") and opts.huellas:
+                r["huella"] = calidad.huella(play_url, opts.timeout)
     else:
         r["status"] = "responde_sin_verificar_reproduccion"
     return r
@@ -157,19 +149,25 @@ def run_once(cfg: dict, out_dir: str, opts) -> dict:
         futs = {ex.submit(check_channel, c, opts, limiter): c for c in channels}
         for fu in cf.as_completed(futs):
             try:
-                results.append(fu.result())
+                r = fu.result()
+                r["orden"] = channels.index(futs[fu])
+                results.append(r)
             except Exception as e:  # nunca abortar la ejecucion completa por un canal
                 c = futs[fu]
                 results.append({"name": c.name, "url": c.url, "status": "error_interno", "error": repr(e)})
     results.sort(key=lambda x: x["name"].lower())
-    ok_urls = {x["url"] for x in results if x["status"] in ("funcional", "solo_audio")}
+    grupos = duplicados.marcar(results)
+    ok_urls = {x["url"] for x in results if x["status"] in ("funcional", "solo_audio") and not x.get("duplicado_de")}
     good = [c for c in channels if c.url in ok_urls]
     summary = {}
     for x in results:
         summary[x["status"]] = summary.get(x["status"], 0) + 1
     report = {"ejecucion": now_iso(), "duracion_s": round(time.monotonic() - t0, 1),
               "ffmpeg": FFMPEG or "no disponible", "fuentes": rep, "resumen": summary,
-              "canales_revisados": len(results), "canales_funcionales": len(good), "canales": results}
+              "canales_revisados": len(results), "canales_funcionales": len(good), "duplicados": grupos,
+              "umbrales": {"negro_pix_th": calidad.NEGRO_PIX_TH, "silencio_db": calidad.SILENCIO_DB,
+                           "congelado_min_s": calidad.CONGELADO_MIN_S, "hamming_duplicado": duplicados.UMBRAL_HAMMING},
+              "canales": results}
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     with open(os.path.join(out_dir, f"informe-{stamp}.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
@@ -205,6 +203,8 @@ def main(argv=None):
     ap.add_argument("--host-interval", type=float, default=1.0, help="segundos minimos entre peticiones al mismo host")
     ap.add_argument("--min-list-age", type=float, default=3600, help="no volver a descargar una lista antes de N segundos")
     ap.add_argument("--every-minutes", type=float, default=360)
+    ap.add_argument("--sin-huellas", dest="huellas", action="store_false",
+                    help="no calcular la huella de imagen (desactiva la deteccion de duplicados por contenido)")
     a = ap.parse_args(argv)
     a.workers = max(1, min(a.workers, 8))
     a.every_minutes = max(30.0, a.every_minutes)

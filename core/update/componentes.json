@@ -1,0 +1,41 @@
+{
+ "_nota": "Fuente del catalogo de actualizaciones (core/update/catalogo.py). Aqui se declara QUE se distribuye y a QUE plataformas (ids de USBTV Core, compatibility/compat.json, o perfiles del instalador). Version, SHA-256 y tamano NO se escriben a mano: el generador los lee de los archivos reales o de releases/artifacts.json. Revocar una version = agregar su version_code a versiones_revocadas; bloquear una plataforma = agregarla a plataformas_bloqueadas con el motivo.",
+ "componentes": [
+  {
+   "id": "usbtv-os",
+   "nombre": "USBTV OS (imagen de pendrive)",
+   "origen": {"tipo": "artifacts", "archivo": "releases/artifacts.json", "nombre_regex": "^usbtv-os-.*-x86_64\\.img\\.zst$"},
+   "plataformas": ["pc-x86_64-bios"],
+   "arquitecturas": ["x86_64"],
+   "min_version_code": 400,
+   "versiones_revocadas": [],
+   "plataformas_bloqueadas": {},
+   "distribucion": "partes fuera de Pages (la imagen supera el limite de 25 MiB por archivo de Cloudflare Pages)",
+   "nota": "Validacion emulada (QEMU). Ningun televisor arranca todavia esta imagen."
+  },
+  {
+   "id": "usbtv-app-web",
+   "nombre": "App USBTV para Samsung Tizen, Samsung Orsay, LG webOS y Android TV",
+   "origen": {"tipo": "arbol", "carpeta": "platform-adapters/web-tv/app", "config": "platform-adapters/web-tv/app/config.json"},
+   "plataformas": ["samsung-tizen", "samsung-orsay", "lg-webos", "android-tv"],
+   "arquitecturas": null,
+   "min_version_code": 0,
+   "versiones_revocadas": [],
+   "plataformas_bloqueadas": {},
+   "distribucion": "dentro del paquete ReSmart USB y de los paquetes por plataforma; la app solo avisa, no se reinstala sola",
+   "nota": "App complementaria: no es evidencia de transformar un TV no Smart. Probada solo en Chromium de escritorio (simulada)."
+  },
+  {
+   "id": "resmart-usb-paquete",
+   "nombre": "Paquete de investigacion ReSmart USB (herramientas, apps y documentacion)",
+   "origen": {"tipo": "zip", "patron": "releases/ReSmartUSB-*.zip", "url_base": "https://usbtv.win/downloads/"},
+   "plataformas": null,
+   "arquitecturas": null,
+   "min_version_code": 0,
+   "versiones_revocadas": [],
+   "plataformas_bloqueadas": {},
+   "distribucion": "https://usbtv.win/descargas",
+   "nota": "Paquete para el computador que prepara el pendrive."
+  }
+ ]
+}

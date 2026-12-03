@@ -41,7 +41,8 @@ var RSM3U = (function () {
         if (out.length >= MAX_CH) break;
         out.push({ name: (pending.name || pending.attrs['tvg-name'] || '(sin nombre)').substring(0, 120),
                    url: line, group: (pending.attrs['group-title'] || grp).substring(0, 80),
-                   logo: (pending.attrs['tvg-logo'] || '').substring(0, 1024), tvg_id: pending.attrs['tvg-id'] || '' });
+                   logo: (pending.attrs['tvg-logo'] || '').substring(0, 1024), tvg_id: pending.attrs['tvg-id'] || '',
+                   calidad: (pending.attrs['usbtv-calidad'] || '').substring(0, 12) });
         pending = null;
       }
     }
