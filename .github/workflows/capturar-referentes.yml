@@ -1,0 +1,23 @@
+name: Capturar referentes visuales
+# Capturas reproducibles (Playwright, Chromium) de los referentes que eligió Manuel el 3-dic-2026.
+# Se suben como artefacto; no se versionan en el repositorio público.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["design-office/references/capturar-referentes.js", ".github/workflows/capturar-referentes.yml"]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  capturar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          cd website/tests/portal && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+          mkdir -p "$GITHUB_WORKSPACE/referentes"
+          PW="$PWD/node_modules/playwright" node "$GITHUB_WORKSPACE/design-office/references/capturar-referentes.js" "$GITHUB_WORKSPACE/referentes"
+      - uses: actions/upload-artifact@v4
+        with: { name: referentes, path: referentes, retention-days: 90 }

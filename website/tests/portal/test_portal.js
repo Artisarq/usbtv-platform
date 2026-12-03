@@ -147,7 +147,10 @@ async function probarMotor(nombreMotor) {
       await cta.scrollIntoViewIfNeeded();
       await cta.hover();
       await cta.screenshot({ path: path.join(dir, `${w}x${h}-estado-hover.png`) });
+      // foco por teclado (Firefox no aplica :focus-visible a un focus() programatico despues de usar el raton)
       await cta.focus();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Tab");
       const foco = await cta.evaluate((e) => getComputedStyle(e).outlineStyle);
       ok(foco !== "none", `${et}: el botón principal muestra foco visible`, foco);
       await page.locator(".hero").screenshot({ path: path.join(dir, `${w}x${h}-estado-foco.png`) });

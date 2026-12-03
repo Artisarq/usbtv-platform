@@ -70,6 +70,10 @@ class H(http.server.SimpleHTTPRequestHandler):
                 for k, v in hs:
                     merged[k] = v
         for k, v in merged.items():
+            if k.lower() == "content-security-policy":
+                # el servidor local es HTTP: WebKit aplica upgrade-insecure-requests tambien a 127.0.0.1 y pediria
+                # https://127.0.0.1 (que no existe). En produccion (HTTPS) la directiva se mantiene tal cual.
+                v = "; ".join(d for d in v.split("; ") if d.strip() != "upgrade-insecure-requests")
             self.send_header(k, v)
         super().end_headers()
 
