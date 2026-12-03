@@ -19,5 +19,17 @@ jobs:
           cd website/tests/portal && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
           mkdir -p "$GITHUB_WORKSPACE/referentes"
           PW="$PWD/node_modules/playwright" node "$GITHUB_WORKSPACE/design-office/references/capturar-referentes.js" "$GITHUB_WORKSPACE/referentes"
+      - name: Miniaturas en el registro (para revisar las capturas sin descargar el artefacto)
+        run: |
+          pip install -q pillow==11.0.0
+          python3 - <<'PY'
+          import base64, glob, io, os
+          from PIL import Image
+          for f in sorted(glob.glob(os.environ["GITHUB_WORKSPACE"] + "/referentes/*.png")):
+              im = Image.open(f).convert("RGB")
+              im.thumbnail((720, 1600))
+              b = io.BytesIO(); im.save(b, "JPEG", quality=62)
+              print("MINIATURA", os.path.basename(f)[:-4], base64.b64encode(b.getvalue()).decode())
+          PY
       - uses: actions/upload-artifact@v4
         with: { name: referentes, path: referentes, retention-days: 90 }

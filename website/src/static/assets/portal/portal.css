@@ -26,6 +26,8 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
 body { margin: 0; background: var(--muro); color: var(--tinta); font: 18px/1.6 var(--texto); overflow-x: hidden; }
 img, svg { max-width: 100%; height: auto; display: block; }
 a { color: var(--tinta); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* WebKit calcula cursor:auto en enlaces aunque muestre la mano; se declara explícito (regla de UI UX Pro Max). */
+a:any-link { cursor: pointer; }
 a:hover { text-decoration-color: var(--senal); }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 .seccion-oscura :focus-visible, .cierre :focus-visible, .pie :focus-visible { outline-color: var(--senal); }
