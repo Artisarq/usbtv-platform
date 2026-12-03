@@ -51,7 +51,11 @@ async function enrutarApp(ctx) {
 async function vigilar(page) {
   const errores = [], fallidos = [];
   page.on("pageerror", (e) => errores.push(e.message));
-  page.on("console", (m) => { if (m.type() === "error") errores.push(m.text()); });
+  page.on("console", (m) => {
+    if (m.type() !== "error") return;
+    const l = m.location() || {};
+    errores.push(`${m.text()} @ ${l.url || "?"}:${l.lineNumber ?? "?"} [${errores.paso || "?"}]`);
+  });
   page.on("response", (r) => { if (r.status() >= 400) fallidos.push(`${r.status()} ${r.url()}`); });
   page.on("requestfailed", (r) => fallidos.push(`fallo ${r.url()} ${r.failure() && r.failure().errorText}`));
   return { errores, fallidos };
@@ -114,9 +118,11 @@ async function probarMotor(nombreMotor) {
     const page = await ctx.newPage();
     const v = await vigilar(page);
     const et = `${nombreMotor} ${w}x${h}`;
+    v.errores.paso = "carga";
     const resp = await page.goto(BASE + "/", { waitUntil: "load" });
     ok(resp && resp.status() === 200, `${et}: portal responde 200`, resp && resp.status());
     await page.waitForTimeout(2300); // fin de la animacion del televisor
+    v.errores.paso = "capturas";
     await page.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-hero.png`) });
     await page.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-pagina-completa.png`), fullPage: true });
     const d = await desbordes(page);
@@ -124,6 +130,7 @@ async function probarMotor(nombreMotor) {
     ok(d.cortados.length === 0, `${et}: sin textos cortados, encimados ni fuera de pantalla`, d.cortados);
 
     // navegacion y menu movil
+    v.errores.paso = "navegacion";
     await capturaSeccion(page, ".cabecera", path.join(dir, `${w}x${h}-navegacion.png`));
     const boton = page.locator(".menu-boton");
     if (await boton.isVisible()) {
@@ -142,6 +149,7 @@ async function probarMotor(nombreMotor) {
         ["#como-funciona", "como-funciona"], ["#sostenibilidad", "sostenibilidad"]]) {
         ok(await capturaSeccion(page, sel, path.join(dir, `${w}x${h}-${n}.png`)), `${et}: captura de ${n}`);
       }
+      v.errores.paso = "estados";
       // estados interactivos: hover y foco en el boton principal, filtro activo, pregunta abierta, comparador
       const cta = page.locator('.hero [data-instalar="hero"]');
       await cta.scrollIntoViewIfNeeded();
