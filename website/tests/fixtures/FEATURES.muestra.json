@@ -1,0 +1,125 @@
+{
+ "formato": 1,
+ "_nota": "MUESTRA para pruebas locales del portal. NO es el catálogo real (product/FEATURES.json).",
+ "producto": "USBTV OS",
+ "version_actual": "0.0.0-muestra",
+ "canal": "alpha",
+ "generado": "2026-12-03T00:00:00Z",
+ "estados": {
+  "verificada": "Verificada en hardware real",
+  "emulacion": "Probada en laboratorio (emulación)",
+  "sin_validar": "Experimental, sin validar",
+  "desarrollo": "En desarrollo",
+  "hardware": "Depende del televisor",
+  "no_disponible": "Futura, no disponible"
+ },
+ "modulos": [],
+ "funcionalidades": [],
+ "portal": [
+  {
+   "id": "muestra-0",
+   "nombre": "Sistema operativo Android personalizado",
+   "estado": "emulacion",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-1",
+   "nombre": "Interfaz Smart TV",
+   "estado": "emulacion",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-2",
+   "nombre": "Televisión por Internet",
+   "estado": "emulacion",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-3",
+   "nombre": "Reproducción multimedia",
+   "estado": "emulacion",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-4",
+   "nombre": "Canales nacionales e internacionales autorizados",
+   "estado": "desarrollo",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-5",
+   "nombre": "Aplicaciones Android compatibles",
+   "estado": "no_disponible",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-6",
+   "nombre": "Navegación por Internet",
+   "estado": "no_disponible",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-7",
+   "nombre": "Control remoto",
+   "estado": "sin_validar",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-8",
+   "nombre": "Explorador de archivos",
+   "estado": "no_disponible",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-9",
+   "nombre": "Configuración del sistema",
+   "estado": "emulacion",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-10",
+   "nombre": "Actualizaciones",
+   "estado": "emulacion",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-11",
+   "nombre": "Seguridad",
+   "estado": "emulacion",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-12",
+   "nombre": "Optimización para hardware antiguo",
+   "estado": "hardware",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-13",
+   "nombre": "Diagnóstico",
+   "estado": "emulacion",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  },
+  {
+   "id": "muestra-14",
+   "nombre": "Recuperación",
+   "estado": "sin_validar",
+   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "funcionalidades": []
+  }
+ ]
+}

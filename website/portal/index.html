@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- avoid-ai-design-ignore-file: K7 (el foco visible esta en /assets/portal/portal.css, que el escaner no relaciona con este HTML; tests/portal/test_portal.js lo comprueba renderizado) -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USBTV: convierte tu televisor antiguo en Smart TV con un pendrive USB</title>
+<meta name="description" content="{{p_descripcion}}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://usbtv.win/">
+<meta name="theme-color" content="#ECEEE9">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="USBTV">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="USBTV: tu televisor todavía tiene futuro">
+<meta property="og:description" content="{{p_descripcion}}">
+<meta property="og:url" content="https://usbtv.win/">
+<meta property="og:image" content="https://usbtv.win/assets/portal/og-portal.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un televisor LCD con un pendrive conectado y la pantalla de inicio de USBTV OS">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/portal/portal.css?v={{v_pcss}}">
+<script src="/assets/portal/portal.js?v={{v_pjs}}" defer></script>
+<script type="application/ld+json">{{p_jsonld}}</script>
+</head>
+<body>
+{{> cabecera}}
+<main id="contenido">
+<section class="hero" id="inicio" aria-labelledby="h-hero">
+  <div class="marco hero-in">
+    <div class="hero-texto">
+      <h1 id="h-hero">Tu televisor todavía tiene futuro.</h1>
+      <p class="hero-sub">Una nueva generación de software diseñada para transformar televisores antiguos en Smart TV basados en Android, utilizando un pendrive USB.</p>
+      <p class="lema">Un USB. Una segunda vida.</p>
+      <div class="acciones">
+        <a class="boton" href="{{app}}/" data-instalar="hero">Instalar USBTV</a>
+        <a class="enlace-flecha" href="#como-funciona">Cómo funciona</a>
+      </div>
+      <p class="aviso">{{p_aviso_hero}}</p>
+    </div>
+    <figure class="tele" data-tele>
+      <div class="tele-cuerpo">
+        <div class="tele-pantalla">
+          <picture>
+            <source type="image/avif" srcset="/assets/images/portal/usbtv-os-0.4.1-inicio-640.avif 640w, /assets/images/portal/usbtv-os-0.4.1-inicio-1280.avif 1280w" sizes="(min-width: 960px) 52vw, 92vw">
+            <img src="/assets/images/portal/usbtv-os-0.4.1-inicio-640.webp" srcset="/assets/images/portal/usbtv-os-0.4.1-inicio-640.webp 640w, /assets/images/portal/usbtv-os-0.4.1-inicio-1280.webp 1280w" sizes="(min-width: 960px) 52vw, 92vw" width="1280" height="720" alt="Pantalla de inicio de USBTV OS 0.4.1: menú con TV en vivo, Listas USBTV, Diagnóstico, Actualizaciones y Acerca de." fetchpriority="high">
+          </picture>
+          <div class="osd" aria-hidden="true">
+            <p class="osd-titulo">Fuente</p>
+            <ol><li>TV</li><li>AV</li><li>HDMI</li><li class="osd-sel">USB</li></ol>
+          </div>
+        </div>
+        <span class="led" aria-hidden="true"></span>
+      </div>
+      <svg class="pendrive" viewBox="0 0 96 40" aria-hidden="true"><rect x="0" y="9" width="24" height="22" fill="#B9BCB6" stroke="#151714" stroke-width="2"/><rect x="5" y="14" width="5" height="4" fill="#151714"/><rect x="5" y="22" width="5" height="4" fill="#151714"/><rect x="23" y="3" width="72" height="34" rx="5" fill="#F4B740" stroke="#151714" stroke-width="2"/><path d="M38 14h40M38 20h28M38 26h34" stroke="#151714" stroke-width="2"/></svg>
+      <div class="tele-pie" aria-hidden="true"></div>
+      <figcaption class="rotulo"><strong>Concepto ilustrado.</strong> La pantalla es una captura real de USBTV OS 0.4.1 en un laboratorio de emulación (PC x86_64). El televisor y el pendrive son dibujos: todavía no hay una prueba en un televisor físico.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="seccion" id="como-funciona" aria-labelledby="h-como">
+  <div class="marco">
+    <h2 id="h-como">Cómo funciona</h2>
+    <p class="entrada">El recorrido que USBTV busca para cualquier persona, sin herramientas especiales ni conocimientos técnicos.</p>
+    <ol class="recorrido" data-recorrido>
+      <li><span class="paso-num">1</span><h3>Selecciona tu televisor</h3><p>Busca tu marca y modelo para saber qué se conoce de él.</p></li>
+      <li><span class="paso-num">2</span><h3>Descarga USBTV</h3><p>Una imagen del sistema con su huella SHA-256 y su firma.</p></li>
+      <li><span class="paso-num">3</span><h3>Prepara tu pendrive</h3><p>USBTV Installer graba y verifica el pendrive por ti.</p></li>
+      <li><span class="paso-num">4</span><h3>Conéctalo al televisor</h3><p>Al puerto USB del propio televisor. Sin cajas ni cables extra.</p></li>
+      <li><span class="paso-num">5</span><h3>Inicia la experiencia Smart TV</h3><p>En los equipos compatibles, el televisor arranca USBTV OS.</p></li>
+    </ol>
+    <p class="nota-recorrido">{{p_nota_recorrido}}</p>
+    <a class="boton" href="{{app}}/" data-instalar="como-funciona">Instalar USBTV</a>
+  </div>
+</section>
+
+<section class="seccion seccion-funciones" id="funcionalidades" aria-labelledby="h-func">
+  <div class="marco">
+    <div class="titulo-con-dato">
+      <h2 id="h-func">Funcionalidades</h2>
+      <p class="dato-fuente">Estado según <a href="{{app}}/estado">el catálogo de USBTV OS {{p_version}}</a>, actualizado el {{p_catalogo_fecha}}.</p>
+    </div>
+    <p class="entrada">Cada funcionalidad muestra su estado real. Lo que todavía no existe se presenta como lo que es.</p>
+    <div class="leyenda" role="group" aria-label="Filtrar por estado">
+      <button type="button" class="filtro" aria-pressed="true" data-filtro="todas">Todas <span class="cuenta">{{p_n_funciones}}</span></button>
+      {{p_filtros}}
+    </div>
+    <ul class="funciones" data-funciones>
+      {{p_funciones}}
+    </ul>
+    <p class="vacio" data-vacio hidden>No hay funcionalidades con ese estado.</p>
+    <a class="boton" href="{{app}}/" data-instalar="funcionalidades">Instalar USBTV</a>
+  </div>
+</section>
+
+<section class="seccion seccion-oscura" id="transformacion" aria-labelledby="h-trans">
+  <div class="marco">
+    <h2 id="h-trans">El mismo televisor, otra experiencia</h2>
+    <p class="entrada">Desliza para comparar el menú de un televisor convencional con la interfaz de USBTV OS.</p>
+    <div class="comparador" data-comparador>
+      <div class="comp-capa comp-despues">
+        <img src="/assets/images/portal/usbtv-os-0.4.1-inicio-1280.webp" width="1280" height="720" loading="lazy" alt="Después: inicio de USBTV OS con TV en vivo, Listas USBTV, Diagnóstico, Actualizaciones y Acerca de.">
+      </div>
+      <div class="comp-capa comp-antes" data-antes>
+        <div class="menu-tv" role="img" aria-label="Antes: menú de un televisor convencional con fuentes TV, AV, HDMI y un USB que solo reproduce fotos y videos.">
+          <p class="menu-tv-titulo">Menú</p>
+          <ul><li>Imagen</li><li>Sonido</li><li>Canales</li><li class="sel">Fuente: TV · AV · HDMI · USB</li><li>Reproductor USB: fotos y videos</li><li>Configuración</li></ul>
+        </div>
+      </div>
+      <span class="comp-linea" data-linea aria-hidden="true"></span>
+      <label class="comp-etiqueta" for="comp-rango">Antes y después</label>
+      <input class="comp-rango" id="comp-rango" type="range" min="0" max="100" value="50" data-rango aria-valuetext="50 % antes, 50 % después">
+    </div>
+    <div class="antes-despues">
+      <div><h3>Antes</h3><ul><li>Televisor convencional</li><li>Sus funciones de fábrica</li><li>Menú tradicional de fuentes</li></ul></div>
+      <div><h3>Después</h3><ul><li>Interfaz USBTV</li><li>Entorno Android</li><li>Aplicaciones compatibles</li><li>Contenido multimedia</li><li>Funciones inteligentes</li></ul></div>
+    </div>
+    <p class="rotulo rotulo-oscuro"><strong>Simulación visual, no evidencia de compatibilidad.</strong> El menú "antes" es un dibujo genérico. La imagen "después" es una captura de USBTV OS en emulación, no en un televisor.</p>
+  </div>
+</section>
+
+<section class="seccion" id="compatibilidad" aria-labelledby="h-compat">
+  <div class="marco compat-in">
+    <div>
+      <h2 id="h-compat">Compatibilidad</h2>
+      <p class="entrada">USBTV investiga televisores de muchas marcas. Que un televisor tenga puerto USB no significa que pueda arrancar otro sistema: por eso cada familia se estudia por separado y nada se marca como compatible sin una prueba real.</p>
+      <p class="cifra-compat"><span class="cifra">{{p_n_registros}}</span> familias y modelos registrados.<br><span class="cifra">{{p_n_verificados}}</span> verificados en un televisor real</p>
+      <a class="boton" href="{{app}}/compatibilidad" data-comprobar>Comprobar mi televisor</a>
+    </div>
+    <ul class="marcas">
+      {{p_marcas}}
+    </ul>
+  </div>
+</section>
+
+<section class="seccion seccion-alterna" id="sostenibilidad" aria-labelledby="h-sost">
+  <div class="marco sost-in">
+    <h2 id="h-sost">Un televisor que funciona no debería ser basura</h2>
+    <div class="sost-texto">
+      <p class="entrada">Muchos televisores se reemplazan con la pantalla en perfecto estado, solo porque su software quedó atrás. USBTV busca cambiar el software, no el equipo.</p>
+      <ul class="sost-lista">
+        <li><strong>Extender la vida útil</strong> de televisores que todavía encienden y se ven bien.</li>
+        <li><strong>Reducir residuos electrónicos</strong> evitando reemplazos innecesarios.</li>
+        <li><strong>Aprovechar el hardware existente:</strong> el procesador que ya está dentro del televisor.</li>
+        <li><strong>Democratizar el acceso:</strong> software libre y gratuito, sin suscripciones ni cuentas.</li>
+        <li><strong>Economía circular:</strong> reparar y actualizar antes que desechar.</li>
+      </ul>
+      <p class="aviso">No publicamos cifras de ahorro, de carbono ni de residuos evitados: todavía no hay televisores funcionando con USBTV que permitan medirlas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="version" aria-labelledby="h-version">
+  <div class="marco version-in">
+    <div>
+      <h2 id="h-version">Versión disponible</h2>
+      <p class="entrada">{{p_version_intro}}</p>
+      <a class="enlace-flecha" href="{{app}}/descargas">Ver descargas e integridad</a>
+    </div>
+    <dl class="ficha">
+      {{p_version_ficha}}
+    </dl>
+  </div>
+</section>
+
+<section class="seccion seccion-alterna" id="preguntas" aria-labelledby="h-faq">
+  <div class="marco faq-in">
+    <h2 id="h-faq">Preguntas frecuentes</h2>
+    <div class="faq">
+      {{p_faq}}
+    </div>
+  </div>
+</section>
+
+<section class="cierre" aria-labelledby="h-cierre">
+  <div class="marco cierre-in">
+    <h2 id="h-cierre">No reemplaces lo que todavía puede evolucionar.</h2>
+    <a class="boton boton-grande" href="{{app}}/" data-instalar="cierre">Instalar USBTV</a>
+  </div>
+</section>
+</main>
+
+{{> pie}}
+</body>
+</html>

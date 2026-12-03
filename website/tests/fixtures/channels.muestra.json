@@ -1,0 +1,24 @@
+{
+ "_nota": "MUESTRA para pruebas locales del portal. NO es releases/channels.json.",
+ "canales": {
+  "alpha": {
+   "canal": "alpha",
+   "version": "0.0.0",
+   "release": "0.0.0-muestra",
+   "fecha": "2026-12-03",
+   "base_android": "Android (muestra)",
+   "arquitecturas": [
+    "x86_64"
+   ],
+   "plataformas_validadas": [
+    "muestra"
+   ],
+   "validacion": "emulacion",
+   "televisores_verificados": 0,
+   "bytes": 1,
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "url_descarga": null,
+   "estado_publicacion": "pendiente"
+  }
+ }
+}

@@ -34,6 +34,7 @@ import guardian_to_listas  # noqa: E402
 
 DOMAIN = "usbtv.win"
 BASE = f"https://{DOMAIN}"
+APP_BASE = "https://app.usbtv.win"  # plataforma funcional (desde el 3-dic-2026); usbtv.win es el portal comercial
 E = html.escape
 
 # ---------------------------------------------------------------- categorias de compatibilidad
@@ -461,7 +462,7 @@ NAV = [("index", "Inicio"), ("estado", "Estado"), ("compatibilidad", "Compatibil
 def nav_html(actual: str) -> str:
     out = []
     for n, t in NAV:
-        href = "index.html" if n == "index" else f"{n}.html"
+        href = "/" if n == "index" else f"{n}.html"  # "/" en app.usbtv.win es el inicio de la plataforma
         cur = ' aria-current="page"' if n == actual else ""
         out.append(f'<a href="{href}"{cur}>{t}</a>')
     return "".join(out)
@@ -636,7 +637,8 @@ def bloque_docs(rs: str) -> str:
     return "".join(out)
 
 # ---------------------------------------------------------------- construccion
-def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
+def construir(rs: str, out: str, informe_guardian: str | None, features: str | None = None,
+              canales: str | None = None) -> dict:
     ahora = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     hoy = ahora.date().isoformat()
     changelog = leer_changelog(os.path.join(rs, "CHANGELOG.md"))
@@ -826,16 +828,27 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
         with open(os.path.join(HERE, "src", "pages", nombre + ".html"), encoding="utf-8") as f:
             tpl = f.read()
         ctx = dict(ctx_base, titulo=E(titulo), descripcion=E(desc), nav=nav_html(nombre),
-                   canonical=f"{BASE}{ruta}" if ruta else f"{BASE}/", pagina=nombre,
+                   canonical=f"{APP_BASE}{ruta}" if ruta else f"{APP_BASE}/", pagina=nombre,
                    robots="noindex" if ruta is None else "index,follow",
                    base_tag='<base href="/">' if ruta is None else "")
         html_out = render(tpl, ctx, nombre)
-        with open(os.path.join(out, nombre + ".html"), "w", encoding="utf-8") as f:
+        # el inicio de la plataforma se sirve en app.usbtv.win/ (functions/index.js) desde /plataforma
+        archivo = "plataforma" if nombre == "index" else nombre
+        with open(os.path.join(out, archivo + ".html"), "w", encoding="utf-8") as f:
             f.write(html_out)
         if ruta:
-            urls.append((f"{BASE}{ruta}", prio))
+            urls.append((f"{APP_BASE}{ruta}", prio))
 
+    # portal comercial: index.html, creditos.html, seguridad.html (usbtv.win)
+    import portal_build
+    portal = portal_build.construir(rs, out, compat_out, listas["canales_publicados"], hoy, features, canales)
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u, p in zip(portal["urls"], ("1.0", "0.3", "0.3")):
+            f.write(f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod><priority>{p}</priority></url>\n")
+        f.write("</urlset>\n")
+
+    with open(os.path.join(out, "sitemap-app.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u, p in urls:
             f.write(f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod><priority>{p}</priority></url>\n")
@@ -847,7 +860,7 @@ def construir(rs: str, out: str, informe_guardian: str | None) -> dict:
         shutil.copy2(os.path.join(HERE, "docs", "site", doc), os.path.join(out, doc))
 
     return {"releases": [(r["version"], r["sha256"], r["bytes"]) for r in rels], "modelos": len(modelos),
-            "resumen": resumen, "canales": listas["canales_publicados"]}
+            "resumen": resumen, "canales": listas["canales_publicados"], "portal": portal}
 
 
 def main(argv=None) -> int:
@@ -855,8 +868,10 @@ def main(argv=None) -> int:
     ap.add_argument("--resmart", default=os.path.join(HERE, "..", "ReSmartUSB"))
     ap.add_argument("--out", default=os.path.join(HERE, "usbtv"))
     ap.add_argument("--informe-guardian")
+    ap.add_argument("--features", help="FEATURES.json (por defecto <resmart>/product/FEATURES.json)")
+    ap.add_argument("--canales", help="channels.json (por defecto <resmart>/releases/channels.json)")
     a = ap.parse_args(argv)
-    info = construir(os.path.abspath(a.resmart), os.path.abspath(a.out), a.informe_guardian)
+    info = construir(os.path.abspath(a.resmart), os.path.abspath(a.out), a.informe_guardian, a.features, a.canales)
     print(json.dumps(info, ensure_ascii=False, indent=1))
     return 0
 

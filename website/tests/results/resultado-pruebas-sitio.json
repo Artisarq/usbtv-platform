@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-02T18:05:22.067Z",
+ "fecha": "2026-12-03T00:59:47.455Z",
  "base": "http://127.0.0.1:8788",
  "total": 298,
  "pass": 298,
@@ -68,7 +68,7 @@
   {
    "name": "[escritorio] / canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/"
+   "info": "https://app.usbtv.win/"
   },
   {
    "name": "[escritorio] / un solo h1",
@@ -138,7 +138,7 @@
   {
    "name": "[escritorio] /descargas canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/descargas"
+   "info": "https://app.usbtv.win/descargas"
   },
   {
    "name": "[escritorio] /descargas un solo h1",
@@ -208,7 +208,7 @@
   {
    "name": "[escritorio] /compatibilidad canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/compatibilidad"
+   "info": "https://app.usbtv.win/compatibilidad"
   },
   {
    "name": "[escritorio] /compatibilidad un solo h1",
@@ -278,7 +278,7 @@
   {
    "name": "[escritorio] /guia canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/guia"
+   "info": "https://app.usbtv.win/guia"
   },
   {
    "name": "[escritorio] /guia un solo h1",
@@ -348,7 +348,7 @@
   {
    "name": "[escritorio] /privacidad canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/privacidad"
+   "info": "https://app.usbtv.win/privacidad"
   },
   {
    "name": "[escritorio] /privacidad un solo h1",
@@ -418,7 +418,7 @@
   {
    "name": "[escritorio] /estado canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/estado"
+   "info": "https://app.usbtv.win/estado"
   },
   {
    "name": "[escritorio] /estado un solo h1",
@@ -488,7 +488,7 @@
   {
    "name": "[escritorio] /investigacion canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/investigacion"
+   "info": "https://app.usbtv.win/investigacion"
   },
   {
    "name": "[escritorio] /investigacion un solo h1",
@@ -558,7 +558,7 @@
   {
    "name": "[escritorio] /versiones canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/versiones"
+   "info": "https://app.usbtv.win/versiones"
   },
   {
    "name": "[escritorio] /versiones un solo h1",
@@ -628,7 +628,7 @@
   {
    "name": "[escritorio] /listas canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/guia"
+   "info": "https://app.usbtv.win/guia"
   },
   {
    "name": "[escritorio] /listas un solo h1",
@@ -698,7 +698,7 @@
   {
    "name": "[escritorio] /faq canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/faq"
+   "info": "https://app.usbtv.win/faq"
   },
   {
    "name": "[escritorio] /faq un solo h1",
@@ -768,7 +768,7 @@
   {
    "name": "[escritorio] /sostenibilidad canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/sostenibilidad"
+   "info": "https://app.usbtv.win/sostenibilidad"
   },
   {
    "name": "[escritorio] /sostenibilidad un solo h1",
@@ -838,7 +838,7 @@
   {
    "name": "[escritorio] /no-existe canonical y Open Graph",
    "ok": true,
-   "info": "https://usbtv.win/"
+   "info": "https://app.usbtv.win/"
   },
   {
    "name": "[escritorio] /no-existe un solo h1",

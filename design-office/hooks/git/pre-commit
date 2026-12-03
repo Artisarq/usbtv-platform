@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Git pre-commit: audita los archivos de interfaz preparados para el commit. Instalar con design-office/hooks/instalar.sh
+RAIZ="$(git rev-parse --show-toplevel)"
+mapfile -t f < <(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(html|css|js|jsx|tsx|svg)$' | sed "s#^#$RAIZ/#")
+[ ${#f[@]} -eq 0 ] && exit 0
+bash "$RAIZ/design-office/hooks/auditar-frontend.sh" git-pre-commit "${f[@]}" || { echo "pre-commit: commit detenido por la auditoria de diseño" >&2; exit 1; }
