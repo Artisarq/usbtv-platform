@@ -1,0 +1,62 @@
+{
+ "producto": "USBTV OS Nano",
+ "version": "0.1.0",
+ "generado": "2026-11-30T14:07:01+00:00",
+ "archivos": [
+  {
+   "ruta": "boot.scr",
+   "bytes": 1920,
+   "sha256": "16a4ae0ecd08f2e835e2fdd15f11818eee4c4294ad46b234bf691870996c88f7"
+  },
+  {
+   "ruta": "perfiles/aarch64/initrd.img",
+   "bytes": 1413141,
+   "sha256": "0c305aec1c1f201cd1f67d7b042f57a86fa928b877122b12df596959a7fd4663"
+  },
+  {
+   "ruta": "perfiles/aarch64/kernel.img",
+   "bytes": 18656626,
+   "sha256": "10d96d345f216ea5eac130370c1d6a9398e0c20176b47db10a92454ee855e271"
+  },
+  {
+   "ruta": "perfiles/aarch64/perfil.json",
+   "bytes": 299,
+   "sha256": "5651205d7dd2e399d2f8232bdc1cfb107b6f190907d0f1e4a2113e7d93c1ee1b"
+  },
+  {
+   "ruta": "perfiles/armv7/initrd.img",
+   "bytes": 1242575,
+   "sha256": "48c08a5e8490588e1d04780bd5679033f45ad62acb88c9f435f28047e7341ca5"
+  },
+  {
+   "ruta": "perfiles/armv7/kernel.img",
+   "bytes": 13124096,
+   "sha256": "e0892fd5819ef77f1eed1a2b738e442fe296ecea7c8708f030ceeced60caf552"
+  },
+  {
+   "ruta": "perfiles/armv7/perfil.json",
+   "bytes": 299,
+   "sha256": "1e4faf5d8f583038b4b12983f486a515f45c890e5e7acc9b7bf114adf665a681"
+  },
+  {
+   "ruta": "perfiles/x86_64/initrd.img",
+   "bytes": 1521373,
+   "sha256": "71083d62fd81c4a8d8229e6af8e69b48190361e4d4ad7006ce3ca9a8f874de6d"
+  },
+  {
+   "ruta": "perfiles/x86_64/kernel.img",
+   "bytes": 15128968,
+   "sha256": "fc6f2a37b8dafff46ac1ff66361503b1f6eeab0e2df680447299235b7d6453be"
+  },
+  {
+   "ruta": "perfiles/x86_64/perfil.json",
+   "bytes": 300,
+   "sha256": "20cbbcb1798e4d3332362acc9e748464eadd1e00721188759277fbda33e3f1a5"
+  },
+  {
+   "ruta": "syslinux.cfg",
+   "bytes": 268,
+   "sha256": "df19c5d2318996f52a1dc1ad2254aa462bf54da4bb2247f14d04aac859b9dd6e"
+  }
+ ]
+}

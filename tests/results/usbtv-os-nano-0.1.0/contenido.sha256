@@ -1,0 +1,13 @@
+16a4ae0ecd08f2e835e2fdd15f11818eee4c4294ad46b234bf691870996c88f7  ./boot.scr
+0c305aec1c1f201cd1f67d7b042f57a86fa928b877122b12df596959a7fd4663  ./perfiles/aarch64/initrd.img
+10d96d345f216ea5eac130370c1d6a9398e0c20176b47db10a92454ee855e271  ./perfiles/aarch64/kernel.img
+5651205d7dd2e399d2f8232bdc1cfb107b6f190907d0f1e4a2113e7d93c1ee1b  ./perfiles/aarch64/perfil.json
+48c08a5e8490588e1d04780bd5679033f45ad62acb88c9f435f28047e7341ca5  ./perfiles/armv7/initrd.img
+e0892fd5819ef77f1eed1a2b738e442fe296ecea7c8708f030ceeced60caf552  ./perfiles/armv7/kernel.img
+1e4faf5d8f583038b4b12983f486a515f45c890e5e7acc9b7bf114adf665a681  ./perfiles/armv7/perfil.json
+71083d62fd81c4a8d8229e6af8e69b48190361e4d4ad7006ce3ca9a8f874de6d  ./perfiles/x86_64/initrd.img
+fc6f2a37b8dafff46ac1ff66361503b1f6eeab0e2df680447299235b7d6453be  ./perfiles/x86_64/kernel.img
+20cbbcb1798e4d3332362acc9e748464eadd1e00721188759277fbda33e3f1a5  ./perfiles/x86_64/perfil.json
+df19c5d2318996f52a1dc1ad2254aa462bf54da4bb2247f14d04aac859b9dd6e  ./syslinux.cfg
+b7dc679f2f90b75e625c73313cd3ec0c7711b4f120c0b6dc2a587d18abfb6b12  ./usbtv/manifest.json
+aa6e6133d3637fb318d35a390632ed147fa52794350995e9ccaece5058d0e927  ./usbtv/perfiles.json

@@ -1,0 +1,3 @@
+{"perfil": "armv7", "arquitectura": "armv7 (ARM 32 bits, hard-float)", "edicion": "nano",
+ "kernel": "Linux 6.8.0-151-generic (Ubuntu 24.04, armhf)", "cargador": "U-Boot (bootz)", "consola": "ttyAMA0",
+ "validado_en": "QEMU virt cortex-a7 (emulacion)", "nota": "No verificado en ningun televisor."}

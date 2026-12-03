@@ -1,0 +1,3 @@
+{"perfil": "aarch64", "arquitectura": "ARMv8-A de 64 bits", "edicion": "nano",
+ "kernel": "Linux 6.8.0-151-generic (Ubuntu 24.04, arm64, Image.gz)", "cargador": "U-Boot (booti)", "consola": "ttyAMA0",
+ "validado_en": "QEMU virt cortex-a53 (emulacion)", "nota": "No verificado en ningun televisor."}

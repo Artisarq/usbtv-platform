@@ -1,0 +1,33 @@
+#!/bin/sh
+# USBTV OS Nano: init del sistema minimo (initramfs). Hitos: kernel (3), sistema minimo (4), pantalla (5), control (6).
+export PATH=/bin:/sbin
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev 2>/dev/null
+mkdir -p /dev/pts /tmp /usbtv; mount -t tmpfs tmp /tmp
+P=$(sed -n 's/.*usbtv\.perfil=\([^ ]*\).*/\1/p' /proc/cmdline); P=${P:-desconocido}
+PRUEBA=$(sed -n 's/.*usbtv\.prueba=\([^ ]*\).*/\1/p' /proc/cmdline)
+log() { echo "USBTV-NANO $*"; echo "$(cut -d' ' -f1 /proc/uptime) $*" >> /tmp/arranque.txt; }
+log "hito3 kernel $(uname -r) $(uname -m) perfil=$P"
+for m in $(cat /etc/usbtv-modules 2>/dev/null); do modprobe "$m" 2>/dev/null; done
+log "hito4 init PID $$, procesos: $(ls -d /proc/[0-9]* | wc -l), memoria libre: $(sed -n 's/MemAvailable: *//p' /proc/meminfo)"
+# el pendrive: primera particion FAT con /usbtv/perfiles.json
+DEV=""
+for i in $(seq 1 80); do
+  for b in /dev/sd[a-z]1; do [ -b "$b" ] && mount -t vfat -o ro "$b" /usbtv 2>/dev/null && { [ -f /usbtv/usbtv/perfiles.json ] && { DEV=$b; break; }; umount /usbtv; }; done
+  [ -n "$DEV" ] && break; sleep 0.25
+done
+log "pendrive ${DEV:-no encontrado}"
+# registro en el pendrive: una sola escritura por arranque (menos desgaste y menos riesgo)
+if [ -n "$DEV" ]; then
+  mount -o remount,rw /usbtv && mkdir -p /usbtv/registros && cp /tmp/arranque.txt "/usbtv/registros/arranque-$P.txt" && sync
+  mount -o remount,ro /usbtv
+fi
+for i in $(seq 1 20); do [ -e /dev/fb0 ] && break; sleep 0.25; done
+if [ -e /dev/fb0 ]; then
+  log "hito5 pantalla /dev/fb0 $(cat /sys/class/graphics/fb0/virtual_size 2>/dev/null)"
+  export USBTV_DISPOSITIVO=${DEV%1}; [ -n "$DEV" ] || export USBTV_DISPOSITIVO=/dev/sda
+  if [ "$PRUEBA" = 1 ]; then /bin/usbtv-nano-ui --prueba; else while true; do /bin/usbtv-nano-ui; sleep 1; done & fi
+else
+  log "sin /dev/fb0: solo consola"
+fi
+[ "$PRUEBA" = 1 ] && { log "prueba terminada"; sync; poweroff -f; }
+exec setsid cttyhack sh

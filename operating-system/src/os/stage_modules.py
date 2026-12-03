@@ -2,7 +2,7 @@
 """Copia al initramfs los modulos pedidos y todas sus dependencias (descomprimidos), y genera modules.dep."""
 import os, subprocess, sys
 kver, listf, dest = sys.argv[1], sys.argv[2], sys.argv[3]
-src = f"/lib/modules/{kver}"
+src = os.environ.get("MODROOT", "") + f"/lib/modules/{kver}"  # MODROOT: raiz de otra arquitectura
 want = [w for l in open(listf) if not l.startswith("#") for w in l.split()]
 idx = {}
 for d, _, fs in os.walk(src + "/kernel"):

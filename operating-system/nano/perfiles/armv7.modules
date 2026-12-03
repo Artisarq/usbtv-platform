@@ -1,0 +1,5 @@
+# USBTV OS Nano, perfil armv7 (QEMU virt y SoC con controladores equivalentes)
+xhci-pci
+usb-storage uas sd_mod nls_iso8859-1 nls_utf8
+virtio_gpu
+hid usbhid hid-generic virtio_input
