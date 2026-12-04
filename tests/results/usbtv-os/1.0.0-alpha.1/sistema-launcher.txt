@@ -1,17 +1,9 @@
-12-04 04:05:28.855   659   659 V StorageManagerService: Package win.usbtv.launcher has legacy storage
-12-04 04:06:05.187   659  1335 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=win.usbtv.launcher/.MainActivity (has extras)} from uid 0
-12-04 04:06:05.951   659   732 I ActivityManager: Start proc 1771:win.usbtv.launcher/u0a33 for top-activity {win.usbtv.launcher/win.usbtv.launcher.MainActivity}
-12-04 04:06:35.153   659  1056 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
-12-04 04:20:33.024   659   690 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://win.usbtv.launcher.files/usbtv/media/apps/ReSmartTV-0.1.apk typ=application/vnd.android.package-archive flg=0x10000001 cmp=com.android.packageinstaller/.InstallStart} from uid 10033
-12-04 04:20:34.104   659   690 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://win.usbtv.launcher.files/usbtv/media/apps/ReSmartTV-0.1.apk typ=application/vnd.android.package-archive flg=0x2000001 cmp=com.android.packageinstaller/.InstallStaging (has extras)} from uid 10022
-12-04 04:21:34.302 10475 10587 I SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package win.usbtv.launcher changed
-12-04 04:21:34.302 10475 10587 D SystemServerInitThreadPool: Started executing Update app-ops uidState in case package win.usbtv.launcher changed
-12-04 04:21:34.303 10475 10587 D SystemServerInitThreadPool: Finished executing Update app-ops uidState in case package win.usbtv.launcher changed
-12-04 04:21:34.303 10475 10587 D SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package win.usbtv.launcher changed took to complete: 2ms
-12-04 04:21:37.355 10475 10475 V StorageManagerService: Package win.usbtv.launcher has legacy storage
-12-04 04:22:02.835   243   243 I vold    : Killing all processes referencing /storage/emulated/0
-12-04 04:22:06.187 10475 10858 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=win.usbtv.launcher/.MainActivity (has extras)} from uid 0
-12-04 04:22:07.409 10475 10519 I ActivityManager: Start proc 11342:win.usbtv.launcher/u0a33 for top-activity {win.usbtv.launcher/win.usbtv.launcher.MainActivity}
-12-04 04:26:44.916 10475 10496 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
-12-04 04:27:55.819 10475 11012 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
-12-04 04:29:22.169 10475 11322 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
+12-04 06:53:30.268   625   625 V StorageManagerService: Package win.usbtv.launcher has legacy storage
+12-04 06:53:54.995   625   652 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=win.usbtv.launcher/.MainActivity (has extras)} from uid 0
+12-04 06:53:55.590   625   685 I ActivityManager: Start proc 1680:win.usbtv.launcher/u0a32 for top-activity {win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+12-04 06:54:17.737   625   989 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
+12-04 07:08:32.279   625   985 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://win.usbtv.launcher.files/usbtv/media/apps/ReSmartTV-0.1.apk typ=application/vnd.android.package-archive flg=0x10000001 cmp=com.android.packageinstaller/.InstallStart} from uid 10032
+12-04 07:08:33.788   625  1832 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://win.usbtv.launcher.files/usbtv/media/apps/ReSmartTV-0.1.apk typ=application/vnd.android.package-archive flg=0x2000001 cmp=com.android.packageinstaller/.InstallStaging (has extras)} from uid 10021
+12-04 07:10:03.232   625  1832 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
+12-04 07:11:15.525   625   786 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
+12-04 07:12:44.163   625   988 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0

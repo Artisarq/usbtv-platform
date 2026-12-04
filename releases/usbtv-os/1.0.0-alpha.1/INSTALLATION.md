@@ -6,8 +6,8 @@ Plataforma validada: **QEMU q35 x86_64 (emulacion)**. Tambien deberia arrancar e
 
 ```
 curl -LO https://github.com/Artisarq/usbtv-platform/releases/download/usbtv-os-1.0.0-alpha.1/usbtv-os-1.0.0-alpha.1-x86_64.img.zst
-echo '15da20032cbbbfff2b62e71f01b68237ce1a8e17491f2485565818f2f0ae24fd  usbtv-os-1.0.0-alpha.1-x86_64.img.zst' | sha256sum -c -
-zstd -d usbtv-os-1.0.0-alpha.1-x86_64.img.zst   # usbtv-os-1.0.0-alpha.1-x86_64.img, SHA-256 71c878b2c2c101e6ef07ee9d011caf05ab4df314712b213615f3723bcd5ebb00
+echo '636d1de0f979b0bb478375f246acb594f16490f939169ab4bb4bf10af87997b5  usbtv-os-1.0.0-alpha.1-x86_64.img.zst' | sha256sum -c -
+zstd -d usbtv-os-1.0.0-alpha.1-x86_64.img.zst   # usbtv-os-1.0.0-alpha.1-x86_64.img, SHA-256 9ccf23da4c28a8f9788dd339bb4e2fa38335f105922aed23fe3606f60b91258d
 ```
 
 ## 2a. Probar en QEMU (sin pendrive)

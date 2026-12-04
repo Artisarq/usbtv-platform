@@ -1,0 +1,15 @@
+[    7.435904] [usbtv] binder listo
+[   12.466627] libprocessgroup: Successfully killed process cgroup uid 0 pid 205 in 3ms
+[   13.322726] libprocessgroup: Successfully killed process cgroup uid 0 pid 207 in 0ms
+[   13.795218] libprocessgroup: Successfully killed process cgroup uid 0 pid 208 in 0ms
+[   17.962938] libprocessgroup: Successfully killed process cgroup uid 0 pid 209 in 0ms
+[   18.365431] libprocessgroup: Successfully killed process cgroup uid 0 pid 226 in 0ms
+[   18.466088] init: starting service 'exec 3 (/vendor/bin/binder_alloc /dev/binderfs/binder-control binder hwbinder vndbinder)'...
+[   18.485284] init: SVC_EXEC service 'exec 3 (/vendor/bin/binder_alloc /dev/binderfs/binder-control binder hwbinder vndbinder)' pid 227 (uid 0 gid 0+0 context default) started; waiting...
+[   18.622188] init: Service 'exec 3 (/vendor/bin/binder_alloc /dev/binderfs/binder-control binder hwbinder vndbinder)' (pid 227) exited with status 0 waiting took 0.149000 seconds
+[   18.622642] init: Sending signal 9 to service 'exec 3 (/vendor/bin/binder_alloc /dev/binderfs/binder-control binder hwbinder vndbinder)' (pid 227) process group...
+[ 1138.487257] binder_linux: 11353:11353 cannot find target node
+[ 1138.487257] binder_linux: 11353:11353 transaction call to 0:0 failed 163534/29189/-22, size 200-8 line 3072
+[ 1138.908428] binder_linux: undelivered transaction 163463, process died.
+[ 1544.771655] binder_linux: 11391:304 cannot find target node
+[ 1544.771655] binder_linux: 304:11391 transaction call to 0:0 failed 237205/29189/-22, size 180-0 line 3072

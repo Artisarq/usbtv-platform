@@ -137,8 +137,8 @@
     "lanzador-apps",
     "instalar-apk"
    ],
-   "estado": "sin_validar",
-   "resumen": "1 implementada y probada en emulación; 2 implementada sin validación"
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación"
   },
   {
    "id": "navegacion-internet",
@@ -1329,9 +1329,11 @@
    "descripcion": "Desde el explorador: OK sobre un .apk abre el instalador de Android, que pide confirmación.",
    "beneficio": "Agregas apps libres que descargues.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
-   "plataforma_validada": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
    "evidencia": [
     {
      "prueba": "T13",
@@ -1339,7 +1341,7 @@
     }
    ],
    "minimo_0_4_1": null,
-   "nota": "T13 falló en la ronda final: el instalador de Android se abrió, pero system_server se reinició (defecto conocido de la emulación) y la app no quedó instalada."
+   "nota": ""
   },
   {
    "id": "desinstalar-apps",
@@ -1404,9 +1406,11 @@
    "descripcion": "Apps Android 12 x86_64 sin servicios de Google, instaladas desde APK.",
    "beneficio": "Amplías lo que puede hacer el TV.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
-   "plataforma_validada": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
    "evidencia": [
     {
      "prueba": "T13",
