@@ -196,6 +196,7 @@ def bloque_version(canal: dict, feat: dict, artefactos: dict | None) -> tuple[st
     arqs = canal.get("arquitecturas") or []
     plat = canal.get("plataformas_validadas") or []
     val = VALIDACION.get(canal.get("validacion"), canal.get("validacion") or "sin dato")
+    nombre = canal.get("nombre_publico") or feat.get("nombre_publico")
     n_func = len(feat.get("portal") or [])
     estados = feat.get("estados") or {}
     cuenta: dict[str, int] = {}
@@ -207,7 +208,8 @@ def bloque_version(canal: dict, feat: dict, artefactos: dict | None) -> tuple[st
     else:
         disp = "Pendiente de publicación. La imagen está construida y validada en laboratorio; el enlace de descarga se activa cuando se publique."
     filas = [
-        ("Versión", f"USBTV OS {E(str(v))} ({E(canal.get('canal', 'alpha'))})"),
+        ("Versión", (f"{E(nombre)} · versión técnica {E(str(v))}" if nombre else f"USBTV OS {E(str(v))}")
+         + f" (canal {E(canal.get('canal', 'alpha'))})"),
         ("Base Android", E(str(canal.get("base_android") or "sin dato"))),
         ("Fecha", E(fecha_es(canal.get("fecha")))),
         ("Estado", "Versión experimental de laboratorio" if canal.get("canal", "alpha") == "alpha" else E(str(canal.get("canal")))),
@@ -216,11 +218,12 @@ def bloque_version(canal: dict, feat: dict, artefactos: dict | None) -> tuple[st
         ("Nivel de validación", f"{E(val)}" + (f" en {E(', '.join(plat))}" if plat else "") +
          f". Televisores verificados: {E(str(tvs if tvs is not None else 'sin dato'))}."),
         ("Disponibilidad", disp),
-    ]
+    ] + ([("Limitaciones conocidas", "<ul>" + "".join(f"<li>{E(x)}</li>" for x in canal["limitaciones"]) + "</ul>")]
+         if canal.get("limitaciones") else [])
     ficha = "\n      ".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in filas)
-    intro = (f"USBTV OS {E(str(v))} es la versión vigente. Arranca y funciona en un laboratorio de emulación; "
+    intro = (f"{E(nombre) if nombre else 'USBTV OS ' + E(str(v))} es la versión vigente. Arranca y funciona en un laboratorio de emulación; "
              f"todavía no se ha probado en un televisor físico.")
-    return ficha, intro, {"version": v, "publicada": pub == "publicada", "base_android": canal.get("base_android"),
+    return ficha, intro, {"version": v, "nombre": nombre, "publicada": pub == "publicada", "base_android": canal.get("base_android"),
                           "licencia": (canal.get("licencia") or (artefactos or {}).get("licencia"))}
 
 
@@ -313,7 +316,7 @@ def construir(raiz: str, out: str, compat: dict, canales_publicados: int, hoy: s
     ctx = {
         "app": APP, "v_pcss": huella("assets/portal/portal.css"), "v_pjs": huella("assets/portal/portal.js"),
         "build_fecha": fecha_es(hoy), "p_descripcion": E(descripcion), "p_jsonld": jsonld,
-        "p_aviso_hero": (f"USBTV OS {E(str(datos['version']))} funciona hoy en laboratorio (emulación). "
+        "p_aviso_hero": (f"{E(datos['nombre']) if datos.get('nombre') else 'USBTV OS ' + E(str(datos['version']))} funciona hoy en laboratorio (emulación). "
                          f"Televisores verificados: {n_ver}."),
         "p_nota_recorrido": ("Así será el recorrido en un televisor compatible. Hoy los pasos 1 a 3 ya existen en la "
                              "plataforma de instalación; el arranque en un televisor real todavía no se ha logrado."),
