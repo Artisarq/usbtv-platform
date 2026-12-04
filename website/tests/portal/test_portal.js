@@ -48,12 +48,23 @@ async function enrutarApp(ctx) {
   });
 }
 
+// WebKit: al tomar una captura, Playwright inserta una hoja de estilo propia y la CSP del sitio la rechaza (un aviso
+// por captura, linea 0 del documento). Solo esos avisos, y solo durante una captura, se cuentan aparte; cualquier
+// otro error, o ese mismo aviso fuera de una captura, sigue haciendo fallar la prueba.
+let enFoto = 0;
+const AVISO_CAPTURA = "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive";
+async function foto(fn) {
+  enFoto++;
+  try { return await fn(); } finally { await new Promise((r) => setTimeout(r, 100)); enFoto--; }
+}
+
 async function vigilar(page) {
   const errores = [], fallidos = [];
   page.on("pageerror", (e) => errores.push(e.message));
   page.on("console", (m) => {
     if (m.type() !== "error") return;
     const l = m.location() || {};
+    if (enFoto && m.text().startsWith(AVISO_CAPTURA) && !l.lineNumber) { errores.avisosCaptura = (errores.avisosCaptura || 0) + 1; return; }
     errores.push(`${m.text()} @ ${l.url || "?"}:${l.lineNumber ?? "?"} [${errores.paso || "?"}]`);
   });
   page.on("response", (r) => { if (r.status() >= 400) fallidos.push(`${r.status()} ${r.url()}`); });
@@ -101,7 +112,7 @@ async function capturaSeccion(page, sel, archivo) {
   if (!el) return false;
   await page.evaluate(() => { document.querySelector(".cabecera").style.position = "static"; });
   await el.scrollIntoViewIfNeeded();
-  await el.screenshot({ caret: "initial", path: archivo });
+  await foto(() => el.screenshot({ caret: "initial", path: archivo }));
   await page.evaluate(() => { document.querySelector(".cabecera").style.position = ""; });
   return true;
 }
@@ -123,9 +134,9 @@ async function probarMotor(nombreMotor) {
     ok(resp && resp.status() === 200, `${et}: portal responde 200`, resp && resp.status());
     await page.waitForTimeout(2300); // fin de la animacion del televisor
     v.errores.paso = "captura-hero";
-    await page.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-hero.png`) });
+    await foto(() => page.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-hero.png`) }));
     v.errores.paso = "captura-pagina-completa";
-    await page.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-pagina-completa.png`), fullPage: true });
+    await foto(() => page.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-pagina-completa.png`), fullPage: true }));
     v.errores.paso = "desbordes";
     const d = await desbordes(page);
     ok(d.horizontal <= 0, `${et}: sin desborde horizontal`, d.horizontal);
@@ -140,7 +151,7 @@ async function probarMotor(nombreMotor) {
       await boton.click();
       ok(await page.locator("#menu").isVisible(), `${et}: el botón Menú abre el menú`);
       ok((await boton.getAttribute("aria-expanded")) === "true", `${et}: aria-expanded=true con el menú abierto`);
-      await page.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-menu-movil.png`) });
+      await foto(() => page.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-menu-movil.png`) }));
       await page.keyboard.press("Escape");
       ok(!(await page.locator("#menu").isVisible()), `${et}: Escape cierra el menú`);
     }
@@ -156,33 +167,33 @@ async function probarMotor(nombreMotor) {
       const cta = page.locator('.hero [data-instalar="hero"]');
       await cta.scrollIntoViewIfNeeded();
       await cta.hover();
-      await cta.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-hover.png`) });
+      await foto(() => cta.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-hover.png`) }));
       // foco por teclado (Firefox no aplica :focus-visible a un focus() programatico despues de usar el raton)
       await cta.focus();
       await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Tab");
       const foco = await cta.evaluate((e) => getComputedStyle(e).outlineStyle);
       ok(foco !== "none", `${et}: el botón principal muestra foco visible`, foco);
-      await page.locator(".hero").screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-foco.png`) });
+      await foto(() => page.locator(".hero").screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-foco.png`) }));
       const filtros = page.locator("[data-filtro]");
       if (await filtros.count() > 1) {
         await filtros.nth(1).click();
         const visibles = await page.locator("[data-funciones] > li:not([hidden])").count();
         const esperadas = Number(await filtros.nth(1).locator(".cuenta").textContent());
         ok(visibles === esperadas, `${et}: el filtro muestra solo su estado`, { visibles, esperadas });
-        await page.locator("#funcionalidades").screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-filtro.png`) });
+        await foto(() => page.locator("#funcionalidades").screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-filtro.png`) }));
         await filtros.nth(0).click();
       }
       const det = page.locator(".faq details").first();
       await det.locator("summary").click();
       ok(await det.evaluate((e) => e.open), `${et}: una pregunta frecuente se abre`);
-      await page.locator("#preguntas").screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-pregunta-abierta.png`) });
+      await foto(() => page.locator("#preguntas").screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-pregunta-abierta.png`) }));
       const rango = page.locator("[data-rango]");
       await rango.focus();
       for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowLeft");
       const clip = await page.locator("[data-antes]").evaluate((e) => e.style.clipPath);
       ok(/inset\(0(px)? 5[6-9]%|inset\(0(px)? 56%/.test(clip), `${et}: el comparador responde al teclado`, clip);
-      await page.locator("[data-comparador]").screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-comparador.png`) });
+      await foto(() => page.locator("[data-comparador]").screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-comparador.png`) }));
     }
 
     const resumenErrores = {};
@@ -211,7 +222,7 @@ async function probarMotor(nombreMotor) {
     ok(u.hostname === "app.usbtv.win" && u.protocol === "https:" && href === APP + "/" && plataforma === 1
       && !/Tu televisor todavía tiene futuro/.test(await page.content()),
       `${nombreMotor}: "Instalar USBTV" (${donde}) abre la plataforma en app.usbtv.win`, { url: page.url(), href, titulo });
-    if (donde === "hero") await page.screenshot({ caret: "initial", path: path.join(dir, "destino-app.usbtv.win.png") });
+    if (donde === "hero") await foto(() => page.screenshot({ caret: "initial", path: path.join(dir, "destino-app.usbtv.win.png") }));
     await ctx.close();
   }
 
@@ -226,7 +237,7 @@ async function probarMotor(nombreMotor) {
     await Promise.all([page.waitForURL(/app\.usbtv\.win\/compatibilidad/, { timeout: 20000 }).catch(() => {}), a.click()]);
     ok(page.url().startsWith(APP + "/compatibilidad") && (await page.locator("main").count()) === 1,
       `${nombreMotor}: "Comprobar mi televisor" abre la compatibilidad en app.usbtv.win`, page.url());
-    await page.screenshot({ caret: "initial", path: path.join(dir, "destino-compatibilidad.png") });
+    await foto(() => page.screenshot({ caret: "initial", path: path.join(dir, "destino-compatibilidad.png") }));
     await ctx.close();
   }
 

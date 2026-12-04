@@ -667,6 +667,21 @@ def construir(rs: str, out: str, informe_guardian: str | None, features: str | N
                                                      os.path.join(rs, "compatibility", "compat.json"))
     os.remove(os.path.join(out, "downloads", "preparar-usb.vars.json"))
 
+    # USBTV OS publicado: la tarjeta de /descargas sale del manifiesto firmado del instalador (usb-creator/preparar.json,
+    # la misma imagen que descarga USBTV Installer) y de su registro en releases/artifacts.json. Nada escrito a mano.
+    man = _leer_json(os.path.join(rs, "usb-creator", "preparar.json")) or {}
+    img = man.get("imagen") or {}
+    reg = next((a for a in (_leer_json(os.path.join(rs, "releases", "artifacts.json")) or {}).get("artefactos", [])
+                if a.get("sha256") == img.get("sha256_comprimida")), {})
+    if not img or not reg:
+        sys.exit("ERROR: usb-creator/preparar.json no coincide con ninguna imagen de releases/artifacts.json")
+    vars_os = {"os_version": man["version"], "os_archivo": img["archivo"], "os_url": img["url"],
+               "os_bytes": f"{img['bytes_comprimida']:,}".replace(",", "."), "os_tam": tam(img["bytes_comprimida"]),
+               "os_sha256": img["sha256_comprimida"], "os_plataforma": reg.get("plataforma", ""),
+               "os_arquitectura": reg.get("arquitectura", ""), "os_validacion": reg.get("validacion", ""),
+               "os_url_sha256": img["url"] + ".sha256", "os_release": img["url"].rsplit("/download/", 1)[0] + "/tag/"
+               + img["url"].rsplit("/download/", 1)[1].split("/")[0]}
+
     # listas del Guardian
     listas = guardian_to_listas.generar(os.path.join(HERE, "data_src", "autorizaciones.json"),
                                         informe_guardian, os.path.join(out, "listas"), ahora=ahora)
@@ -789,6 +804,7 @@ def construir(rs: str, out: str, informe_guardian: str | None, features: str | N
         "ultima_tam": tam(ultima["bytes"]), "ultima_bytes": f"{ultima['bytes']:,}".replace(",", "."),
         "ultima_titulo": E(ultima["titulo"]),
         **{k: E(str(v)) for k, v in vars_instalador.items()},
+        **{k: E(str(v)) for k, v in vars_os.items()},
         "arqs_compiladas": ", ".join(compiladas), "arqs_emuladas": ", ".join(emuladas),
         "n_compiladas": len(compiladas), "n_emuladas": len(emuladas),
         "indicadores": bloque_indicadores(ind),
