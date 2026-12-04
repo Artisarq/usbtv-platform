@@ -47,10 +47,12 @@
     "G03"
    ],
    "evidencia": [
-    "evidence/governance/auditoria-ultima.json"
+    "evidence/governance/auditoria-ultima.json",
+    "documentation/informes/portal/VERIFICACION-PRODUCCION-2026-12-04.md"
    ],
    "responsable": "hilo Crear portal de bienvenida usbtv.win (sitio) y hilo de gobernanza (texto)",
-   "estado": "En integración"
+   "estado": "En integración",
+   "nota": "Verificación en producción del hilo del portal (run de Actions 47260117172, 04-dic): DNS, HTTPS y certificados OK en usbtv.win, www y app; 5 botones Instalar USBTV a https://app.usbtv.win/; rutas 200 en ambos dominios. El informe entra a main con el PR del portal (rama claude/project-thread-8gu13e)."
   },
   {
    "id": "R052",
@@ -234,11 +236,12 @@
     "G03"
    ],
    "evidencia": [
-    "evidence/governance/auditoria-ultima.json"
+    "evidence/governance/auditoria-ultima.json",
+    "documentation/informes/portal/VERIFICACION-PRODUCCION-2026-12-04.md"
    ],
    "responsable": "hilo Crear portal de bienvenida usbtv.win",
    "estado": "En integración",
-   "nota": "A 2026-12-04 no existe registro DNS smartv en la zona usbtv.win (solo @, app y www), así que no hay servicio anterior que redirigir."
+   "nota": "A 2026-12-04 no existe registro DNS smartv en la zona usbtv.win (solo @, app y www), así que no hay servicio anterior que redirigir. Verificación en producción del hilo del portal (run de Actions 47260117172, 04-dic): DNS, HTTPS y certificados OK en usbtv.win, www y app; 5 botones Instalar USBTV a https://app.usbtv.win/; rutas 200 en ambos dominios. El informe entra a main con el PR del portal (rama claude/project-thread-8gu13e)."
   },
   {
    "id": "R060",
