@@ -1,0 +1,1479 @@
+echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+console:/ $ echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))E))BEGIN; getprop sys.boot_completed; echo X$((40+2))E                         <ND
+X42BEGIN
+
+X42END
+console:/ $ :/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+
+X42END
+:/ # echo X$((40+2))BEGIN; getprop sys.boot_completed; echo X$((40+2))END
+X42BEGIN
+1
+X42END
+:/ # echo X$((40+2))BEGIN; getprop ro.usbtv.version; getprop ro.usbtv.release;; getprop ro.usbtv.version; getprop ro.usbtv.release;                         < getprop ro.usbtv.channeln; getprop ro.usbtv.release; getprop ro.usbtv.channel                         <; getprop ro.usbtv.build;se; getprop ro.usbtv.channel; getprop ro.usbtv.build;                         < getprop ro.build.versionnel; getprop ro.usbtv.build; getprop ro.build.version                         <.release; getprop ro.builld; getprop ro.build.version.release; getprop ro.buil                         <d.fingerprint; uname -r -ion.release; getprop ro.build.fingerprint; uname -r -                         <m; getprop persist.sys.tiuild.fingerprint; uname -r -m; getprop persist.sys.ti                         <mezone; getprop persist.sr -m; getprop persist.sys.timezone; getprop persist.s                         <ys.locale; getprop ro.pro.timezone; getprop persist.sys.locale; getprop ro.pro                         <duct.locale; cat /proc/cmt.sys.locale; getprop ro.product.locale; cat /proc/cm                         <dline | tr ' ' '\n' | greproduct.locale; cat /proc/cmdline | tr ' ' '\n' | gre                         <p usbtv; grep -c . /proc//cmdline | tr ' ' '\n' | grep usbtv; grep -c . /proc/                         <modules; ls /sys/bus/usb/grep usbtv; grep -c . /proc/modules; ls /sys/bus/usb/                         <drivers/usb-storage/ | heoc/modules; ls /sys/bus/usb/drivers/usb-storage/ | he                         <ad -3; readlink -f /sys/bsb/drivers/usb-storage/ | head -3; readlink -f /sys/b                         <lock/sda/device | grep -o head -3; readlink -f /sys/block/sda/device | grep -o                         < usb[0-9]* | head -1; echs/block/sda/device | grep -o usb[0-9]* | head -1; ech                         <o X$((40+2))END
+X42BEGIN
+1.0.0
+1.0.0-alpha.1
+alpha
+20261204T0321Z
+12
+redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+6.8.0-151-generic x86_64
+America/Santiago
+
+es-CL
+usbtv.label=USBTV
+androidboot.usbtv_debug=1
+73
+2-1:1.0
+bind
+module
+usb2
+X42END
+:/ # echo X$((40+2))BEGIN; getprop usbtv.bootok; echo X$((40+2))END
+X42BEGIN
+1
+X42END
+:/ # echo X$((40+2))BEGIN; setprop persist.usbtv.lists_base http://10.0.2.2:80; setprop persist.usbtv.lists_base http://10.0.2.2:80                         <88/listas/; logcat -b maiists_base http://10.0.2.2:8088/listas/; logcat -b mai                         <n -c; am start -a android:8088/listas/; logcat -b main -c; am start -a android                         <.intent.action.MAIN -c anmain -c; am start -a android.intent.action.MAIN -c an                         <droid.intent.category.HOMoid.intent.action.MAIN -c android.intent.category.HOM                         <E >/dev/null; echo X$((40 android.intent.category.HOME >/dev/null; echo X$((40                         <+2))END
+X42BEGIN
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:06:35.685  1771  1771 I USBTV   : servidor de listas: http://10.0.2.2:8088/listas/
+12-04 04:06:37.580  1771  1771 I USBTV   : filtro: Todos busqueda: '' canales=3
+12-04 04:06:37.711  1771  1771 I USBTV   : listas: verificado, nuevo (serial 2026120301) canales=3
+12-04 04:06:37.714  1771  1771 I USBTV   : aviso: Listas actualizadas: 3 canales
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{4e40d06 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; cmd package resolve-activity -c android.intent.cate; cmd package resolve-activity -c android.intent.cate                         <gory.HOME -a android.inteivity -c android.intent.category.HOME -a android.inte                         <nt.action.MAIN | grep -m1ategory.HOME -a android.intent.action.MAIN | grep -m1                         < name=; echo X$((40+2))ENntent.action.MAIN | grep -m1 name=; echo X$((40+2))EN                         <D
+X42BEGIN
+  name=win.usbtv.launcher.MainActivity
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:07:15.032  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:07:15.238  1771  1771 I USBTV   : carpeta: (ubicaciones)
+12-04 04:07:17.476  1771  1771 I USBTV   : seccion: Aplicaciones
+12-04 04:07:19.210  1771  1771 I USBTV   : seccion: Listas USBTV
+12-04 04:07:21.655  1771  1771 I USBTV   : seccion: Configuracion
+12-04 04:07:23.420  1771  1771 I USBTV   : seccion: Almacenamiento
+12-04 04:07:26.423  1771  1771 I USBTV   : seccion: Informacion del dispositivo
+12-04 04:07:26.547  1771  1771 I USBTV   : info dispositivo: USBTV: USBTV 1.0 Alpha — Edición de laboratorio  (1.0.0-alpha.1)   build 20261204T0321Z|Android: 12 (API 31)   SP1A.210812.016.C2|Dispositivo: redroid redroid12_x86_64_only  (redroid_x86_64_only, hardware redroid)|Arquitectura: x86_64   ABI: [x86_64, arm64-v8a]|Procesador: QEMU TCG CPU version 2.5+   ·   4 nucleos|Memoria: 3.82 GB en total, 3.16 GB disponibles|Kernel: Linux 6.8.0-151-generic|Pantalla: 1280x720, 160 dpi|Idioma: es_CL   ·   Zona horaria: America/Santiago|Red: Ethernet conectada   ·   IP: eth0 10.0.2.15  |Ranura de arranque: a   ·   Encendido hace 4 min|Huella del sistema: redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+12-04 04:07:27.676  1771  1771 I USBTV   : seccion: Diagnostico
+12-04 04:07:27.782  1771  2263 I USBTV   : diagnostico red: DNS 10.0.2.2 -> 10.0.2.2, HTTP 200 en 67 ms
+12-04 04:07:29.976  1771  1771 I USBTV   : seccion: Actualizaciones
+12-04 04:07:29.979  1771  1771 I USBTV   : version mostrada: USBTV 1.0 Alpha — Edición de laboratorio | 1.0.0-alpha.1 | canal alpha
+12-04 04:07:32.178  1771  1771 I USBTV   : seccion: Acerca de
+12-04 04:07:32.180  1771  1771 I USBTV   : acerca de: USBTV 1.0 Alpha — Edición de laboratorio | Android 12
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{4e40d06 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:08:20.031  1771  1771 I USBTV   : reproduciendo USBTV LAB senal de prueba 426x240 (composicion por software)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:08:20.031  1771  1771 I USBTV   : reproduciendo USBTV LAB senal de prueba 426x240 (composicion por software)
+12-04 04:08:21.774  1771  2410 I USBTV   : cuadros recibidos: 1
+12-04 04:08:22.350  1771  2410 I USBTV   : conversion 426x240: 559 ms
+12-04 04:08:22.350  1771  2410 I USBTV   : cuadros mostrados: 1
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:08:20.031  1771  1771 I USBTV   : reproduciendo USBTV LAB senal de prueba 426x240 (composicion por software)
+12-04 04:08:21.774  1771  2410 I USBTV   : cuadros recibidos: 1
+12-04 04:08:22.350  1771  2410 I USBTV   : conversion 426x240: 559 ms
+12-04 04:08:22.350  1771  2410 I USBTV   : cuadros mostrados: 1
+12-04 04:08:26.285  1771  2410 I USBTV   : conversion 426x240: 16 ms
+12-04 04:08:28.843  1771  2410 I USBTV   : cuadros mostrados: 100
+12-04 04:08:28.854  1771  2410 I USBTV   : cuadros recibidos: 101
+12-04 04:08:28.994  1771  2410 I USBTV   : conversion 426x240: 139 ms
+12-04 04:08:35.838  1771  1771 I USBTV   : pausa en 0:13
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:08:20.031  1771  1771 I USBTV   : reproduciendo USBTV LAB senal de prueba 426x240 (composicion por software)
+12-04 04:08:21.774  1771  2410 I USBTV   : cuadros recibidos: 1
+12-04 04:08:22.350  1771  2410 I USBTV   : conversion 426x240: 559 ms
+12-04 04:08:22.350  1771  2410 I USBTV   : cuadros mostrados: 1
+12-04 04:08:26.285  1771  2410 I USBTV   : conversion 426x240: 16 ms
+12-04 04:08:28.843  1771  2410 I USBTV   : cuadros mostrados: 100
+12-04 04:08:28.854  1771  2410 I USBTV   : cuadros recibidos: 101
+12-04 04:08:28.994  1771  2410 I USBTV   : conversion 426x240: 139 ms
+12-04 04:08:35.838  1771  1771 I USBTV   : pausa en 0:13
+12-04 04:08:40.651  1771  1771 I USBTV   : reanudado en 0:13
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:08:54.795  1771  1771 W USBTV   : error de reproduccion 1/-1004
+12-04 04:08:54.800  1771  1771 W USBTV   : error: canal USBTV LAB canal caido (prueba de error) error 1/-1004, reintento 1
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:08:54.795  1771  1771 W USBTV   : error de reproduccion 1/-1004
+12-04 04:08:54.800  1771  1771 W USBTV   : error: canal USBTV LAB canal caido (prueba de error) error 1/-1004, reintento 1
+12-04 04:08:58.019  1771  1771 W USBTV   : error de reproduccion 1/-1004
+12-04 04:08:58.024  1771  1771 W USBTV   : error: canal USBTV LAB canal caido (prueba de error) error 1/-1004, reintento 2
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:08:54.795  1771  1771 W USBTV   : error de reproduccion 1/-1004
+12-04 04:08:54.800  1771  1771 W USBTV   : error: canal USBTV LAB canal caido (prueba de error) error 1/-1004, reintento 1
+12-04 04:08:58.019  1771  1771 W USBTV   : error de reproduccion 1/-1004
+12-04 04:08:58.024  1771  1771 W USBTV   : error: canal USBTV LAB canal caido (prueba de error) error 1/-1004, reintento 2
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:08:54.795  1771  1771 W USBTV   : error de reproduccion 1/-1004
+12-04 04:08:54.800  1771  1771 W USBTV   : error: canal USBTV LAB canal caido (prueba de error) error 1/-1004, reintento 1
+12-04 04:08:58.019  1771  1771 W USBTV   : error de reproduccion 1/-1004
+12-04 04:08:58.024  1771  1771 W USBTV   : error: canal USBTV LAB canal caido (prueba de error) error 1/-1004, reintento 2
+12-04 04:09:01.240  1771  1771 W USBTV   : error de reproduccion 1/-1004
+12-04 04:09:01.244  1771  1771 W USBTV   : error: Canal no disponible error 1/-1004
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{4e40d06 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:09:46.587  1771  1771 I USBTV   : aviso: Agregado a favoritos: USBTV LAB canal caido (prueba de error)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:09:46.587  1771  1771 I USBTV   : aviso: Agregado a favoritos: USBTV LAB canal caido (prueba de error)
+12-04 04:09:50.155  1771  1771 I USBTV   : filtro: Favoritos busqueda: '' canales=1
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:09:46.587  1771  1771 I USBTV   : aviso: Agregado a favoritos: USBTV LAB canal caido (prueba de error)
+12-04 04:09:50.155  1771  1771 I USBTV   : filtro: Favoritos busqueda: '' canales=1
+12-04 04:09:53.538  1771  1771 I USBTV   : filtro: Recientes busqueda: '' canales=1
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:09:46.587  1771  1771 I USBTV   : aviso: Agregado a favoritos: USBTV LAB canal caido (prueba de error)
+12-04 04:09:50.155  1771  1771 I USBTV   : filtro: Favoritos busqueda: '' canales=1
+12-04 04:09:53.538  1771  1771 I USBTV   : filtro: Recientes busqueda: '' canales=1
+12-04 04:09:56.940  1771  1771 I USBTV   : filtro: Lista: chile busqueda: '' canales=2
+12-04 04:10:00.083  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: '' canales=1
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:09:46.587  1771  1771 I USBTV   : aviso: Agregado a favoritos: USBTV LAB canal caido (prueba de error)
+12-04 04:09:50.155  1771  1771 I USBTV   : filtro: Favoritos busqueda: '' canales=1
+12-04 04:09:53.538  1771  1771 I USBTV   : filtro: Recientes busqueda: '' canales=1
+12-04 04:09:56.940  1771  1771 I USBTV   : filtro: Lista: chile busqueda: '' canales=2
+12-04 04:10:00.083  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: '' canales=1
+12-04 04:10:01.637  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'b' canales=1
+12-04 04:10:03.774  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'ba' canales=1
+12-04 04:10:05.464  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'bar' canales=1
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:09:46.587  1771  1771 I USBTV   : aviso: Agregado a favoritos: USBTV LAB canal caido (prueba de error)
+12-04 04:09:50.155  1771  1771 I USBTV   : filtro: Favoritos busqueda: '' canales=1
+12-04 04:09:53.538  1771  1771 I USBTV   : filtro: Recientes busqueda: '' canales=1
+12-04 04:09:56.940  1771  1771 I USBTV   : filtro: Lista: chile busqueda: '' canales=2
+12-04 04:10:00.083  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: '' canales=1
+12-04 04:10:01.637  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'b' canales=1
+12-04 04:10:03.774  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'ba' canales=1
+12-04 04:10:05.464  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'bar' canales=1
+12-04 04:10:08.155  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'barx' canales=0
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:09:46.587  1771  1771 I USBTV   : aviso: Agregado a favoritos: USBTV LAB canal caido (prueba de error)
+12-04 04:09:50.155  1771  1771 I USBTV   : filtro: Favoritos busqueda: '' canales=1
+12-04 04:09:53.538  1771  1771 I USBTV   : filtro: Recientes busqueda: '' canales=1
+12-04 04:09:56.940  1771  1771 I USBTV   : filtro: Lista: chile busqueda: '' canales=2
+12-04 04:10:00.083  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: '' canales=1
+12-04 04:10:01.637  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'b' canales=1
+12-04 04:10:03.774  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'ba' canales=1
+12-04 04:10:05.464  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'bar' canales=1
+12-04 04:10:08.155  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: 'barx' canales=0
+12-04 04:10:11.249  1771  1771 I USBTV   : filtro: Lista: internacional busqueda: '' canales=1
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:10:18.936  1771  1771 I USBTV   : filtro: Pais: CL busqueda: '' canales=2
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:10:18.936  1771  1771 I USBTV   : filtro: Pais: CL busqueda: '' canales=2
+12-04 04:10:22.963  1771  1771 I USBTV   : filtro: Pais: INT busqueda: '' canales=1
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:10:18.936  1771  1771 I USBTV   : filtro: Pais: CL busqueda: '' canales=2
+12-04 04:10:22.963  1771  1771 I USBTV   : filtro: Pais: INT busqueda: '' canales=1
+12-04 04:10:26.651  1771  1771 I USBTV   : filtro: Categoria: laboratorio busqueda: '' canales=2
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:10:18.936  1771  1771 I USBTV   : filtro: Pais: CL busqueda: '' canales=2
+12-04 04:10:22.963  1771  1771 I USBTV   : filtro: Pais: INT busqueda: '' canales=1
+12-04 04:10:26.651  1771  1771 I USBTV   : filtro: Categoria: laboratorio busqueda: '' canales=2
+12-04 04:10:30.383  1771  1771 I USBTV   : filtro: Categoria: pruebas busqueda: '' canales=1
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:10:18.936  1771  1771 I USBTV   : filtro: Pais: CL busqueda: '' canales=2
+12-04 04:10:22.963  1771  1771 I USBTV   : filtro: Pais: INT busqueda: '' canales=1
+12-04 04:10:26.651  1771  1771 I USBTV   : filtro: Categoria: laboratorio busqueda: '' canales=2
+12-04 04:10:30.383  1771  1771 I USBTV   : filtro: Categoria: pruebas busqueda: '' canales=1
+12-04 04:10:35.044  1771  1771 I USBTV   : filtro: Todos busqueda: '' canales=3
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:10:18.936  1771  1771 I USBTV   : filtro: Pais: CL busqueda: '' canales=2
+12-04 04:10:22.963  1771  1771 I USBTV   : filtro: Pais: INT busqueda: '' canales=1
+12-04 04:10:26.651  1771  1771 I USBTV   : filtro: Categoria: laboratorio busqueda: '' canales=2
+12-04 04:10:30.383  1771  1771 I USBTV   : filtro: Categoria: pruebas busqueda: '' canales=1
+12-04 04:10:35.044  1771  1771 I USBTV   : filtro: Todos busqueda: '' canales=3
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{4e40d06 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:05.677  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:11:05.723  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:17.301  1771  1771 I USBTV   : abrir: /usbtv/media
+12-04 04:11:17.375  1771  1771 I USBTV   : carpeta: /usbtv/media
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:32.636  1771  1771 I USBTV   : abrir: /usbtv/media/video
+12-04 04:11:32.652  1771  1771 I USBTV   : carpeta: /usbtv/media/video
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:46.959  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264-aac.mp4
+12-04 04:11:47.868  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:00 / 3:00
+12-04 04:11:47.871  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264-aac.mp4 426x240
+12-04 04:11:48.913  1771  4396 I USBTV   : conversion 426x240: 43 ms
+12-04 04:11:48.914  1771  4396 I USBTV   : cuadros mostrados: 1
+12-04 04:11:51.588  1771  1771 I USBTV   : subtitulo: 'USBTV 1.0 Alpha - subtitulo de prueba 1' en 0:02
+12-04 04:11:53.983  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:04 / 3:00
+12-04 04:11:53.985  1771  1771 I USBTV   : subtitulo: 'Contenido de laboratorio generado por el proyecto' en 0:04
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:46.959  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264-aac.mp4
+12-04 04:11:47.868  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:00 / 3:00
+12-04 04:11:47.871  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264-aac.mp4 426x240
+12-04 04:11:48.913  1771  4396 I USBTV   : conversion 426x240: 43 ms
+12-04 04:11:48.914  1771  4396 I USBTV   : cuadros mostrados: 1
+12-04 04:11:51.588  1771  1771 I USBTV   : subtitulo: 'USBTV 1.0 Alpha - subtitulo de prueba 1' en 0:02
+12-04 04:11:53.983  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:04 / 3:00
+12-04 04:11:53.985  1771  1771 I USBTV   : subtitulo: 'Contenido de laboratorio generado por el proyecto' en 0:04
+12-04 04:11:59.292  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:09 / 3:00
+12-04 04:11:59.304  1771  1771 I USBTV   : subtitulo: '' en 0:09
+12-04 04:12:02.287  1771  1771 I USBTV   : subtitulo: 'Pista de audio: 440 Hz (spa) o 880 Hz (eng)' en 0:11
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:46.959  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264-aac.mp4
+12-04 04:11:47.868  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:00 / 3:00
+12-04 04:11:47.871  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264-aac.mp4 426x240
+12-04 04:11:48.913  1771  4396 I USBTV   : conversion 426x240: 43 ms
+12-04 04:11:48.914  1771  4396 I USBTV   : cuadros mostrados: 1
+12-04 04:11:51.588  1771  1771 I USBTV   : subtitulo: 'USBTV 1.0 Alpha - subtitulo de prueba 1' en 0:02
+12-04 04:11:53.983  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:04 / 3:00
+12-04 04:11:53.985  1771  1771 I USBTV   : subtitulo: 'Contenido de laboratorio generado por el proyecto' en 0:04
+12-04 04:11:59.292  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:09 / 3:00
+12-04 04:11:59.304  1771  1771 I USBTV   : subtitulo: '' en 0:09
+12-04 04:12:02.287  1771  1771 I USBTV   : subtitulo: 'Pista de audio: 440 Hz (spa) o 880 Hz (eng)' en 0:11
+12-04 04:12:05.305  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:14 / 3:00
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:46.959  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264-aac.mp4
+12-04 04:11:47.868  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:00 / 3:00
+12-04 04:11:47.871  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264-aac.mp4 426x240
+12-04 04:11:48.913  1771  4396 I USBTV   : conversion 426x240: 43 ms
+12-04 04:11:48.914  1771  4396 I USBTV   : cuadros mostrados: 1
+12-04 04:11:51.588  1771  1771 I USBTV   : subtitulo: 'USBTV 1.0 Alpha - subtitulo de prueba 1' en 0:02
+12-04 04:11:53.983  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:04 / 3:00
+12-04 04:11:53.985  1771  1771 I USBTV   : subtitulo: 'Contenido de laboratorio generado por el proyecto' en 0:04
+12-04 04:11:59.292  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:09 / 3:00
+12-04 04:11:59.304  1771  1771 I USBTV   : subtitulo: '' en 0:09
+12-04 04:12:02.287  1771  1771 I USBTV   : subtitulo: 'Pista de audio: 440 Hz (spa) o 880 Hz (eng)' en 0:11
+12-04 04:12:05.305  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:14 / 3:00
+12-04 04:12:10.067  1771  1771 I USBTV   : pista de audio 2 eng seleccionada
+12-04 04:12:10.112  1771  1771 I USBTV   : subtitulo: '' en 0:19
+12-04 04:12:14.135  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:21 / 3:00
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:46.959  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264-aac.mp4
+12-04 04:11:47.868  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:00 / 3:00
+12-04 04:11:47.871  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264-aac.mp4 426x240
+12-04 04:11:48.913  1771  4396 I USBTV   : conversion 426x240: 43 ms
+12-04 04:11:48.914  1771  4396 I USBTV   : cuadros mostrados: 1
+12-04 04:11:51.588  1771  1771 I USBTV   : subtitulo: 'USBTV 1.0 Alpha - subtitulo de prueba 1' en 0:02
+12-04 04:11:53.983  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:04 / 3:00
+12-04 04:11:53.985  1771  1771 I USBTV   : subtitulo: 'Contenido de laboratorio generado por el proyecto' en 0:04
+12-04 04:11:59.292  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:09 / 3:00
+12-04 04:11:59.304  1771  1771 I USBTV   : subtitulo: '' en 0:09
+12-04 04:12:02.287  1771  1771 I USBTV   : subtitulo: 'Pista de audio: 440 Hz (spa) o 880 Hz (eng)' en 0:11
+12-04 04:12:05.305  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:14 / 3:00
+12-04 04:12:10.067  1771  1771 I USBTV   : pista de audio 2 eng seleccionada
+12-04 04:12:10.112  1771  1771 I USBTV   : subtitulo: '' en 0:19
+12-04 04:12:14.135  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:21 / 3:00
+12-04 04:12:19.657  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:26 / 3:00
+12-04 04:12:19.671  1771  1771 I USBTV   : aspecto Rellenar
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:46.959  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264-aac.mp4
+12-04 04:11:47.868  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:00 / 3:00
+12-04 04:11:47.871  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264-aac.mp4 426x240
+12-04 04:11:48.913  1771  4396 I USBTV   : conversion 426x240: 43 ms
+12-04 04:11:48.914  1771  4396 I USBTV   : cuadros mostrados: 1
+12-04 04:11:51.588  1771  1771 I USBTV   : subtitulo: 'USBTV 1.0 Alpha - subtitulo de prueba 1' en 0:02
+12-04 04:11:53.983  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:04 / 3:00
+12-04 04:11:53.985  1771  1771 I USBTV   : subtitulo: 'Contenido de laboratorio generado por el proyecto' en 0:04
+12-04 04:11:59.292  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:09 / 3:00
+12-04 04:11:59.304  1771  1771 I USBTV   : subtitulo: '' en 0:09
+12-04 04:12:02.287  1771  1771 I USBTV   : subtitulo: 'Pista de audio: 440 Hz (spa) o 880 Hz (eng)' en 0:11
+12-04 04:12:05.305  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:14 / 3:00
+12-04 04:12:10.067  1771  1771 I USBTV   : pista de audio 2 eng seleccionada
+12-04 04:12:10.112  1771  1771 I USBTV   : subtitulo: '' en 0:19
+12-04 04:12:14.135  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:21 / 3:00
+12-04 04:12:19.657  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:26 / 3:00
+12-04 04:12:19.671  1771  1771 I USBTV   : aspecto Rellenar
+12-04 04:12:26.830  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:33 / 3:00
+12-04 04:12:31.390  1771  1771 I USBTV   : aspecto Estirar
+12-04 04:12:33.962  1771  1771 I USBTV   : aspecto 16:9
+12-04 04:12:36.585  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:41 / 3:00
+12-04 04:12:36.596  1771  1771 I USBTV   : aspecto 4:3
+12-04 04:12:38.842  1771  1771 I USBTV   : aspecto Ajustar
+12-04 04:12:40.776  1771  1771 I USBTV   : pausa en 0:45
+12-04 04:12:43.859  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:45 / 3:00
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:46.959  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264-aac.mp4
+12-04 04:11:47.868  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:00 / 3:00
+12-04 04:11:47.871  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264-aac.mp4 426x240
+12-04 04:11:48.913  1771  4396 I USBTV   : conversion 426x240: 43 ms
+12-04 04:11:48.914  1771  4396 I USBTV   : cuadros mostrados: 1
+12-04 04:11:51.588  1771  1771 I USBTV   : subtitulo: 'USBTV 1.0 Alpha - subtitulo de prueba 1' en 0:02
+12-04 04:11:53.983  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:04 / 3:00
+12-04 04:11:53.985  1771  1771 I USBTV   : subtitulo: 'Contenido de laboratorio generado por el proyecto' en 0:04
+12-04 04:11:59.292  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:09 / 3:00
+12-04 04:11:59.304  1771  1771 I USBTV   : subtitulo: '' en 0:09
+12-04 04:12:02.287  1771  1771 I USBTV   : subtitulo: 'Pista de audio: 440 Hz (spa) o 880 Hz (eng)' en 0:11
+12-04 04:12:05.305  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:14 / 3:00
+12-04 04:12:10.067  1771  1771 I USBTV   : pista de audio 2 eng seleccionada
+12-04 04:12:10.112  1771  1771 I USBTV   : subtitulo: '' en 0:19
+12-04 04:12:14.135  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:21 / 3:00
+12-04 04:12:19.657  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:26 / 3:00
+12-04 04:12:19.671  1771  1771 I USBTV   : aspecto Rellenar
+12-04 04:12:26.830  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:33 / 3:00
+12-04 04:12:31.390  1771  1771 I USBTV   : aspecto Estirar
+12-04 04:12:33.962  1771  1771 I USBTV   : aspecto 16:9
+12-04 04:12:36.585  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:41 / 3:00
+12-04 04:12:36.596  1771  1771 I USBTV   : aspecto 4:3
+12-04 04:12:38.842  1771  1771 I USBTV   : aspecto Ajustar
+12-04 04:12:40.776  1771  1771 I USBTV   : pausa en 0:45
+12-04 04:12:43.859  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:45 / 3:00
+12-04 04:12:48.563  1771  1771 I USBTV   : reanudado en 0:45
+12-04 04:12:52.720  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:49 / 3:00
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:46.959  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264-aac.mp4
+12-04 04:11:47.868  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:00 / 3:00
+12-04 04:11:47.871  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264-aac.mp4 426x240
+12-04 04:11:48.913  1771  4396 I USBTV   : conversion 426x240: 43 ms
+12-04 04:11:48.914  1771  4396 I USBTV   : cuadros mostrados: 1
+12-04 04:11:51.588  1771  1771 I USBTV   : subtitulo: 'USBTV 1.0 Alpha - subtitulo de prueba 1' en 0:02
+12-04 04:11:53.983  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:04 / 3:00
+12-04 04:11:53.985  1771  1771 I USBTV   : subtitulo: 'Contenido de laboratorio generado por el proyecto' en 0:04
+12-04 04:11:59.292  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:09 / 3:00
+12-04 04:11:59.304  1771  1771 I USBTV   : subtitulo: '' en 0:09
+12-04 04:12:02.287  1771  1771 I USBTV   : subtitulo: 'Pista de audio: 440 Hz (spa) o 880 Hz (eng)' en 0:11
+12-04 04:12:05.305  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:14 / 3:00
+12-04 04:12:10.067  1771  1771 I USBTV   : pista de audio 2 eng seleccionada
+12-04 04:12:10.112  1771  1771 I USBTV   : subtitulo: '' en 0:19
+12-04 04:12:14.135  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:21 / 3:00
+12-04 04:12:19.657  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:26 / 3:00
+12-04 04:12:19.671  1771  1771 I USBTV   : aspecto Rellenar
+12-04 04:12:26.830  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:33 / 3:00
+12-04 04:12:31.390  1771  1771 I USBTV   : aspecto Estirar
+12-04 04:12:33.962  1771  1771 I USBTV   : aspecto 16:9
+12-04 04:12:36.585  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:41 / 3:00
+12-04 04:12:36.596  1771  1771 I USBTV   : aspecto 4:3
+12-04 04:12:38.842  1771  1771 I USBTV   : aspecto Ajustar
+12-04 04:12:40.776  1771  1771 I USBTV   : pausa en 0:45
+12-04 04:12:43.859  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:45 / 3:00
+12-04 04:12:48.563  1771  1771 I USBTV   : reanudado en 0:45
+12-04 04:12:52.720  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:49 / 3:00
+12-04 04:12:59.153  1771  1771 I USBTV   : Volumen 40 %
+12-04 04:12:59.284  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:55 / 3:00
+12-04 04:13:04.425  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 1:00 / 3:00
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:11:46.959  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264-aac.mp4
+12-04 04:11:47.868  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:00 / 3:00
+12-04 04:11:47.871  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264-aac.mp4 426x240
+12-04 04:11:48.913  1771  4396 I USBTV   : conversion 426x240: 43 ms
+12-04 04:11:48.914  1771  4396 I USBTV   : cuadros mostrados: 1
+12-04 04:11:51.588  1771  1771 I USBTV   : subtitulo: 'USBTV 1.0 Alpha - subtitulo de prueba 1' en 0:02
+12-04 04:11:53.983  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:04 / 3:00
+12-04 04:11:53.985  1771  1771 I USBTV   : subtitulo: 'Contenido de laboratorio generado por el proyecto' en 0:04
+12-04 04:11:59.292  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:09 / 3:00
+12-04 04:11:59.304  1771  1771 I USBTV   : subtitulo: '' en 0:09
+12-04 04:12:02.287  1771  1771 I USBTV   : subtitulo: 'Pista de audio: 440 Hz (spa) o 880 Hz (eng)' en 0:11
+12-04 04:12:05.305  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:14 / 3:00
+12-04 04:12:10.067  1771  1771 I USBTV   : pista de audio 2 eng seleccionada
+12-04 04:12:10.112  1771  1771 I USBTV   : subtitulo: '' en 0:19
+12-04 04:12:14.135  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:21 / 3:00
+12-04 04:12:19.657  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:26 / 3:00
+12-04 04:12:19.671  1771  1771 I USBTV   : aspecto Rellenar
+12-04 04:12:26.830  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:33 / 3:00
+12-04 04:12:31.390  1771  1771 I USBTV   : aspecto Estirar
+12-04 04:12:33.962  1771  1771 I USBTV   : aspecto 16:9
+12-04 04:12:36.585  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:41 / 3:00
+12-04 04:12:36.596  1771  1771 I USBTV   : aspecto 4:3
+12-04 04:12:38.842  1771  1771 I USBTV   : aspecto Ajustar
+12-04 04:12:40.776  1771  1771 I USBTV   : pausa en 0:45
+12-04 04:12:43.859  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:45 / 3:00
+12-04 04:12:48.563  1771  1771 I USBTV   : reanudado en 0:45
+12-04 04:12:52.720  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:49 / 3:00
+12-04 04:12:59.153  1771  1771 I USBTV   : Volumen 40 %
+12-04 04:12:59.284  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:55 / 3:00
+12-04 04:13:04.425  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 1:00 / 3:00
+12-04 04:13:11.698  1771  1771 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 1:06 / 3:00
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{4e40d06 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:13:42.871  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:13:42.878  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:13:42.871  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:13:42.878  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:13:57.164  1771  1771 I USBTV   : abrir: /usbtv/media
+12-04 04:13:57.170  1771  1771 I USBTV   : carpeta: /usbtv/media
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:14:11.248  1771  1771 I USBTV   : abrir: /usbtv/media/video
+12-04 04:14:11.283  1771  1771 I USBTV   : carpeta: /usbtv/media/video
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:14:24.594  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264.mkv
+12-04 04:14:25.810  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:00 / 1:30
+12-04 04:14:25.812  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264.mkv 426x240
+12-04 04:14:26.786  1771  7746 I USBTV   : conversion 426x240: 65 ms
+12-04 04:14:26.787  1771  7746 I USBTV   : cuadros mostrados: 1
+12-04 04:14:31.681  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:04 / 1:30
+12-04 04:14:34.191  1771  7746 I USBTV   : conversion 426x240: 38 ms
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:14:24.594  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264.mkv
+12-04 04:14:25.810  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:00 / 1:30
+12-04 04:14:25.812  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264.mkv 426x240
+12-04 04:14:26.786  1771  7746 I USBTV   : conversion 426x240: 65 ms
+12-04 04:14:26.787  1771  7746 I USBTV   : cuadros mostrados: 1
+12-04 04:14:31.681  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:04 / 1:30
+12-04 04:14:34.191  1771  7746 I USBTV   : conversion 426x240: 38 ms
+12-04 04:14:34.954  1771  7746 I USBTV   : cuadros recibidos: 201
+12-04 04:14:37.061  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:09 / 1:30
+12-04 04:14:40.552  1771  7746 I USBTV   : cuadros mostrados: 100
+12-04 04:14:40.649  1771  7746 I USBTV   : conversion 426x240: 28 ms
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:14:24.594  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264.mkv
+12-04 04:14:25.810  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:00 / 1:30
+12-04 04:14:25.812  1771  1771 I USBTV   : reproduciendo archivo usbtv-prueba-h264.mkv 426x240
+12-04 04:14:26.786  1771  7746 I USBTV   : conversion 426x240: 65 ms
+12-04 04:14:26.787  1771  7746 I USBTV   : cuadros mostrados: 1
+12-04 04:14:31.681  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:04 / 1:30
+12-04 04:14:34.191  1771  7746 I USBTV   : conversion 426x240: 38 ms
+12-04 04:14:34.954  1771  7746 I USBTV   : cuadros recibidos: 201
+12-04 04:14:37.061  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:09 / 1:30
+12-04 04:14:40.552  1771  7746 I USBTV   : cuadros mostrados: 100
+12-04 04:14:40.649  1771  7746 I USBTV   : conversion 426x240: 28 ms
+12-04 04:14:42.627  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:14 / 1:30
+12-04 04:14:45.228  1771  7746 I USBTV   : conversion 426x240: 187 ms
+12-04 04:14:48.490  1771  7746 I USBTV   : cuadros recibidos: 301
+12-04 04:14:49.303  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:21 / 1:30
+12-04 04:14:53.896  1771  7746 I USBTV   : cuadros mostrados: 200
+12-04 04:14:54.080  1771  7746 I USBTV   : conversion 426x240: 130 ms
+12-04 04:14:54.931  1771  1771 I USBTV   : posicion usbtv-prueba-h264.mkv 0:25 / 1:30
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{4e40d06 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:15:31.220  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:15:31.296  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:15:31.220  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:15:31.296  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:15:46.874  1771  1771 I USBTV   : abrir: /usbtv/media
+12-04 04:15:46.888  1771  1771 I USBTV   : carpeta: /usbtv/media
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:16:01.745  1771  1771 I USBTV   : abrir: /usbtv/media/video
+12-04 04:16:01.762  1771  1771 I USBTV   : carpeta: /usbtv/media/video
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:16:16.867  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-mpeg4.avi
+12-04 04:16:17.453  1771  1771 W USBTV   : error de reproduccion 1/-2147483648
+12-04 04:16:17.469  1771  1771 W USBTV   : error: Archivo no reproducible: usbtv-prueba-mpeg4.avi error 1/-2147483648
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:16:16.867  1771  1771 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-mpeg4.avi
+12-04 04:16:17.453  1771  1771 W USBTV   : error de reproduccion 1/-2147483648
+12-04 04:16:17.469  1771  1771 W USBTV   : error: Archivo no reproducible: usbtv-prueba-mpeg4.avi error 1/-2147483648
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{4e40d06 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:17:03.605  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:17:03.612  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:17:03.605  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:17:03.612  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:17:18.787  1771  1771 I USBTV   : abrir: /usbtv/media
+12-04 04:17:18.806  1771  1771 I USBTV   : carpeta: /usbtv/media
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:17:29.021  1771  1771 I USBTV   : abrir: /usbtv/media/audio
+12-04 04:17:29.032  1771  1771 I USBTV   : carpeta: /usbtv/media/audio
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:17:38.174  1771  1771 I USBTV   : abrir: /usbtv/media/audio/usbtv-tono-523hz.mp3
+12-04 04:17:38.639  1771  1771 I USBTV   : reproduciendo archivo usbtv-tono-523hz.mp3 (audio)
+12-04 04:17:38.692  1771  1771 I USBTV   : posicion usbtv-tono-523hz.mp3 0:00 / 0:12
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:17:38.174  1771  1771 I USBTV   : abrir: /usbtv/media/audio/usbtv-tono-523hz.mp3
+12-04 04:17:38.639  1771  1771 I USBTV   : reproduciendo archivo usbtv-tono-523hz.mp3 (audio)
+12-04 04:17:38.692  1771  1771 I USBTV   : posicion usbtv-tono-523hz.mp3 0:00 / 0:12
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:17:38.174  1771  1771 I USBTV   : abrir: /usbtv/media/audio/usbtv-tono-523hz.mp3
+12-04 04:17:38.639  1771  1771 I USBTV   : reproduciendo archivo usbtv-tono-523hz.mp3 (audio)
+12-04 04:17:38.692  1771  1771 I USBTV   : posicion usbtv-tono-523hz.mp3 0:00 / 0:12
+12-04 04:17:43.827  1771  1771 I USBTV   : posicion usbtv-tono-523hz.mp3 0:04 / 0:12
+12-04 04:17:45.786  1771  1771 I USBTV   : reproduciendo archivo usbtv-tono-659hz.aac (audio)
+12-04 04:17:49.043  1771  1771 I USBTV   : posicion usbtv-tono-659hz.aac 0:02 / 0:12
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:17:38.174  1771  1771 I USBTV   : abrir: /usbtv/media/audio/usbtv-tono-523hz.mp3
+12-04 04:17:38.639  1771  1771 I USBTV   : reproduciendo archivo usbtv-tono-523hz.mp3 (audio)
+12-04 04:17:38.692  1771  1771 I USBTV   : posicion usbtv-tono-523hz.mp3 0:00 / 0:12
+12-04 04:17:43.827  1771  1771 I USBTV   : posicion usbtv-tono-523hz.mp3 0:04 / 0:12
+12-04 04:17:45.786  1771  1771 I USBTV   : reproduciendo archivo usbtv-tono-659hz.aac (audio)
+12-04 04:17:49.043  1771  1771 I USBTV   : posicion usbtv-tono-659hz.aac 0:02 / 0:12
+12-04 04:17:50.048  1771  1771 I USBTV   : reproduciendo archivo usbtv-tono-784hz.m4a (audio)
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{4e40d06 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:18:29.544  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:18:29.556  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:18:29.544  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:18:29.556  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:18:43.841  1771  1771 I USBTV   : abrir: /usbtv/media
+12-04 04:18:43.861  1771  1771 I USBTV   : carpeta: /usbtv/media
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:18:56.451  1771  1771 I USBTV   : abrir: /usbtv/media/imagenes
+12-04 04:18:56.498  1771  1771 I USBTV   : carpeta: /usbtv/media/imagenes
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:19:05.919  1771  1771 I USBTV   : abrir: /usbtv/media/imagenes/usbtv-prueba-jpg.jpg
+12-04 04:19:06.277  1771  1771 I USBTV   : imagen usbtv-prueba-jpg.jpg 1280x720
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:19:05.919  1771  1771 I USBTV   : abrir: /usbtv/media/imagenes/usbtv-prueba-jpg.jpg
+12-04 04:19:06.277  1771  1771 I USBTV   : imagen usbtv-prueba-jpg.jpg 1280x720
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:19:05.919  1771  1771 I USBTV   : abrir: /usbtv/media/imagenes/usbtv-prueba-jpg.jpg
+12-04 04:19:06.277  1771  1771 I USBTV   : imagen usbtv-prueba-jpg.jpg 1280x720
+12-04 04:19:17.331  1771  1771 I USBTV   : imagen usbtv-prueba-png.png 1280x720
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{4e40d06 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:20:00.148  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:20:00.198  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:20:00.148  1771  1771 I USBTV   : seccion: Multimedia
+12-04 04:20:00.198  1771  1771 I USBTV   : carpeta: (ubicaciones)
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:20:15.058  1771  1771 I USBTV   : abrir: /usbtv/media
+12-04 04:20:15.074  1771  1771 I USBTV   : carpeta: /usbtv/media
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:20:23.560  1771  1771 I USBTV   : abrir: /usbtv/media/apps
+12-04 04:20:23.571  1771  1771 I USBTV   : carpeta: /usbtv/media/apps
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:20:32.967  1771  1771 I USBTV   : abrir: /usbtv/media/apps/ReSmartTV-0.1.apk
+12-04 04:20:33.428  1771  1771 I USBTV   : instalador abierto para ReSmartTV-0.1.apk
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:20:32.967  1771  1771 I USBTV   : abrir: /usbtv/media/apps/ReSmartTV-0.1.apk
+12-04 04:20:33.428  1771  1771 I USBTV   : instalador abierto para ReSmartTV-0.1.apk
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=null
+X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+cat: /sdcard/ui.xml: Transport endpoint is not connected
+X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+cat: /sdcard/ui.xml: Transport endpoint is not connected
+X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+cat: /sdcard/ui.xml: Transport endpoint is not connected
+X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+cat: /sdcard/ui.xml: Transport endpoint is not connected
+X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+cat: /sdcard/ui.xml: Transport endpoint is not connected
+X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][1240,67]"><node index="0" text="USBTV" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][142,67]" /><node index="1" text="  USBTV 1.0 Alpha  ·  Android 12  ·  x86_64" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[142,35][1018,56]" /><node index="2" text="En linea   vie 4 dic.  04:22" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[1018,31][1240,59]" /></node><node index="1" text="Listas: verificado, sin cambios  ·  3 canales  ·  red: Ethernet conectada" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,67][1240,102]" /><node index="2" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="true" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][400,676]"><node index="0" text="TV en vivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,112][390,160]" /><node index="1" text="Multimedia" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,164][390,212]" /><node index="2" text="Aplicaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,216][390,264]" /><node index="3" text="Listas USBTV" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,268][390,316]" /><node index="4" text="Configuracion" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,320][390,368]" /><node index="5" text="Almacenamiento" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,372][390,420]" /><node index="6" text="Informacion del dispositivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,424][390,472]" /><node index="7" text="Diagnostico" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,476][390,524]" /><node index="8" text="Actualizaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,528][390,576]" /><node index="9" text="Acerca de" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,580][390,628]" /></node><node index="1" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[422,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,664]"><node index="0" text="Filtro (G): Todos   ·   Buscar (escriba): -   ·   3 de 3" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,143]" /><node index="1" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,664]"><node index="0" text="USBTV LAB senal de prueba  ·  laboratorio" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,191]" /><node index="1" text="* USBTV LAB canal caido (prueba de error)  ·  laboratorio" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,195][1224,243]" /><node index="2" text="USBTV LAB barras de color  ·  pruebas" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,247][1224,295]" /></node></node></node></node><node index="3" text="Flechas: moverse   OK: elegir   Atras: volver   CH+/CH-: canal   F: favorito   G: filtro   +/-: volumen" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,676][1240,704]" /></node></node></node></node></node></hierarchy>X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" ennabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][1240,67]"><node index="0" text="USBTV" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][142,67]" /><node index="1" text="  USBTV 1.0 Alpha  ·  Android 12  ·  x86_64" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[142,35][1018,56]" /><node index="2" text="En linea   vie 4 dic.  04:22" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[1018,31][1240,59]" /></node><node index="1" text="Listas: verificado, sin cambios  ·  3 canales  ·  red: Ethernet conectada" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,67][1240,102]" /><node index="2" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="true" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][400,676]"><node index="0" text="TV en vivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,112][390,160]" /><node index="1" text="Multimedia" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,1664][390,212]" /><node index="2" text="Aplicaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="faalse" bounds="[50,216][390,264]" /><node index="3" text="Listas USBTV" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,268][390,316]" /><node index="4" text="Configuracion" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,320][390,368]" /><node index="5" text="Almacenamiento" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false"" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,372][390,420]" /><node index="6" text="Informacion del dispositivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,424][390,472]" /><node index="7" text="Diagnostico" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,476][390,524]" /><node index="8" text="Actualizaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" conttent-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,528][390,576]" /><node index="9" text="Acerca de" resource-id="android:id/text1" claass="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,580][390,628]" /></node><node index="1" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" sellected="false" bounds="[422,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,664]"><node index="0" text="Filtro (G): Todos   ·   Buscar (escriba): -   ·   3 de 3" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,143]" /><node index="1" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,664]"><node index="0" text="USBTV LAB senal de prueba  ·  laboratorio" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,191]" /><node index="1" text="* USBTV LAB canal caido (prueba de error)  ·  laboratorio" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,195][1224,243]" /><node index="2" text="USBTV LAB barras de color  ·  pruebas" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,247][1224,295]" /></node></node></node></node><node index="3" text="Flechas: moverse   OK: elegir   Atras: volver   CH+/CH-: canal   F: favorito   G: filtro   +/-: volumen" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="ffalse" selected="false" bounds="[40,676][1240,704]" /></node></node></node></node></node></hierarchy>X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][1240,67]"><node index="0" text="USBTV" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][142,67]" /><node index="1" text="  USBTV 1.0 Alpha  ·  Android 12  ·  x86_64" resource-id="" class="android.widget.TextVieew" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[142,35][1018,56]" /><node index="2" text="En linea   vie 4 dic.  04:22" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[1018,31][1240,59]" /></node><node index="1" text="Listas: verificado, sin cambios  ·  3 canales  ·  red: Ethernet conectada" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,67][1240,102]" /><node index="2" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][1240,676]"><noode index="0" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="true" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][400,676]"><node index="0" text="TV en vivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,112][390,160]" /><node index="1" text="Multimedia" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,164][390,212]" /><node index="2" text="Aplicaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,216][390,264]" /><node index="3" text="Listas USBTV" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,268][390,316]" /><node index="4" text="Configuracion" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,320][390,368]" /><node index="5" text="Almacenamiento" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,372][390,420]" /><node index="6" text="Informacion del dispositivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,424][390,472]" /><node index="7" text="Diagnostico" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,476][390,524]" /><node index="8" text="Actualizaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,528][390,576]" /><node index="9" text="Acerca de" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,580][390,628]" /></node><node index="1" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[422,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,664]"><node index="0" text="Filtro (G): Todos   ·   Buscar (escriba): -   ·   3 de 3" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,143]" /><node index="1" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,664]"><node index="0"" text="USBTV LAB senal de prueba  ·  laboratorio" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,191]" /><node index="1" text="* USBTV LAB canal caido (prueba de error)  ·  laboratorio" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,195][1224,243]" /><node index="2" text="USBTV LAB barras de color  ·  pruebas" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,247][1224,295]" /></node></node></node></node><node index="3" text="Flechas: moverse   OK: elegir   Atras: volver   CH+/CH-: canal   F: favorito   G: filtro   +/-: volumen" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,676][1240,704]" /></node></node></node></node></node></hierarchy>X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="falsse" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][1240,67]"><node index="0" text="USBTV" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="falsee" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][142,67]" /><node index="1" text="  USBTV 1.0 Alpha  ·  Android 12  ·  x86_64" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[142,35][1018,56]" /><node index="2" text="En linea   vie 4 dic.  04:23" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[1018,31][1240,59]" /></node><node index="1" text="Listas: verificado, sin cambios  ·  3 canales  ·  red: Ethernet conectada" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,67][1240,102]" /><node index="2" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="true" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][400,676]"><node index="0" text="TV en vivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,112][390,160]" /><node index="1" text="Multimedia" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,164][390,212]" /><node index="2" text="Aplicaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,216][390,264]" /><node index="3" text="Listas USBTV" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,268][390,316]" /><node index="4" text="Configuracion" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollablee="false" long-clickable="false" password="false" selected="false" bounds="[50,320][390,368]" /><node index="5" text="Almacenamiento" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,372][390,420]" /><node index="6" text="Informacion del dispositivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,424][390,472]" /><node index="7" text="Diagnostico" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,476][390,524]" /><node index="8" text="Actualizaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,528][390,576]" /><node index="9" text="Acerca de" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,580][390,628]" /></node><node index="1" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" cheeckable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[422,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,664]"><node index="0" text="Filtro (G): Todos   ·   Buscar (escriba): -   ·    3 de 3" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,143]" /><node index="1" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,664]"><node index="0" text="USBTV LAB senal de prueba  ·  laboratorio" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,191]" /><node index="1" text="* USBTV LAB canal caido (prueba de error)  ·  laboratorio" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,195][1224,243]" /><node index="2" text="USBTV LAB barras de color  ·  pruebas" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,247][1224,295]" /></node></node></node></node><node index="3" text="Flechas: moverse   OK: elegir   Atras: volver   CH+/CH-: canal   F: favorito   G: filtro   +/-: volumen" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,676][1240,704]" /></node></node></node></node></node></hierarchy>X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][1240,67]"><node index="0" text="USBTV" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][142,67]" /><node index="1" text="  USBTV 1.0 Alpha  ·  Android 12  ·  x86_64" resource-id="" class="android.widget.TextView" packaage="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[142,35][1018,56]" /><node index="2" text="En linea   vie 4 dic.  04:23" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[1018,31][1240,59]" /></node><node index="1" text="Listas: verificado, sin cambios  ·  3 canales  ·  red: Ethernet conectada" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,67][1240,102]" /><node index="2" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="truue" focused="true" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][400,676]"><node index="0" text="TV en vivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="true" bounds="[50,112][390,160]" /><node index="1" text="Multimedia" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,164][390,212]" /><node index="2" text="Aplicaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,216][390,264]" /><node index="3" text="Listas USBTV" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,268][390,316]" /><node index="4" text="Configuracion" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,320][390,368]" /><node index="5" text="Almacenamiento" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,372][390,420]" /><node index="6" text="Informacion del dispositivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,424][390,472]" /><node index="7" text="Diagnostico" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,476][390,524]" /><node index="8" text="Actualizaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,528][390,576]" /><node index="9" text="Acerca de" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,580][390,628]" /></node><node index="1" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[422,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,664]"><node index="0" text="Filtro (G): Todos   ·   Buscar (escriba): -   ·   3 de 3" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,143]" /><node index="1" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,664]"><node index="0" text="USBTV LAB senal de prueba  ·  laboratorio" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,191]" /><node index="1" text="* USBTV LAB canal caido (prueba de error)  ·  laboratorio" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,195][1224,243]" /><node index="2" text="USBTV LAB barras de color  ·  pruebas" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,247][1224,295]" /></node></node></node></node><node index="3" text="Flechas: moverse   OK: elegir   Atras: volver   CH+/CH-: canal   F: favorito   G: filtro   +/-: volumen" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,676][1240,704]" /></node></node></node></node></node></hierarchy>X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][1240,67]"><node index="0" text="USBTV" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][142,67]" /><node index="1" text="  USBTV 1.0 Alpha  ·  Android 12  ·  x86_64" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[142,35][1018,56]" /><node index="2" text="En linea   vie 4 dic.  04:23" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[1018,31][1240,59]" /></node><node index="1" text="Listas: verificado, sin cambios  ·  3 canales  ·  red: Ethernet conectada" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,67][1240,102]" /><node index="2" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="true" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][400,676]"><node index="0" text="TV en vivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,112][390,160]" /><node index="1" text="Multimedia" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="true" bounds="[50,164][390,212]" /><node index="2" text="Aplicaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,216][390,264]" /><node index="3" text="Listas USBTV" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,268][390,316]" /><node index="4" text="Configuracion" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,320][390,368]" /><node index="5" text="Almacenamiento" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,372][390,420]" /><node index="6" text="Informacion del dispositivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,424][390,472]" /><node index="7" text="Diagnostico" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,476][390,524]" /><node index="8" text="Actualizaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,528][390,576]" /><node index="9" text="Acerca de" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,580][390,628]" /></node><node index="1" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[422,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,664]"><node index="0" text="Multimedia: elija una ubicacion" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,143]" /><node index="1" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,664]"><node index="0" text="[ ] Pendrive USBTV  (/usbtv/media)" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,191]" /><node index="1" text="[ ] Almacenamiento interno  (/sdcard)" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,195][1224,243]" /></node></node></node></node><node index="3" text="Flechas: moverse   OK: elegir   Atras: volver   CH+/CH-: canal   F: favorito   G: filtro   +/-: volumen" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,676][1240,704]" /></node></node></node></node></node></hierarchy>X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][1240,67]"><node index="0" text="USBTV" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][142,67]" /><node index="1" text="  USBTV 1.0 Alpha  ·  Android 12  ·  x86_64" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="falsse" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[142,35][1018,56]" /><node index="2" text="En linea   vie 4 dic.  04:23" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[1018,31][1240,59]" /></node><node index="1" text="Listas: verificado, sin cambios  ·  3 canales  ·  red: Ethernet conectada" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,67][1240,102]" /><node index="2" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="true" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][400,676]"><node index="0" text="TV en vivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,112][390,160]" /><node index="1" text="Multimedia" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,164][390,212]" /><node index="2" text="Aplicaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="true" bounds="[50,216][390,264]" /><node index="3" text="Listas USBTV" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,268][390,316]" /><node index="4" text="Configuracion" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,320][390,368]" /><node index="5" text="Almacenamiento" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,372][390,420]" /><node index="6" text="Informacion del dispositivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,424][390,472]" /><node index="7" text="Diagnostico" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,476][390,524]" /><node index="8" text="Actualizaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,528][390,576]" /><node index="9" text="Acerca de" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,580][390,628]" /></node><node index="1" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[422,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,664]"><node index="0" text="OK: abrir   U o MENU: desinstalar (solo apps instaladas por el usuario)" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,143]" /><node index="1" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,664]"><node index="0" text="Archivos   (sistema)   com.android.documentsui" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,143][1224,191]" /><node index="1" text="Configuración   (sistema)   com.android.settings" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable=="false" long-clickable="false" password="false" selected="false" bounds="[438,195][1224,243]" /></node></node></node></node><node index="3" text="Flechas: moverse   OK: elegir   Atras: volver   CH+/CH-: canal   F: favorito   G: filtro   +/-: volumen" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,676][1240,704]" /></node></node></node></node></node></hierarchy>X42END
+:/ # echo X$((40+2))BEGIN; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; ca                         <t /sdcard/ui.xml; echo X$d/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml; echo X$                         <((40+2))END
+X42BEGIN
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1280,720]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][1240,67]"><node index="0" text="USBTV" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,24][142,67]" /><node index="1" text="  USBTV 1.0 Alpha  ·  Android 12  ·  x86_64" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[142,35][1018,56]" /><node index="2" text="En linea   vie 4 dic.  04:24" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[1018,31][1240,59]" /></node><node index="1" text="Listas: verificado, sin cambios  ·  3 canales  ·  red: Ethernet conectada" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,67][1240,102]" /><node index="2" text="" resource-id="" class="android.widget.LinearLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.ListView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="true" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,102][400,676]"><node index="0" text="TV en vivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,112][390,160]" /><node index="1" text="Multimedia" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,164][390,212]" /><node index="2" text="Aplicaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,216][390,264]" /><node index="3" text="Listas USBTV" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="true" bounds="[50,268][390,316]" /><node index="4" text="Configuracion" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,320][390,368]" /><node index="5" text="Almacenamiento" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,372][390,420]" /><node index="6" text="Informacion del dispositivo" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,424][390,472]" /><node index="7" text="Diagnostico" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,476][390,524]" /><node index="8" text="Actualizaciones" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,528][390,576]" /><node index="9" text="Acerca de" resource-id="android:id/text1" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[50,580][390,628]" /></node><node index="1" text="" resource-id="" class="android.widget.FrameLayout" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[422,102][1240,676]"><node index="0" text="" resource-id="" class="android.widget.ScrollView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,664]"><node index="0" text="Origen: http://10.0.2.2:8088/listas/&#10;&#10;Indice: verificado, sin cambios (serial 2026120301)&#10;&#10;chile.m3u: sin cambios  ·  2 canales&#10;latinoamerica.m3u: sin datos  ·  0 canales&#10;internacional.m3u: sin cambios  ·  1 canales&#10;noticias.m3u: sin cambios  ·  0 canales&#10;cultura.m3u: sin cambios  ·  0 canales&#10;educacion.m3u: sin datos  ·  0 canales&#10;&#10;Actualizacion automatica cada 6 horas. Firma Ed25519 + SHA-256 por lista; si algo falla se usa la ultima lista valida guardada." resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[438,114][1224,449]" /></node></node></node><node index="3" text="Flechas: moverse   OK: elegir   Atras: volver   CH+/CH-: canal   F: favorito   G: filtro   +/-: volumen" resource-id="" class="android.widget.TextView" package="win.usbtv.launcher" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[40,676][1240,704]" /></node></node></node></node></node></hierarchy>X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; pm list packages cl.resmart.tv; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; am start -a android.intent.action.MAIN -c android.i; am start -a android.intent.action.MAIN -c android.i                         <ntent.category.HOME >/devent.action.MAIN -c android.intent.category.HOME >/dev                         </null; echo X$((40+2))ENDd.intent.category.HOME >/dev/null; echo X$((40+2))END                         <
+X42BEGIN
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{190a04d u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:27:16.071 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:27:16.103 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:27:18.220 11342 11342 I USBTV   : seccion: Aplicaciones
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:27:34.021 11342 11342 I USBTV   : app abierta: com.android.documentsui
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{b549ca3 u0 com.android.documentsui/com.android.documentsui.files.FilesActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; am start -a android.intent.action.MAIN -c android.i; am start -a android.intent.action.MAIN -c android.i                         <ntent.category.HOME >/devent.action.MAIN -c android.intent.category.HOME >/dev                         </null; echo X$((40+2))ENDd.intent.category.HOME >/dev/null; echo X$((40+2))END                         <
+X42BEGIN
+Warning: Activity not started, its current task has been brought to the front
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{190a04d u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:28:27.538 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:28:27.546 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:28:30.187 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:28:31.342 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:28:34.458 11342 11342 I USBTV   : seccion: Configuracion
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:28:51.540 11342 11342 I USBTV   : Volumen 46 %
+12-04 04:28:51.547 11342 11342 I USBTV   : aviso: Volumen 46 %
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:28:58.948 11342 11342 I USBTV   : ajustes: android.settings.LOCALE_SETTINGS
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{6027d08 u0 com.android.settings/com.android.settings.Settings$LocalePickerActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; getprop persist.sys.timezone; date; echo X$((40+2)); getprop persist.sys.timezone; date; echo X$((40+2))                         <END
+X42BEGIN
+America/Santiago
+Fri Dec  4 04:29:21 -03 2026
+X42END
+:/ # echo X$((40+2))BEGIN; am start -a android.intent.action.MAIN -c android.i; am start -a android.intent.action.MAIN -c android.i                         <ntent.category.HOME >/devent.action.MAIN -c android.intent.category.HOME >/dev                         </null; echo X$((40+2))ENDd.intent.category.HOME >/dev/null; echo X$((40+2))END                         <
+X42BEGIN
+Warning: Activity not started, its current task has been brought to the front
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{190a04d u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:29:53.741 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:29:53.842 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:29:56.305 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:29:57.542 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:29:59.764 11342 11342 I USBTV   : seccion: Configuracion
+12-04 04:30:01.404 11342 11342 I USBTV   : seccion: Almacenamiento
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:30:27.883 11342 11342 I USBTV   : aviso: Temporales eliminados
+12-04 04:30:27.884 11342 11342 I USBTV   : almacenamiento: accion 6
+X42END
+:/ # echo X$((40+2))BEGIN; df -h /usbtv /data | tail -2; echo X$((40+2))END
+X42BEGIN
+/dev/sda2       1.9G 514M  1.4G  26% /storage/emulated/0/Android/obb
+/dev/sda2       1.9G 514M  1.4G  26% /storage/emulated/0/Android/obb
+X42END
+:/ # echo X$((40+2))BEGIN; getprop ro.usbtv.release; echo X$((40+2))END
+X42BEGIN
+1.0.0-alpha.1
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{190a04d u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:30:58.737 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:30:58.743 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:31:01.100 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:31:02.539 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:31:04.597 11342 11342 I USBTV   : seccion: Configuracion
+12-04 04:31:06.443 11342 11342 I USBTV   : seccion: Almacenamiento
+12-04 04:31:08.413 11342 11342 I USBTV   : seccion: Informacion del dispositivo
+12-04 04:31:08.480 11342 11342 I USBTV   : info dispositivo: USBTV: USBTV 1.0 Alpha — Edición de laboratorio  (1.0.0-alpha.1)   build 20261204T0321Z|Android: 12 (API 31)   SP1A.210812.016.C2|Dispositivo: redroid redroid12_x86_64_only  (redroid_x86_64_only, hardware redroid)|AArquitectura: x86_64   ABI: [x86_64, arm64-v8a]|Procesador: QEMU TCG CPU version 2.5+   ·   4 nucleos|Memoria: 3.82 GB en total, 3.07 GB disponibles|Kernel: Linux 6.8.0-151-generic|Pantalla: 1280x720, 160 dpi|Idioma: es_CL   ·   Zona horaria: America/Santiago|Red: Ethernet conectada   ·   IP: eth0 10.0.2.15  |Ranura de arranque: a   ·   Encendido hace 27 min|Huella del sistema: redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:30:58.737 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:30:58.743 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:31:01.100 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:31:02.539 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:31:04.597 11342 11342 I USBTV   : seccion: Configuracion
+12-04 04:31:06.443 11342 11342 I USBTV   : seccion: Almacenamiento
+12-04 04:31:08.413 11342 11342 I USBTV   : seccion: Informacion del dispositivo
+12-04 04:31:08.480 11342 11342 I USBTV   : info dispositivo: USBTV: USBTV 1.0 Alpha — Edición de laboratorio  (1.0.0-alpha.1)   build 20261204T0321Z|Android: 12 (API 31)   SP1A.210812.016.C2|Dispositivo: redroid redroid12_x86_64_only  (redroid_x86_64_only, hardware redroid)|Arquitectura: x86_64   ABI: [x86_64, arm64-v8a]|Procesador: QEMU TCG CPU version 2.5+   ·   4 nucleos|Memoria: 3.82 GB en total, 3.07 GB disponibles|Kernel: Linux 6.8.0-151-generic|Pantalla: 1280x720, 160 dpi|Idioma: es_CL   ·   Zona horaria: America/Santiago|Red: Ethernet conectada   ·   IP: eth0 10.0.2.15  |Ranura de arranque: a   ·   Encendido hace 27 min|Huella del sistema: redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{190a04d u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:31:47.340 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:31:47.399 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:31:49.485 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:31:51.403 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:31:53.007 11342 11342 I USBTV   : seccion: Configuracion
+12-04 04:31:55.140 11342 11342 I USBTV   : seccion: Almacenamiento
+12-04 04:31:56.807 11342 11342 I USBTV   : seccion: Informacion del dispositivo
+12-04 04:31:56.883 11342 11342 I USBTV   : info dispositivo: USBTV: USBTV 1.0 Alpha — Edición de laboratorio  (1.0.0-alpha.1)   build 20261204T0321Z|Android: 12 (API 31)   SP1A.210812.016.C2|Dispositivo: redroid redroid12_x86_64_only  (redroid_x86_64_only, hardware redroid)|Arquitectura: x86_64   ABI: [x86_64, arm64-v8a]|Procesador: QEMU TCG CPU version 2.5+   ·   4 nucleos|Memoria: 3.82 GB en total, 3.07 GB disponibles|Kernel: Linux 6.8.0-151-generic|Pantalla: 1280x720, 160 dpi|Idioma: es_CL   ·   Zona horaria: America/Santiago|Red: Ethernet conectada   ·   IP: eth0 10.0.2.15  |Ranura de arranque: a   ·   Encendido hace 28 min|Huella del sistema: redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+12-04 04:31:59.489 11342 11342 I USBTV   : seccion: Diagnostico
+12-04 04:31:59.824 11342 13609 I USBTV   : diagnostico red: DNS 10.0.2.2 -> 10.0.2.2, HTTP 200 en 184 ms
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:31:47.340 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:31:47.399 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:31:49.485 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:31:51.403 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:31:53.007 11342 11342 I USBTV   : seccion: Configuracion
+12-04 04:31:55.140 11342 11342 I USBTV   : seccion: Almacenamiento
+12-04 04:31:56.807 11342 11342 I USBTV   : seccion: Informacion del dispositivo
+12-04 04:31:56.883 11342 11342 I USBTV   : info dispositivo: USBTV: USBTV 1.0 Alpha — Edición de laboratorio  (1.0.0-alpha.1)   build 20261204T0321Z|Android: 12 (API 31)   SP1A.210812.016.C2|Dispositivo: redroid redroid12_x86_64_only  (redroid_x86_64_only, hardware redroid)|Arquitectura: x86_64   ABI: [x86_64, arm64-v8a]|Procesador: QEMU TCG CPU version 2.5+   ·   4 nucleos|Memoria: 3.82 GB en total, 3.07 GB disponibles|Kernel: Linux 6.8.0-151-generic|Pantalla: 1280x720, 160 dpi|Idioma: es_CL   ·   Zona horaria: America/Santiago|Red: Ethernet conectada   ·   IP: eth0 10.0.2.15  |Ranura de arranque: a   ·   Encendido hace 28 min|Huella del sistema: redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+12-04 04:31:59.489 11342 11342 I USBTV   : seccion: Diagnostico
+12-04 04:31:59.824 11342 13609 I USBTV   : diagnostico red: DNS 10.0.2.2 -> 10.0.2.2, HTTP 200 en 184 ms
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{190a04d u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:32:45.141 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:32:45.210 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:32:47.241 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:32:49.150 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:32:50.810 11342 11342 I USBTV   : seccion: Configuracion
+12-04 04:32:53.139 11342 11342 I USBTV   : seccion: Almacenamiento
+12-04 04:32:54.671 11342 11342 I USBTV   : seccion: Informacion del dispositivo
+12-04 04:32:54.703 11342 11342 I USBTV   : info dispositivo: USBTV: USBTV 1.0 Alpha — Edición de laboratorio  (1.0.0-alpha.1)   build 20261204T0321Z|Android: 12 (API 31)   SP1A.210812.016.C2|Dispositivo: redroid redroid12_x86_64_only  (redroid_x86_64_only, hardware redroid)|Arquitectura: x86_64   ABI: [x86_64, arm64-v8a]|Procesador: QEMU TCG CPU version 2.5+   ·   4 nucleos|Memoria: 3.82 GB en total, 3.08 GB disponibles|Kernel: Linux 6.8.0-151-generic|Pantalla: 1280x720, 160 dpi|Idioma: es_CL   ·   Zona horaria: America/Santiago|Red: Ethernet conectada   ·   IP: eth0 10.0.2.15  |Ranura de arranque: a   ·   Encendido hace 29 min|Huella del sistema: redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+12-04 04:32:56.947 11342 11342 I USBTV   : seccion: Diagnostico
+12-04 04:32:57.118 11342 13770 I USBTV   : diagnostico red: DNS 10.0.2.2 -> 10.0.2.2, HTTP 200 en 132 ms
+12-04 04:32:58.475 11342 11342 I USBTV   : seccion: Actualizaciones
+12-04 04:32:58.477 11342 11342 I USBTV   : version mostrada: USBTV 1.0 Alpha — Edición de laboratorio | 1.0.0-alpha.1 | canal alpha
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:32:45.141 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:32:45.210 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:32:47.241 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:32:49.150 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:32:50.810 11342 11342 I USBTV   : seccion: Configuracion
+12-04 04:32:53.139 11342 11342 I USBTV   : seccion: Almacenamiento
+12-04 04:32:54.671 11342 11342 I USBTV   : seccion: Informacion del dispositivo
+12-04 04:32:54.703 11342 11342 I USBTV   : info dispositivo: USBTV: USBTV 1.0 Alpha — Edición de laboratorio  (1.0.0-alpha.1)   build 20261204T0321Z|Android: 12 (API 31)   SP1A.210812.016.C2|Dispositivo: redroid redroid12_x86_64_only  (redroid_x86_64_only, hardware redroid)|Arquitectura: x86_64   ABI: [x86_64, arm64-v8a]|Procesador: QEMU TCG CPU version 2.5+   ·   4 nucleos|Memoria: 3.82 GB en total, 3.08 GB disponibles|Kernel: Linux 6.8.0-151-generic|Pantalla: 1280x720, 160 dpi|Idioma: es_CL   ·   Zona horaria: America/Santiago|Red: Ethernet conectada   ·   IP: eth0 10.0.2.15  |Ranura de arranque: a   ·   Encendido hace 29 min|Huella del sistema: redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+12-04 04:32:56.947 11342 11342 I USBTV   : seccion: Diagnostico
+12-04 04:32:57.118 11342 13770 I USBTV   : diagnostico red: DNS 10.0.2.2 -> 10.0.2.2, HTTP 200 en 132 ms
+12-04 04:32:58.475 11342 11342 I USBTV   : seccion: Actualizaciones
+12-04 04:32:58.477 11342 11342 I USBTV   : version mostrada: USBTV 1.0 Alpha — Edición de laboratorio | 1.0.0-alpha.1 | canal alpha
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{190a04d u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:33:35.940 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:33:35.946 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:33:37.912 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:33:39.746 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:33:41.935 11342 11342 I USBTV   : seccion: Configuracion
+12-04 04:33:43.949 11342 11342 I USBTV   : seccion: Almacenamiento
+12-04 04:33:45.404 11342 11342 I USBTV   : seccion: Informacion del dispositivo
+12-04 04:33:45.422 11342 11342 I USBTV   : info dispositivo: USBTV: USBTV 1.0 Alpha — Edición de laboratorio  (1.0.0-alpha.1)   build 20261204T0321Z|Android: 12 (API 31)   SP1A.210812.016.C2|Dispositivo: redroid redroid12_x86_64_only  (redroid_x86_64_only, hardware redroid)|Arquitectura: x86_64   ABI: [x86_64, arm64-v8a]|Procesador: QEMU TCG CPU version 2.5+   ·   4 nucleos|Memoria: 3.82 GB en total, 3.07 GB disponibles|Kernel: Linux 6.8.0-151-generic|Pantalla: 1280x720, 160 dpi|Idioma: es_CL   ·   Zona horaria: America/Santiago|Red: Ethernet conectada   ·   IP: eth0 10.0.2.15  |Ranura de arranque: a   ·   Encendido hace 30 min|Huella del sistema: redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+12-04 04:33:47.729 11342 11342 I USBTV   : seccion: Diagnostico
+12-04 04:33:47.837 11342 13908 I USBTV   : diagnostico red: DNS 10.0.2.2 -> 10.0.2.2, HTTP 200 en 57 ms
+12-04 04:33:49.207 11342 11342 I USBTV   : seccion: Actualizaciones
+12-04 04:33:49.210 11342 11342 I USBTV   : version mostrada: USBTV 1.0 Alpha — Edición de laboratorio | 1.0.0-alpha.1 | canal alpha
+12-04 04:33:51.540 11342 11342 I USBTV   : seccion: Acerca de
+12-04 04:33:51.542 11342 11342 I USBTV   : acerca de: USBTV 1.0 Alpha — Edición de laboratorio | Android 12
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:33:35.940 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:33:35.946 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:33:37.912 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:33:39.746 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:33:41.935 11342 11342 I USBTV   : seccion: Configuracion
+12-04 04:33:43.949 11342 11342 I USBTV   : seccion: Almacenamiento
+12-04 04:33:45.404 11342 11342 I USBTV   : seccion: Informacion del dispositivo
+12-04 04:33:45.422 11342 11342 I USBTV   : info dispositivo: USBTV: USBTV 1.0 Alpha — Edición de laboratorio  (1.0.0-alpha.1)   build 20261204T0321Z|Android: 12 (API 31)   SP1A.210812.016.C2|Dispositivo: redroid redroid12_x86_64_only  (redroid_x86_64_only, hardware redroid)|Arquitectura: x86_64   ABI: [x86_64, arm64-v8a]|Procesador: QEMU TCG CPU version 2.5+   ·   4 nucleos|Memoria: 3.82 GB en total, 3.07 GB disponibles|Kernel: Linux 6.8.0-151-generic|Pantalla: 1280x720, 160 dpi|Idioma: es_CL   ·   Zona horaria: America/Santiago|Red: Ethernet conectada   ·   IP: eth0 10.0.2.15  |Ranura de arranque: a   ·   Encendido hace 30 min|Huella del sistema: redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys
+12-04 04:33:47.729 11342 11342 I USBTV   : seccion: Diagnostico
+12-04 04:33:47.837 11342 13908 I USBTV   : diagnostico red: DNS 10.0.2.2 -> 10.0.2.2, HTTP 200 en 57 ms
+12-04 04:33:49.207 11342 11342 I USBTV   : seccion: Actualizaciones
+12-04 04:33:49.210 11342 11342 I USBTV   : version mostrada: USBTV 1.0 Alpha — Edición de laboratorio | 1.0.0-alpha.1 | canal alpha
+12-04 04:33:51.540 11342 11342 I USBTV   : seccion: Acerca de
+12-04 04:33:51.542 11342 11342 I USBTV   : acerca de: USBTV 1.0 Alpha — Edición de laboratorio | Android 12
+X42END
+:/ # echo X$((40+2))BEGIN; dumpsys window displays | grep mCurrentFocus | tail; dumpsys window displays | grep mCurrentFocus | tail                         < -n 1; echo X$((40+2))END | grep mCurrentFocus | tail -n 1; echo X$((40+2))END                         <
+X42BEGIN
+  mCurrentFocus=Window{190a04d u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:34:28.344 11342 11342 I USBTV   : seccion: Multimedia
+12-04 04:34:28.367 11342 11342 I USBTV   : carpeta: (ubicaciones)
+12-04 04:34:30.449 11342 11342 I USBTV   : seccion: Aplicaciones
+12-04 04:34:32.143 11342 11342 I USBTV   : seccion: Listas USBTV
+12-04 04:34:34.463 11342 11342 I USBTV   : seccion: Configuracion
+12-04 04:34:35.938 11342 11342 I USBTV   : seccion: Almacenamiento
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:35:09.690 11342 11342 I USBTV   : aviso: Cache de listas borrada: se descargan de nuevo
+12-04 04:35:09.691 11342 11342 I USBTV   : almacenamiento: accion 5
+12-04 04:35:09.948 11342 11342 I USBTV   : filtro: Todos busqueda: '' canales=0
+12-04 04:35:09.972 11342 11342 I USBTV   : listas: firma invalida: se usa la ultima lista valida canales=0
+12-04 04:35:09.973 11342 11342 I USBTV   : aviso: Listas actualizadas: 0 canales
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b main -c; echo X$((40+2))END
+X42BEGIN
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:35:14.137 11342 11342 I USBTV   : aviso: Cache de listas borrada: se descargan de nuevo
+12-04 04:35:14.144 11342 11342 I USBTV   : almacenamiento: accion 5
+12-04 04:35:14.926 11342 11342 I USBTV   : filtro: Todos busqueda: '' canales=3
+12-04 04:35:14.931 11342 11342 I USBTV   : listas: verificado, nuevo (serial 2026120301) canales=3
+12-04 04:35:14.931 11342 11342 I USBTV   : aviso: Listas actualizadas: 3 canales
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -d -s USBTV:*; echo X$((40+2))END
+X42BEGIN
+--------- beginning of main
+12-04 04:35:14.137 11342 11342 I USBTV   : aviso: Cache de listas borrada: se descargan de nuevo
+12-04 04:35:14.144 11342 11342 I USBTV   : almacenamiento: accion 5
+12-04 04:35:14.926 11342 11342 I USBTV   : filtro: Todos busqueda: '' canales=3
+12-04 04:35:14.931 11342 11342 I USBTV   : listas: verificado, nuevo (serial 2026120301) canales=3
+12-04 04:35:14.931 11342 11342 I USBTV   : aviso: Listas actualizadas: 3 canales
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b system -d | grep -E 'win\.usbtv\.launcher; logcat -b system -d | grep -E 'win\.usbtv\.launcher                         <|Killing|ANR' | tail -n 2rep -E 'win\.usbtv\.launcher|Killing|ANR' | tail -n 2                         <00; echo X$((40+2))END
+X42BEGIN
+12-04 04:05:28.855   659   659 V StorageManagerService: Package win.usbtv.launcher has legacy storage
+12-04 04:06:05.187   659  1335 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=win.usbtv.launcher/.MainActivity (has extras)} from uid 0
+12-04 04:06:05.951   659   732 I ActivityManager: Start proc 1771:win.usbtv.launcher/u0a33 for top-activity {win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+12-04 04:06:35.153   659  1056 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
+12-04 04:20:33.024   659   690 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://win.usbtv.launcher.files/usbtv/media/apps/ReSmartTV-0.1.apk typ=application/vnd.android.package-archive flg=0x10000001 cmp=com.android.packageinstaller/.InstallStart} from uid 10033
+12-04 04:20:34.104   659   690 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://win.usbtv.launcher.files/usbtv/media/apps/ReSmartTV-0.1.apk typ=application/vnd.android.package-archive flg=0x2000001 cmp=com.android.packageinstaller/.InstallStaging (has extras)} from uid 10022
+12-04 04:21:34.302 10475 10587 I SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package win.usbtv.launcher changed
+12-04 04:21:34.302 10475 10587 D SystemServerInitThreadPool: Started executing Update app-ops uidState in case package win.usbtv.launcher changed
+12-04 04:21:34.303 10475 10587 D SystemServerInitThreadPool: Finished executing Update app-ops uidState in case package win.usbtv.launcher changed
+12-04 04:21:34.303 10475 10587 D SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package win.usbtv.launcher changed took to complete: 2ms
+12-04 04:21:37.355 10475 10475 V StorageManagerService: Package win.usbtv.launcher has legacy storage
+12-04 04:22:02.835   243   243 I vold    : Killing all processes referencing /storage/emulated/0
+12-04 04:22:06.187 10475 10858 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=win.usbtv.launcher/.MainActivity (has extras)} from uid 0
+12-04 04:22:07.409 10475 10519 I ActivityManager: Start proc 11342:win.usbtv.launcher/u0a33 for top-activity {win.usbtv.launcher/win.usbtv.launcher.MainActivity}
+12-04 04:26:44.916 10475 10496 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
+12-04 04:27:55.819 10475 11012 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
+12-04 04:29:22.169 10475 11322 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000000 cmp=win.usbtv.launcher/.MainActivity} from uid 0
+X42END
+:/ # echo X$((40+2))BEGIN; logcat -b crash -d; echo X$((40+2))END
+X42BEGIN
+--------- beginning of crash
+12-04 04:20:59.182   659   659 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-04 04:20:59.182   659   659 E AndroidRuntime: java.lang.RuntimeException: Unknown error
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at android.view.accessibility.IAccessibilityManagerClient$Stub$Proxy.setRelevantEventTypes(IAccessibilityManagerClient.java:202)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at com.android.server.accessibility.AccessibilityManagerService.lambda$updateRelevantEventsLocked$5$AccessibilityManagerService(AccessibilityManagerService.java:1697)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at com.android.server.accessibility.AccessibilityManagerService$$ExternalSyntheticLambda2.acceptOrThrow(Unknown Source:6)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at com.android.internal.util.FunctionalUtils$RemoteExceptionIgnoringConsumer.accept(FunctionalUtils.java:167)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at android.os.RemoteCallbackList.broadcastForEachCookie(RemoteCallbackList.java:350)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at com.android.server.accessibility.AccessibilityManagerService.broadcastToClients(AccessibilityManagerService.java:1796)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at com.android.server.accessibility.AccessibilityManagerService.lambda$updateRelevantEventsLocked$6$AccessibilityManagerService(AccessibilityManagerService.java:1685)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at com.android.server.accessibility.AccessibilityManagerService$$ExternalSyntheticLambda14.run(Unknown Source:4)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at com.android.server.SystemServer.run(SystemServer.java:903)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at com.android.server.SystemServer.main(SystemServer.java:610)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-04 04:20:59.182   659   659 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:981)
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: FATAL EXCEPTION: main
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: PID: 10299
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.unregisterUiTestAutomationService(android.accessibilityservice.IAccessibilityServiceClient)' on a null object reference
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: 	at android.app.UiAutomationConnection.unregisterUiTestAutomationServiceLocked(UiAutomationConnection.java:545)
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: 	at android.app.UiAutomationConnection.disconnect(UiAutomationConnection.java:123)
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:390)
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.disconnect(UiAutomationShellWrapper.java:65)
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:118)
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-04 04:21:00.344 10299 10299 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:355)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: Error reporting crash
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:416)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:335)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4353)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4350)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4341)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-04 04:21:00.349 10299 10299 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2200)
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: FATAL EXCEPTION: main
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: PID: 10448
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int)' on a null object reference
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:532)
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:109)
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:324)
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:276)
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:31)
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-04 04:21:10.632 10448 10448 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:355)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: Error reporting crash
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:416)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:335)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4353)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4350)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4341)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-04 04:21:10.644 10448 10448 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2200)
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: FATAL EXCEPTION: main
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: PID: 10526
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int)' on a null object reference
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:532)
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:109)
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:324)
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:276)
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:31)
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-04 04:21:19.844 10526 10526 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:355)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: Error reporting crash
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:416)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:335)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4353)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4350)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4341)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-04 04:21:19.853 10526 10526 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2200)
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: FATAL EXCEPTION: main
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: PID: 10621
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: java.lang.RuntimeException: java.util.concurrent.TimeoutException: Timeout while connecting UiAutomation@ab8d66[id=-1, flags=0]
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:278)
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:31)
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:355)
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: Caused by: java.util.concurrent.TimeoutException: Timeout while connecting UiAutomation@ab8d66[id=-1, flags=0]
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:346)
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:276)
+12-04 04:21:34.721 10621 10621 E AndroidRuntime: 	... 5 more
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: Error reporting crash
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:416)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:335)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4353)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4350)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4341)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-04 04:21:34.738 10621 10621 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2200)
+X42END
+:/ # 

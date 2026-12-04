@@ -116,7 +116,7 @@ jobs:
           python3 product/features.py validar --resultados "$W/pruebas/resultados.json"
           python3 scripts/release_os.py preparar --build "$W/out" --dest "$W/release" --release "$REL" --canal alpha \
             --pruebas "$W/pruebas" --instalador "$W/instalador.json" --clave-lab "$W/claves/lab.pem" --base-sha "$BASE_SHA"
-          python3 scripts/release_os.py verificar --dest "$W/release" --release "$REL"
+          python3 scripts/release_os.py verificar --build "$W/out" --dest "$W/release" --release "$REL"
       - name: Descartar claves efimeras
         if: always()
         run: rm -rf "$W/claves"

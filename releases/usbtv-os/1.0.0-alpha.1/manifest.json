@@ -1,0 +1,92 @@
+{
+ "producto": "USBTV OS",
+ "nombre_publico": "USBTV 1.0 Alpha — Edición de laboratorio",
+ "version": "1.0.0",
+ "release": "1.0.0-alpha.1",
+ "canal": "alpha",
+ "estado": "aprobada-alpha",
+ "compilacion": "20261204T0321Z",
+ "fecha": "2026-12-04T03:21:00+00:00",
+ "base_android": "Android 12 (AOSP SP1A.210812.016.C2, binarios redroid 12.0.0_64only, Apache-2.0)",
+ "kernel": "Linux 6.8.0-151-generic (Ubuntu 24.04)",
+ "arquitecturas": [
+  "x86_64"
+ ],
+ "plataformas_validadas": [
+  {
+   "id": "qemu-x86_64-q35",
+   "tipo": "emulacion",
+   "detalle": "QEMU q35 x86_64, tcg, 4 vCPU, 4 GB, pendrive USB emulado (xHCI usb-storage)",
+   "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"
+  }
+ ],
+ "televisores_verificados": 0,
+ "hardware_real_verificado": 0,
+ "base": {
+  "release": "usbtv-os-0.4.1",
+  "archivo": "usbtv-os-0.4.1-x86_64.img",
+  "sha256": "6b60c40b6aac2d48a11271c0c7cb362717c482a19fdac8c5c57b4b63aaf75776"
+ },
+ "artefactos": [
+  {
+   "archivo": "USBTVLauncher-1.0.0-alpha.1.apk",
+   "bytes": 44411,
+   "sha256": "61d690331cae417b2f4740ce4eccc0cf02e9c4019a70086b06e8078f00f2cf6d"
+  },
+  {
+   "archivo": "system-1.0.0-alpha.1-x86_64.sqfs",
+   "bytes": 514891776,
+   "sha256": "fab35cda0a735a9d9414945e19f6859bcee7db4ee79398ef5ef1d068014d5766"
+  },
+  {
+   "archivo": "usbtv-os-1.0.0-alpha.1-x86_64.img",
+   "bytes": 2270167040,
+   "sha256": "71c878b2c2c101e6ef07ee9d011caf05ab4df314712b213615f3723bcd5ebb00"
+  },
+  {
+   "archivo": "usbtv-os-1.0.0-alpha.1-x86_64.img.zst",
+   "bytes": 537274753,
+   "sha256": "15da20032cbbbfff2b62e71f01b68237ce1a8e17491f2485565818f2f0ae24fd"
+  }
+ ],
+ "imagen": {
+  "archivo": "usbtv-os-1.0.0-alpha.1-x86_64.img",
+  "bytes": 2270167040,
+  "sha256": "71c878b2c2c101e6ef07ee9d011caf05ab4df314712b213615f3723bcd5ebb00",
+  "comprimida": "usbtv-os-1.0.0-alpha.1-x86_64.img.zst",
+  "bytes_comprimida": 537274753,
+  "sha256_comprimida": "15da20032cbbbfff2b62e71f01b68237ce1a8e17491f2485565818f2f0ae24fd",
+  "formato": "MBR: p1 FAT32 USBTV_BOOT (SYSLINUX 6.04, kernel, initramfs) + p2 ext4 USBTV (ranuras A/B, datos, media)",
+  "url": "https://github.com/Artisarq/usbtv-platform/releases/download/usbtv-os-1.0.0-alpha.1/usbtv-os-1.0.0-alpha.1-x86_64.img.zst"
+ },
+ "pruebas": {
+  "total": 20,
+  "ok": 18,
+  "fallidas": [
+   "T13"
+  ],
+  "no_disponible": [
+   "T10"
+  ],
+  "criticas": [
+   "T01",
+   "T02",
+   "T03",
+   "T04",
+   "T07",
+   "T08",
+   "T15",
+   "T16",
+   "T17",
+   "T18",
+   "T20"
+  ],
+  "criticas_fallidas": []
+ },
+ "instalador": {
+  "verificacion": "OK",
+  "sha256_leido": "71c878b2c2c101e6ef07ee9d011caf05ab4df314712b213615f3723bcd5ebb00",
+  "modelo": "qemu-x86_64-q35"
+ },
+ "commit": "b4cc6732966452480b467589a603aef52d344642"
+}

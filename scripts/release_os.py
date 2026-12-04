@@ -145,6 +145,10 @@ def preparar(a):
         "Pruebas: %d, OK %d, fallidas %s, no disponibles %s. Criticas sin OK: %s." % (manifest["pruebas"]["total"], manifest["pruebas"]["ok"],
             fallidas or "ninguna", manifest["pruebas"]["no_disponible"] or "ninguna", (criticas_mal + faltan) or "ninguna"), "",
         "| Prueba | Que se comprueba | Resultado | Evidencia (registro del sistema) | Capturas |", "|---|---|---|---|---|"] + filas + [
+        "", "## Defectos abiertos", "",
+        ("- El sistema Android (system_server) tuvo %d excepcion(es) fatal(es) durante la prueba y se reinicio solo (reinicio blando: vuelve a la pantalla de inicio). En los casos observados la firma es `BinderProxy.transact ... RuntimeException: Unknown error` al llamar a otro proceso; aparece al abrir apps del sistema (instalador de paquetes, Archivos). Detalle en `fallos-android.txt`. No se corrigio en esta version." % res.get("fallos_fatales_sistema")
+         if res.get("fallos_fatales_sistema") else "- Ninguna excepcion fatal del sistema durante la prueba."),
+        "- Cierres inesperados del launcher USBTV durante la prueba: %s." % fatales,
         "", "## Requisitos minimos (mandato de producto, seccion 6)", ""] +
         ["%d. %s" % (n, "; ".join(min_ok.get(n, ["sin funcionalidad asociada"]))) for n in range(1, 19)] + [
         "", "Como repetir: `operating-system/lab/test_release.py --image IMG --lab DIR_LAB --out DIR` (ver INSTALLATION.md, seccion laboratorio).",
@@ -175,6 +179,7 @@ def preparar(a):
         ["- %s: %s (%s)" % (f["nombre"], f["descripcion"], E[f["estado"]].lower()) for f in notas] + [
         "", "## Limitaciones demostradas", "",
         "- AVI no se reproduce: la base Android 12 no trae extractor AVI.",
+    ] + (["- Defecto abierto: en emulacion el sistema Android puede reiniciarse solo al abrir apps del sistema (instalador de paquetes, Archivos); en la prueba final eso impidio completar la instalacion de un APK (T13). Ver TEST-REPORT.md."] if res.get("fallos_fatales_sistema") else []) + [
         "- En emulacion sin aceleracion el video pierde muchos cuadros (composicion por software) y la pantalla se actualiza cada pocos segundos (espejo de framebuffer).",
         "- Sin Wi-Fi, sin navegador web, sin UEFI, sin ARM. Las listas oficiales de usbtv.win publican hoy 0 canales.",
         "- La conexion TLS real a usbtv.win desde el equipo emulado no se pudo probar en este laboratorio (el laboratorio intercepta TLS); las listas se probaron con un servidor local equivalente firmado con la misma clave.",
@@ -292,6 +297,8 @@ def marcar_publicada(a):
 
 def verificar(a):
     d = a.dest; b = a.build
+    if not b:
+        sys.exit("verificar necesita --build (carpeta con la imagen y el .zst)")
     m = json.load(open(os.path.join(d, "manifest.json"), encoding="utf-8"))
     errores = []
     for x in m["artefactos"]:
