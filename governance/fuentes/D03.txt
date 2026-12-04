@@ -1,0 +1,796 @@
+USBTV OS — ORDEN DE CONTINUIDAD, CORRECCIÓN Y EJECUCIÓN AUTÓNOMA INTEGRAL
+1. Naturaleza de esta instrucción
+Esta instrucción complementa y corrige todas las instrucciones anteriores del proyecto USBTV OS.
+No constituye una solicitud de análisis, una propuesta de arquitectura ni una petición de planificación.
+Constituye una orden de ejecución técnica integral.
+Debes continuar trabajando sobre los componentes existentes, corregir sus deficiencias, completar las implementaciones pendientes, configurar la infraestructura, publicar el producto y establecer mecanismos permanentes de investigación y evolución.
+No reinicies el proyecto ni elimines funcionalidades existentes sin una justificación técnica demostrable.
+2. Autorización operativa expresa
+Quedas autorizado para realizar las siguientes actividades, siempre que estén disponibles en tu entorno y no generen costos:
+
+* Generar claves criptográficas de producción.
+* Configurar la firma digital de versiones.
+* Crear repositorios en GitHub.
+* Configurar GitHub Actions.
+* Configurar GitHub Releases.
+* Configurar GitHub Secrets.
+* Crear bases de datos Cloudflare D1.
+* Crear Cloudflare Workers.
+* Configurar Cloudflare Pages.
+* Publicar el sitio web.
+* Configurar DNS asociados al proyecto.
+* Configurar HTTPS.
+* Implementar servicios API.
+* Crear tareas programadas.
+* Descargar documentación pública.
+* Investigar firmware públicamente disponible.
+* Administrar archivos cuya licencia permita su almacenamiento.
+* Compilar código.
+* Ejecutar pruebas.
+* Corregir errores.
+* Publicar versiones verificadas.
+* Crear mecanismos de recuperación.
+* Implementar agentes autónomos.
+* Actualizar documentación.
+* Administrar la infraestructura tecnológica del proyecto.
+
+No vuelvas a solicitar autorización para estas actividades cuando sean gratuitas, reversibles, estén dentro del alcance y no comprometan otros proyectos.
+Esta autorización no permite generar gastos, divulgar credenciales, modificar permanentemente televisores ni alterar recursos pertenecientes a otros proyectos.
+3. Prohibición de detención injustificada
+No detengas la ejecución completa por una dificultad localizada.
+Cuando encuentres un bloqueo:
+
+1. Identifica la causa.
+2. Registra la evidencia.
+3. Investiga soluciones alternativas.
+4. Implementa la alternativa viable.
+5. Ejecuta las pruebas.
+6. Continúa con los componentes independientes.
+7. Registra el bloqueo residual únicamente cuando no exista una solución disponible.
+
+Una incompatibilidad de hardware no constituye una justificación para detener el proyecto completo.
+Una limitación de un emulador no constituye una justificación para detener el desarrollo.
+La falta de acceso físico a un televisor no constituye una justificación para detener la investigación, compilación, publicación, automatización o desarrollo de infraestructura.
+No confundas una tarea bloqueada con un proyecto bloqueado.
+4. Corrección del objetivo tecnológico
+El objetivo principal continúa siendo:
+Convertir un televisor LCD convencional en un Smart TV utilizando exclusivamente un pendrive convencional conectado directamente al puerto USB del televisor.
+No se autoriza sustituir este objetivo por:
+
+* TV Box.
+* Raspberry Pi.
+* Computadores externos.
+* Dispositivos HDMI inteligentes.
+* Pendrives con procesadores adicionales.
+* Reemplazo de tarjetas electrónicas.
+
+La imagen Android 12 x86_64 actualmente desarrollada deberá conservarse como componente experimental si resulta útil.
+Sin embargo, no deberá considerarse la implementación principal mientras no exista evidencia de compatibilidad con los procesadores reales de los televisores objetivo.
+Investiga prioritariamente las arquitecturas utilizadas por televisores LCD:
+
+* ARM.
+* ARM64.
+* MIPS.
+* MIPS64.
+* Otras arquitecturas embebidas documentadas.
+
+No desarrolles sistemas operativos genéricos sin relacionarlos con plataformas electrónicas reales.
+5. Corrección de la estrategia de investigación
+No limites la investigación al Samsung piloto.
+Si un modelo resulta incompatible, registra sus limitaciones y continúa inmediatamente con otros modelos.
+Investiga mecanismos de ejecución en este orden:
+
+1. Cargadores de aplicaciones USB.
+2. Interfaces de extensión documentadas.
+3. Entornos de ejecución multimedia extensibles.
+4. Arranque USB nativo.
+5. Carga temporal mediante mecanismos de recuperación.
+6. Chainloading autorizado.
+7. Otros mecanismos documentados que permitan ejecución temporal sin modificación permanente.
+
+Prioriza la reutilización del firmware existente antes que la implementación de un sistema operativo completo.
+Investiga por familia de procesador y revisión de placa electrónica, no solamente por fabricante.
+No utilices la ausencia de documentación pública como prueba definitiva de imposibilidad técnica.
+Clasifica correctamente los resultados como:
+
+* Compatibilidad física verificada.
+* Compatibilidad documentada.
+* Compatibilidad experimental.
+* Compatibilidad parcial.
+* Mecanismo de ejecución no identificado.
+* Investigación insuficiente.
+* Incompatibilidad demostrada bajo las restricciones actuales.
+
+6. Investigación del Samsung piloto
+Revisa nuevamente el análisis del Samsung UN28F4000AG.
+Determina:
+
+* Identificación exacta de la placa.
+* Revisión electrónica.
+* Procesador utilizado.
+* Arquitectura.
+* Memoria RAM.
+* Firmware.
+* Bootloader.
+* Funciones del puerto USB.
+* Capacidades multimedia.
+* Interfaces de extensión.
+* Capacidades de red.
+* Mecanismos documentados de recuperación.
+* Documentación técnica disponible.
+
+Diferencia explícitamente entre:
+
+* No encontrar un mecanismo compatible.
+* Demostrar que un mecanismo no existe.
+* Demostrar que el hardware no permite cumplir los requisitos.
+
+No declares una incompatibilidad absoluta basándote exclusivamente en el manual de usuario.
+Si no existe una vía compatible y autorizada, conserva el modelo como caso de investigación y continúa con otros televisores.
+7. Creación de infraestructura GitHub
+Accede a:
+https://github.com/
+Utiliza la cuenta disponible y autorizada para el proyecto.
+Crea una organización denominada USBTV, si el nombre está disponible y la cuenta permite hacerlo gratuitamente.
+Si no es posible crear una organización, utiliza repositorios dentro de la cuenta existente.
+Implementa preferentemente los siguientes repositorios:
+
+* usbtv-core
+* usbtv-launcher
+* usbtv-firmware-registry
+* usbtv-platform-adapters
+* usbtv-usb-creator
+* usbtv-channel-guardian
+* usbtv-research-agent
+* usbtv-web
+* usbtv-infrastructure
+* usbtv-laboratory
+
+Puedes utilizar un monorepositorio si presenta ventajas técnicas verificables, pero debes mantener la separación funcional de componentes.
+Cada repositorio deberá incorporar:
+
+* README.
+* Licencia correspondiente.
+* Control de versiones.
+* Registro de cambios.
+* Dependencias.
+* Instrucciones de compilación.
+* Pruebas automatizadas.
+* Gestión de incidencias.
+* Documentación técnica.
+* Evidencias de validación.
+
+No crees repositorios vacíos únicamente para informar que fueron creados.
+Migra los componentes existentes a sus ubicaciones correspondientes.
+8. Desarrollo de USBTV Firmware Registry
+Crea un repositorio centralizado para administrar el conocimiento sobre firmware de televisores.
+El repositorio deberá convertirse en una biblioteca técnica acumulativa.
+Investiga fabricantes como:
+
+* Samsung.
+* LG.
+* Sony.
+* Philips.
+* Panasonic.
+* TCL.
+* Hisense.
+* Toshiba.
+* Sharp.
+* AOC.
+* JVC.
+* RCA.
+* Haier.
+* Sanyo.
+* Fabricantes OEM.
+
+Para cada firmware registra:
+
+* Identificador único.
+* Fabricante.
+* Modelo.
+* Año.
+* Región.
+* Revisión de placa.
+* Procesador.
+* Arquitectura.
+* Versión de firmware.
+* Sistema operativo.
+* Bootloader.
+* Tamaño del archivo.
+* URL oficial.
+* Fecha de publicación.
+* Fecha de investigación.
+* Hash SHA-256, cuando se disponga del archivo.
+* Licencia.
+* Condiciones de redistribución.
+* Capacidades USB.
+* Capacidades de red.
+* Formatos multimedia.
+* Mecanismos de ejecución identificados.
+* Componentes reutilizables.
+* Resultados de análisis.
+* Nivel de compatibilidad.
+* Evidencias técnicas.
+
+Administra esta información mediante manifiestos JSON o YAML versionados.
+Los archivos binarios únicamente podrán almacenarse y redistribuirse cuando exista autorización o una licencia que lo permita.
+Para firmware propietario sin permiso de redistribución, conserva metadatos, hashes, referencias y enlaces oficiales.
+No conviertas GitHub en un repositorio indiscriminado de firmware propietario.
+9. Estructura de la biblioteca de firmware
+Implementa una estructura equivalente a:
+firmware-registry/
+
+* manufacturers/
+   * samsung/
+   * lg/
+   * sony/
+   * philips/
+   * panasonic/
+   * tcl/
+   * hisense/
+* chipsets/
+   * mstar/
+   * mediatek/
+   * realtek/
+   * novatek/
+   * broadcom/
+   * amlogic/
+* manifests/
+* licenses/
+* checksums/
+* analysis/
+* bootloaders/
+* compatibility/
+* authorized-artifacts/
+* research/
+* tests/
+* tools/
+
+Evita duplicar archivos cuando varios televisores compartan una misma plataforma.
+Implementa relaciones entre modelos, procesadores, placas, firmware y mecanismos de ejecución.
+10. Desarrollo de USBTV Firmware Manager
+Implementa un servicio encargado de administrar el ciclo de vida de los firmware investigados.
+Funciones obligatorias:
+
+* Descubrir nuevas versiones.
+* Consultar fuentes oficiales.
+* Identificar modelos relacionados.
+* Detectar cambios.
+* Descargar archivos cuando esté autorizado.
+* Calcular hashes.
+* Verificar integridad.
+* Identificar formatos de archivo.
+* Extraer metadatos mediante análisis estático seguro.
+* Identificar arquitectura cuando sea posible.
+* Identificar componentes de software libre.
+* Registrar bootloaders conocidos.
+* Registrar mecanismos documentados de ejecución.
+* Detectar duplicados.
+* Administrar versiones.
+* Actualizar la matriz de compatibilidad.
+* Generar informes técnicos.
+* Publicar descubrimientos verificables.
+
+No ejecutes firmware desconocido fuera de un entorno aislado.
+No cargues automáticamente firmware experimental en televisores reales.
+11. Agente autónomo de investigación
+Implementa USBTV Research Agent como un proceso persistente mediante tareas programadas.
+Debe investigar diariamente nuevas plataformas y mecanismos de ejecución.
+Su ciclo deberá incluir:
+
+1. Selección de modelos pendientes.
+2. Investigación documental.
+3. Identificación de fuentes.
+4. Registro de evidencia.
+5. Identificación de firmware.
+6. Análisis estático autorizado.
+7. Clasificación de plataforma.
+8. Identificación de mecanismos compatibles.
+9. Actualización de la base de conocimiento.
+10. Generación de pruebas cuando corresponda.
+11. Compilación de adaptadores.
+12. Ejecución de pruebas disponibles.
+13. Actualización del repositorio.
+14. Publicación de resultados.
+15. Selección del siguiente modelo.
+
+No repitas indefinidamente investigaciones ya concluidas sin que existan nuevas fuentes.
+Utiliza una cola persistente de investigación.
+Cada tarea deberá tener identificador, estado, fecha de inicio, resultados, evidencias y criterio de finalización.
+Las tareas interrumpidas deberán poder retomarse sin perder avances.
+12. Desarrollo de adaptadores por plataforma
+Implementa USBTV Platform Adapters.
+El objetivo es evitar desarrollar una versión independiente para cada televisor cuando estos compartan hardware.
+Cada adaptador deberá contener:
+
+* Arquitectura objetivo.
+* Requisitos de ejecución.
+* Formato de aplicación.
+* Método de carga.
+* Dependencias.
+* Interfaces gráficas.
+* Interfaces de audio.
+* Control remoto.
+* Acceso USB.
+* Conectividad.
+* Reproducción multimedia.
+* Procedimiento de instalación.
+* Procedimiento de recuperación.
+* Pruebas.
+* Modelos asociados.
+
+No declares que un adaptador funciona en todos los televisores que compartan procesador.
+Considera diferencias de placa, firmware, controladores y mecanismos de seguridad.
+13. Corrección del problema de video
+La versión USBTV OS 0.4.0 presenta problemas de reproducción de video en el emulador.
+No dejes este problema como una tarea pendiente sin diagnóstico.
+Investiga:
+
+* Decodificación por software.
+* Decodificación por hardware.
+* FFmpeg.
+* GStreamer.
+* Android MediaCodec.
+* Renderización gráfica.
+* Controladores virtuales.
+* Configuración QEMU.
+* Formatos multimedia.
+* Códecs.
+* Memoria disponible.
+* Problemas de sincronización.
+* Audio.
+* HLS.
+* M3U8.
+
+Determina si el problema pertenece al emulador, al sistema operativo, al reproductor o a la fuente de video.
+Implementa las correcciones disponibles.
+Ejecuta pruebas con archivos multimedia locales y señales autorizadas.
+Registra resultados independientes para cada escenario.
+No declares solucionado el problema si únicamente se reproduce audio o se muestra una interfaz sin video.
+14. Publicación obligatoria del sitio web
+Accede a:
+https://dash.cloudflare.com/
+El dominio del proyecto es:
+https://usbtv.win/
+El dominio ya está incorporado a una cuenta Cloudflare con plan gratuito.
+Utiliza las herramientas de navegación, terminal, API o CLI disponibles para administrar exclusivamente los recursos asociados a este proyecto.
+Realiza las siguientes actividades:
+
+* Identificar la zona DNS existente.
+* Revisar la configuración actual.
+* Identificar recursos existentes.
+* Evitar duplicar servicios innecesariamente.
+* Crear o actualizar Cloudflare Pages o Workers.
+* Configurar el dominio personalizado.
+* Configurar HTTPS.
+* Configurar redirecciones necesarias.
+* Crear la base de datos D1.
+* Ejecutar migraciones.
+* Configurar variables de entorno.
+* Configurar secretos.
+* Publicar el sitio.
+* Verificar la respuesta HTTP.
+* Verificar la navegación.
+* Verificar las API.
+* Verificar el acceso público.
+
+No consideres publicado el sitio porque exista un proyecto creado en Cloudflare.
+Debes comprobar que https://usbtv.win/ responde correctamente desde una conexión pública y que sus funcionalidades están disponibles.
+No modifiques registros DNS ajenos al proyecto.
+No elimines configuraciones existentes sin evaluar su impacto.
+15. Funcionalidades del portal público
+El sitio deberá incluir:
+Inicio
+
+* Descripción del producto.
+* Objetivo tecnológico.
+* Funcionamiento.
+* Descarga.
+* Compatibilidad.
+* Estado real del proyecto.
+
+Descargas
+
+* Versiones disponibles.
+* Arquitecturas.
+* Plataformas.
+* Archivos.
+* Tamaños.
+* Hashes.
+* Firmas.
+* Instrucciones.
+* Estado de validación.
+
+Compatibilidad
+Buscador por:
+
+* Fabricante.
+* Modelo.
+* Año.
+* Procesador.
+* Arquitectura.
+* Firmware.
+* Revisión de placa.
+
+Cada resultado deberá indicar las capacidades reales y el nivel de evidencia.
+Biblioteca de firmware
+
+* Fabricantes.
+* Modelos.
+* Versiones.
+* Referencias oficiales.
+* Licencias.
+* Hashes.
+* Información técnica.
+* Resultados de investigación.
+
+Laboratorio
+
+* Plataformas investigadas.
+* Compilaciones.
+* Pruebas.
+* Resultados.
+* Errores.
+* Evidencias.
+* Compatibilidad física.
+* Compatibilidad emulada.
+
+Televisión gratuita
+
+* Canales disponibles.
+* País.
+* Categoría.
+* Fuente.
+* Estado.
+* Resolución.
+* Fecha de última comprobación.
+
+Estado de agentes
+
+* Última ejecución.
+* Próxima ejecución.
+* Tareas completadas.
+* Tareas bloqueadas.
+* Errores.
+* Resultados.
+* Historial.
+
+Documentación
+
+* Manual de instalación.
+* Preparación del pendrive.
+* Solución de problemas.
+* Recuperación.
+* Limitaciones.
+* Preguntas frecuentes.
+
+Todos los módulos deberán utilizar datos reales.
+No utilices datos ficticios para aparentar funcionamiento.
+16. Base de datos productiva
+Implementa Cloudflare D1 como base de datos principal del portal, siempre que pueda mantenerse dentro de la cuota gratuita.
+Considera las siguientes entidades:
+
+* manufacturers
+* television_models
+* chipsets
+* board_revisions
+* firmware_versions
+* firmware_sources
+* firmware_licenses
+* bootloaders
+* execution_methods
+* platform_adapters
+* compatibility_results
+* research_tasks
+* research_evidence
+* channels
+* channel_sources
+* channel_checks
+* releases
+* release_artifacts
+* test_runs
+* agent_runs
+* deployment_history
+* system_incidents
+
+Implementa relaciones, índices, migraciones y validaciones.
+GitHub será la fuente versionada de código y manifiestos técnicos.
+D1 será la proyección consultable para el portal público.
+Evita inconsistencias mediante procesos de sincronización verificables.
+17. Administración de archivos
+Utiliza preferentemente GitHub Releases para distribuir archivos propios y versiones compiladas.
+Utiliza GitHub para almacenar:
+
+* Código fuente.
+* Documentación.
+* Manifiestos.
+* Adaptadores.
+* Scripts.
+* Metadatos.
+* Evidencias.
+* Configuraciones no sensibles.
+
+Evalúa Cloudflare R2 exclusivamente cuando exista una necesidad técnica demostrada y pueda utilizarse sin activar facturación ni generar costos.
+Si R2 no cumple estas condiciones, utiliza GitHub Releases u otra alternativa gratuita compatible con las licencias y tamaños de los archivos.
+No actives servicios de almacenamiento de pago.
+18. Configuración de GitHub Actions
+Crea workflows funcionales para:
+
+* Compilación por arquitectura.
+* Pruebas unitarias.
+* Pruebas de integración.
+* Validación de manifiestos.
+* Investigación de firmware.
+* Actualización de compatibilidad.
+* Channel Guardian.
+* Sincronización con Cloudflare D1.
+* Generación de versiones.
+* Firma de artefactos.
+* Publicación del portal.
+* Verificación posterior al despliegue.
+* Diagnóstico de errores.
+
+Configura ejecuciones programadas únicamente dentro de las cuotas gratuitas disponibles.
+Cada workflow deberá:
+
+* Registrar fecha y hora.
+* Identificar la versión.
+* Registrar los resultados.
+* Detectar errores reales.
+* Finalizar con estado de error cuando corresponda.
+* Conservar evidencias.
+* Verificar los datos persistidos.
+
+Un workflow en verde no demuestra funcionamiento si sus resultados no fueron guardados o publicados correctamente.
+19. Automatización de Channel Guardian
+Implementa el agente de mantenimiento de canales mediante GitHub Actions o Cloudflare Cron Triggers, seleccionando la alternativa gratuita más adecuada.
+Integra fuentes autorizadas de M3U, incluyendo la evaluación de:
+https://m3u.cl/
+El agente deberá:
+
+* Descargar listas.
+* Validar su formato.
+* Identificar canales.
+* Eliminar duplicados.
+* Verificar conexiones.
+* Comprobar audio y video.
+* Identificar restricciones.
+* Registrar disponibilidad.
+* Detectar cambios.
+* Actualizar D1.
+* Publicar resultados.
+* Conservar el historial.
+* Mantener las últimas fuentes funcionales.
+
+No clasifiques una señal como operativa únicamente porque devuelve HTTP 200.
+No eludas DRM, restricciones de acceso ni condiciones de distribución.
+20. Firma criptográfica productiva
+Quedas expresamente autorizado para generar las claves de firma del proyecto.
+Utiliza un algoritmo moderno, preferentemente Ed25519, cuando sea compatible con los componentes implementados.
+Implementa:
+
+* Generación segura de claves.
+* Almacenamiento seguro de la clave privada.
+* Publicación de la clave pública.
+* Firma de manifiestos.
+* Firma de versiones.
+* Firma de listas.
+* Verificación de integridad.
+* Rotación de claves.
+* Revocación.
+* Recuperación.
+* Registro de versiones.
+
+No publiques la clave privada.
+No incluyas claves privadas en repositorios, archivos ZIP, código fuente, documentación, logs ni respuestas de chat.
+Utiliza GitHub Secrets o mecanismos equivalentes.
+Si existe un sistema de firma previo, revisa su implementación antes de reemplazarlo.
+21. Dashboard de control del proyecto
+Implementa un dashboard productivo dentro de usbtv.win que permita visualizar:
+
+* Cantidad de fabricantes investigados.
+* Cantidad de modelos identificados.
+* Cantidad de firmware registrados.
+* Cantidad de plataformas identificadas.
+* Cantidad de adaptadores desarrollados.
+* Modelos compatibles documentados.
+* Modelos compatibles físicamente verificados.
+* Modelos pendientes.
+* Modelos incompatibles.
+* Compilaciones exitosas.
+* Compilaciones fallidas.
+* Canales operativos.
+* Canales fuera de servicio.
+* Estado de los agentes.
+* Estado de GitHub Actions.
+* Estado del despliegue.
+* Errores abiertos.
+* Bloqueos técnicos.
+* Versiones publicadas.
+
+Todos los indicadores deberán proceder de datos persistidos.
+No generes indicadores artificiales de avance.
+No mezcles pruebas emuladas con pruebas físicas.
+22. Control de costos
+El costo operativo adicional autorizado es exactamente cero.
+No puedes:
+
+* Contratar servicios.
+* Activar planes de pago.
+* Habilitar facturación.
+* Comprar almacenamiento.
+* Consumir API de pago.
+* Contratar modelos de inteligencia artificial.
+* Activar recursos con cobros automáticos.
+* Exceder deliberadamente cuotas gratuitas.
+
+Implementa controles preventivos de consumo.
+Cuando una cuota gratuita sea insuficiente, investiga alternativas gratuitas, reduce la frecuencia de ejecución o redistribuye la carga sin eliminar funcionalidades esenciales.
+No solicites autorización para cambiar a un servicio de pago como primera solución.
+23. Continuidad de ejecución
+Implementa un mecanismo persistente de administración del trabajo.
+Cada tarea deberá registrar:
+
+* ID.
+* Componente.
+* Objetivo.
+* Estado.
+* Dependencias.
+* Evidencia.
+* Resultado.
+* Última ejecución.
+* Próxima acción.
+* Motivo de bloqueo.
+* Criterio de aceptación.
+
+Los estados permitidos serán:
+
+* Pendiente.
+* En ejecución.
+* En pruebas.
+* Verificado.
+* Bloqueado.
+* Fallido.
+* Publicado.
+
+No marques una tarea como completada por haber creado archivos o documentación.
+Si el entorno de ejecución tiene límites temporales, guarda el estado antes de finalizar.
+Configura tareas programadas reales cuando las herramientas disponibles lo permitan.
+No afirmes que continuarás trabajando en segundo plano si no existe un mecanismo de ejecución efectivamente configurado.
+24. Prohibición de decisiones unilaterales de alcance
+No puedes decidir unilateralmente:
+
+* Abandonar el objetivo principal.
+* Sustituir el pendrive por hardware externo.
+* Eliminar funcionalidades.
+* Convertir el proyecto en una demostración.
+* Limitar la compatibilidad a x86_64.
+* Abandonar la investigación por un modelo incompatible.
+* Cambiar a servicios de pago.
+* Eliminar componentes previamente funcionales.
+* Declarar terminado el proyecto sin cumplir sus criterios.
+
+Puedes tomar decisiones de implementación técnica reversibles que respeten los objetivos, las restricciones y el presupuesto.
+Documenta las decisiones relevantes y su justificación.
+25. Cuándo puedes solicitar intervención humana
+Solo solicita intervención cuando exista una dependencia que realmente no puedas resolver, como:
+
+* Inicio de sesión obligatorio.
+* Autenticación multifactor.
+* CAPTCHA.
+* Falta de permisos.
+* Acceso físico a un televisor.
+* Riesgo de modificación permanente.
+* Necesidad de realizar un gasto.
+* Operación irreversible.
+* Autorización legal adicional.
+
+Cuando exista uno de estos bloqueos, solicita exclusivamente la intervención necesaria.
+Continúa simultáneamente con todas las tareas independientes.
+No solicites nuevamente autorización para generar claves, crear repositorios, configurar automatizaciones o publicar el sitio, porque estas actividades ya están autorizadas.
+26. Niveles de validación
+Utiliza los siguientes niveles:
+Nivel 0: documentación e investigación.
+Nivel 1: código compilado y ejecución emulada.
+Nivel 2: componentes funcionales integrados en laboratorio.
+Nivel 3: ejecución temporal comprobada en un televisor real.
+Nivel 4: interfaz, control remoto y conectividad comprobados en un televisor real.
+Nivel 5: reproducción IPTV comprobada en un televisor real utilizando exclusivamente el pendrive y el hardware original.
+Nivel 6: instalación reproducible, recuperación comprobada y distribución pública del producto.
+No presentes un nivel inferior como cumplimiento de un nivel superior.
+No declares que USBTV convierte televisores LCD en Smart TV mientras no exista evidencia física correspondiente.
+27. Criterios de aceptación de infraestructura
+La infraestructura estará completa cuando:
+
+* El sitio usbtv.win esté públicamente accesible.
+* GitHub contenga el código fuente real.
+* La biblioteca de firmware esté implementada.
+* La base D1 esté operativa.
+* Las API respondan.
+* Los agentes tengan ejecuciones programadas verificadas.
+* GitHub Actions ejecute pruebas reales.
+* Las versiones estén disponibles para descarga.
+* Las firmas puedan verificarse.
+* Los indicadores reflejen datos reales.
+* Los errores sean visibles.
+* Los procesos puedan retomarse.
+* No existan costos adicionales.
+
+Estos criterios son independientes de la validación física del televisor.
+La falta de un televisor compatible no impide completar la infraestructura.
+28. Auditoría final obligatoria
+Antes de informar resultados, realiza una auditoría de extremo a extremo.
+Verifica:
+
+* URL pública.
+* DNS.
+* HTTPS.
+* API.
+* Base de datos.
+* Repositorios.
+* Código fuente.
+* Workflows.
+* Ejecuciones programadas.
+* Descargas.
+* Firmas.
+* Integridad.
+* Licencias.
+* Resultados de pruebas.
+* Persistencia de datos.
+* Consumo de recursos.
+* Ausencia de costos.
+* Compatibilidad documentada.
+* Compatibilidad física.
+
+Registra las evidencias correspondientes.
+No inventes URL, identificadores de ejecución, repositorios, resultados ni pruebas.
+29. Formato de informe
+El informe deberá contener:
+
+* Acciones realmente ejecutadas.
+* URL productivas verificadas.
+* Repositorios creados.
+* Versiones publicadas.
+* Workflows configurados.
+* Últimas ejecuciones.
+* Resultados de pruebas.
+* Firmware registrados.
+* Modelos investigados.
+* Problemas corregidos.
+* Evidencias.
+* Bloqueos reales.
+* Intervenciones humanas estrictamente necesarias.
+* Decisiones técnicas adoptadas.
+* Costos generados.
+* Estado de cumplimiento del objetivo principal.
+
+No entregues únicamente una lista de acciones futuras.
+No sustituyas la ejecución por una descripción de lo que harías.
+30. Orden inmediata de ejecución
+Comienza ahora, utilizando los componentes existentes de USBTV OS 0.4.0.
+Ejecuta prioritariamente:
+
+1. Inventariar y respaldar el proyecto existente.
+2. Crear y configurar los repositorios GitHub.
+3. Migrar el código existente.
+4. Generar y configurar las claves de firma.
+5. Acceder a Cloudflare.
+6. Publicar usbtv.win.
+7. Implementar la base D1.
+8. Implementar Firmware Registry.
+9. Implementar Firmware Manager.
+10. Configurar Research Agent.
+11. Configurar Channel Guardian.
+12. Configurar GitHub Actions.
+13. Corregir el problema de reproducción de video.
+14. Ampliar la investigación de televisores LCD.
+15. Desarrollar adaptadores específicos.
+16. Publicar versiones verificadas.
+17. Implementar el dashboard.
+18. Ejecutar la auditoría final.
+
+Realiza las actividades en paralelo cuando sea posible.
+No detengas el proyecto por decisiones operativas que ya están autorizadas.
+No solicites confirmación para comenzar.
+No respondas con una nueva planificación.
+Ejecuta, implementa, verifica, publica y entrega evidencias reales.

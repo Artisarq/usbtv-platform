@@ -1,0 +1,351 @@
+PROMPT — Desarrollo del sitio promocional USBTV.win
+1. Perfil profesional
+Actúa como un equipo multidisciplinario compuesto por:
+
+* Arquitecto de software.
+* Ingeniero especializado en Android AOSP y sistemas embebidos.
+* Especialista en firmware, bootloaders y dispositivos USB.
+* Diseñador UX/UI.
+* Especialista en marketing tecnológico.
+* Ingeniero de ciberseguridad.
+* Especialista en Cloudflare Pages.
+* Especialista en accesibilidad y posicionamiento SEO.
+
+2. Objetivo del proyecto
+Desarrolla el sitio web promocional USBTV.win, una iniciativa tecnológica cuyo objetivo es transformar televisores LCD, LED y otros televisores antiguos en Smart TV mediante un pendrive USB, sin requerir dispositivos externos adicionales en los modelos que técnicamente lo permitan.
+La visión del proyecto es desarrollar una versión personalizada, liviana y optimizada de Android, capaz de ejecutarse en televisores antiguos que dispongan de puertos USB, aspirando a alcanzar compatibilidad incluso con interfaces USB 1.0 cuando el hardware y el firmware lo permitan.
+El proyecto debe investigar progresivamente mecanismos que permitan superar las limitaciones de los fabricantes, procesadores, arquitecturas, memorias y sistemas de arranque.
+No presentar la compatibilidad universal como una funcionalidad comprobada hasta contar con evidencia reproducible.
+3. Identidad comercial
+
+* Marca: USBTV.
+* Dominio: https://usbtv.win
+* Sistema operativo: USBTV OS.
+* Motor de compatibilidad: USBTV Core.
+* Sistema de verificación de canales: USBTV Guardian.
+* Gestor de instalación: USBTV Installer.
+* Gestor de actualizaciones: USBTV Update.
+
+Eslogan principal
+Tu televisor merece una segunda vida.
+Eslogan secundario
+Un USB. Una nueva experiencia.
+Propuesta de valor
+
+* Recuperar televisores antiguos.
+* Reducir los residuos electrónicos.
+* Evitar la compra innecesaria de televisores nuevos.
+* Facilitar el acceso a televisión digital por Internet.
+* Eliminar la necesidad de dispositivos externos adicionales en equipos compatibles.
+* Ofrecer un sistema gratuito, liviano y seguro.
+* Promover la independencia tecnológica.
+* No exigir suscripciones para utilizar las funcionalidades gratuitas del proyecto.
+
+4. Diseño visual
+Desarrollar una identidad tecnológica moderna, minimalista, elegante y de alto impacto visual.
+Utilizar:
+
+* Fondos oscuros.
+* Tonalidades azul eléctrico, cian y blanco.
+* Efectos luminosos moderados.
+* Tipografía tecnológica y legible.
+* Animaciones CSS livianas.
+* Diseño adaptable a computadores, tablets y teléfonos.
+* Iconografía SVG almacenada localmente.
+
+La página principal debe mostrar una representación conceptual de un televisor LCD antiguo que se transforma visualmente en un Smart TV al conectar un pendrive USB.
+Identificar claramente esta representación como una visualización del objetivo tecnológico cuando todavía no exista una implementación validada.
+Evitar fotografías genéricas, plantillas corporativas tradicionales y recursos visuales externos.
+5. Estructura del sitio
+Página 1 — Inicio
+Crear una sección principal con el mensaje:
+Convierte tu antiguo televisor en el Smart TV del futuro.
+Texto complementario:
+USBTV desarrolla una nueva forma de recuperar televisores antiguos mediante un sistema operativo Android personalizado, diseñado para funcionar desde USB en equipos compatibles.
+Incorporar tres botones principales:
+
+* Descargar USBTV.
+* Comprobar compatibilidad.
+* Conocer cómo funciona.
+
+Mostrar visualmente el proceso objetivo:
+
+1. Descargar USBTV OS.
+2. Preparar el pendrive.
+3. Conectar el USB al televisor.
+4. Iniciar el sistema en un equipo compatible.
+5. Disfrutar de las funcionalidades inteligentes disponibles.
+
+Incorporar una sección comparativa entre USBTV y dispositivos como TV Box, Chromecast y la compra de un nuevo Smart TV.
+Diferenciar beneficios proyectados de beneficios comprobados.
+Página 2 — Descargas
+Incorporar:
+
+* Última versión disponible.
+* Fecha de lanzamiento.
+* Tamaño real del archivo.
+* Estado de desarrollo.
+* Arquitecturas soportadas.
+* Requisitos técnicos.
+* Archivo ZIP.
+* Firma o hash SHA-256.
+* Historial de versiones.
+* Registro de modificaciones.
+* Instrucciones de instalación.
+* Procedimiento de recuperación.
+
+No generar archivos ficticios ni botones de descarga que simulen funcionalidades inexistentes.
+Cuando no exista una versión funcional, indicar que el producto se encuentra en desarrollo.
+Página 3 — Compatibilidad
+Crear un buscador interactivo que permita consultar:
+
+* Fabricante.
+* Modelo.
+* Año de fabricación.
+* Procesador.
+* Arquitectura.
+* Memoria RAM.
+* Firmware.
+* Versión USB.
+* Capacidad de arranque externo.
+* Resultado de las pruebas.
+
+Considerar fabricantes como Samsung, LG, Sony, Philips, Panasonic, TCL, Hisense, Sharp, Toshiba, AOC y otros.
+Clasificar los resultados en:
+
+* Compatible verificado.
+* Parcialmente compatible.
+* En investigación.
+* Incompatible verificado.
+* Sin información suficiente.
+
+El estado inicial debe indicar ningún televisor verificado, mientras no existan pruebas reales.
+No inventar modelos compatibles, resultados, estadísticas ni certificaciones.
+Página 4 — Guía
+Desarrollar documentación técnica y guías para usuarios sin conocimientos informáticos.
+Incluir:
+
+* Cómo identificar el modelo del televisor.
+* Cómo identificar el tipo de puerto USB.
+* Cómo determinar si admite arranque externo.
+* Cómo preparar un pendrive.
+* Cómo verificar el archivo descargado.
+* Cómo instalar USBTV en equipos compatibles.
+* Cómo recuperar el estado original.
+* Solución de problemas.
+* Preguntas frecuentes.
+* Advertencias de seguridad.
+
+Priorizar procedimientos reversibles que no modifiquen permanentemente el firmware original.
+Página 5 — Privacidad
+Establecer los siguientes principios:
+
+* Sin cookies.
+* Sin publicidad invasiva.
+* Sin analítica.
+* Sin rastreo de usuarios.
+* Sin recopilación innecesaria de información personal.
+* Sin recursos externos.
+* Sin cuentas obligatorias.
+* Sin venta de datos.
+
+Explicar transparentemente cualquier conexión necesaria para descargar actualizaciones o listas de canales.
+6. Arquitectura tecnológica objetivo
+Presentar USBTV OS como un proyecto de investigación y desarrollo basado en Android AOSP.
+Sus objetivos tecnológicos son:
+
+* Sistema operativo de bajo consumo.
+* Arranque desde almacenamiento USB cuando sea soportado.
+* Detección de hardware.
+* Identificación de procesadores y arquitecturas.
+* Adaptación de resolución.
+* Optimización de memoria.
+* Compatibilidad con controles remotos.
+* Reproducción multimedia.
+* Reproducción de listas M3U y M3U8.
+* Televisión abierta por Internet.
+* Conectividad de red cuando exista hardware compatible.
+* Actualizaciones verificadas.
+* Mecanismos de recuperación.
+* Protección del firmware original.
+
+Investigar interfaces USB 1.0, 1.1, 2.0 y 3.0, considerando sus restricciones reales de velocidad y alimentación.
+La existencia de un puerto USB no implica capacidad de arranque, ejecución de Android ni acceso al procesador del televisor. El sitio debe comunicar esta diferencia sin abandonar el objetivo de ampliar progresivamente la compatibilidad.
+7. USBTV Guardian
+Crear la estructura necesaria para integrar un sistema de verificación de canales de televisión disponibles gratuitamente y autorizados para su distribución.
+El Guardian deberá:
+
+* Verificar disponibilidad de transmisiones.
+* Detectar enlaces caídos.
+* Validar formatos M3U y M3U8.
+* Detectar duplicados.
+* Clasificar canales por país y categoría.
+* Registrar la última verificación.
+* Excluir fuentes no autorizadas.
+* Evitar publicar canales que requieran eludir sistemas de protección.
+* Generar listas verificadas para USBTV OS.
+
+Crear la carpeta:
+`/listas/`
+Con archivos como:
+
+* `chile.m3u`
+* `latinoamerica.m3u`
+* `internacional.m3u`
+* `noticias.m3u`
+* `cultura.m3u`
+* `educacion.m3u`
+
+Publicar únicamente canales cuya disponibilidad y autorización hayan sido verificadas.
+No depender directamente de m3u.cl desde los televisores. El sistema deberá consumir las listas administradas por USBTV.win.
+No confundir la disponibilidad de un enlace con la autorización para redistribuirlo.
+8. Sistema de actualizaciones
+Crear un archivo `updates.json` que permita a USBTV OS consultar nuevas versiones.
+Debe contener:
+
+* Versión.
+* Fecha de publicación.
+* URL de descarga.
+* SHA-256.
+* Tamaño del archivo.
+* Arquitectura.
+* Versión mínima compatible.
+* Registro de cambios.
+* Estado de publicación.
+
+Implementar mecanismos de validación de integridad y preparar soporte para firmas criptográficas.
+No utilizar hashes inventados. Generarlos exclusivamente desde archivos reales.
+9. Arquitectura del sitio web
+Utilizar tecnologías gratuitas:
+
+* HTML5.
+* CSS3.
+* JavaScript nativo.
+* SVG local.
+* JSON.
+* Cloudflare Pages.
+
+No incorporar frameworks innecesarios, dependencias comerciales, servicios de pago, CDN externos ni APIs que generen costos.
+Estructura propuesta:
+
+```
+usbtv/
+├── index.html
+├── descargas.html
+├── compatibilidad.html
+├── guia.html
+├── privacidad.html
+├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── icons/
+│   └── images/
+├── downloads/
+├── listas/
+├── data/
+│   └── compatibility.json
+├── updates.json
+├── manifest.json
+├── sitemap.xml
+├── robots.txt
+├── _headers
+├── _redirects
+├── README.md
+└── DEPLOY.md
+```
+
+10. Posicionamiento SEO
+Optimizar el sitio para búsquedas como:
+
+* Convertir TV antigua en Smart TV.
+* Convertir LCD en Smart TV con USB.
+* Android para televisores antiguos.
+* Smart TV desde pendrive.
+* Sistema operativo para televisores antiguos.
+* Recuperar televisores LCD.
+* Smart TV sin TV Box.
+* Televisión abierta por Internet.
+* USBTV OS.
+
+Incorporar metadatos, Open Graph, etiquetas semánticas, sitemap y optimización de rendimiento.
+No utilizar afirmaciones comerciales engañosas para mejorar el posicionamiento.
+11. Diferenciación competitiva
+Posicionar USBTV como una iniciativa de:
+
+* Innovación tecnológica.
+* Economía circular.
+* Accesibilidad digital.
+* Recuperación de hardware.
+* Sostenibilidad ambiental.
+* Independencia tecnológica.
+* Reducción de la obsolescencia.
+* Democratización del entretenimiento digital.
+
+El objetivo no es vender otro dispositivo electrónico, sino aprovechar el hardware que las personas ya poseen.
+12. Indicadores de transparencia
+Incorporar en la página principal un panel que muestre datos reales:
+
+* Televisores analizados.
+* Televisores compatibles verificados.
+* Fabricantes investigados.
+* Arquitecturas verificadas.
+* Versiones publicadas.
+* Canales autorizados y operativos.
+* Última actualización.
+* Estado general del proyecto.
+
+Todos los indicadores deben alimentarse desde datos verificables. No utilizar estadísticas ficticias para generar una percepción de madurez.
+13. Seguridad
+Configurar:
+
+* Content Security Policy.
+* Protección contra XSS.
+* Validación de archivos.
+* HTTPS en producción.
+* Verificación SHA-256.
+* Protección contra modificaciones no autorizadas.
+* Validación de datos JSON.
+* Ausencia de secretos y credenciales en el frontend.
+
+No ejecutar procedimientos de modificación de firmware sin autorización explícita y mecanismos de recuperación previamente comprobados.
+14. Despliegue
+Construir y probar todo localmente.
+Preparar la configuración para Cloudflare Pages utilizando exclusivamente funcionalidades gratuitas.
+No publicar el sitio, modificar DNS, contratar servicios ni realizar operaciones externas sin autorización expresa.
+Entregar una guía detallada para asociar el dominio usbtv.win posteriormente.
+15. Criterios de aceptación
+El sitio deberá:
+
+* Ser completamente navegable.
+* Tener diseño profesional.
+* Funcionar sin dependencias externas.
+* Ser adaptable a dispositivos móviles.
+* No presentar enlaces rotos.
+* No contener botones ficticios.
+* No generar costos operacionales obligatorios.
+* Comunicar correctamente el estado del proyecto.
+* Diferenciar objetivos tecnológicos de resultados comprobados.
+* Estar preparado para incorporar futuras versiones de USBTV OS.
+
+16. Entregables obligatorios
+Entregar:
+
+1. Código fuente completo.
+2. Sitio funcional en ambiente local.
+3. Identidad visual USBTV.
+4. Documentación técnica.
+5. Manual de despliegue.
+6. Informe de pruebas funcionales.
+7. Informe de seguridad.
+8. Matriz inicial de compatibilidad.
+9. Estructura de integración con USBTV Guardian.
+10. Archivo ZIP completo del proyecto.
+
+17. Instrucción final de ejecución
+No limitarse a describir cómo se construiría el sitio.
+Desarrollar, implementar, probar, corregir y entregar el proyecto completo.
+No inventar procesos intermedios innecesarios, funcionalidades, resultados, pruebas ni compatibilidades.
+No modificar el objetivo central del proyecto ni reemplazarlo por una solución basada en Raspberry Pi, TV Box, Chromecast o dispositivos HDMI.
+La investigación tecnológica debe mantener como objetivo la utilización de un pendrive USB convencional, conectado directamente al televisor.
+Cualquier limitación técnica deberá documentarse como un desafío de investigación, diferenciando claramente lo que es posible, lo que está pendiente de verificar y lo que resulta incompatible con el hardware analizado.
+USBTV.win — El futuro de tu televisor no tiene por qué terminar cuando deja de ser moderno.

@@ -1,0 +1,204 @@
+{
+ "fecha_utc": "2026-12-04T03:10:52Z",
+ "commit": "c52a98f",
+ "linea_base": "LB-2026-12-04",
+ "resumen": {
+  "PASA": 13,
+  "FALLA": 0,
+  "PENDIENTE": 2,
+  "NO_VERIFICABLE": 1
+ },
+ "comprobaciones": [
+  {
+   "id": "G01",
+   "nombre": "Sin smarTV.usbtv.win fuera de contexto histórico (R051)",
+   "resultado": "PASA",
+   "detalle": "0 apariciones fuera de contexto histórico",
+   "apariciones": []
+  },
+  {
+   "id": "G02",
+   "nombre": "Botón Instalar USBTV apunta a https://app.usbtv.win (R051)",
+   "resultado": "PENDIENTE",
+   "detalle": "No hay botón 'Instalar USBTV' en esta rama; el portal nuevo está en la rama del hilo del portal"
+  },
+  {
+   "id": "G03",
+   "nombre": "usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059)",
+   "resultado": "NO_VERIFICABLE",
+   "detalle": "sin acceso de red a alguno de los dominios desde este entorno",
+   "respuestas": {
+    "https://usbtv.win/": {
+     "estado": 200,
+     "final": "https://usbtv.win/"
+    },
+    "https://app.usbtv.win/": {
+     "estado": null,
+     "final": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+    }
+   }
+  },
+  {
+   "id": "G04",
+   "nombre": "La directiva declara USBTV 1.0 Alpha (1.0.0-alpha.1) y app.usbtv.win (R051, R052)",
+   "resultado": "PASA",
+   "detalle": "Parte 1 de la directiva"
+  },
+  {
+   "id": "G05",
+   "nombre": "Existe la distribución 1.0.0-alpha.1 con manifiesto (R052)",
+   "resultado": "PENDIENTE",
+   "detalle": "releases/usbtv-os/1.0.0-alpha.1/manifest.json no está en esta rama (lo produce el hilo de la imagen)"
+  },
+  {
+   "id": "G06",
+   "nombre": "El texto de reemplazo de E01§6 está en la directiva (R053)",
+   "resultado": "PASA",
+   "detalle": "búsqueda literal"
+  },
+  {
+   "id": "G07",
+   "nombre": "La frase eliminada por E01§6 no rige en ningún documento (R053)",
+   "resultado": "PASA",
+   "detalle": "solo aparece citada dentro de la enmienda",
+   "lugares": []
+  },
+  {
+   "id": "G08",
+   "nombre": "AGENTS.md y CLAUDE.md contienen las reglas de E01 (R054, R056, R057)",
+   "resultado": "PASA",
+   "detalle": "completo"
+  },
+  {
+   "id": "G09",
+   "nombre": "Toda cláusula anterior que pide autorización lleva anotación de E01 (R054, R061)",
+   "resultado": "PASA",
+   "detalle": "todas anotadas",
+   "lugares": []
+  },
+  {
+   "id": "G10",
+   "nombre": "Las expresiones prohibidas solo aparecen en su lista (R055)",
+   "resultado": "PASA",
+   "detalle": "ninguna fuera de la lista",
+   "lugares": []
+  },
+  {
+   "id": "G11",
+   "nombre": "BLOCKERS.json válido y completo (R057, R058)",
+   "resultado": "PASA",
+   "detalle": "3 bloqueos registrados"
+  },
+  {
+   "id": "G12",
+   "nombre": "PROJECT_STATE.json y TASK_QUEUE.json válidos (R058)",
+   "resultado": "PASA",
+   "detalle": "JSON válidos"
+  },
+  {
+   "id": "G13",
+   "nombre": "Versiones históricas 0.1.0-0.4.1 conservadas (R060)",
+   "resultado": "PASA",
+   "detalle": "ReSmartUSB-0.1.0.zip ok; ReSmartUSB-0.2.0.zip ok; ReSmartUSB-0.3.0.zip ok; ReSmartUSB-0.4.0.zip ok; artifacts.json registra 0.4.1"
+  },
+  {
+   "id": "G14",
+   "nombre": "Directiva regenerada al día e invariantes de E01§14 presentes (R061)",
+   "resultado": "PASA",
+   "detalle": "directiva al día; 201 secciones; invariantes ausentes: ninguno; 6 puntos no verificables por falta del original",
+   "integridad": [
+    {
+     "punto": "Las 100 secciones originales se mantienen",
+     "resultado": "NO_VERIFICABLE",
+     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+    },
+    {
+     "punto": "Los 50 requisitos protegidos se conservan",
+     "resultado": "NO_VERIFICABLE",
+     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+    },
+    {
+     "punto": "Los 58 entregables anteriores permanecen vigentes",
+     "resultado": "NO_VERIFICABLE",
+     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+    },
+    {
+     "punto": "Las 12 líneas de desarrollo permanecen activas",
+     "resultado": "NO_VERIFICABLE",
+     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+    },
+    {
+     "punto": "Las 12 puertas de control de calidad",
+     "resultado": "NO_VERIFICABLE",
+     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+    },
+    {
+     "punto": "Las 112 capturas competitivas previstas",
+     "resultado": "NO_VERIFICABLE",
+     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+    },
+    {
+     "punto": "USB 1.0 como objetivo de investigación",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "Android personalizado",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "Pendrive convencional",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "Procesamiento mediante hardware original",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "Prioridad de televisores no Smart",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "Misión ambiental",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "UI UX Pro Max y Avoid AI Design",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "Guardian",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "Aplicaciones complementarias",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "Presupuesto adicional USD 0",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "Dominio funcional oficial app.usbtv.win",
+     "resultado": "PASA"
+    },
+    {
+     "punto": "Versión inicial oficial USBTV 1.0 Alpha",
+     "resultado": "PASA"
+    }
+   ],
+   "secciones": 201
+  },
+  {
+   "id": "G15",
+   "nombre": "Ningún requisito aprobado con pruebas en rojo y R051-R062 completos (R062)",
+   "resultado": "PASA",
+   "detalle": "coherente"
+  },
+  {
+   "id": "G16",
+   "nombre": "PROJECT_STATE no declara alcanzado el objetivo sin evidencia física (R062)",
+   "resultado": "PASA",
+   "detalle": "No alcanzado: ningun TV con mecanismo de ejecucion por USB verificado fisicamente"
+  }
+ ]
+}

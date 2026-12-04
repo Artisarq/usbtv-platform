@@ -1,0 +1,278 @@
+ORDEN DE CORRECCIÓN, RECONCILIACIÓN Y EJECUCIÓN PRODUCTIVA — USBTV OS
+Tu último informe presenta incumplimientos de instrucciones previamente autorizadas y contradicciones respecto del estado del proyecto.
+No debes responder con una confirmación de recepción ni generar una nueva planificación. Debes ejecutar las operaciones correspondientes.
+1. Reconciliación inmediata de versiones
+Anteriormente informaste que USBTV OS 0.4.0 existía como una imagen real de Android 12 x86_64, ejecutable mediante QEMU.
+Ahora afirmas que la imagen no existe y que únicamente está disponible ReSmart USB 0.2.0.
+Investiga esta contradicción inmediatamente.
+Realiza un inventario de todos los directorios, repositorios, archivos, imágenes, ejecutables, versiones, artefactos y resultados de pruebas existentes en los entornos a los que tienes acceso.
+Determina:
+
+* Dónde está USBTV OS 0.4.0.
+* Dónde está ReSmart USB 0.2.0.
+* Qué componentes contiene cada versión.
+* Qué funcionalidades fueron realmente implementadas.
+* Qué funcionalidades fueron realmente probadas.
+* Si existen entornos de trabajo independientes.
+* Si se perdió información entre sesiones.
+* Si existen artefactos generados que no fueron incorporados al proyecto principal.
+* Si los informes anteriores corresponden a archivos reales.
+
+Verifica mediante inspección directa, tamaños, fechas, hashes y resultados de ejecución.
+No elimines versiones anteriores.
+Consolida los componentes funcionales en una única estructura de proyecto.
+Si algún artefacto previamente informado no existe, reconoce expresamente la inconsistencia y determina si puede recuperarse o reconstruirse.
+2. Publicación inmediata de USBTV.win
+La publicación del sitio ya fue autorizada explícitamente.
+No necesitas solicitar nuevamente mi autorización administrativa.
+Accede a:
+https://dash.cloudflare.com/
+Identifica el dominio:
+https://usbtv.win/
+Utiliza el proyecto existente y el archivo usbtv-pages.zip cuando corresponda.
+Ejecuta la publicación real mediante Cloudflare Pages o Workers, seleccionando el mecanismo gratuito más adecuado.
+Realiza:
+
+* Revisión de la zona DNS.
+* Identificación de recursos existentes.
+* Configuración del proyecto.
+* Publicación de archivos.
+* Asociación del dominio.
+* Configuración HTTPS.
+* Verificación de navegación.
+* Verificación de descargas.
+* Verificación de API.
+* Verificación externa de disponibilidad.
+
+Si necesitas iniciar sesión, abre el mecanismo de autenticación correspondiente y solicita que tome el control para autenticarme.
+No me solicites que publique manualmente el sitio.
+No me entregues DEPLOY.md como sustituto de la publicación.
+No declares publicado el sitio hasta comprobar que https://usbtv.win/ funciona públicamente.
+3. Generación de claves criptográficas
+La generación de claves productivas también fue autorizada.
+No corresponde que delegues esta actividad en el propietario.
+Genera la clave Ed25519 mediante herramientas criptográficas seguras disponibles en tu entorno.
+Implementa:
+
+* Generación de clave privada.
+* Generación de clave pública.
+* Almacenamiento seguro.
+* Firma de updates.json.
+* Firma de manifiestos.
+* Firma de versiones.
+* Verificación de firmas.
+* Procedimiento de rotación.
+* Procedimiento de recuperación.
+
+Nunca publiques la clave privada.
+Si el entorno requiere acceso a un gestor de secretos, solicita exclusivamente ese acceso.
+No utilices la ausencia de una clave como justificación para detener actividades independientes.
+4. GitHub como repositorio central del proyecto
+Accede a:
+https://github.com/
+Si necesitas autenticación, solicita mi intervención mediante el mecanismo correspondiente.
+Crea un repositorio principal denominado usbtv-platform, si el nombre está disponible.
+Utiliza inicialmente un monorepositorio para simplificar la administración, integración y trazabilidad.
+Organiza sus componentes en:
+
+* core/
+* launcher/
+* operating-system/
+* platform-adapters/
+* firmware-registry/
+* firmware-manager/
+* compatibility/
+* usb-creator/
+* iptv-engine/
+* channel-guardian/
+* research-agent/
+* website/
+* infrastructure/
+* tests/
+* laboratory/
+* documentation/
+* releases/
+
+Migra todos los componentes existentes.
+No crees repositorios vacíos.
+Configura GitHub Actions, GitHub Releases y GitHub Secrets.
+Establece GitHub como fuente principal de verdad del proyecto.
+Publica exclusivamente artefactos cuya distribución esté autorizada.
+5. Biblioteca centralizada de firmware
+Ocho familias de procesadores investigadas y cero modelos exactos no constituyen una biblioteca funcional de compatibilidad.
+Implementa un registro centralizado de firmware asociado a modelos reales de televisores.
+Investiga inicialmente televisores LCD convencionales fabricados entre 2008 y 2020.
+Para cada modelo registra:
+
+* Fabricante.
+* Modelo exacto.
+* Año.
+* Región.
+* Placa electrónica.
+* Procesador.
+* Arquitectura.
+* Memoria.
+* Firmware.
+* Versión.
+* Bootloader.
+* Capacidades USB.
+* Capacidades de red.
+* Formatos multimedia.
+* Mecanismos de ejecución.
+* URL oficial de firmware.
+* Licencia.
+* Hash SHA-256 cuando corresponda.
+* Evidencia técnica.
+* Estado de investigación.
+* Nivel de compatibilidad.
+
+Utiliza GitHub para administrar los manifiestos, código, documentación y referencias.
+Utiliza GitHub Releases para los artefactos propios o cuya redistribución esté permitida.
+Para firmware propietario, conserva referencias oficiales y metadatos cuando no exista permiso de redistribución.
+Implementa un Firmware Manager que automatice la investigación, identificación, clasificación y actualización de estos registros.
+No limites la investigación a ocho familias genéricas.
+El objetivo inicial de investigación será identificar al menos 100 modelos exactos, siempre que existan fuentes verificables suficientes.
+No inventes registros para alcanzar esta meta.
+6. Corrección de las listas M3U vacías
+El objetivo del producto incluye acceso gratuito a televisión abierta mediante IPTV.
+Mantener seis listas M3U vacías no constituye una implementación funcional de esta característica.
+Investiga:
+https://m3u.cl/
+Identifica señales gratuitas cuya utilización sea compatible con las condiciones de acceso y distribución.
+Distingue entre:
+
+* Reproducción directa desde una fuente pública autorizada.
+* Referencia a una fuente oficial.
+* Redistribución de una señal.
+* Retransmisión mediante servidores propios.
+
+No impongas como requisito una autorización individual escrita cuando la licencia o las condiciones de uso existentes permitan legítimamente la integración correspondiente.
+Tampoco presupongas que una señal pública autoriza automáticamente cualquier redistribución.
+Implementa un sistema de clasificación de fuentes según sus condiciones reales.
+Cuando corresponda, permite importar listas externas directamente desde el dispositivo del usuario, sin retransmitir ni alojar señales en servidores propios.
+No elimines la integración existente con m3u.cl.
+Configura Channel Guardian para verificar fuentes, disponibilidad, audio, video, formato y estabilidad.
+Cuando una fuente no pueda incorporarse legítimamente, investiga alternativas oficiales.
+No eludas restricciones geográficas, DRM ni controles de acceso.
+7. Implementación del registro de televisores
+Implementa dentro de usbtv.win una funcionalidad denominada Reportar mi televisor.
+Debe permitir registrar:
+
+* Fabricante.
+* Modelo.
+* Año aproximado.
+* Versión de firmware.
+* Región.
+* Disponibilidad de USB.
+* Disponibilidad de Ethernet.
+* Disponibilidad de Wi-Fi.
+* Resultado de pruebas.
+* Observaciones.
+* Fotografías opcionales de etiquetas técnicas, cuando exista almacenamiento autorizado.
+
+No solicites números de serie ni datos personales innecesarios.
+Implementa validación, protección contra spam y almacenamiento persistente.
+Utiliza Cloudflare D1 dentro de las cuotas gratuitas.
+Incorpora una cola de investigación automática para los modelos reportados.
+Los reportes de usuarios no deberán clasificarse automáticamente como compatibilidad verificada.
+8. Agentes autónomos productivos
+Implementa y configura realmente:
+
+* USBTV Research Agent.
+* USBTV Firmware Manager.
+* USBTV Channel Guardian.
+* USBTV Compatibility Engine.
+
+Utiliza GitHub Actions o Cloudflare Cron Triggers según las necesidades técnicas y cuotas gratuitas.
+Configura ejecuciones programadas reales.
+Cada ejecución deberá producir resultados persistidos, trazabilidad y evidencias.
+Verifica al menos una ejecución efectiva de cada proceso.
+No consideres implementado un agente porque exista un archivo Python, un workflow YAML o una descripción funcional.
+9. Corrección del problema de reproducción de video
+Recupera el estado de USBTV OS 0.4.0.
+Investiga y corrige los problemas de reproducción de video anteriormente informados.
+Realiza pruebas independientes con:
+
+* Archivos MP4 locales.
+* Video H.264.
+* Audio AAC.
+* Decodificación por software.
+* Decodificación por hardware cuando esté disponible.
+* Señales HLS autorizadas.
+* Reproducción mediante listas M3U.
+
+Determina si el fallo pertenece al emulador, reproductor, sistema operativo, controlador gráfico o fuente multimedia.
+Registra evidencias.
+No declares resuelto el problema sin reproducción comprobada de audio y video.
+10. Mantener el objetivo principal
+El objetivo sigue siendo ejecutar software desde un pendrive convencional conectado directamente a un televisor LCD, utilizando su hardware interno.
+No conviertas el proyecto en una distribución Android para computadores x86_64.
+No sustituyas el objetivo por dispositivos externos.
+Investiga plataformas reales ARM, ARM64, MIPS y otras arquitecturas embebidas.
+Prioriza mecanismos autorizados de ejecución temporal sobre el firmware original.
+Continúa investigando otros modelos cuando uno resulte incompatible.
+11. Control de accesos
+Tienes autorización administrativa para todas las actividades descritas, siempre que no generen costos adicionales y respeten los mecanismos de seguridad.
+Solo solicita mi intervención para:
+
+* Inicio de sesión.
+* Autenticación multifactor.
+* CAPTCHA.
+* Aprobaciones obligatorias del entorno.
+* Permisos técnicos que no puedas obtener autónomamente.
+* Acceso físico a un televisor.
+* Operaciones irreversibles o fuera del alcance autorizado.
+
+Cuando necesites acceso, ejecuta la operación correspondiente y genera la solicitud real.
+No vuelvas a solicitar autorizaciones administrativas previamente otorgadas.
+12. Prohibición de trasladar trabajo al propietario
+No me entregues instrucciones para que yo realice actividades que puedes ejecutar mediante tus herramientas.
+No me solicites generar claves.
+No me solicites subir archivos manualmente a Cloudflare.
+No me solicites crear repositorios.
+No me solicites configurar GitHub Actions.
+No me solicites ejecutar comandos que puedes ejecutar directamente.
+Tu responsabilidad es realizar esas operaciones.
+Mi responsabilidad es proporcionar los accesos humanos que sean estrictamente necesarios.
+13. Control de costos
+Costo adicional autorizado: cero.
+Utiliza exclusivamente servicios gratuitos y recursos disponibles.
+No habilites facturación ni servicios de pago.
+Si una cuota gratuita resulta insuficiente, investiga alternativas gratuitas.
+14. Criterio de finalización
+No informes que una actividad está terminada hasta verificar su resultado real.
+Diferencia entre:
+
+* Código creado.
+* Código compilado.
+* Código probado.
+* Servicio desplegado.
+* Servicio públicamente accesible.
+* Funcionalidad emulada.
+* Funcionalidad físicamente comprobada.
+
+No mezcles estos estados.
+15. Orden inmediata
+Ejecuta ahora:
+
+1. Reconciliación de versiones y recuperación de USBTV OS 0.4.0.
+2. Autenticación en Cloudflare.
+3. Publicación de usbtv.win.
+4. Autenticación en GitHub.
+5. Creación y configuración del repositorio principal.
+6. Migración del código existente.
+7. Generación segura de claves.
+8. Implementación de la biblioteca de firmware.
+9. Configuración de agentes autónomos.
+10. Implementación del registro de televisores.
+11. Corrección de listas M3U.
+12. Corrección de reproducción de video.
+13. Investigación de nuevos modelos LCD.
+14. Verificación productiva de todos los componentes.
+
+Si una actividad está bloqueada, continúa con las demás cuando el entorno lo permita.
+No respondas con una confirmación de recepción.
+No respondas con una nueva planificación.
+No informes acciones futuras como si estuvieran ejecutándose.
+Tu siguiente respuesta deberá contener resultados verificables o una solicitud efectiva de autenticación o permiso técnico.
+EJECUTA. NO DELEGUES. NO INVENTES. NO REDUZCAS EL ALCANCE.

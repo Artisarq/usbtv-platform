@@ -1,0 +1,1007 @@
+[
+ {
+  "seccion": "S001",
+  "ref": "E01§1",
+  "titulo": "Aplicación transversal"
+ },
+ {
+  "seccion": "S002",
+  "ref": "E01§2",
+  "titulo": "Identificación oficial del proyecto"
+ },
+ {
+  "seccion": "S003",
+  "ref": "E01§3",
+  "titulo": "Cambio obligatorio de plataforma funcional"
+ },
+ {
+  "seccion": "S004",
+  "ref": "E01§4",
+  "titulo": "Nueva versión inicial oficial"
+ },
+ {
+  "seccion": "S005",
+  "ref": "E01§5",
+  "titulo": "Nueva hoja de ruta oficial"
+ },
+ {
+  "seccion": "S006",
+  "ref": "E01§6",
+  "titulo": "Inmutabilidad absoluta del alcance durante el desarrollo"
+ },
+ {
+  "seccion": "S007",
+  "ref": "E01§7",
+  "titulo": "Autorización general de ejecución autónoma"
+ },
+ {
+  "seccion": "S008",
+  "ref": "E01§8",
+  "titulo": "Autonomía para decisiones técnicas"
+ },
+ {
+  "seccion": "S009",
+  "ref": "E01§9",
+  "titulo": "Prohibición de trasladar responsabilidades al propietario"
+ },
+ {
+  "seccion": "S010",
+  "ref": "E01§10",
+  "titulo": "Gestión autónoma de bloqueos"
+ },
+ {
+  "seccion": "S011",
+  "ref": "E01§11",
+  "titulo": "Límites de la autorización general"
+ },
+ {
+  "seccion": "S012",
+  "ref": "E01§12",
+  "titulo": "Protocolo de ejecución continua"
+ },
+ {
+  "seccion": "S013",
+  "ref": "E01§13",
+  "titulo": "Control de trabajos incompletos"
+ },
+ {
+  "seccion": "S014",
+  "ref": "E01§14",
+  "titulo": "Verificación de integridad de las 100 secciones"
+ },
+ {
+  "seccion": "S015",
+  "ref": "E01§15",
+  "titulo": "Requerimientos protegidos adicionales"
+ },
+ {
+  "seccion": "S016",
+  "ref": "E01§16",
+  "titulo": "Definición de USBTV 1.0 Alpha"
+ },
+ {
+  "seccion": "S017",
+  "ref": "E01§17",
+  "titulo": "Actualización obligatoria de ambos portales"
+ },
+ {
+  "seccion": "S018",
+  "ref": "E01§18",
+  "titulo": "Orden inmediata de ejecución"
+ },
+ {
+  "seccion": "S019",
+  "ref": "E01§19",
+  "titulo": "Condición definitiva de finalización"
+ },
+ {
+  "seccion": "S020",
+  "ref": "E01§20",
+  "titulo": "Mandato constitucional definitivo"
+ },
+ {
+  "seccion": "S021",
+  "ref": "D01§1",
+  "titulo": "Perfil profesional"
+ },
+ {
+  "seccion": "S022",
+  "ref": "D01§2",
+  "titulo": "Objetivo del proyecto"
+ },
+ {
+  "seccion": "S023",
+  "ref": "D01§3",
+  "titulo": "Identidad comercial"
+ },
+ {
+  "seccion": "S024",
+  "ref": "D01§4",
+  "titulo": "Diseño visual"
+ },
+ {
+  "seccion": "S025",
+  "ref": "D01§5",
+  "titulo": "Estructura del sitio"
+ },
+ {
+  "seccion": "S026",
+  "ref": "D01§6",
+  "titulo": "Arquitectura tecnológica objetivo"
+ },
+ {
+  "seccion": "S027",
+  "ref": "D01§7",
+  "titulo": "USBTV Guardian"
+ },
+ {
+  "seccion": "S028",
+  "ref": "D01§8",
+  "titulo": "Sistema de actualizaciones"
+ },
+ {
+  "seccion": "S029",
+  "ref": "D01§9",
+  "titulo": "Arquitectura del sitio web"
+ },
+ {
+  "seccion": "S030",
+  "ref": "D01§10",
+  "titulo": "Posicionamiento SEO"
+ },
+ {
+  "seccion": "S031",
+  "ref": "D01§11",
+  "titulo": "Diferenciación competitiva"
+ },
+ {
+  "seccion": "S032",
+  "ref": "D01§12",
+  "titulo": "Indicadores de transparencia"
+ },
+ {
+  "seccion": "S033",
+  "ref": "D01§13",
+  "titulo": "Seguridad"
+ },
+ {
+  "seccion": "S034",
+  "ref": "D01§14",
+  "titulo": "Despliegue"
+ },
+ {
+  "seccion": "S035",
+  "ref": "D01§15",
+  "titulo": "Criterios de aceptación"
+ },
+ {
+  "seccion": "S036",
+  "ref": "D01§16",
+  "titulo": "Entregables obligatorios"
+ },
+ {
+  "seccion": "S037",
+  "ref": "D01§17",
+  "titulo": "Instrucción final de ejecución"
+ },
+ {
+  "seccion": "S038",
+  "ref": "D02§1",
+  "titulo": "Instrucción principal"
+ },
+ {
+  "seccion": "S039",
+  "ref": "D02§2",
+  "titulo": "Objetivo tecnológico inalterable"
+ },
+ {
+  "seccion": "S040",
+  "ref": "D02§3",
+  "titulo": "Estado actual que debes resolver"
+ },
+ {
+  "seccion": "S041",
+  "ref": "D02§4",
+  "titulo": "Protocolo obligatorio de ejecución"
+ },
+ {
+  "seccion": "S042",
+  "ref": "D02§5",
+  "titulo": "Prioridad crítica: construir USBTV OS"
+ },
+ {
+  "seccion": "S043",
+  "ref": "D02§6",
+  "titulo": "Investigación profunda del televisor piloto"
+ },
+ {
+  "seccion": "S044",
+  "ref": "D02§7",
+  "titulo": "Motor de compatibilidad universal"
+ },
+ {
+  "seccion": "S045",
+  "ref": "D02§8",
+  "titulo": "Compatibilidad desde USB 1.0"
+ },
+ {
+  "seccion": "S046",
+  "ref": "D02§9",
+  "titulo": "USB Creator completamente funcional"
+ },
+ {
+  "seccion": "S047",
+  "ref": "D02§10",
+  "titulo": "Channel Guardian autónomo"
+ },
+ {
+  "seccion": "S048",
+  "ref": "D02§11",
+  "titulo": "Eliminar dependencia directa de m3u.cl"
+ },
+ {
+  "seccion": "S049",
+  "ref": "D02§12",
+  "titulo": "Sistema de firma y actualizaciones"
+ },
+ {
+  "seccion": "S050",
+  "ref": "D02§13",
+  "titulo": "Sitio promocional USBTV.win"
+ },
+ {
+  "seccion": "S051",
+  "ref": "D02§14",
+  "titulo": "Agente autónomo de investigación y desarrollo"
+ },
+ {
+  "seccion": "S052",
+  "ref": "D02§15",
+  "titulo": "Gestión de tareas interrumpidas"
+ },
+ {
+  "seccion": "S053",
+  "ref": "D02§16",
+  "titulo": "Política de autonomía"
+ },
+ {
+  "seccion": "S054",
+  "ref": "D02§17",
+  "titulo": "Prohibición de pendientes artificiales"
+ },
+ {
+  "seccion": "S055",
+  "ref": "D02§18",
+  "titulo": "Validación por niveles"
+ },
+ {
+  "seccion": "S056",
+  "ref": "D02§19",
+  "titulo": "Criterios obligatorios de aceptación"
+ },
+ {
+  "seccion": "S057",
+  "ref": "D02§20",
+  "titulo": "Entregables finales"
+ },
+ {
+  "seccion": "S058",
+  "ref": "D02§21",
+  "titulo": "Restricción económica absoluta"
+ },
+ {
+  "seccion": "S059",
+  "ref": "D02§22",
+  "titulo": "Orden inmediato de ejecución"
+ },
+ {
+  "seccion": "S060",
+  "ref": "D02§23",
+  "titulo": "Mandato final"
+ },
+ {
+  "seccion": "S061",
+  "ref": "D03§1",
+  "titulo": "Naturaleza de esta instrucción"
+ },
+ {
+  "seccion": "S062",
+  "ref": "D03§2",
+  "titulo": "Autorización operativa expresa"
+ },
+ {
+  "seccion": "S063",
+  "ref": "D03§3",
+  "titulo": "Prohibición de detención injustificada"
+ },
+ {
+  "seccion": "S064",
+  "ref": "D03§4",
+  "titulo": "Corrección del objetivo tecnológico"
+ },
+ {
+  "seccion": "S065",
+  "ref": "D03§5",
+  "titulo": "Corrección de la estrategia de investigación"
+ },
+ {
+  "seccion": "S066",
+  "ref": "D03§6",
+  "titulo": "Investigación del Samsung piloto"
+ },
+ {
+  "seccion": "S067",
+  "ref": "D03§7",
+  "titulo": "Creación de infraestructura GitHub"
+ },
+ {
+  "seccion": "S068",
+  "ref": "D03§8",
+  "titulo": "Desarrollo de USBTV Firmware Registry"
+ },
+ {
+  "seccion": "S069",
+  "ref": "D03§9",
+  "titulo": "Estructura de la biblioteca de firmware"
+ },
+ {
+  "seccion": "S070",
+  "ref": "D03§10",
+  "titulo": "Desarrollo de USBTV Firmware Manager"
+ },
+ {
+  "seccion": "S071",
+  "ref": "D03§11",
+  "titulo": "Agente autónomo de investigación"
+ },
+ {
+  "seccion": "S072",
+  "ref": "D03§12",
+  "titulo": "Desarrollo de adaptadores por plataforma"
+ },
+ {
+  "seccion": "S073",
+  "ref": "D03§13",
+  "titulo": "Corrección del problema de video"
+ },
+ {
+  "seccion": "S074",
+  "ref": "D03§14",
+  "titulo": "Publicación obligatoria del sitio web"
+ },
+ {
+  "seccion": "S075",
+  "ref": "D03§15",
+  "titulo": "Funcionalidades del portal público"
+ },
+ {
+  "seccion": "S076",
+  "ref": "D03§16",
+  "titulo": "Base de datos productiva"
+ },
+ {
+  "seccion": "S077",
+  "ref": "D03§17",
+  "titulo": "Administración de archivos"
+ },
+ {
+  "seccion": "S078",
+  "ref": "D03§18",
+  "titulo": "Configuración de GitHub Actions"
+ },
+ {
+  "seccion": "S079",
+  "ref": "D03§19",
+  "titulo": "Automatización de Channel Guardian"
+ },
+ {
+  "seccion": "S080",
+  "ref": "D03§20",
+  "titulo": "Firma criptográfica productiva"
+ },
+ {
+  "seccion": "S081",
+  "ref": "D03§21",
+  "titulo": "Dashboard de control del proyecto"
+ },
+ {
+  "seccion": "S082",
+  "ref": "D03§22",
+  "titulo": "Control de costos"
+ },
+ {
+  "seccion": "S083",
+  "ref": "D03§23",
+  "titulo": "Continuidad de ejecución"
+ },
+ {
+  "seccion": "S084",
+  "ref": "D03§24",
+  "titulo": "Prohibición de decisiones unilaterales de alcance"
+ },
+ {
+  "seccion": "S085",
+  "ref": "D03§25",
+  "titulo": "Cuándo puedes solicitar intervención humana"
+ },
+ {
+  "seccion": "S086",
+  "ref": "D03§26",
+  "titulo": "Niveles de validación"
+ },
+ {
+  "seccion": "S087",
+  "ref": "D03§27",
+  "titulo": "Criterios de aceptación de infraestructura"
+ },
+ {
+  "seccion": "S088",
+  "ref": "D03§28",
+  "titulo": "Auditoría final obligatoria"
+ },
+ {
+  "seccion": "S089",
+  "ref": "D03§29",
+  "titulo": "Formato de informe"
+ },
+ {
+  "seccion": "S090",
+  "ref": "D03§30",
+  "titulo": "Orden inmediata de ejecución"
+ },
+ {
+  "seccion": "S091",
+  "ref": "D05§1",
+  "titulo": "Autorización administrativa permanente"
+ },
+ {
+  "seccion": "S092",
+  "ref": "D05§2",
+  "titulo": "Solicitud de accesos bajo demanda"
+ },
+ {
+  "seccion": "S093",
+  "ref": "D05§3",
+  "titulo": "Prohibición de inventar bloqueos"
+ },
+ {
+  "seccion": "S094",
+  "ref": "D05§4",
+  "titulo": "Gestión de permisos del entorno"
+ },
+ {
+  "seccion": "S095",
+  "ref": "D05§5",
+  "titulo": "Prohibición de detención global"
+ },
+ {
+  "seccion": "S096",
+  "ref": "D05§6",
+  "titulo": "Prohibición de respuestas sin ejecución"
+ },
+ {
+  "seccion": "S097",
+  "ref": "D05§7",
+  "titulo": "Persistencia y recuperación del trabajo"
+ },
+ {
+  "seccion": "S098",
+  "ref": "D05§8",
+  "titulo": "Ejecución inmediata"
+ },
+ {
+  "seccion": "S099",
+  "ref": "D05§9",
+  "titulo": "Regla fundamental de operación"
+ },
+ {
+  "seccion": "S100",
+  "ref": "D07§1",
+  "titulo": "Reconciliación inmediata de versiones"
+ },
+ {
+  "seccion": "S101",
+  "ref": "D07§2",
+  "titulo": "Publicación inmediata de USBTV.win"
+ },
+ {
+  "seccion": "S102",
+  "ref": "D07§3",
+  "titulo": "Generación de claves criptográficas"
+ },
+ {
+  "seccion": "S103",
+  "ref": "D07§4",
+  "titulo": "GitHub como repositorio central del proyecto"
+ },
+ {
+  "seccion": "S104",
+  "ref": "D07§5",
+  "titulo": "Biblioteca centralizada de firmware"
+ },
+ {
+  "seccion": "S105",
+  "ref": "D07§6",
+  "titulo": "Corrección de las listas M3U vacías"
+ },
+ {
+  "seccion": "S106",
+  "ref": "D07§7",
+  "titulo": "Implementación del registro de televisores"
+ },
+ {
+  "seccion": "S107",
+  "ref": "D07§8",
+  "titulo": "Agentes autónomos productivos"
+ },
+ {
+  "seccion": "S108",
+  "ref": "D07§9",
+  "titulo": "Corrección del problema de reproducción de video"
+ },
+ {
+  "seccion": "S109",
+  "ref": "D07§10",
+  "titulo": "Mantener el objetivo principal"
+ },
+ {
+  "seccion": "S110",
+  "ref": "D07§11",
+  "titulo": "Control de accesos"
+ },
+ {
+  "seccion": "S111",
+  "ref": "D07§12",
+  "titulo": "Prohibición de trasladar trabajo al propietario"
+ },
+ {
+  "seccion": "S112",
+  "ref": "D07§13",
+  "titulo": "Control de costos"
+ },
+ {
+  "seccion": "S113",
+  "ref": "D07§14",
+  "titulo": "Criterio de finalización"
+ },
+ {
+  "seccion": "S114",
+  "ref": "D07§15",
+  "titulo": "Orden inmediata"
+ },
+ {
+  "seccion": "S115",
+  "ref": "D08§1",
+  "titulo": "Recuperación de USBTV OS 0.4.0"
+ },
+ {
+  "seccion": "S116",
+  "ref": "D08§2",
+  "titulo": "Implementación de USBTV Artifact Manager"
+ },
+ {
+  "seccion": "S117",
+  "ref": "D08§3",
+  "titulo": "Persistencia obligatoria"
+ },
+ {
+  "seccion": "S118",
+  "ref": "D08§4",
+  "titulo": "GitHub como fuente central de verdad"
+ },
+ {
+  "seccion": "S119",
+  "ref": "D08§5",
+  "titulo": "Publicación inmediata de Cloudflare"
+ },
+ {
+  "seccion": "S120",
+  "ref": "D08§6",
+  "titulo": "Compilación reproducible"
+ },
+ {
+  "seccion": "S121",
+  "ref": "D08§7",
+  "titulo": "Auditor automático de artefactos"
+ },
+ {
+  "seccion": "S122",
+  "ref": "D08§8",
+  "titulo": "Ejecución paralela"
+ },
+ {
+  "seccion": "S123",
+  "ref": "D08§9",
+  "titulo": "Conservación del objetivo principal"
+ },
+ {
+  "seccion": "S124",
+  "ref": "D08§10",
+  "titulo": "Evidencia obligatoria"
+ },
+ {
+  "seccion": "S125",
+  "ref": "D08§11",
+  "titulo": "Orden inmediata"
+ },
+ {
+  "seccion": "S126",
+  "ref": "D11§1",
+  "titulo": "Objetivo fundamental e inalterable"
+ },
+ {
+  "seccion": "S127",
+  "ref": "D11§2",
+  "titulo": "Continuidad de todos los desarrollos existentes"
+ },
+ {
+  "seccion": "S128",
+  "ref": "D11§3",
+  "titulo": "Principio de innovación tecnológica"
+ },
+ {
+  "seccion": "S129",
+  "ref": "D11§4",
+  "titulo": "Arquitectura integral del producto"
+ },
+ {
+  "seccion": "S130",
+  "ref": "D11§5",
+  "titulo": "Desarrollo real de USBTV OS"
+ },
+ {
+  "seccion": "S131",
+  "ref": "D11§6",
+  "titulo": "Desarrollo del mecanismo de arranque"
+ },
+ {
+  "seccion": "S132",
+  "ref": "D11§7",
+  "titulo": "Pendrive inteligente y adaptable"
+ },
+ {
+  "seccion": "S133",
+  "ref": "D11§8",
+  "titulo": "Compatibilidad con USB 1.0 y superiores"
+ },
+ {
+  "seccion": "S134",
+  "ref": "D11§9",
+  "titulo": "Investigación de fabricantes y arquitecturas"
+ },
+ {
+  "seccion": "S135",
+  "ref": "D11§10",
+  "titulo": "Fortalecimiento de USBTV Core"
+ },
+ {
+  "seccion": "S136",
+  "ref": "D11§11",
+  "titulo": "Auditoría de las pruebas existentes"
+ },
+ {
+  "seccion": "S137",
+  "ref": "D11§12",
+  "titulo": "Prototipos progresivos"
+ },
+ {
+  "seccion": "S138",
+  "ref": "D11§13",
+  "titulo": "Televisor piloto y ampliación de pruebas"
+ },
+ {
+  "seccion": "S139",
+  "ref": "D11§14",
+  "titulo": "Fortalecimiento de USBTV Guardian"
+ },
+ {
+  "seccion": "S140",
+  "ref": "D11§15",
+  "titulo": "Fortalecimiento de USBTV Installer"
+ },
+ {
+  "seccion": "S141",
+  "ref": "D11§16",
+  "titulo": "Continuidad y fortalecimiento del sitio USBTV.win"
+ },
+ {
+  "seccion": "S142",
+  "ref": "D11§17",
+  "titulo": "Continuidad de Tizen, webOS y otras aplicaciones"
+ },
+ {
+  "seccion": "S143",
+  "ref": "D11§18",
+  "titulo": "Sistema de actualizaciones"
+ },
+ {
+  "seccion": "S144",
+  "ref": "D11§19",
+  "titulo": "Artefactos físicos obligatorios"
+ },
+ {
+  "seccion": "S145",
+  "ref": "D11§20",
+  "titulo": "Persistencia del proyecto"
+ },
+ {
+  "seccion": "S146",
+  "ref": "D11§21",
+  "titulo": "Desarrollo autónomo y paralelo"
+ },
+ {
+  "seccion": "S147",
+  "ref": "D11§22",
+  "titulo": "Gestión de tareas pendientes"
+ },
+ {
+  "seccion": "S148",
+  "ref": "D11§23",
+  "titulo": "Indicadores de avance"
+ },
+ {
+  "seccion": "S149",
+  "ref": "D11§24",
+  "titulo": "Restricción económica absoluta"
+ },
+ {
+  "seccion": "S150",
+  "ref": "D11§25",
+  "titulo": "Criterio de éxito del producto"
+ },
+ {
+  "seccion": "S151",
+  "ref": "D11§26",
+  "titulo": "Mandato final"
+ },
+ {
+  "seccion": "S152",
+  "ref": "D12§1",
+  "titulo": "Cambio obligatorio de enfoque"
+ },
+ {
+  "seccion": "S153",
+  "ref": "D12§2",
+  "titulo": "Objetivo principal del producto"
+ },
+ {
+  "seccion": "S154",
+  "ref": "D12§3",
+  "titulo": "Continuidad integral del proyecto"
+ },
+ {
+  "seccion": "S155",
+  "ref": "D12§4",
+  "titulo": "Liberación obligatoria de USBTV OS 0.4.1 Alpha"
+ },
+ {
+  "seccion": "S156",
+  "ref": "D12§5",
+  "titulo": "Catálogo funcional obligatorio"
+ },
+ {
+  "seccion": "S157",
+  "ref": "D12§6",
+  "titulo": "Funcionalidades mínimas exigidas para la versión 0.4.1"
+ },
+ {
+  "seccion": "S158",
+  "ref": "D12§7",
+  "titulo": "Construcción de imágenes USBTV OS"
+ },
+ {
+  "seccion": "S159",
+  "ref": "D12§8",
+  "titulo": "Investigación del arranque directo desde USB"
+ },
+ {
+  "seccion": "S160",
+  "ref": "D12§9",
+  "titulo": "Compatibilidad con USB 1.0"
+ },
+ {
+  "seccion": "S161",
+  "ref": "D12§10",
+  "titulo": "Instalador funcional"
+ },
+ {
+  "seccion": "S162",
+  "ref": "D12§11",
+  "titulo": "Actualización obligatoria del sitio USBTV.win"
+ },
+ {
+  "seccion": "S163",
+  "ref": "D12§12",
+  "titulo": "Nueva página de funcionalidades"
+ },
+ {
+  "seccion": "S164",
+  "ref": "D12§13",
+  "titulo": "Canal de distribución de versiones"
+ },
+ {
+  "seccion": "S165",
+  "ref": "D12§14",
+  "titulo": "Sistema automático de liberación"
+ },
+ {
+  "seccion": "S166",
+  "ref": "D12§15",
+  "titulo": "Evolución permanente de versiones"
+ },
+ {
+  "seccion": "S167",
+  "ref": "D12§16",
+  "titulo": "Dashboard de avance funcional"
+ },
+ {
+  "seccion": "S168",
+  "ref": "D12§17",
+  "titulo": "USBTV Guardian"
+ },
+ {
+  "seccion": "S169",
+  "ref": "D12§18",
+  "titulo": "Persistencia obligatoria"
+ },
+ {
+  "seccion": "S170",
+  "ref": "D12§19",
+  "titulo": "Política de resolución autónoma"
+ },
+ {
+  "seccion": "S171",
+  "ref": "D12§20",
+  "titulo": "Prohibición de costos"
+ },
+ {
+  "seccion": "S172",
+  "ref": "D12§21",
+  "titulo": "Definición de producto terminado para la versión 0.4.1"
+ },
+ {
+  "seccion": "S173",
+  "ref": "D12§22",
+  "titulo": "Informe final obligatorio"
+ },
+ {
+  "seccion": "S174",
+  "ref": "D12§23",
+  "titulo": "Orden final de ejecución"
+ },
+ {
+  "seccion": "S175",
+  "ref": "D13§1",
+  "titulo": "Mandato principal"
+ },
+ {
+  "seccion": "S176",
+  "ref": "D13§2",
+  "titulo": "Arquitectura de dominios"
+ },
+ {
+  "seccion": "S177",
+  "ref": "D13§3",
+  "titulo": "Botón principal de instalación"
+ },
+ {
+  "seccion": "S178",
+  "ref": "D13§4",
+  "titulo": "Integración obligatoria de una oficina profesional de diseño digital"
+ },
+ {
+  "seccion": "S179",
+  "ref": "D13§5",
+  "titulo": "Jerarquía de responsabilidades"
+ },
+ {
+  "seccion": "S180",
+  "ref": "D13§6",
+  "titulo": "Protocolo obligatorio de diseño"
+ },
+ {
+  "seccion": "S181",
+  "ref": "D13§7",
+  "titulo": "Sistema de diseño independiente"
+ },
+ {
+  "seccion": "S182",
+  "ref": "D13§8",
+  "titulo": "Eliminación de diseños genéricos de inteligencia artificial"
+ },
+ {
+  "seccion": "S183",
+  "ref": "D13§9",
+  "titulo": "Hooks y automatización de auditorías"
+ },
+ {
+  "seccion": "S184",
+  "ref": "D13§10",
+  "titulo": "Concepto creativo del portal USBTV"
+ },
+ {
+  "seccion": "S185",
+  "ref": "D13§11",
+  "titulo": "Desarrollo de tres propuestas visuales"
+ },
+ {
+  "seccion": "S186",
+  "ref": "D13§12",
+  "titulo": "Estructura del portal de bienvenida"
+ },
+ {
+  "seccion": "S187",
+  "ref": "D13§13",
+  "titulo": "Experiencia visual y animaciones"
+ },
+ {
+  "seccion": "S188",
+  "ref": "D13§14",
+  "titulo": "Catálogo funcional sincronizado"
+ },
+ {
+  "seccion": "S189",
+  "ref": "D13§15",
+  "titulo": "Continuidad de USBTV OS 0.4.1"
+ },
+ {
+  "seccion": "S190",
+  "ref": "D13§16",
+  "titulo": "Continuidad de todos los componentes"
+ },
+ {
+  "seccion": "S191",
+  "ref": "D13§17",
+  "titulo": "Integración técnica entre dominios"
+ },
+ {
+  "seccion": "S192",
+  "ref": "D13§18",
+  "titulo": "Pruebas obligatorias mediante Playwright"
+ },
+ {
+  "seccion": "S193",
+  "ref": "D13§19",
+  "titulo": "Auditoría profesional de calidad"
+ },
+ {
+  "seccion": "S194",
+  "ref": "D13§20",
+  "titulo": "Seguridad y privacidad"
+ },
+ {
+  "seccion": "S195",
+  "ref": "D13§21",
+  "titulo": "Posicionamiento SEO"
+ },
+ {
+  "seccion": "S196",
+  "ref": "D13§22",
+  "titulo": "Estructura de almacenamiento"
+ },
+ {
+  "seccion": "S197",
+  "ref": "D13§23",
+  "titulo": "Restricción económica absoluta"
+ },
+ {
+  "seccion": "S198",
+  "ref": "D13§24",
+  "titulo": "Despliegue y protección del servicio existente"
+ },
+ {
+  "seccion": "S199",
+  "ref": "D13§25",
+  "titulo": "Entregables obligatorios"
+ },
+ {
+  "seccion": "S200",
+  "ref": "D13§26",
+  "titulo": "Definición de producto terminado"
+ },
+ {
+  "seccion": "S201",
+  "ref": "D13§27",
+  "titulo": "Mandato final de ejecución"
+ }
+]

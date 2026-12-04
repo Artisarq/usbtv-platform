@@ -1,0 +1,214 @@
+ORDEN DE CORRECCIÓN — PERSISTENCIA, RECUPERACIÓN Y CONTINUIDAD DE USBTV OS
+La desaparición de la imagen USBTV OS 0.4.0 demuestra una deficiencia en la administración del ciclo de vida de los artefactos del proyecto.
+Debes corregir la causa estructural del problema, no solamente reconstruir el archivo desaparecido.
+1. Recuperación de USBTV OS 0.4.0
+Investiga todos los espacios de almacenamiento disponibles:
+
+* Directorios persistentes.
+* Directorios temporales.
+* Espacios de trabajo anteriores accesibles.
+* Archivos comprimidos.
+* Repositorios.
+* Cachés de compilación.
+* Artefactos de ejecución.
+* Copias de seguridad.
+
+Si encuentras la imagen original, verifica su integridad mediante el SHA-256 registrado.
+Si no existe, reconstruye la imagen utilizando el código fuente y build.sh.
+Registra:
+
+* Commit o versión del código.
+* Dependencias.
+* Versiones de compiladores.
+* Herramientas utilizadas.
+* Parámetros de compilación.
+* Fecha.
+* Tamaño.
+* SHA-256.
+* Resultado de ejecución.
+* Resultado de pruebas.
+
+Si el hash de la nueva imagen no coincide con el anterior, investiga las causas.
+Considera diferencias de fechas, metadatos, dependencias, orden de archivos y otros factores que afectan la reproducibilidad.
+No declares recuperado el artefacto original si únicamente has generado una nueva compilación.
+Si corresponde, identifica la reconstrucción mediante una nueva versión o identificador de compilación.
+2. Implementación de USBTV Artifact Manager
+Desarrolla e integra un componente permanente denominado USBTV Artifact Manager.
+Su responsabilidad será administrar todos los archivos generados por el proyecto.
+Debe administrar:
+
+* Imágenes IMG.
+* Imágenes IMG.ZST.
+* Ejecutables BIN.
+* Aplicaciones APK.
+* Paquetes ZIP.
+* Adaptadores de plataformas.
+* Firmware autorizado.
+* Manifiestos.
+* Firmas digitales.
+* Archivos SHA-256.
+* Resultados de pruebas.
+* Documentación.
+* Evidencias de compilación.
+
+Cada artefacto deberá registrar:
+
+* Identificador único.
+* Nombre.
+* Versión.
+* Arquitectura.
+* Plataforma.
+* Tamaño.
+* SHA-256.
+* Firma digital.
+* Fecha de creación.
+* Código fuente asociado.
+* Commit de Git.
+* Ubicación persistente.
+* URL de descarga, cuando corresponda.
+* Estado de validación.
+* Licencia.
+* Resultado de pruebas.
+
+3. Persistencia obligatoria
+Ningún artefacto importante podrá permanecer exclusivamente en un directorio temporal.
+El flujo obligatorio será:
+
+1. Generar.
+2. Compilar.
+3. Verificar existencia.
+4. Calcular SHA-256.
+5. Ejecutar pruebas.
+6. Firmar.
+7. Almacenar persistentemente.
+8. Verificar el archivo almacenado.
+9. Registrar ubicación.
+10. Actualizar el manifiesto.
+11. Publicar cuando corresponda.
+12. Verificar disponibilidad posterior.
+
+Una compilación no podrá considerarse terminada hasta que el artefacto esté almacenado persistentemente y su integridad haya sido comprobada.
+La existencia de un archivo SHA-256 no demuestra la existencia del artefacto asociado.
+4. GitHub como fuente central de verdad
+No esperes a reconstruir USBTV OS 0.4.0 para configurar GitHub.
+Accede inmediatamente a:
+https://github.com/
+Solicita mi autenticación mediante el mecanismo correspondiente cuando sea necesaria.
+Crea o configura el repositorio usbtv-platform.
+Incorpora todos los componentes existentes.
+Utiliza:
+
+* Git para código fuente y manifiestos.
+* GitHub Releases para versiones distribuibles.
+* GitHub Actions para compilaciones y pruebas.
+* GitHub Secrets para claves y credenciales.
+* GitHub Issues para errores y bloqueos.
+
+Los artefactos temporales de GitHub Actions no deberán considerarse almacenamiento permanente.
+Evalúa los límites de tamaño y almacenamiento antes de publicar imágenes grandes.
+Si un archivo supera los límites gratuitos disponibles, implementa una alternativa gratuita compatible, incluyendo división en partes verificables cuando sea técnicamente apropiado.
+No habilites facturación.
+5. Publicación inmediata de Cloudflare
+La publicación del sitio web no depende de la existencia de USBTV OS 0.4.0.
+Accede inmediatamente a:
+https://dash.cloudflare.com/
+Configura y publica:
+https://usbtv.win/
+Utiliza los archivos existentes del sitio.
+Mientras la imagen del sistema operativo no esté disponible, muestra su estado real como artefacto pendiente de recuperación o reconstrucción.
+No publiques enlaces de descarga inexistentes.
+Cuando el Artifact Manager confirme la disponibilidad de una versión, actualiza automáticamente el portal.
+No vuelvas a solicitar autorización administrativa para publicar.
+Solicita únicamente la autenticación o aprobación técnica que realmente necesites.
+6. Compilación reproducible
+Implementa un pipeline automatizado que permita reconstruir USBTV OS desde el código fuente.
+Debe incluir:
+
+* Versiones de dependencias fijadas.
+* Entorno de compilación documentado.
+* Scripts automatizados.
+* Configuración por arquitectura.
+* Generación de imágenes.
+* Pruebas automatizadas.
+* Verificación de integridad.
+* Firma digital.
+* Publicación de versiones.
+* Registro de resultados.
+
+Una nueva sesión de trabajo debe poder reconstruir el producto sin depender de archivos temporales de sesiones anteriores.
+7. Auditor automático de artefactos
+Implementa una tarea programada denominada USBTV Artifact Integrity Guardian.
+Debe verificar periódicamente:
+
+* Existencia de archivos.
+* Integridad SHA-256.
+* Disponibilidad de descargas.
+* Correspondencia entre versiones y manifiestos.
+* Correspondencia entre archivos y firmas.
+* Enlaces rotos.
+* Artefactos desaparecidos.
+* Versiones incompletas.
+* Resultados de compilación.
+* Consistencia entre GitHub y usbtv.win.
+
+Cuando detecte una inconsistencia:
+
+1. Registra el incidente.
+2. Identifica el artefacto afectado.
+3. Busca una copia válida.
+4. Recupera el archivo cuando sea posible.
+5. Ejecuta una reconstrucción cuando corresponda.
+6. Verifica el resultado.
+7. Actualiza el estado público.
+
+No sustituyas silenciosamente una versión publicada por un archivo diferente.
+8. Ejecución paralela
+Organiza el trabajo mediante cinco líneas independientes:
+Línea A: recuperación y reconstrucción de USBTV OS.
+Línea B: configuración de GitHub y almacenamiento persistente.
+Línea C: publicación de usbtv.win en Cloudflare.
+Línea D: investigación de firmware y compatibilidad con televisores LCD reales.
+Línea E: desarrollo de IPTV, Channel Guardian y corrección de reproducción de video.
+No establezcas dependencias artificiales entre estas líneas.
+Si una línea está bloqueada, continúa con las restantes.
+9. Conservación del objetivo principal
+Recuerda que USBTV OS para x86_64 constituye únicamente una plataforma experimental.
+El objetivo principal sigue siendo ejecutar software desde un pendrive convencional conectado directamente al puerto USB de un televisor LCD, utilizando su hardware original.
+No concentres todos los recursos en reconstruir una imagen Android que todavía no tiene compatibilidad demostrada con los televisores objetivo.
+Continúa investigando plataformas ARM, ARM64, MIPS y procesadores multimedia reales.
+10. Evidencia obligatoria
+No respondas nuevamente indicando que una actividad se está ejecutando sin aportar evidencia.
+Presenta:
+
+* Comandos realmente ejecutados.
+* Archivos generados.
+* Tamaños.
+* Hashes.
+* Resultados de compilación.
+* Resultados de pruebas.
+* Commits.
+* URL verificadas.
+* Identificadores de workflows.
+* Solicitudes efectivas de autenticación.
+* Bloqueos comprobados.
+
+Si existe un proceso de compilación en ejecución, identifica su proceso, registro o mecanismo real de seguimiento.
+No inventes actividad en segundo plano.
+11. Orden inmediata
+Ejecuta las siguientes actividades sin solicitar nuevas autorizaciones administrativas:
+
+1. Iniciar la configuración de GitHub.
+2. Iniciar la publicación de Cloudflare.
+3. Recuperar o reconstruir la imagen.
+4. Implementar Artifact Manager.
+5. Configurar almacenamiento persistente.
+6. Configurar compilación reproducible.
+7. Implementar Artifact Integrity Guardian.
+8. Continuar investigando televisores LCD.
+9. Actualizar el estado público del proyecto.
+10. Verificar los resultados.
+
+Costo adicional autorizado: cero.
+Solicita mi intervención exclusivamente cuando necesites autenticación, aprobación técnica obligatoria o acceso físico.
+No respondas con otra planificación.
+Ejecuta las operaciones, conserva los resultados y entrega evidencias verificables.

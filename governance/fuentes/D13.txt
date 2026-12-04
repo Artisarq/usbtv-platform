@@ -1,0 +1,798 @@
+En relacion al diseño del front end haremos algunos cambios:
+
+Portal de bienvenida, identidad digital, integración funcional y desarrollo profesional
+1. Mandato principal
+Actúa como una oficina profesional de desarrollo tecnológico, diseño digital, experiencia de usuario, dirección artística, arquitectura de software, ingeniería de sistemas y marketing de productos tecnológicos.
+Tu responsabilidad consiste en diseñar, desarrollar, implementar, integrar, probar y entregar un portal de bienvenida moderno, original, profesional y completamente funcional para USBTV.
+El portal debe presentar USBTV como un producto tecnológico cuyo objetivo es transformar televisores LCD y LED antiguos en Smart TV basados en Android mediante un pendrive USB convencional conectado directamente al televisor.
+No convertir el portal principal en una página de documentación técnica, un laboratorio de investigación o un listado de limitaciones.
+La investigación, compatibilidad y documentación deben permanecer disponibles, pero no dominar la experiencia comercial de bienvenida.
+No suspender, eliminar ni abandonar ningún desarrollo existente del ecosistema USBTV.
+2. Arquitectura de dominios
+Establecer dos plataformas claramente diferenciadas.
+Portal principal
+https://usbtv.win
+Responsabilidades:
+
+* Bienvenida al producto.
+* Identidad de marca.
+* Presentación comercial.
+* Propuesta de valor.
+* Experiencia visual.
+* Presentación de funcionalidades.
+* Explicación del funcionamiento.
+* Beneficios para el usuario.
+* Sostenibilidad tecnológica.
+* Información sobre versiones.
+* Acceso a la plataforma de instalación.
+
+Plataforma funcional
+https://smarTV.usbtv.win
+Responsabilidades:
+
+* Instalación.
+* Descargas.
+* Selección de fabricantes.
+* Selección de modelos.
+* Compatibilidad.
+* USBTV Installer.
+* USBTV OS.
+* USBTV Guardian.
+* Actualizaciones.
+* Diagnóstico.
+* Documentación técnica.
+* Configuración.
+* Herramientas existentes.
+
+La plataforma funcional ya existente debe conservarse.
+Antes de realizar modificaciones, inspeccionar su implementación, verificar sus rutas, identificar sus funcionalidades y generar un respaldo.
+No reconstruirla innecesariamente ni eliminar funcionalidades operativas.
+3. Botón principal de instalación
+El portal usbtv.win debe incorporar un botón principal denominado:
+Instalar USBTV
+Este botón deberá dirigir al usuario directamente a:
+https://smarTV.usbtv.win
+El enlace deberá funcionar desde:
+
+* Menú principal.
+* Sección de bienvenida.
+* Sección de funcionamiento.
+* Sección de funcionalidades.
+* Menú móvil.
+* Llamado a la acción final.
+
+No utilizar botones ficticios, enlaces vacíos, ventanas simuladas ni redirecciones hacia páginas inexistentes.
+Verificar mediante Playwright que el botón conduce efectivamente al dominio funcional.
+El botón representa el acceso a la plataforma de instalación, no una garantía de compatibilidad universal con cualquier televisor.
+4. Integración obligatoria de una oficina profesional de diseño digital
+Instalar, configurar e integrar los siguientes componentes de código abierto:
+UI UX Pro Max
+Repositorio oficial:
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+Avoid AI Design
+Repositorio:
+https://github.com/funboy322/avoid-ai-design
+Ambos componentes deberán trabajar de manera complementaria, formando parte del proceso permanente de diseño y desarrollo frontend.
+No limitarse a descargar los repositorios o mencionar sus capacidades.
+Inspeccionar sus instrucciones oficiales, requisitos, licencias, mecanismos de instalación, configuración y compatibilidad con el entorno de desarrollo.
+Implementar los componentes utilizando los mecanismos efectivamente soportados por cada repositorio.
+No inventar comandos, hooks, configuraciones o funcionalidades que no existan.
+Si una integración directa no está soportada, implementar una adaptación local equivalente, documentando claramente su funcionamiento y sus diferencias respecto de la herramienta original.
+5. Jerarquía de responsabilidades
+UI UX Pro Max — Dirección de experiencia de usuario
+Responsable de:
+
+* Investigación de usuarios.
+* Experiencia de usuario.
+* Arquitectura de información.
+* Accesibilidad.
+* Usabilidad.
+* Navegación.
+* Diseño de interacciones.
+* Sistemas de diseño.
+* Jerarquía visual.
+* Diseño responsive.
+* Legibilidad.
+* Consistencia funcional.
+* Optimización de conversiones.
+* Reducción de fricción.
+* Diseño de componentes.
+* Validación de recorridos de usuario.
+
+Avoid AI Design — Dirección artística
+Responsable de:
+
+* Originalidad visual.
+* Identidad de marca.
+* Dirección artística.
+* Composición.
+* Selección tipográfica.
+* Paleta cromática.
+* Ritmo visual.
+* Personalidad gráfica.
+* Diferenciación competitiva.
+* Narrativa visual.
+* Calidad estética.
+* Eliminación de patrones genéricos asociados al diseño generado por inteligencia artificial.
+
+Avoid AI Design tendrá autoridad para rechazar propuestas estéticas genéricas de UI UX Pro Max, siempre que sus correcciones no perjudiquen la accesibilidad, usabilidad, rendimiento o funcionalidad.
+Arquitecto de software — Dirección técnica
+Responsable de:
+
+* Arquitectura del frontend.
+* Integración entre dominios.
+* Seguridad.
+* Rendimiento.
+* Calidad del código.
+* Mantenibilidad.
+* Compatibilidad.
+* Automatización.
+* Despliegue.
+* Pruebas.
+* Integración con los componentes USBTV.
+
+Director de producto — Validación final
+Responsable de garantizar que todas las decisiones contribuyan al objetivo principal:
+Transformar televisores antiguos en Smart TV basados en Android utilizando un pendrive USB convencional, en los equipos técnicamente compatibles.
+Ninguna decisión estética podrá alterar el propósito del producto.
+6. Protocolo obligatorio de diseño
+Para cada proyecto, página o rediseño importante, ejecutar el siguiente proceso:
+
+1. Investigar referentes visuales relacionados con el producto.
+2. Analizar experiencias digitales de productos tecnológicos.
+3. Identificar patrones visuales saturados o genéricos.
+4. Generar tres propuestas estéticas sustancialmente diferentes.
+5. Evaluar las propuestas mediante UI UX Pro Max.
+6. Auditar su originalidad mediante Avoid AI Design.
+7. Seleccionar una identidad visual propia.
+8. Documentar las decisiones.
+9. Implementar la interfaz.
+10. Ejecutar pruebas funcionales.
+11. Obtener capturas reales mediante Playwright.
+12. Auditar visualmente las capturas.
+13. Auditar el código.
+14. Corregir las deficiencias.
+15. Ejecutar hasta cinco iteraciones de perfeccionamiento.
+16. Validar el resultado final.
+
+No entregar únicamente propuestas conceptuales.
+Las propuestas deben culminar en una implementación real.
+Si después de cinco iteraciones existen errores críticos de funcionalidad, accesibilidad o seguridad, corregirlos antes de aprobar el resultado.
+7. Sistema de diseño independiente
+Crear y mantener un archivo `DESIGN.md` independiente para cada plataforma.
+El documento deberá incluir:
+
+* Concepto creativo.
+* Identidad visual.
+* Personalidad de marca.
+* Referentes investigados.
+* Propuestas evaluadas.
+* Justificación de la propuesta seleccionada.
+* Tipografía.
+* Paleta cromática.
+* Sistema de espaciado.
+* Retícula.
+* Composición.
+* Iconografía.
+* Fotografía.
+* Ilustraciones.
+* Animaciones.
+* Componentes.
+* Estados interactivos.
+* Accesibilidad.
+* Comportamiento responsive.
+* Reglas de diseño.
+* Patrones prohibidos.
+* Resultados de auditorías.
+* Historial de decisiones.
+
+Mantener coherencia de marca entre usbtv.win y smarTV.usbtv.win, sin obligar a que ambas plataformas utilicen exactamente la misma composición.
+El portal comercial debe ser expresivo y atractivo.
+La plataforma funcional debe priorizar claridad, eficiencia y facilidad de instalación.
+8. Eliminación de diseños genéricos de inteligencia artificial
+Avoid AI Design deberá detectar y corregir patrones visuales genéricos, incluyendo:
+
+* Composiciones repetitivas.
+* Exceso de tarjetas.
+* Cuadrículas sin intención visual.
+* Gradientes decorativos innecesarios.
+* Fondos morados o azules utilizados por defecto.
+* Exceso de bordes redondeados.
+* Glassmorphism sin propósito.
+* Sombras excesivas.
+* Iconografía repetitiva.
+* Tipografías seleccionadas automáticamente sin criterio.
+* Textos comerciales genéricos.
+* Ilustraciones sin relación con el producto.
+* Animaciones innecesarias.
+* Secciones visualmente idénticas.
+* Espacios vacíos sin intención.
+* Apariencia de dashboard administrativo en páginas comerciales.
+* Diseños que parecen plantillas generadas automáticamente.
+
+No prohibir indiscriminadamente estos recursos cuando exista una justificación estética o funcional.
+El objetivo es eliminar su utilización automática, repetitiva y carente de identidad.
+No permitir que diferentes proyectos terminen utilizando la misma composición, tipografía, paleta cromática o estructura visual por defecto.
+9. Hooks y automatización de auditorías
+Configurar los hooks de Avoid AI Design utilizando los mecanismos disponibles en el repositorio y en el entorno de desarrollo.
+Las auditorías deberán ejecutarse después de modificaciones relevantes del frontend.
+Incluir, cuando sea técnicamente viable:
+
+* Modificaciones de HTML.
+* Modificaciones de CSS.
+* Modificaciones de JavaScript.
+* Modificaciones de componentes.
+* Cambios de tipografía.
+* Cambios de colores.
+* Cambios de composición.
+* Incorporación de nuevas páginas.
+* Cambios en componentes interactivos.
+
+Integrar controles mediante hooks nativos, scripts locales, Git hooks o mecanismos equivalentes gratuitos.
+Cuando una auditoría detecte una deficiencia, generar un registro, corregirla y volver a ejecutar las pruebas.
+Verificar que los hooks realmente se ejecuten mediante una modificación controlada de prueba.
+No afirmar que la automatización funciona sin evidencia de ejecución.
+10. Concepto creativo del portal USBTV
+Desarrollar una identidad visual inspirada en:
+
+* Recuperación tecnológica.
+* Electrónica de consumo.
+* Diseño industrial.
+* Evolución de la televisión.
+* Transformación digital.
+* Economía circular.
+* Minimalismo tecnológico.
+* Innovación accesible.
+
+El portal debe transmitir que USBTV representa una nueva oportunidad para un televisor que todavía funciona.
+No presentar el producto como una herramienta exclusivamente destinada a ingenieros o desarrolladores.
+El usuario debe comprender la propuesta en pocos segundos.
+Mensaje principal
+Tu televisor todavía tiene futuro.
+Mensaje complementario
+Una nueva generación de software diseñada para transformar televisores antiguos en Smart TV basados en Android, utilizando un pendrive USB.
+Eslogan
+Un USB. Una segunda vida.
+Llamado a la acción
+Instalar USBTV
+11. Desarrollo de tres propuestas visuales
+Generar tres propuestas estéticas claramente diferenciadas antes de seleccionar el diseño definitivo.
+Propuesta A — Renacimiento tecnológico
+Inspiración en diseño industrial, electrónica clásica y transformación de productos.
+Mostrar el contraste entre un televisor antiguo y una experiencia Smart TV contemporánea.
+Propuesta B — Tecnología invisible
+Diseño editorial minimalista, centrado en el pendrive como elemento protagonista.
+Transmitir simplicidad, precisión y facilidad de uso.
+Propuesta C — Evolución digital
+Experiencia visual narrativa que represente la transición entre generaciones de televisión, desde el LCD convencional hasta Android.
+Utilizar composición dinámica y animaciones funcionales.
+Estas propuestas son puntos de partida creativos, no plantillas obligatorias.
+La dirección artística podrá reemplazarlas por alternativas superiores debidamente justificadas.
+Evaluar originalidad, accesibilidad, claridad, rendimiento, identidad y capacidad de comunicar el producto.
+Seleccionar una propuesta e implementarla completamente.
+12. Estructura del portal de bienvenida
+Sección 1 — Navegación principal
+Incorporar:
+
+* Logotipo USBTV.
+* Inicio.
+* Cómo funciona.
+* Funcionalidades.
+* Compatibilidad.
+* Sostenibilidad.
+* Preguntas frecuentes.
+* Instalar USBTV.
+
+Mantener una navegación clara, compacta y adaptable a dispositivos móviles.
+Sección 2 — Hero principal
+Construir una experiencia visual de alto impacto.
+Representar:
+
+* Un televisor LCD antiguo.
+* Un pendrive USB convencional.
+* La transformación hacia una interfaz Android para televisión.
+
+Utilizar recursos visuales originales, optimizados y almacenados localmente.
+La representación deberá identificarse como concepto tecnológico cuando no corresponda a una demostración física verificada.
+Incorporar el mensaje principal y el botón Instalar USBTV.
+Sección 3 — Cómo funciona
+Explicar visualmente el recorrido objetivo:
+
+1. Selecciona tu televisor.
+2. Descarga USBTV.
+3. Prepara tu pendrive.
+4. Conéctalo al televisor.
+5. Inicia la experiencia Smart TV en equipos compatibles.
+
+Evitar explicaciones excesivamente técnicas en esta sección.
+Incorporar acceso directo a la plataforma funcional.
+Sección 4 — Funcionalidades
+Presentar un catálogo visual y comercial de las capacidades del producto.
+Incluir:
+
+* Sistema operativo Android personalizado.
+* Interfaz Smart TV.
+* Televisión por Internet.
+* Reproducción multimedia.
+* Canales nacionales e internacionales autorizados.
+* Aplicaciones Android compatibles.
+* Navegación por Internet.
+* Control remoto.
+* Explorador de archivos.
+* Configuración del sistema.
+* Actualizaciones.
+* Seguridad.
+* Optimización para hardware antiguo.
+* Diagnóstico.
+* Recuperación.
+
+Cada funcionalidad deberá mostrar su estado real.
+Diferenciar entre funcionalidades disponibles, verificadas en laboratorio, experimentales, dependientes del hardware y futuras.
+No presentar funcionalidades planificadas como disponibles.
+Sección 5 — Transformación visual
+Crear una experiencia gráfica que muestre el concepto antes y después.
+Antes:
+
+* Televisor convencional.
+* Funcionalidades originales.
+* Interfaz tradicional.
+
+Después:
+
+* Interfaz USBTV.
+* Entorno Android.
+* Aplicaciones compatibles.
+* Contenido multimedia.
+* Funcionalidades inteligentes.
+
+Utilizar una animación liviana, una comparación interactiva o una narrativa visual original.
+No utilizar una simulación visual como evidencia de compatibilidad física.
+Sección 6 — Compatibilidad
+Presentar la investigación de compatibilidad con fabricantes como:
+
+* Samsung.
+* LG.
+* Sony.
+* Philips.
+* Panasonic.
+* Toshiba.
+* Sharp.
+* TCL.
+* Hisense.
+* Otros fabricantes.
+
+Incorporar un botón denominado:
+Comprobar mi televisor
+Dirigir al usuario a la sección correspondiente de la plataforma funcional, utilizando una ruta previamente verificada.
+Si no existe una ruta específica, utilizar el acceso principal de smarTV.usbtv.win hasta implementar una ruta funcional.
+No inventar modelos compatibles.
+Sección 7 — Sostenibilidad
+Comunicar el impacto potencial del proyecto:
+
+* Extender la vida útil de televisores.
+* Reducir residuos electrónicos.
+* Aprovechar hardware existente.
+* Evitar reemplazos innecesarios.
+* Democratizar el acceso a tecnología.
+* Promover la economía circular.
+
+No inventar cifras de ahorro económico, reducción de carbono o residuos evitados.
+Sección 8 — Versión disponible
+Mostrar la información real de USBTV OS 0.4.1 Alpha cuando su construcción y validación de laboratorio hayan sido completadas.
+Incluir:
+
+* Versión.
+* Base Android.
+* Fecha.
+* Estado.
+* Funcionalidades.
+* Arquitecturas.
+* Nivel de validación.
+* Disponibilidad.
+
+Obtener estos datos desde los manifiestos reales del proyecto.
+No mantener información contradictoria entre el portal comercial y la plataforma funcional.
+Sección 9 — Preguntas frecuentes
+Responder claramente:
+
+* ¿Qué es USBTV?
+* ¿Necesito comprar otro televisor?
+* ¿Necesito un TV Box?
+* ¿Qué tipo de pendrive necesito?
+* ¿Funciona con USB 1.0?
+* ¿Es compatible con cualquier televisor?
+* ¿Necesito conexión a Internet?
+* ¿Puedo utilizar aplicaciones Android?
+* ¿Puedo ver televisión por Internet?
+* ¿Se modifica el firmware original?
+* ¿Cómo recupero mi televisor?
+* ¿Es gratuito?
+* ¿Cómo puedo participar en las pruebas?
+
+Responder según las capacidades comprobadas del producto.
+Sección 10 — Llamado a la acción final
+Utilizar un cierre visual potente.
+No reemplaces lo que todavía puede evolucionar.
+Botón:
+Instalar USBTV
+Destino:
+https://smarTV.usbtv.win
+Sección 11 — Footer
+Incluir:
+
+* USBTV.
+* Información del proyecto.
+* Funcionalidades.
+* Compatibilidad.
+* Documentación.
+* Privacidad.
+* Seguridad.
+* Plataforma de instalación.
+* Estado del desarrollo.
+* Créditos y licencias correspondientes.
+
+13. Experiencia visual y animaciones
+Implementar animaciones que aporten significado a la narrativa del producto.
+Considerar:
+
+* Conexión visual del pendrive.
+* Transición entre generaciones de televisión.
+* Aparición progresiva de funcionalidades.
+* Transformación de la interfaz.
+* Desplazamiento narrativo.
+* Microinteracciones.
+* Estados de botones.
+* Transiciones suaves.
+
+Priorizar CSS, SVG y JavaScript nativo cuando sean suficientes.
+Evitar dependencias innecesarias.
+Respetar la preferencia del usuario de movimiento reducido.
+No sacrificar velocidad, accesibilidad o estabilidad por efectos visuales.
+14. Catálogo funcional sincronizado
+Utilizar un archivo `FEATURES.json` como fuente de información compartida.
+Cada funcionalidad deberá contener:
+
+* Identificador.
+* Nombre.
+* Descripción comercial.
+* Descripción técnica.
+* Categoría.
+* Versión.
+* Estado.
+* Dependencias.
+* Arquitecturas.
+* Plataformas verificadas.
+* Evidencia de pruebas.
+* Última actualización.
+
+El portal principal deberá presentar esta información de manera comercial y comprensible.
+La plataforma funcional deberá mostrar su detalle técnico.
+Evitar mantener manualmente dos catálogos que puedan contradecirse.
+15. Continuidad de USBTV OS 0.4.1
+El rediseño del portal no debe sustituir ni detener la construcción del producto.
+Continuar desarrollando USBTV OS 0.4.1 Alpha.
+Auditar y reutilizar los componentes existentes de las versiones anteriores.
+Construir una imagen Android real, ejecutable y descargable, con validación de laboratorio.
+La versión experimental deberá incorporar como mínimo:
+
+* Arranque Android.
+* Interfaz Smart TV.
+* Navegación funcional.
+* Reproducción multimedia.
+* Reproductor IPTV.
+* Configuración básica.
+* Explorador de archivos.
+* Información del dispositivo.
+* Diagnóstico.
+* Gestión de almacenamiento.
+* Consulta de listas USBTV.
+* Verificación de integridad.
+* Integración con USBTV Installer.
+* Documentación.
+* Imagen descargable.
+* Procedimiento reproducible de ejecución.
+
+Corregir las deficiencias detectadas durante las pruebas.
+No exigir certificación física de televisores como condición para distribuir una versión experimental de laboratorio.
+No declarar compatibilidad física sin pruebas reales.
+16. Continuidad de todos los componentes
+Mantener y fortalecer:
+
+* USBTV OS.
+* USBTV Boot.
+* USBTV Core.
+* USBTV Installer.
+* USBTV Guardian.
+* USBTV Update.
+* USBTV Research.
+* Aplicaciones Tizen.
+* Aplicaciones webOS.
+* Aplicaciones Android TV.
+* Portal comercial.
+* Plataforma funcional.
+* Documentación.
+* Matriz de compatibilidad.
+* Indicadores de avance.
+* Infraestructura de distribución.
+
+No eliminar funcionalidades existentes para simplificar el rediseño.
+No permitir que la evolución del sitio sustituya el desarrollo del sistema operativo.
+Ambas líneas deberán avanzar paralelamente.
+17. Integración técnica entre dominios
+Verificar:
+
+* Disponibilidad de ambos dominios.
+* Certificados HTTPS.
+* Rutas funcionales.
+* Navegación.
+* Redirecciones.
+* Descargas.
+* Recursos estáticos.
+* Manifiestos.
+* Listas de canales.
+* Políticas de seguridad.
+* Configuración DNS existente.
+* Compatibilidad móvil.
+* Integración de versiones.
+
+Mantener el portal principal como punto de entrada comercial.
+Mantener smarTV.usbtv.win como plataforma operativa.
+No modificar configuraciones DNS existentes que puedan interrumpir el servicio.
+No generar dependencias circulares ni redirecciones infinitas.
+18. Pruebas obligatorias mediante Playwright
+Instalar y configurar Playwright utilizando herramientas gratuitas.
+Ejecutar pruebas en:
+
+* Chromium.
+* Firefox.
+* WebKit.
+
+Evaluar resoluciones representativas:
+
+* 360 × 800.
+* 390 × 844.
+* 768 × 1024.
+* 1024 × 768.
+* 1280 × 800.
+* 1440 × 900.
+* 1920 × 1080.
+
+Obtener capturas reales de:
+
+* Página completa.
+* Hero principal.
+* Navegación.
+* Menú móvil.
+* Funcionalidades.
+* Compatibilidad.
+* Preguntas frecuentes.
+* Footer.
+* Estados interactivos.
+* Plataforma de destino.
+
+Comprobar:
+
+* Ausencia de desbordamientos horizontales.
+* Ausencia de textos cortados.
+* Contraste.
+* Legibilidad.
+* Navegación por teclado.
+* Accesibilidad.
+* Funcionamiento de enlaces.
+* Funcionamiento de botones.
+* Ausencia de errores JavaScript.
+* Carga de recursos.
+* Redirección correcta hacia smarTV.usbtv.win.
+
+No limitarse a generar capturas.
+Inspeccionar visualmente cada resultado, identificar deficiencias y corregirlas.
+19. Auditoría profesional de calidad
+Utilizar herramientas gratuitas y de código abierto, como:
+
+* Playwright.
+* Lighthouse.
+* axe-core.
+* ESLint.
+* Stylelint.
+* Validadores HTML.
+* Herramientas locales de análisis de rendimiento.
+
+Establecer como objetivos de calidad:
+
+* Rendimiento Lighthouse igual o superior a 95.
+* Accesibilidad igual o superior a 95.
+* Buenas prácticas igual o superior a 95.
+* SEO igual o superior a 95.
+* Cumplimiento de criterios aplicables de WCAG 2.2 AA.
+* Cero errores críticos de JavaScript.
+* Cero enlaces internos rotos.
+* Cero botones ficticios.
+* Cero recursos locales inexistentes.
+* Cero desbordamientos horizontales no intencionales.
+
+Registrar los resultados realmente obtenidos.
+No inventar puntuaciones.
+Corregir las deficiencias controlables antes de aprobar el portal.
+20. Seguridad y privacidad
+Mantener:
+
+* HTTPS.
+* Content Security Policy.
+* Protección contra XSS.
+* Validación de recursos.
+* Ausencia de secretos en frontend.
+* Ausencia de rastreadores.
+* Ausencia de cookies innecesarias.
+* Ausencia de analítica invasiva.
+* Ausencia de dependencias comerciales.
+* Protección de las rutas de descarga.
+* Verificación de integridad.
+
+Almacenar localmente tipografías, iconos, imágenes y demás recursos cuando sus licencias lo permitan.
+No incorporar servicios externos que comprometan la privacidad o generen costos.
+21. Posicionamiento SEO
+Optimizar el portal para búsquedas relacionadas con:
+
+* Convertir LCD en Smart TV.
+* Convertir televisor antiguo en Smart TV con USB.
+* Android para televisores antiguos.
+* Smart TV mediante pendrive.
+* Sistema operativo Android para TV.
+* Recuperar televisores antiguos.
+* Smart TV sin TV Box.
+* USBTV.
+* USBTV OS.
+* Reutilización tecnológica.
+
+Implementar:
+
+* Metadatos.
+* Open Graph.
+* Sitemap.
+* Robots.txt.
+* Etiquetas semánticas.
+* Datos estructurados cuando corresponda.
+* URLs claras.
+* Canonical.
+* Optimización de imágenes.
+* Descripciones originales.
+
+No utilizar afirmaciones engañosas sobre compatibilidad para mejorar el posicionamiento.
+22. Estructura de almacenamiento
+Todo el desarrollo deberá quedar almacenado en:
+`[carpeta maestra USBTV del propietario]`
+Organizar los componentes sin eliminar ni sobrescribir desarrollos existentes sin respaldo.
+Incorporar una estructura equivalente a:
+
+* `portal/`
+* `platform/`
+* `design-office/`
+* `design-office/ui-ux-pro-max/`
+* `design-office/avoid-ai-design/`
+* `design-office/hooks/`
+* `design-office/audits/`
+* `design-office/references/`
+* `design-office/proposals/`
+* `tests/`
+* `screenshots/`
+* `reports/`
+* `releases/`
+* `docs/`
+* `backups/`
+
+Mantener un `DESIGN.md` independiente para cada plataforma.
+Registrar versiones y referencias de los repositorios incorporados.
+Si la estructura actual utiliza otra organización, adaptarla sin duplicar innecesariamente los componentes.
+23. Restricción económica absoluta
+Utilizar exclusivamente herramientas gratuitas y de código abierto.
+No contratar:
+
+* Servicios de diseño.
+* APIs comerciales.
+* Generadores de imágenes de pago.
+* Tipografías comerciales.
+* Plantillas premium.
+* Infraestructura adicional.
+* Servicios de analítica.
+* Suscripciones.
+* Herramientas con facturación automática.
+
+Utilizar Cloudflare Pages y la infraestructura existente dentro de sus límites gratuitos.
+No registrar medios de pago ni modificar unilateralmente la restricción económica.
+24. Despliegue y protección del servicio existente
+Construir y validar el nuevo portal localmente.
+Generar un respaldo de la versión existente.
+Preparar un despliegue reversible.
+Verificar que el nuevo portal no afecte la plataforma funcional.
+Si existe autorización de despliegue y acceso operativo a la infraestructura, publicar el portal en:
+https://usbtv.win
+Mantener disponible:
+https://smarTV.usbtv.win
+Después del despliegue, ejecutar nuevamente las pruebas funcionales y visuales contra los dominios públicos.
+Si no existe autorización o acceso, dejar el paquete de despliegue completamente preparado e identificar la intervención mínima necesaria.
+No declarar publicado un sitio que solamente funciona localmente.
+25. Entregables obligatorios
+Entregar:
+
+1. Portal comercial completamente desarrollado.
+2. Integración funcional con smarTV.usbtv.win.
+3. UI UX Pro Max instalado y configurado.
+4. Avoid AI Design instalado y configurado.
+5. Hooks operativos y verificados.
+6. Tres propuestas estéticas documentadas.
+7. Identidad visual definitiva.
+8. DESIGN.md del portal.
+9. DESIGN.md de la plataforma funcional.
+10. Código fuente.
+11. Catálogo funcional sincronizado.
+12. Capturas reales de Playwright.
+13. Informe de accesibilidad.
+14. Informe de rendimiento.
+15. Informe de seguridad.
+16. Informe de auditoría visual.
+17. Registro de iteraciones.
+18. Pruebas de navegación entre dominios.
+19. Paquete de despliegue.
+20. Respaldo de la versión anterior.
+21. Documentación técnica.
+22. Evidencia de funcionamiento.
+23. Artefactos reales de USBTV OS 0.4.1 Alpha correspondientes al alcance validado.
+
+Todos los entregables deberán existir físicamente.
+No generar documentos que sustituyan implementaciones.
+26. Definición de producto terminado
+El portal solamente podrá considerarse terminado cuando:
+
+* La interfaz esté completamente implementada.
+* Exista una identidad visual original.
+* Ambos componentes de diseño estén operativos.
+* Los hooks hayan sido ejecutados y verificados.
+* Las auditorías visuales hayan sido realizadas.
+* Las deficiencias críticas estén corregidas.
+* El diseño sea responsive.
+* Los enlaces funcionen.
+* El botón Instalar USBTV dirija correctamente a smarTV.usbtv.win.
+* El catálogo funcional muestre información real.
+* La plataforma funcional existente permanezca operativa.
+* No se hayan eliminado funcionalidades.
+* No existan errores críticos.
+* Los archivos estén almacenados correctamente.
+* Exista evidencia reproducible de las pruebas.
+
+La entrega del portal no implica que USBTV OS haya obtenido compatibilidad universal.
+El sistema operativo y la compatibilidad física deberán cumplir sus propios criterios de aceptación.
+27. Mandato final de ejecución
+No respondas con otro plan de trabajo.
+No te limites a recomendar tecnologías.
+No te limites a instalar repositorios.
+No te limites a generar documentación.
+No entregues únicamente imágenes conceptuales.
+No suspendas los desarrollos existentes.
+No reemplaces la plataforma funcional.
+Ejecuta inmediatamente:
+
+1. Auditoría del proyecto actual.
+2. Respaldo de los sitios existentes.
+3. Instalación de UI UX Pro Max.
+4. Instalación de Avoid AI Design.
+5. Configuración de hooks.
+6. Investigación visual.
+7. Generación de tres propuestas.
+8. Selección de identidad.
+9. Implementación del portal.
+10. Integración con smarTV.usbtv.win.
+11. Integración del catálogo funcional.
+12. Pruebas Playwright.
+13. Auditorías.
+14. Correcciones.
+15. Iteraciones de perfeccionamiento.
+16. Validación final.
+17. Preparación y ejecución del despliegue autorizado.
+
+Continúa paralelamente construyendo USBTV OS 0.4.1 y fortaleciendo el ecosistema existente.
+Si una tarea puede ejecutarse, ejecútala.
+Si una implementación falla, corrígela.
+Si existe una limitación, demuestra su causa y resuelve las tareas independientes.
+No inventes funcionalidades, resultados, archivos, pruebas ni compatibilidades.
+El resultado debe ser un producto digital con calidad profesional, identidad propia, funcionamiento real y evolución permanente.
+USBTV.win — Tu televisor todavía tiene futuro.
