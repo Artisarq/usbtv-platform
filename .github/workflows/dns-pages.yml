@@ -1,8 +1,9 @@
 name: DNS usbtv.win (CNAME a Pages)
-# Crea, si falta, el CNAME usbtv.win -> usbtv-5da.pages.dev (proxied) con el token del repo.
-# Idempotente (reintento 30-nov). Requiere que CLOUDFLARE_API_TOKEN tenga Zone > DNS > Edit en usbtv.win.
+# Crea, solo si faltan, los CNAME de app.usbtv.win y www.usbtv.win -> usbtv-5da.pages.dev (proxied) con el token del repo.
+# No modifica ni borra registros existentes: si el nombre ya tiene otro registro, lo informa y no lo toca.
+# Requiere que CLOUDFLARE_API_TOKEN tenga Zone > DNS > Edit en usbtv.win.
 on:
-  push: { branches: [claude/project-thread-t82itz], paths: [.github/workflows/dns-pages.yml] }
+  push: { branches: [claude/project-thread-8gu13e], paths: [.github/workflows/dns-pages.yml] }
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
@@ -16,17 +17,27 @@ jobs:
       - run: |
           set -uo pipefail
           api() { curl -sS -H "Authorization: Bearer $T" -H 'Content-Type: application/json' "$@"; }
-          echo "-- permisos del token sobre la zona (lectura DNS)"
-          L=$(api "https://api.cloudflare.com/client/v4/zones/$ZONA/dns_records?name=usbtv.win")
-          echo "$L" | python3 -c "import json,sys;d=json.load(sys.stdin);print('success',d['success'],d.get('errors'));[print(r['type'],r['name'],r['content'],r['proxied']) for r in (d.get('result') or [])]"
-          if echo "$L" | python3 -c "import json,sys;d=json.load(sys.stdin);sys.exit(0 if any(r['type']=='CNAME' and r['content']=='usbtv-5da.pages.dev' for r in d.get('result') or []) else 1)"; then
-            echo "CNAME ya existe"
-          else
-            echo "-- creando CNAME"
-            api -X POST "https://api.cloudflare.com/client/v4/zones/$ZONA/dns_records" \
-              -d '{"type":"CNAME","name":"usbtv.win","content":"usbtv-5da.pages.dev","proxied":true,"comment":"Cloudflare Pages usbtv"}' \
-              | python3 -c "import json,sys;d=json.load(sys.stdin);print('success',d['success'],d.get('errors'));sys.exit(0 if d['success'] else 1)"
-          fi
-          echo "-- dominio en Pages"
-          api -X PATCH "https://api.cloudflare.com/client/v4/accounts/$CUENTA/pages/projects/usbtv/domains/usbtv.win" -d '{}' | python3 -c "import json,sys;d=json.load(sys.stdin);r=d.get('result') or {};print(d['success'],r.get('status'),r.get('verification_data'),d.get('errors'))"
-          sleep 30; curl -sS -o /dev/null -w 'https://usbtv.win/ -> %{http_code}\n' -m 20 https://usbtv.win/ || true
+          fallo=0
+          for N in app.usbtv.win www.usbtv.win; do
+            echo "== $N"
+            L=$(api "https://api.cloudflare.com/client/v4/zones/$ZONA/dns_records?name=$N")
+            echo "$L" | python3 -c "import json,sys;d=json.load(sys.stdin);print('lectura',d['success'],d.get('errors'));[print(' ',r['type'],r['name'],r['content'],r['proxied']) for r in (d.get('result') or [])]"
+            estado=$(echo "$L" | python3 -c "
+          import json,sys;d=json.load(sys.stdin)
+          if not d['success']: print('sinpermiso')
+          else:
+            rs=d.get('result') or []
+            print('existe' if any(r['type']=='CNAME' and r['content']=='usbtv-5da.pages.dev' for r in rs) else ('otro' if rs else 'falta'))")
+            echo "estado: $estado"
+            case "$estado" in
+              falta)
+                api -X POST "https://api.cloudflare.com/client/v4/zones/$ZONA/dns_records" \
+                  -d "{\"type\":\"CNAME\",\"name\":\"$N\",\"content\":\"usbtv-5da.pages.dev\",\"proxied\":true,\"comment\":\"Cloudflare Pages usbtv\"}" \
+                  | python3 -c "import json,sys;d=json.load(sys.stdin);print('creado',d['success'],d.get('errors'));sys.exit(0 if d['success'] else 1)" || fallo=1 ;;
+              existe) ;;
+              *) fallo=1 ;;
+            esac
+            api -X PATCH "https://api.cloudflare.com/client/v4/accounts/$CUENTA/pages/projects/usbtv/domains/$N" -d '{}' \
+              | python3 -c "import json,sys;d=json.load(sys.stdin);r=d.get('result') or {};print('pages',d['success'],r.get('status'),d.get('errors'))"
+          done
+          exit $fallo

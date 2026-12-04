@@ -1,0 +1,55 @@
+name: Verificar producción (usbtv.win y app.usbtv.win)
+# Pruebas públicas después de publicar: DNS, HTTPS y certificados de los tres dominios, rutas de la plataforma en
+# app.usbtv.win (y que las antiguas sigan en usbtv.win), descargas, y el portal con Playwright en los tres motores.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Publicar usbtv.win"]
+    types: [completed]
+permissions: { contents: read }
+jobs:
+  dominios:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: DNS, HTTPS, certificados y rutas
+        run: |
+          set -u; fallo=0
+          for h in usbtv.win www.usbtv.win app.usbtv.win; do
+            echo "== $h"; dig +short "$h" A | head -2
+            echo | openssl s_client -servername "$h" -connect "$h:443" 2>/dev/null | openssl x509 -noout -subject -issuer -enddate -ext subjectAltName 2>/dev/null | sed 's/^/  /' || { echo "  sin certificado"; fallo=1; }
+            c=$(curl -sS -o /tmp/p.html -w '%{http_code}' -m 20 "https://$h/") || c=000
+            echo "  https://$h/ -> $c · $(grep -o '<title>[^<]*' /tmp/p.html | head -1)"; [ "$c" = 200 ] || fallo=1
+          done
+          echo "== app.usbtv.win/ sirve la plataforma"
+          curl -sSI -m 20 https://app.usbtv.win/ | grep -i '^x-usbtv-sitio: plataforma' || { echo "  FALTA cabecera X-USBTV-Sitio"; fallo=1; }
+          echo "== usbtv.win/ sirve el portal y el botón Instalar va a app.usbtv.win"
+          curl -sS -m 20 https://usbtv.win/ | grep -o 'href="https://app.usbtv.win/"[^>]*data-instalar="[a-z-]*"' | sort | uniq -c || fallo=1
+          for r in / /descargas /compatibilidad /guia /estado /investigacion /versiones /listas /faq /sostenibilidad /privacidad /updates.json /data/compatibility.json /sitemap-app.xml /robots.txt; do
+            for h in app.usbtv.win usbtv.win; do
+              c=$(curl -sS -o /dev/null -w '%{http_code}' -m 20 "https://$h$r") || c=000
+              printf '  %-4s https://%s%s\n' "$c" "$h" "$r"; [ "$c" = 200 ] || fallo=1
+            done
+          done
+          echo "== descargas"
+          u=$(curl -sS -m 20 https://app.usbtv.win/descargas | grep -o 'https://github.com/Artisarq/usbtv-platform/releases/download/[^"]*\.img\.zst' | head -1)
+          echo "  imagen: $u"; c=$(curl -sS -L -o /dev/null -r 0-1023 -w '%{http_code}' -m 60 "$u") || c=000; echo "  GET Range -> $c"; [ "$c" = 206 ] || [ "$c" = 200 ] || fallo=1
+          for z in $(curl -sS -m 20 https://app.usbtv.win/descargas | grep -o 'href="downloads/[^"]*\.zip"' | sed 's/href="//;s/"$//' | sort -u); do
+            c=$(curl -sS -o /dev/null -w '%{http_code}' -m 60 "https://app.usbtv.win/$z") || c=000; echo "  $c $z"; [ "$c" = 200 ] || fallo=1
+          done
+          exit $fallo
+
+  portal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { motor: [chromium, firefox, webkit] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: cd website/tests/portal && npm ci --no-audit --no-fund && npx playwright install --with-deps ${{ matrix.motor }}
+      - name: Portal publicado (${{ matrix.motor }})
+        run: node website/tests/portal/test_portal.js --publico --base https://usbtv.win --motores ${{ matrix.motor }} --salida resultados-publico
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "publico-${{ matrix.motor }}", path: resultados-publico, retention-days: 30 }

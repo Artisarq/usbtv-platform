@@ -1,0 +1,554 @@
+{
+ "fecha": "2026-12-03T01:00:21.071Z",
+ "base": "http://127.0.0.1:8789",
+ "modo": "local",
+ "motores": [
+  "chromium"
+ ],
+ "vistas": [
+  "360x800",
+  "390x844",
+  "768x1024",
+  "1024x768",
+  "1280x800",
+  "1440x900",
+  "1920x1080"
+ ],
+ "pass": 100,
+ "fail": 0,
+ "resultados": [
+  {
+   "ok": true,
+   "nombre": "chromium 360x800: portal responde 200",
+   "detalle": 200
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 360x800: sin desborde horizontal",
+   "detalle": 0
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 360x800: sin textos cortados ni fuera de pantalla",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 360x800: el botón Menú abre el menú",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 360x800: aria-expanded=true con el menú abierto",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 360x800: Escape cierra el menú",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 360x800: sin errores de JavaScript",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 360x800: todos los recursos cargan",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: portal responde 200",
+   "detalle": 200
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: sin desborde horizontal",
+   "detalle": 0
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: sin textos cortados ni fuera de pantalla",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: el botón Menú abre el menú",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: aria-expanded=true con el menú abierto",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: Escape cierra el menú",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: captura de funcionalidades",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: captura de transformacion",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: captura de compatibilidad",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: captura de version",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: captura de preguntas",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: captura de footer",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: captura de como-funciona",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: captura de sostenibilidad",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: el botón principal muestra foco visible",
+   "detalle": "solid"
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: el filtro muestra solo su estado",
+   "detalle": {
+    "visibles": 8,
+    "esperadas": 8
+   }
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: una pregunta frecuente se abre",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: el comparador responde al teclado",
+   "detalle": "inset(0px 56% 0px 0px)"
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: sin errores de JavaScript",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: todos los recursos cargan",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: portal responde 200",
+   "detalle": 200
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: sin desborde horizontal",
+   "detalle": 0
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: sin textos cortados ni fuera de pantalla",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: el botón Menú abre el menú",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: aria-expanded=true con el menú abierto",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: Escape cierra el menú",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: captura de funcionalidades",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: captura de transformacion",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: captura de compatibilidad",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: captura de version",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: captura de preguntas",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: captura de footer",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: captura de como-funciona",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: captura de sostenibilidad",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: el botón principal muestra foco visible",
+   "detalle": "solid"
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: el filtro muestra solo su estado",
+   "detalle": {
+    "visibles": 8,
+    "esperadas": 8
+   }
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: una pregunta frecuente se abre",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: el comparador responde al teclado",
+   "detalle": "inset(0px 56% 0px 0px)"
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: sin errores de JavaScript",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 768x1024: todos los recursos cargan",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1024x768: portal responde 200",
+   "detalle": 200
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1024x768: sin desborde horizontal",
+   "detalle": 0
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1024x768: sin textos cortados ni fuera de pantalla",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1024x768: el botón Menú abre el menú",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1024x768: aria-expanded=true con el menú abierto",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1024x768: Escape cierra el menú",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1024x768: sin errores de JavaScript",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1024x768: todos los recursos cargan",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1280x800: portal responde 200",
+   "detalle": 200
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1280x800: sin desborde horizontal",
+   "detalle": 0
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1280x800: sin textos cortados ni fuera de pantalla",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1280x800: sin errores de JavaScript",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1280x800: todos los recursos cargan",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: portal responde 200",
+   "detalle": 200
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: sin desborde horizontal",
+   "detalle": 0
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: sin textos cortados ni fuera de pantalla",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: captura de funcionalidades",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: captura de transformacion",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: captura de compatibilidad",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: captura de version",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: captura de preguntas",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: captura de footer",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: captura de como-funciona",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: captura de sostenibilidad",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: el botón principal muestra foco visible",
+   "detalle": "solid"
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: el filtro muestra solo su estado",
+   "detalle": {
+    "visibles": 8,
+    "esperadas": 8
+   }
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: una pregunta frecuente se abre",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: el comparador responde al teclado",
+   "detalle": "inset(0px 56% 0px 0px)"
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: sin errores de JavaScript",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: todos los recursos cargan",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1920x1080: portal responde 200",
+   "detalle": 200
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1920x1080: sin desborde horizontal",
+   "detalle": 0
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1920x1080: sin textos cortados ni fuera de pantalla",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1920x1080: sin errores de JavaScript",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1920x1080: todos los recursos cargan",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: \"Instalar USBTV\" (menu) abre la plataforma en app.usbtv.win",
+   "detalle": {
+    "url": "https://app.usbtv.win/",
+    "href": "https://app.usbtv.win/",
+    "titulo": "USBTV: convierte tu televisor antiguo en Smart TV con un pendrive"
+   }
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: \"Instalar USBTV\" (hero) abre la plataforma en app.usbtv.win",
+   "detalle": {
+    "url": "https://app.usbtv.win/",
+    "href": "https://app.usbtv.win/",
+    "titulo": "USBTV: convierte tu televisor antiguo en Smart TV con un pendrive"
+   }
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: \"Instalar USBTV\" (como-funciona) abre la plataforma en app.usbtv.win",
+   "detalle": {
+    "url": "https://app.usbtv.win/",
+    "href": "https://app.usbtv.win/",
+    "titulo": "USBTV: convierte tu televisor antiguo en Smart TV con un pendrive"
+   }
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: \"Instalar USBTV\" (funcionalidades) abre la plataforma en app.usbtv.win",
+   "detalle": {
+    "url": "https://app.usbtv.win/",
+    "href": "https://app.usbtv.win/",
+    "titulo": "USBTV: convierte tu televisor antiguo en Smart TV con un pendrive"
+   }
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: \"Instalar USBTV\" (cierre) abre la plataforma en app.usbtv.win",
+   "detalle": {
+    "url": "https://app.usbtv.win/",
+    "href": "https://app.usbtv.win/",
+    "titulo": "USBTV: convierte tu televisor antiguo en Smart TV con un pendrive"
+   }
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: \"Instalar USBTV\" (menu-movil) abre la plataforma en app.usbtv.win",
+   "detalle": {
+    "url": "https://app.usbtv.win/",
+    "href": "https://app.usbtv.win/",
+    "titulo": "USBTV: convierte tu televisor antiguo en Smart TV con un pendrive"
+   }
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: \"Comprobar mi televisor\" abre la compatibilidad en app.usbtv.win",
+   "detalle": "https://app.usbtv.win/compatibilidad"
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: el primer Tab llega a \"Saltar al contenido\"",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: con Tab se llega a \"Instalar USBTV\"",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: movimiento reducido sin animaciones en curso",
+   "detalle": 0
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: movimiento reducido muestra la pantalla final",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: sin JS el enlace Instalar USBTV del menú sigue visible",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: sin JS se ven todas las funcionalidades",
+   "detalle": null
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 390x844: axe-core sin infracciones WCAG A/AA",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium 1440x900: axe-core sin infracciones WCAG A/AA",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: 21 enlaces del portal responden 200",
+   "detalle": []
+  },
+  {
+   "ok": true,
+   "nombre": "chromium: ningún enlace vacío ni botón ficticio",
+   "detalle": null
+  }
+ ]
+}

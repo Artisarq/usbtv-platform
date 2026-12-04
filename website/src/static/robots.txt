@@ -3,3 +3,4 @@ Allow: /
 Disallow: /downloads/
 
 Sitemap: https://usbtv.win/sitemap.xml
+Sitemap: https://app.usbtv.win/sitemap-app.xml

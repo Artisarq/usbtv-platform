@@ -1,0 +1,28 @@
+{
+ "actualizado": "2026-12-03",
+ "componentes": [
+  {
+   "nombre": "UI UX Pro Max",
+   "repositorio": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "commit_revisado": "5b829a25718a9156c809403bc09d259ca87e89b7",
+   "instalado_con": "npx ui-ux-pro-max-cli@2.15.0 init --ai claude (CLI oficial, paquete npm ui-ux-pro-max-cli 2.15.0)",
+   "version_skill": "2.15.0",
+   "licencia": "MIT",
+   "ruta": ".claude/skills/ui-ux-pro-max",
+   "sha256_arbol": "cb5c32b77fcf767cfe1dace2d9d76efea7e26c75e773b002e2cf46a82485f84d",
+   "nota": "El CLI instala ademas 6 skills auxiliares (banner-design, brand, design, design-system, slides, ui-styling); no se incorporaron porque el pedido es ui-ux-pro-max. Requiere Python 3 (solo biblioteca estandar, sin red)."
+  },
+  {
+   "nombre": "Avoid AI Design",
+   "repositorio": "https://github.com/funboy322/avoid-ai-design",
+   "commit": "60f5853a706873da3a30b3ddf3cc29f9683c885c",
+   "version_skill": "0.5.0",
+   "licencia": "MIT",
+   "instalado_con": "git archive del commit 60f5853 (el repositorio no trae instalador; es una skill SKILL.md con scripts/detect.mjs)",
+   "ruta": ".claude/skills/avoid-ai-design",
+   "sha256_arbol": "5db424f2bcff34de891ea7d9ce804931593c25982cd304fd20b12ab3510c716e",
+   "nota": "Mismo commit que la integracion anterior del proyecto (28-nov-2026)."
+  }
+ ],
+ "sha256_arbol_como_se_calcula": "find . -type f (sin __pycache__) | sort | sha256sum de cada archivo | sha256sum"
+}

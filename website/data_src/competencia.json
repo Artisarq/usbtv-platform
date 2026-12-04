@@ -1,0 +1,15 @@
+{
+ "_nota": "Matriz de diferenciación preparada por Manuel el 3-dic-2026 a partir de los sitios oficiales de cada proyecto (capturados con Playwright, corrida 47010548466). La fila de USBTV describe el OBJETIVO del proyecto, no un resultado verificado.",
+ "fecha": "2026-12-03",
+ "columnas": ["Reutiliza hardware existente", "Sistema alternativo", "Pendrive convencional", "Enfoque ambiental"],
+ "filas": [
+  {"proyecto": "ChromeOS Flex", "valores": ["Sí, computadores", "Sí", "Sí", "Alto"]},
+  {"proyecto": "LibreELEC", "valores": ["Equipos compatibles", "Sí", "Según hardware", "Secundario"]},
+  {"proyecto": "CoreELEC", "valores": ["Equipos compatibles", "Sí", "Según hardware", "Secundario"]},
+  {"proyecto": "LineageOS", "valores": ["Dispositivos compatibles", "Android", "Según dispositivo", "Indirecto"]},
+  {"proyecto": "Google TV Streamer", "valores": ["Pantalla del TV", "Hardware externo", "No", "Secundario"]},
+  {"proyecto": "Roku", "valores": ["Pantalla del TV", "Hardware externo", "No", "Secundario"]},
+  {"proyecto": "Xiaomi TV Stick", "valores": ["Pantalla del TV", "Hardware externo", "No", "Secundario"]},
+  {"proyecto": "USBTV (objetivo)", "objetivo": true, "valores": ["Televisor completo", "Android", "Sí", "Principal"]}
+ ]
+}
