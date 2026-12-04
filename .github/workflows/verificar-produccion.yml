@@ -27,7 +27,7 @@ jobs:
           curl -sS -m 20 https://usbtv.win/ | grep -o 'href="https://app.usbtv.win/"[^>]*data-instalar="[a-z-]*"' | sort | uniq -c || fallo=1
           for r in / /descargas /compatibilidad /guia /estado /investigacion /versiones /listas /faq /sostenibilidad /privacidad /updates.json /data/compatibility.json /sitemap-app.xml /robots.txt; do
             for h in app.usbtv.win usbtv.win; do
-              c=$(curl -sS -o /dev/null -w '%{http_code}' -m 20 "https://$h$r") || c=000
+              c=$(curl -sS -L -o /dev/null -w '%{http_code}' -m 20 "https://$h$r") || c=000
               printf '  %-4s https://%s%s\n' "$c" "$h" "$r"; [ "$c" = 200 ] || fallo=1
             done
           done
