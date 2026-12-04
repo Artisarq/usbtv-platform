@@ -78,8 +78,8 @@
     "product/FEATURES.json"
    ],
    "responsable": "hilo Entregar USBTV OS 0.4.1 Alpha como producto (imagen) y hilo de gobernanza (texto)",
-   "estado": "En implementación",
-   "nota": "Según el hilo de la imagen (04-dic 03:07Z): id 1.0.0-alpha.1, nombre público 'USBTV 1.0 Alpha — Edición de laboratorio' (solo QEMU), etiqueta usbtv-os-1.0.0-alpha.1, rama claude/project-thread-2d7uqv aún sin fusionar. Las rutas de evidencia no existen en main hasta esa fusión."
+   "estado": "En corrección",
+   "nota": "Hilo de la imagen, 04-dic 07:51Z: artefactos de 'USBTV 1.0 Alpha — Edición de laboratorio' (1.0.0-alpha.1) en el PR #15 (borrador). Solo emulación QEMU: 18/20 pruebas OK, las 11 críticas OK; T13 falla por reinicio de system_server (defecto abierto) y T10 (AVI) no disponible. Falta fusionar el PR #15 y ejecutar publicar-imagen.yml."
   },
   {
    "id": "R053",

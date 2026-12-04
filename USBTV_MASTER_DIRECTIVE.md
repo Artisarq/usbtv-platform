@@ -585,7 +585,7 @@ Detalle completo (criterios de aceptación, pruebas, evidencias y responsables) 
 |---|---|---|---|---|
 | R001–R050 | Requisitos protegidos anteriores (texto original no localizado) | Bloqueado con evidencia | — | — |
 | R051 | Plataforma funcional oficial app.usbtv.win. | En integración | G01, G02, G03 | E01§2, E01§3, E01§17, D13§2, D13§3, D14 |
-| R052 | Versión inicial USBTV 1.0 Alpha. | En implementación | G04, G05 | E01§2, E01§4, E01§16 |
+| R052 | Versión inicial USBTV 1.0 Alpha. | En corrección | G04, G05 | E01§2, E01§4, E01§16 |
 | R053 | Inmutabilidad del alcance hasta completar el proyecto. | En auditoría | G06, G07 | E01§6, E01§20, D03§24 |
 | R054 | Autonomía de ejecución ordinaria. | En auditoría | G08, G09 | E01§7, E01§12, E01§18, D03§2, D05§1 |
 | R055 | Prohibición de confirmaciones innecesarias. | En auditoría | G10 | E01§7, E01§20 |
