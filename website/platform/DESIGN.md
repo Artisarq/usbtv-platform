@@ -1,4 +1,4 @@
-# DESIGN.md · Plataforma funcional app.usbtv.win · "Pared" v2.0
+# DESIGN.md · Plataforma funcional app.usbtv.win · "Pared" v2.1
 
 Contrato visual de la plataforma de instalación `https://app.usbtv.win` (instalación, descargas, compatibilidad, USBTV Installer, USBTV OS, Guardian, actualizaciones, diagnóstico, documentación). El portal comercial `https://usbtv.win` tiene su propio contrato en [`../portal/DESIGN.md`](../portal/DESIGN.md).
 
@@ -19,6 +19,20 @@ Un panel de pared que se lee como la pantalla de un televisor: fondo carbón, ti
 | Comentario `avoid-ai-design-ignore-file: K7` en cabecera, pie y 404 | El foco visible está en `style.css`; el escáner analiza cada HTML por separado |
 
 Rutas conservadas (también siguen respondiendo en usbtv.win para no romper enlaces antiguos): `/descargas`, `/compatibilidad`, `/guia`, `/estado`, `/investigacion`, `/versiones`, `/listas`, `/faq`, `/sostenibilidad`, `/privacidad`, `/updates.json`, `/listas/*`, `/data/*`, `/downloads/*`, `/keys/*`, `/api/*`. Verificado: 298 de 298 pruebas de `tests/test_site.js` en modo app.usbtv.win.
+
+## 2b. Inicio de instalación animado (v2.1, 4-dic-2026)
+
+Manuel revisó app.usbtv.win y pidió una plataforma operacional y gráfica: que "Instalar USBTV" empiece la descarga y que, mientras baja, el sitio muestre con movimiento los pasos y lo que le pasa al televisor.
+
+| Pieza | Regla |
+|---|---|
+| Botón **Instalar USBTV** | Descarga USBTV Installer del sistema detectado (Windows, macOS o Linux). En móvil no descarga: explica que hace falta un computador. Sin JS lleva a la guía con los tres instaladores. |
+| Guía animada (`#instalar`) | Escena SVG de 6 pasos: descarga, instalador, grabación, pendrive al TV, fuente USB, arranque. Avanza sola, con Anterior, Pausar y Siguiente (WCAG 2.2.2). |
+| Veracidad | Etiqueta por paso: Publicado (1-3), Objetivo (4), Depende del modelo (5), Aún no logrado en un TV real (6). La pantalla final es una captura de USBTV OS en emulación y lo dice sobre la imagen. Las barras son ilustrativas y lo dice el pie. |
+| Movimiento | Solo transiciones y animaciones CSS dentro de `prefers-reduced-motion: no-preference`; con movimiento reducido no hay reproducción automática y se ven los estados finales. Sin bibliotecas externas. |
+| Archivos | `assets/css/instalar.css`, `assets/js/instalar.js`; datos del manifiesto firmado (`os_*`) y del canal vigente (`os_nombre`). |
+
+Esto reemplaza, solo en el inicio, la regla "sin animaciones" de la sección 4.
 
 ## 3. Identidad y coherencia con el portal
 
@@ -70,3 +84,4 @@ Avoid AI Design: el único hallazgo de código es K7 (falso positivo documentado
 | 2026-12-01 | Manuel pide estilo panel de pared: v2.0 "Pared" |
 | 2026-12-02 | v2.0 publicada en usbtv.win |
 | 2026-12-03 | La plataforma pasa a app.usbtv.win sin rediseño; usbtv.win queda para el portal |
+| 2026-12-04 | v2.1: inicio con botón Instalar USBTV que descarga el instalador y guía animada de 6 pasos (pedido de Manuel) |
