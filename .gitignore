@@ -17,4 +17,5 @@ releases/*.part*
 *.jks
 *.pass
 .dev.vars
+w-ci/
 tests/results/portal/*/

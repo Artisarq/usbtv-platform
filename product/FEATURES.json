@@ -76,7 +76,9 @@
     "sistema-android",
     "arranque-usb",
     "version-identificada"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación"
   },
   {
    "id": "interfaz-smart-tv",
@@ -86,7 +88,9 @@
     "menu-principal",
     "navegacion-flechas",
     "diseno-tv"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "4 implementada y probada en emulación"
   },
   {
    "id": "tv-internet",
@@ -96,7 +100,9 @@
     "hls",
     "m3u",
     "listas-usbtv-win"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "4 implementada y probada en emulación"
   },
   {
    "id": "multimedia",
@@ -108,7 +114,9 @@
     "audio-aac",
     "fotos-jpeg",
     "subtitulos"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "6 implementada y probada en emulación"
   },
   {
    "id": "canales-autorizados",
@@ -117,7 +125,9 @@
     "canales-autorizados",
     "canales-nacionales",
     "canales-internacionales"
-   ]
+   ],
+   "estado": "desarrollo",
+   "resumen": "3 en desarrollo"
   },
   {
    "id": "apps-android",
@@ -126,14 +136,18 @@
     "apps-android",
     "lanzador-apps",
     "instalar-apk"
-   ]
+   ],
+   "estado": "sin_validar",
+   "resumen": "1 implementada y probada en emulación; 2 implementada sin validación"
   },
   {
    "id": "navegacion-internet",
    "nombre": "Navegación por Internet",
    "funcionalidades": [
     "navegador"
-   ]
+   ],
+   "estado": "no_disponible",
+   "resumen": "1 no disponible"
   },
   {
    "id": "control-remoto",
@@ -142,14 +156,18 @@
     "control-remoto-nav",
     "teclas-basicas",
     "teclas-canal"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación"
   },
   {
    "id": "explorador-archivos",
    "nombre": "Explorador de archivos",
    "funcionalidades": [
     "explorador"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "1 implementada y probada en emulación"
   },
   {
    "id": "configuracion-sistema",
@@ -159,7 +177,9 @@
     "zona-horaria",
     "ajustes-audio",
     "info-almacenamiento"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "4 implementada y probada en emulación"
   },
   {
    "id": "actualizaciones",
@@ -167,7 +187,9 @@
    "funcionalidades": [
     "gestor-actualizaciones",
     "ranuras-ab"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "2 implementada y probada en emulación"
   },
   {
    "id": "seguridad",
@@ -176,7 +198,9 @@
     "sha256",
     "firmas",
     "compatibilidad-instalador"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación"
   },
   {
    "id": "optimizacion-hardware-antiguo",
@@ -186,7 +210,9 @@
     "menos-escrituras",
     "menos-servicios",
     "perfiles-hardware-limitado"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación; 1 en desarrollo"
   },
   {
    "id": "diagnostico",
@@ -195,7 +221,9 @@
     "diagnostico",
     "registro-errores",
     "diagnostico-red"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación"
   },
   {
    "id": "recuperacion",
@@ -203,7 +231,9 @@
    "funcionalidades": [
     "recuperacion",
     "ranuras-ab"
-   ]
+   ],
+   "estado": "emulacion",
+   "resumen": "2 implementada y probada en emulación"
   }
  ],
  "funcionalidades": [
@@ -352,7 +382,7 @@
    "descripcion": "Sección Aplicaciones con todas las apps instaladas que tienen pantalla de inicio.",
    "beneficio": "Abres cualquier app sin salir de la interfaz de TV.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -450,7 +480,7 @@
    "descripcion": "Fecha en español y hora local (zona America/Santiago por defecto).",
    "beneficio": "Reloj siempre visible.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -896,7 +926,7 @@
    "descripcion": "Los dispositivos solo consultan https://usbtv.win/listas/ (índice firmado Ed25519 + SHA-256 por lista). Sin m3u.cl. En el laboratorio se usa un servidor local equivalente; la conexión TLS real a usbtv.win desde el equipo emulado no se pudo probar (el laboratorio intercepta TLS).",
    "beneficio": "Una sola fuente controlada y verificable.",
    "version": "0.4.0",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [
     "usbtv.win"
    ],
@@ -923,7 +953,7 @@
    "descripcion": "H.264 + AAC desde el pendrive.",
    "beneficio": "Ves tus videos.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -944,7 +974,7 @@
    "descripcion": "Matroska con H.264 + AAC.",
    "beneficio": "Formato común de películas.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -984,7 +1014,7 @@
    "descripcion": "Reproducción desde el pendrive.",
    "beneficio": "Escuchas tu música.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1005,7 +1035,7 @@
    "descripcion": "AAC (ADTS) y M4A.",
    "beneficio": "Formatos comunes de audio.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1026,7 +1056,7 @@
    "descripcion": "Visor con anterior/siguiente.",
    "beneficio": "Ves tus fotos en la tele.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1047,7 +1077,7 @@
    "descripcion": "Visor con anterior/siguiente.",
    "beneficio": "Ves imágenes.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1068,7 +1098,7 @@
    "descripcion": "SRT con el mismo nombre del video (video.srt, video.es.srt). Tecla S activa o desactiva.",
    "beneficio": "Películas con subtítulos.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1089,7 +1119,7 @@
    "descripcion": "Archivos en la carpeta media/ del propio pendrive USBTV.",
    "beneficio": "Llevas tu contenido en el mismo pendrive.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1155,7 +1185,7 @@
    "descripcion": "Los archivos del mismo tipo en la carpeta forman una lista; pasa solo al siguiente y CH+/CH- salta.",
    "beneficio": "Escuchas un álbum completo.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1176,7 +1206,7 @@
    "descripcion": "OK o Play/Pausa.",
    "beneficio": "Control básico.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1197,7 +1227,7 @@
    "descripcion": "Teclas de volumen, + y -, o en Configuración.",
    "beneficio": "Ajustas el sonido desde el control.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1222,7 +1252,7 @@
    "descripcion": "Tecla T (o verde) cambia de pista (idioma).",
    "beneficio": "Películas en otro idioma.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1243,7 +1273,7 @@
    "descripcion": "Tecla A (o roja): Ajustar, Rellenar, Estirar, 16:9, 4:3.",
    "beneficio": "La imagen llena tu pantalla como prefieras.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1278,7 +1308,7 @@
    "descripcion": "Lista de apps con pantalla de inicio; OK abre.",
    "beneficio": "Usas otras apps Android.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1309,7 +1339,7 @@
     }
    ],
    "minimo_0_4_1": null,
-   "nota": ""
+   "nota": "T13 falló en la ronda final: el instalador de Android se abrió, pero system_server se reinició (defecto conocido de la emulación) y la app no quedó instalada."
   },
   {
    "id": "desinstalar-apps",
@@ -1551,7 +1581,7 @@
    "descripcion": "F favoritos, G filtro, T pista, A aspecto, S subtítulos, I información; también teclas de color.",
    "beneficio": "Menos pulsaciones.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1627,7 +1657,7 @@
    "descripcion": "Abre los ajustes de idioma de Android.",
    "beneficio": "Cambiar de idioma.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1648,7 +1678,7 @@
    "descripcion": "America/Santiago por defecto; se cambia en los ajustes de fecha de Android.",
    "beneficio": "Hora correcta.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1669,7 +1699,7 @@
    "descripcion": "Muestra resolución y densidad; abre los ajustes de pantalla. Cambiar la resolución de salida depende del hardware.",
    "beneficio": "Ver y ajustar la pantalla.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1690,7 +1720,7 @@
    "descripcion": "Volumen en Configuración y ajustes de sonido de Android.",
    "beneficio": "Sonido a tu gusto.",
    "version": "1.0.0-alpha.1",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1922,7 +1952,7 @@
    "descripcion": "Imagen, partes y listas con SHA-256; el instalador vuelve a leer el pendrive y compara.",
    "beneficio": "Detecta descargas o grabaciones dañadas.",
    "version": "0.4.0",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -1947,7 +1977,7 @@
    "descripcion": "Índice de listas, manifiesto preparar.json y artefactos firmados con la clave usbtv-prod-2026.",
    "beneficio": "Nadie puede colar una lista o imagen falsa.",
    "version": "0.4.0",
-   "estado": "sin_validar",
+   "estado": "emulacion",
    "dependencias": [],
    "plataforma_validada": [
     "QEMU q35 x86_64 (emulación, sin KVM)"
@@ -2265,8 +2295,64 @@
    ],
    "minimo_0_4_1": 15,
    "nota": ""
+  },
+  {
+   "id": "documentacion-ejecucion",
+   "modulo": "sistema",
+   "nombre": "Documentación de ejecución",
+   "descripcion": "INSTALLATION, RECOVERY, BUILD-REPORT, TEST-REPORT y COMPATIBILITY de la versión, con el procedimiento de laboratorio que se ejecutó para las pruebas.",
+   "beneficio": "Cualquiera puede repetir la instalación y las pruebas.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "documento",
+     "ruta": "releases/usbtv-os/1.0.0-alpha.1/INSTALLATION.md"
+    },
+    {
+     "prueba": "documento",
+     "ruta": "releases/usbtv-os/1.0.0-alpha.1/TEST-REPORT.md"
+    },
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 16,
+   "nota": ""
+  },
+  {
+   "id": "imagen-descargable",
+   "modulo": "sistema",
+   "nombre": "Imagen descargable real",
+   "descripcion": "usbtv-os-1.0.0-alpha.1-x86_64.img.zst con SHA-256 publicado; el instalador la grabó y esa grabación arrancó en QEMU.",
+   "beneficio": "Se descarga y se graba en un pendrive común.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "instalador",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/instalador.json"
+    },
+    {
+     "prueba": "manifiesto",
+     "ruta": "releases/usbtv-os/1.0.0-alpha.1/manifest.json"
+    },
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 17,
+   "nota": "La descarga pública desde GitHub Releases queda disponible cuando se ejecuta publicar-imagen.yml."
   }
- ],
- "borrador": true,
- "nota_borrador": "Borrador del 4-12-2026 03:10 UTC: estados tomados de la ronda de pruebas 5 (imagen previa a 1.0.0-alpha.1). Lo que no tuvo prueba OK en esa ronda figura sin validar. Se reemplaza con los resultados de 1.0.0-alpha.1."
+ ]
 }

@@ -24,7 +24,11 @@ import java.nio.ByteBuffer;
  * convierte a RGB (BT.601) en la CPU y se dibuja como Bitmap, que cualquier compositor sabe mostrar.
  */
 public class SoftVideoView extends View {
-    public interface Listener { void onPrepared(int w, int h); void onError(int what, int extra); void onFrame(long n); }
+    public interface Listener { void onPrepared(int w, int h); void onError(int what, int extra); void onFrame(long n); void onCompletion(); }
+
+    /** Modos de relacion de aspecto: ajustar (sin recorte), rellenar (recorta), estirar, 16:9 y 4:3 forzados. */
+    public static final String[] ASPECTS = {"Ajustar", "Rellenar", "Estirar", "16:9", "4:3"};
+    private int aspect;
 
     private MediaPlayer mp;
     private ImageReader reader;
@@ -36,6 +40,8 @@ public class SoftVideoView extends View {
     private final Rect dst = new Rect();
     private Listener listener;
     private volatile long frames;
+    // getDuration/getCurrentPosition antes de onPrepared provocan el error -38 de MediaPlayer, que cortaba la reproduccion
+    private volatile boolean prepared;
 
     public SoftVideoView(Context c) { super(c); setBackgroundColor(Color.BLACK); }
 
@@ -44,14 +50,18 @@ public class SoftVideoView extends View {
 
     public void play(Context ctx, Uri uri) {
         stop();
-        frames = 0;
+        frames = 0; prepared = false;
         thread = new HandlerThread("usbtv-video"); thread.start(); bg = new Handler(thread.getLooper());
         mp = new MediaPlayer();
         mp.setOnErrorListener(new MediaPlayer.OnErrorListener() {
             public boolean onError(MediaPlayer m, int what, int extra) { if (listener != null) listener.onError(what, extra); return true; }
         });
+        mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+            public void onCompletion(MediaPlayer m) { if (listener != null) listener.onCompletion(); }
+        });
         mp.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
             public void onPrepared(MediaPlayer m) {
+                prepared = true;
                 int w = m.getVideoWidth(), h = m.getVideoHeight();
                 if (w > 0 && h > 0) {
                     reader = ImageReader.newInstance(w, h, ImageFormat.YV12, 8);
@@ -124,7 +134,8 @@ public class SoftVideoView extends View {
             // un cuadro defectuoso no detiene la reproduccion; se registran los primeros errores para diagnostico
             if (errors++ < 5) android.util.Log.w("USBTV", "cuadro descartado: " + e);
         } finally {
-            if (img != null) img.close();
+            // si stop() cerro el ImageReader mientras se convertia este cuadro, close() puede fallar: no debe tumbar la app
+            if (img != null) { try { img.close(); } catch (Throwable t) { /* lector ya cerrado */ } }
         }
     }
 
@@ -133,17 +144,55 @@ public class SoftVideoView extends View {
         synchronized (this) {
             if (bmp == null) return;
             int vw = getWidth(), vh = getHeight(), bw = bmp.getWidth(), bh = bmp.getHeight();
-            float s = Math.min(vw / (float) bw, vh / (float) bh);
-            int dw = (int) (bw * s), dh = (int) (bh * s);
+            int dw, dh;
+            if (aspect == 2) { dw = vw; dh = vh; }
+            else {
+                float ar = aspect == 3 ? 16f / 9f : aspect == 4 ? 4f / 3f : bw / (float) bh;
+                float s = aspect == 1 ? Math.max(vw / ar, vh) : Math.min(vw / ar, vh);
+                dh = (int) s; dw = (int) (s * ar);
+            }
             dst.set((vw - dw) / 2, (vh - dh) / 2, (vw + dw) / 2, (vh + dh) / 2);
             c.drawBitmap(bmp, null, dst, paint);
         }
     }
 
+    public boolean active() { return mp != null; }
+    public boolean isPlaying() { try { return mp != null && prepared && mp.isPlaying(); } catch (Exception e) { return false; } }
+    public void pause() { try { if (mp != null && prepared) mp.pause(); } catch (Exception e) { /* estado invalido */ } }
+    public void resume() { try { if (mp != null && prepared) mp.start(); } catch (Exception e) { /* estado invalido */ } }
+    public int position() { try { return mp == null || !prepared ? 0 : mp.getCurrentPosition(); } catch (Exception e) { return 0; } }
+    public int duration() { try { return mp == null || !prepared ? 0 : mp.getDuration(); } catch (Exception e) { return 0; } }
+    public void seek(int ms) { try { if (mp != null && prepared) mp.seekTo(Math.max(0, ms)); } catch (Exception e) { /* no se puede buscar en vivo */ } }
+    public String cycleAspect() { aspect = (aspect + 1) % ASPECTS.length; invalidate(); return ASPECTS[aspect]; }
+    public String aspectName() { return ASPECTS[aspect]; }
+
+    /** Pistas de audio del archivo: indices de MediaPlayer y su idioma. */
+    public java.util.List<int[]> audioTracks(java.util.List<String> names) {
+        java.util.List<int[]> out = new java.util.ArrayList<int[]>();
+        try {
+            if (!prepared) return out;
+            MediaPlayer.TrackInfo[] t = mp.getTrackInfo();
+            for (int i = 0; i < t.length; i++) if (t[i].getTrackType() == MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_AUDIO) {
+                out.add(new int[]{i}); names.add(t[i].getLanguage());
+            }
+        } catch (Exception e) { /* sin informacion de pistas */ }
+        return out;
+    }
+    public int selectedAudio() {
+        try { return mp.getSelectedTrack(MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_AUDIO); } catch (Throwable e) { return -1; }
+    }
+    public boolean selectTrack(int index) { try { mp.selectTrack(index); return true; } catch (Exception e) { return false; } }
+
     public void stop() {
+        prepared = false;
         if (mp != null) { try { mp.stop(); } catch (Exception e) {} mp.release(); mp = null; }
-        if (reader != null) { reader.close(); reader = null; }
-        if (thread != null) { thread.quitSafely(); thread = null; }
+        // el lector se cierra en su propio hilo, despues del cuadro en curso: cerrarlo desde la UI mientras el hilo de video
+        // convierte un cuadro hacia caer la app al pasar al siguiente archivo de la lista (prueba T08, 0.4.1-alpha.2)
+        final ImageReader r = reader; final HandlerThread t = thread; final Handler h = bg;
+        reader = null; thread = null; bg = null;
+        if (h != null && t != null) {
+            h.post(new Runnable() { public void run() { if (r != null) { try { r.close(); } catch (Throwable e) {} } t.quitSafely(); } });
+        } else if (r != null) { r.close(); }
         synchronized (this) { bmp = null; }
         invalidate();
     }

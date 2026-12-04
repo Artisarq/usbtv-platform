@@ -1,0 +1,44 @@
+{
+ "release": "1.0.0-alpha.1",
+ "nota": "Solo la plataforma de laboratorio esta validada (emulacion). Ningun televisor puede ejecutar esta version hoy.",
+ "plataformas": [
+  {
+   "id": "qemu-x86_64-q35",
+   "nombre": "Maquina virtual QEMU q35 (laboratorio)",
+   "perfil": "pc-x86_64-bios",
+   "estado_arranque": "emulado",
+   "motivo": "arranque comprobado solo en emulacion (QEMU 8.2, SeaBIOS, xHCI usb-storage)",
+   "grabacion_permitida": "solo --laboratorio"
+  },
+  {
+   "id": "pc-x86_64-bios-usb",
+   "nombre": "PC x86_64 con BIOS/CSM y arranque USB (no es un TV)",
+   "perfil": "pc-x86_64-bios",
+   "estado_arranque": "emulado",
+   "motivo": "sin prueba en un PC fisico todavia; mismo perfil que la maquina QEMU",
+   "grabacion_permitida": "solo --laboratorio"
+  },
+  {
+   "id": "samsung-un28f4000ag",
+   "nombre": "Samsung UN28F4000AG (TV piloto 2013, no Smart)",
+   "perfil": null,
+   "estado_arranque": "ninguno",
+   "motivo": "sin mecanismo documentado de arranque o ejecucion desde USB; el USB solo reproduce archivos y actualiza firmware oficial (documentation/tv-piloto-UN28F4000AG.md)",
+   "grabacion_permitida": "no"
+  },
+  {
+   "id": "tv-lcd-no-smart-generico",
+   "nombre": "TV LCD/LED no Smart (generico)",
+   "perfil": null,
+   "estado_arranque": "ninguno",
+   "motivo": "no se conoce via autorizada de ejecucion desde USB (documentation/investigacion-ciclo1.md)",
+   "grabacion_permitida": "no"
+  }
+ ],
+ "usb": {
+  "2.0/3.0": "arranca en emulacion (usb-storage en xHCI)",
+  "1.x": "sin medicion; estimacion 6-8 min solo de lectura"
+ },
+ "uefi": "no soportado",
+ "arm": "no construido"
+}

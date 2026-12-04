@@ -1,13 +1,14 @@
 name: Publicar imagen USBTV OS
-# Publica la imagen de USBTV OS como GitHub Release (prerelease, etiqueta usbtv-os-X.Y.Z), a mano (Run workflow).
-# La imagen comprimida viene en partes de 64 MB desde la rama temporal artefactos/usbtv-os-X.Y.Z (GitHub no acepta
+# Publica la imagen de USBTV OS como GitHub Release (prerelease, etiqueta usbtv-os-<release>), a mano (Run workflow).
+# <release> es X.Y.Z (p. ej. 0.4.1) o X.Y.Z-alpha.N / -beta.N / -rc.N (p. ej. 1.0.0-alpha.1), el campo "release" de preparar.json.
+# La imagen comprimida viene en partes de 64 MB desde la rama temporal artefactos/usbtv-os-<release> (GitHub no acepta
 # archivos de mas de 100 MB en git). Antes de publicar comprueba el SHA-256 de cada parte, el de la imagen unida y que
 # coincida con usb-creator/preparar.json, cuya firma Ed25519 tambien se verifica. No reemplaza una release existente.
 # Despues descarga la imagen publicada, vuelve a comprobar su SHA-256 y borra la rama temporal.
 on:
   workflow_dispatch:
     inputs:
-      version: { description: 'Version de USBTV OS (X.Y.Z), la misma de usb-creator/preparar.json', required: true, default: '0.4.1' }
+      version: { description: 'Release de USBTV OS (X.Y.Z o X.Y.Z-alpha.N), la de usb-creator/preparar.json', required: true, default: '1.0.0-alpha.1' }
 permissions: { contents: write }
 jobs:
   publicar:
@@ -21,15 +22,15 @@ jobs:
         run: |
           set -euo pipefail
           V="$IN_VERSION"
-          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::version invalida: $V"; exit 1; }
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$' || { echo "::error::version invalida: $V"; exit 1; }
           pip install -q cryptography==44.0.0
           python3 core/sign/usbtv_sign.py verificar --pub core/keys/usbtv-prod-ed25519.pub.b64 usb-creator/preparar.json
           python3 - "$V" >> "$GITHUB_OUTPUT" <<'EOF'
           import json, os, sys
           m = json.load(open("usb-creator/preparar.json", encoding="utf-8"))
           v = sys.argv[1]
-          if m["version"] != v:
-              sys.exit(f"::error::preparar.json es de la version {m['version']}, no {v}")
+          if m.get("release", m["version"]) != v:
+              sys.exit(f"::error::preparar.json es de la release {m.get('release', m['version'])}, no {v}")
           i = m["imagen"]
           esperado = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/usbtv-os-{v}/{i['archivo']}"
           if i["url"] != esperado:
@@ -64,10 +65,11 @@ jobs:
         run: |
           set -euo pipefail
           cat > notas.md <<EOF
-          Imagen de USBTV OS $V para PC x86_64 con BIOS/CSM (SYSLINUX, MBR).
+          USBTV OS $V (canal Alpha). Imagen para PC x86_64 con BIOS/CSM (SYSLINUX, MBR).
 
-          **Estado: experimental.** Solo arranco en una maquina virtual (QEMU). Ningun PC ni televisor real la ha arrancado.
-          No arranca en UEFI puro y hoy no arranca en televisores.
+          **Estado: Alpha de laboratorio.** Validada solo en una maquina virtual QEMU q35. Ningun PC ni televisor real la ha
+          arrancado. No arranca en UEFI puro y hoy no arranca en televisores. No esta certificada para ningun TV.
+          Notas, pruebas y limitaciones: releases/usbtv-os/$V/ en el repositorio.
 
           - \`$A\`: SHA-256 \`$SHA\`
           - imagen descomprimida: SHA-256 \`$SHA_IMG\`
@@ -75,9 +77,17 @@ jobs:
           Para grabarla use USBTV Installer (usb-creator/): verifica estos SHA-256 y la firma Ed25519 de preparar.json,
           muestra solo pendrives USB y pide escribir BORRAR <disco> antes de tocar nada.
           EOF
+          EXTRA=()
+          D="releases/usbtv-os/$V"
+          if [ -d "$D" ]; then
+            for f in manifest.json updates.json FEATURES.json COMPATIBILITY.json CHANGELOG.md RELEASE-NOTES.md INSTALLATION.md \
+                     RECOVERY.md BUILD-REPORT.md TEST-REPORT.md; do
+              [ -f "$D/$f" ] && EXTRA+=("$D/$f#$f")
+            done
+          fi
           gh release create "usbtv-os-$V" --prerelease --target "$GITHUB_SHA" \
-            --title "USBTV OS $V (imagen experimental x86_64)" --notes-file notas.md \
-            "$A" "$A.sha256" usb-creator/preparar.json usb-creator/preparar.json.sig
+            --title "USBTV $V (Alpha, edición de laboratorio x86_64)" --notes-file notas.md \
+            "$A" "$A.sha256" usb-creator/preparar.json usb-creator/preparar.json.sig "${EXTRA[@]}"
       - name: Descargar lo publicado y comprobar
         env: { V: "${{ inputs.version }}", A: "${{ steps.m.outputs.archivo }}", SHA: "${{ steps.m.outputs.sha }}" }
         run: |

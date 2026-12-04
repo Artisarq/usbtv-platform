@@ -1,0 +1,18 @@
+{
+ "formato": 1,
+ "producto": "USBTV OS",
+ "canal": "alpha",
+ "ultima": {
+  "version": "1.0.0",
+  "release": "1.0.0-alpha.1",
+  "version_code": 10000,
+  "arquitectura": "x86_64",
+  "url": "https://github.com/Artisarq/usbtv-platform/releases/download/usbtv-os-1.0.0-alpha.1/usbtv-os-1.0.0-alpha.1-x86_64.img.zst",
+  "sha256_comprimida": "15da20032cbbbfff2b62e71f01b68237ce1a8e17491f2485565818f2f0ae24fd",
+  "sha256_img": "71c878b2c2c101e6ef07ee9d011caf05ab4df314712b213615f3723bcd5ebb00",
+  "bytes_comprimida": 537274753,
+  "minima_desde": "0.4.0",
+  "notas": "RELEASE-NOTES.md"
+ },
+ "firma": "manifest.json.sig (laboratorio)"
+}

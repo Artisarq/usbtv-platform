@@ -7,9 +7,9 @@ P2SECT=$(( $(stat -c %s $PART) / 512 ))
 rm -f fat.img; mkfs.vfat -n USBTV_BOOT -C fat.img $((FATMB*1024)) >/dev/null
 cat > syslinux.cfg <<CFG
 DEFAULT usbtv
-PROMPT 0
+PROMPT 1
 TIMEOUT 30
-SAY USBTV OS - arrancando desde USB...
+SAY USBTV OS - arrancando desde USB en 3 s. Opciones: usbtv (normal), recuperacion, depuracion (laboratorio)
 LABEL usbtv
   KERNEL /vmlinuz
   INITRD /initrd.img

@@ -1,0 +1,6 @@
+--------- beginning of main
+12-04 04:35:14.137 11342 11342 I USBTV   : aviso: Cache de listas borrada: se descargan de nuevo
+12-04 04:35:14.144 11342 11342 I USBTV   : almacenamiento: accion 5
+12-04 04:35:14.926 11342 11342 I USBTV   : filtro: Todos busqueda: '' canales=3
+12-04 04:35:14.931 11342 11342 I USBTV   : listas: verificado, nuevo (serial 2026120301) canales=3
+12-04 04:35:14.931 11342 11342 I USBTV   : aviso: Listas actualizadas: 3 canales

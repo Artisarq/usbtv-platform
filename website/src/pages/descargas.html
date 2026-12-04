@@ -1,5 +1,4 @@
 {{> head}}
-<!-- avoid-ai-design-ignore-file: K7 (el foco visible esta en /assets/css/style.css; tests/test_site.js lo comprueba renderizado) -->
 </head>
 <body class="page-{{pagina}}">
 {{> header}}
@@ -7,26 +6,34 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Descargar USBTV</h1>
-    <p class="lead">USBTV OS {{os_version}} está publicado como <strong>versión experimental para PC {{os_arquitectura}}</strong>, probada solo en emulación (QEMU). Televisores verificados: {{n_verificados}}. También puedes descargar el paquete de investigación, pensado para personas técnicas que quieran ayudar a probarlo.</p>
+    <p class="lead">{{os_nombre}} ({{os_release}}) es la primera versión oficial de USBTV y es una <strong>Alpha de laboratorio</strong>: arranca desde un pendrive en un PC x86_64 emulado (QEMU) y todavía no en televisores. También puedes descargar el paquete de investigación, pensado para personas técnicas que quieran ayudar a probarlo.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap two-col">
-    <div class="card card-muted" id="usbtv-os">
-      <h2 class="h3">USBTV OS {{os_version}}</h2>
+    <div class="card card-principal" id="usbtv-os">
+      <h2 class="h3">{{os_nombre}} <span class="tag tag-inv">Alpha · laboratorio</span></h2>
+      <p class="small muted">Identificador técnico: {{os_release}}</p>
       <dl class="specs">
-        <div><dt>Estado</dt><dd><span class="tag tag-inv">Experimental</span> validación {{os_validacion}}, sin pruebas en un televisor</dd></div>
-        <div><dt>Plataforma</dt><dd>{{os_plataforma}} (PC, no televisor)</dd></div>
-        <div><dt>Tamaño</dt><dd>{{os_tam}} ({{os_bytes}} bytes, comprimida .zst)</dd></div>
-        <div><dt>Televisores verificados</dt><dd>{{n_verificados}}</dd></div>
-        <div class="wide"><dt>SHA-256</dt><dd><code class="hash">{{os_sha256}}</code></dd></div>
+        <div><dt>Estado</dt><dd>Versión experimental para laboratorio. <strong>No arranca en televisores.</strong></dd></div>
+        <div><dt>Base</dt><dd>{{os_base}}</dd></div>
+        <div><dt>Arquitecturas</dt><dd>{{os_arqs}}</dd></div>
+        <div><dt>Plataforma de laboratorio verificada</dt><dd>{{os_plataformas}}</dd></div>
+        <div><dt>Televisores físicamente verificados</dt><dd>{{os_tv}}</dd></div>
+        <div><dt>Compilación</dt><dd>{{os_fecha}}</dd></div>
+        <div><dt>Tamaño de descarga</dt><dd>{{os_tam}} (imagen descomprimida {{os_tam_img}})</dd></div>
+        <div class="wide"><dt>SHA-256 (.img.zst)</dt><dd><code class="hash">{{os_sha256}}</code></dd></div>
+        <div class="wide"><dt>SHA-256 (.img)</dt><dd><code class="hash">{{os_sha256_img}}</code></dd></div>
       </dl>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="{{os_url}}">Descargar imagen ({{os_tam}})</a>
-        <a class="btn btn-ghost" href="{{os_url_sha256}}">Archivo .sha256</a>
-      </div>
-      <p class="small muted">Se aloja en <a href="{{os_release}}">GitHub Releases</a>. La forma recomendada de grabarla es USBTV Installer, más abajo, que comprueba el SHA-256 y la firma.</p>
+      <div class="cta-row">{{os_boton}}</div>
+      <p class="small">Funcionalidades mínimas probadas en emulación:</p>
+      <ul class="small">{{os_funcs}}</ul>
+      <p class="small">Limitaciones conocidas:</p>
+      <ul class="small">{{os_limitaciones}}</ul>
+      <p class="small">Versiones anteriores (antecedentes experimentales, se conservan):</p>
+      <ul class="small">{{os_historial}}</ul>
+      <p class="small muted">Catálogo completo en <a href="funcionalidades.html">Funcionalidades</a>; historial en <a href="versiones.html">Versiones</a>; instrucciones de ejecución, recuperación e informes de compilación y pruebas en <a href="https://github.com/Artisarq/usbtv-platform/tree/main/releases/usbtv-os/{{os_release}}">releases/usbtv-os/{{os_release}}</a>.</p>
     </div>
 
     <div class="card card-principal" id="ultima">

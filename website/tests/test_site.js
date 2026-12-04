@@ -100,9 +100,11 @@ async function newPage(browser, vp, opts = {}) {
   for (const l of internal) {
     const [url, hash] = l.split('#');
     const r = await fetch(url, { redirect: 'follow' });
+    // el cuerpo se lee siempre: dejarlo sin consumir hace fallar a undici (assert(!this.paused)) con archivos grandes
+    const body = await r.text();
     if (r.status !== 200) { broken.push(`${l} (${r.status})`); continue; }
     if (hash) {
-      if (!(url in anchorCache)) { anchorCache[url] = await r.text(); }
+      if (!(url in anchorCache)) { anchorCache[url] = body; }
       if (!anchorCache[url].includes(`id="${hash}"`)) { broken.push(`${l} (ancla inexistente)`); }
     }
   }
