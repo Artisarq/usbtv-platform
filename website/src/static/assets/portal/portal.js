@@ -90,4 +90,20 @@
     rango.addEventListener("input", pintar);
     pintar();
   }
+
+  // calculadora: solo usa los datos que escribe la persona (sin factores ni promedios propios)
+  var calc = document.querySelector("[data-calculadora]");
+  if (calc) {
+    calc.hidden = false;
+    var campo = function (n) { var x = calc.querySelector('[data-calc="' + n + '"]'); return x.value === "" ? NaN : Number(x.value); };
+    var res = function (n) { return calc.querySelector('[data-calc-res="' + n + '"]'); };
+    var num = new Intl.NumberFormat("es", { maximumFractionDigits: 1 });
+    var calcular = function () {
+      var peso = campo("peso"), nuevo = campo("nuevo"), pen = campo("pendrive");
+      res("peso").textContent = peso >= 0 ? num.format(peso) + " kg" : "Completa el peso";
+      res("ahorro").textContent = nuevo >= 0 && pen >= 0 ? num.format(nuevo - pen) + " (en tu moneda)" : "Completa los precios";
+    };
+    calc.addEventListener("input", calcular);
+    calcular();
+  }
 })();

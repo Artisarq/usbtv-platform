@@ -87,7 +87,7 @@
   <div class="marco">
     <div class="titulo-con-dato">
       <h2 id="h-func">Funcionalidades</h2>
-      <p class="dato-fuente">Estado según <a href="{{app}}/estado">el catálogo de USBTV OS {{p_version}}</a>, actualizado el {{p_catalogo_fecha}}.</p>
+      <p class="dato-fuente">Estado según <a href="{{app}}/estado">el catálogo de USBTV OS {{p_version}}</a>, actualizado el {{p_catalogo_fecha}}.{{p_catalogo_nota}}</p>
     </div>
     <p class="entrada">Cada funcionalidad muestra su estado real. Lo que todavía no existe se presenta como lo que es.</p>
     <div class="leyenda" role="group" aria-label="Filtrar por estado">
@@ -142,6 +142,22 @@
   </div>
 </section>
 
+<section class="seccion" id="comparacion" aria-labelledby="h-comp">
+  <div class="marco">
+    <h2 id="h-comp">Qué hace distinto a USBTV</h2>
+    <p class="entrada">Otros proyectos recuperan computadores o agregan un aparato al televisor. USBTV apunta a usar el televisor completo con un pendrive.</p>
+    <div class="tabla-desliza" tabindex="0" role="region" aria-label="Tabla de comparación; en pantallas angostas se desliza hacia el lado">
+      <table class="tabla-comp">
+        <thead><tr><th scope="col">Proyecto</th>{{p_comp_columnas}}</tr></thead>
+        <tbody>
+          {{p_comp_filas}}
+        </tbody>
+      </table>
+    </div>
+    <p class="aviso">{{p_comp_nota}}</p>
+  </div>
+</section>
+
 <section class="seccion seccion-alterna" id="sostenibilidad" aria-labelledby="h-sost">
   <div class="marco sost-in">
     <h2 id="h-sost">Un televisor que funciona no debería ser basura</h2>
@@ -155,6 +171,20 @@
         <li><strong>Economía circular:</strong> reparar y actualizar antes que desechar.</li>
       </ul>
       <p class="aviso">No publicamos cifras de ahorro, de carbono ni de residuos evitados: todavía no hay televisores funcionando con USBTV que permitan medirlas.</p>
+    </div>
+    <div class="calculadora" data-calculadora hidden>
+      <h3>Calcula con tus propios datos</h3>
+      <p>Escribe los datos de tu televisor. El cálculo usa solo lo que tú ingresas: USBTV no agrega factores ni promedios.</p>
+      <div class="calc-campos">
+        <label>Peso de tu televisor (kg) <input type="number" inputmode="decimal" min="0" step="0.1" value="" data-calc="peso" placeholder="Ej.: lo indica la etiqueta o el manual"></label>
+        <label>Precio de un Smart TV nuevo <input type="number" inputmode="decimal" min="0" step="1" value="" data-calc="nuevo" placeholder="En tu moneda"></label>
+        <label>Precio de un pendrive USB <input type="number" inputmode="decimal" min="0" step="1" value="" data-calc="pendrive" placeholder="En tu moneda"></label>
+      </div>
+      <dl class="calc-resultado" aria-live="polite">
+        <div><dt>Residuo electrónico que no generarías</dt><dd data-calc-res="peso">Completa el peso</dd></div>
+        <div><dt>Diferencia frente a comprar otro televisor</dt><dd data-calc-res="ahorro">Completa los precios</dd></div>
+      </dl>
+      <p class="aviso">Es lo que se evitaría si USBTV funciona en tu televisor. Hoy USBTV no funciona en ningún televisor verificado.</p>
     </div>
   </div>
 </section>

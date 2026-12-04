@@ -78,7 +78,9 @@ def items_portal(feat: dict, vigente: str | None = None) -> list[dict]:
     orden = list(estados)
     # lo que llega en una version posterior a la publicada se muestra "En desarrollo" (si el catalogo tiene ese estado)
     tardio = "desarrollo" if "desarrollo" in estados else None
-    por_id = {f["id"]: (f if (_en_version(f.get("version"), vigente) or not tardio) else {**f, "estado": tardio})
+    implementado = {"verificada", "emulacion", "sin_validar"}
+    por_id = {f["id"]: (f if (_en_version(f.get("version"), vigente) or not tardio or f.get("estado") not in implementado)
+                        else {**f, "estado": tardio})
               for f in feat.get("funcionalidades") or []}
     out = []
     for p in feat.get("portal") or []:
@@ -299,6 +301,14 @@ def construir(raiz: str, out: str, compat: dict, canales_publicados: int, hoy: s
         with open(os.path.join(HERE, "src", "static", rel), "rb") as fh:
             return hashlib.sha256(fh.read()).hexdigest()[:12]
 
+    comp = leer_json(os.path.join(HERE, "data_src", "competencia.json"), "data_src/competencia.json")
+    comp_cols = "".join(f'<th scope="col">{E(c)}</th>' for c in comp["columnas"])
+    comp_filas = "\n          ".join(
+        f'<tr{" class=\"fila-objetivo\"" if f.get("objetivo") else ""}><th scope="row">{E(f["proyecto"])}</th>'
+        + "".join(f"<td>{E(v)}</td>" for v in f["valores"]) + "</tr>" for f in comp["filas"])
+    comp_nota = (f"Comparación preparada el {fecha_es(comp['fecha'])} a partir de los sitios oficiales de cada proyecto. "
+                 "La fila de USBTV es el objetivo del proyecto, no un resultado verificado. No identificamos otro "
+                 "proyecto con las cuatro características, pero eso no demuestra que USBTV funcione en todos los televisores.")
     fecha_cat = feat.get("generado") or hoy
     ctx = {
         "app": APP, "v_pcss": huella("assets/portal/portal.css"), "v_pjs": huella("assets/portal/portal.js"),
@@ -311,6 +321,8 @@ def construir(raiz: str, out: str, compat: dict, canales_publicados: int, hoy: s
         "p_n_funciones": n_func, "p_filtros": filtros, "p_funciones": funciones,
         "p_n_registros": n_reg, "p_n_verificados": n_ver, "p_marcas": marcas,
         "p_version_intro": intro, "p_version_ficha": ficha, "p_faq": faq_html,
+        "p_catalogo_nota": (" Catálogo provisional: lo que llega en una versión posterior a la publicada figura En desarrollo hasta que esa versión se publique." if feat.get("borrador") else ""),
+        "p_comp_columnas": comp_cols, "p_comp_filas": comp_filas, "p_comp_nota": E(comp_nota),
         "p_licencia_os": E(datos.get("licencia") or "Apache-2.0 (AOSP) y GPL-2.0 (Linux), más los componentes de USBTV"),
     }
     paginas = [("index", "index.html", "/"), ("creditos", "creditos.html", "/creditos"),

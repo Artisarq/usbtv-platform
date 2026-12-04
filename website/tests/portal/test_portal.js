@@ -89,7 +89,7 @@ async function desbordes(page) {
         cortados.push("texto sale de su caja " + el.tagName + "." + el.className + ": " + el.textContent.trim().slice(0, 40));
       }
       const r = el.getBoundingClientRect();
-      if (r.width > 0 && (r.right > doc.clientWidth + 1 || r.left < -1) && !el.closest(".barras")) {
+      if (r.width > 0 && (r.right > doc.clientWidth + 1 || r.left < -1) && !el.closest(".barras,.tabla-desliza")) {
         cortados.push("fuera de pantalla " + el.tagName + "." + el.className + ": " + el.textContent.trim().slice(0, 40));
       }
     }
