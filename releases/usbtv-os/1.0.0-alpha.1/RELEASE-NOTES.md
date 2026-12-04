@@ -5,8 +5,8 @@ Primera version oficial de USBTV: Android personalizado con interfaz Smart TV co
 - Base: Android 12 (AOSP, binarios del proyecto redroid) + Linux 6.8.
 - Arquitectura: x86_64. Plataforma validada: QEMU q35 (emulacion).
 - Imagen: `usbtv-os-1.0.0-alpha.1-x86_64.img` (2.27 GB), comprimida `usbtv-os-1.0.0-alpha.1-x86_64.img.zst` (537 MB).
-- SHA-256 imagen: `71c878b2c2c101e6ef07ee9d011caf05ab4df314712b213615f3723bcd5ebb00`
-- SHA-256 comprimida: `15da20032cbbbfff2b62e71f01b68237ce1a8e17491f2485565818f2f0ae24fd`
+- SHA-256 imagen: `9ccf23da4c28a8f9788dd339bb4e2fa38335f105922aed23fe3606f60b91258d`
+- SHA-256 comprimida: `636d1de0f979b0bb478375f246acb594f16490f939169ab4bb4bf10af87997b5`
 
 ## Novedades respecto de la imagen experimental 0.4.1 (publicada el 2-12-2026)
 
@@ -42,10 +42,10 @@ Primera version oficial de USBTV: Android personalizado con interfaz Smart TV co
 - Ajuste de relación de aspecto: Tecla A (o roja): Ajustar, Rellenar, Estirar, 16:9, 4:3. (implementada y probada en emulación)
 - Avance y retroceso: Izquierda/derecha saltan 10 s. (implementada sin validación)
 - Lanzador de aplicaciones: Lista de apps con pantalla de inicio; OK abre. (implementada y probada en emulación)
-- Instalación de APK compatibles: Desde el explorador: OK sobre un .apk abre el instalador de Android, que pide confirmación. (implementada sin validación)
+- Instalación de APK compatibles: Desde el explorador: OK sobre un .apk abre el instalador de Android, que pide confirmación. (implementada y probada en emulación)
 - Desinstalación de aplicaciones: Tecla U o Menú sobre una app instalada por el usuario. (implementada sin validación)
 - Gestión de almacenamiento y permisos de apps: Mediante los ajustes de Android (Configuración > Todos los ajustes). (implementada sin validación)
-- Aplicaciones Android compatibles: Apps Android 12 x86_64 sin servicios de Google, instaladas desde APK. (implementada sin validación)
+- Aplicaciones Android compatibles: Apps Android 12 x86_64 sin servicios de Google, instaladas desde APK. (implementada y probada en emulación)
 - Diagnóstico de conectividad: Prueba DNS + HTTP contra el servidor de listas con tiempo de respuesta. (implementada y probada en emulación)
 - Accesos rápidos: F favoritos, G filtro, T pista, A aspecto, S subtítulos, I información; también teclas de color. (implementada y probada en emulación)
 - Idioma español: es-CL por defecto en la imagen. (implementada y probada en emulación)
@@ -67,7 +67,6 @@ Primera version oficial de USBTV: Android personalizado con interfaz Smart TV co
 ## Limitaciones demostradas
 
 - AVI no se reproduce: la base Android 12 no trae extractor AVI.
-- Defecto abierto: en emulacion el sistema Android puede reiniciarse solo al abrir apps del sistema (instalador de paquetes, Archivos); en la prueba final eso impidio completar la instalacion de un APK (T13). Ver TEST-REPORT.md.
 - En emulacion sin aceleracion el video pierde muchos cuadros (composicion por software) y la pantalla se actualiza cada pocos segundos (espejo de framebuffer).
 - Sin Wi-Fi, sin navegador web, sin UEFI, sin ARM. Las listas oficiales de usbtv.win publican hoy 0 canales.
 - La conexion TLS real a usbtv.win desde el equipo emulado no se pudo probar en este laboratorio (el laboratorio intercepta TLS); las listas se probaron con un servidor local equivalente firmado con la misma clave.

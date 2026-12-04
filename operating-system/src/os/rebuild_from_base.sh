@@ -44,6 +44,22 @@ log "4. aplicar launcher, servicios y configuracion del repositorio"
 install -m 0644 "$APK" "$S/app/USBTVLauncher/USBTVLauncher.apk"
 install -m 0755 "$HERE/usbtv-bootok.sh" "$S/bin/usbtv-bootok.sh"
 install -m 0755 "$HERE/usbtv-devperm.sh" "$S/bin/usbtv-devperm.sh"
+# Congelador de apps de Android desactivado desde el arranque. Android 12 lo enciende por defecto antes de que
+# usbtv-bootok.sh pueda apagarlo; al apagarlo despues, las apps ya congeladas no se descongelan, y el kernel 6.8
+# responde a sus llamadas con BR_TRANSACTION_PENDING_FROZEN, que el libbinder de Android 12 no conoce
+# ("BAD COMMAND 29204"): system_server se cae ("RuntimeException: Unknown error") y Android se reinicia.
+# Si el atributo FreezerState apunta a un archivo inexistente, CachedAppOptimizer.isFreezerSupported() da false
+# y el congelador (cgroup y binder) no se usa nunca. Los perfiles Frozen/Unfrozen siguen siendo validos.
+python3 - "$S/etc/task_profiles.json" <<'PY'
+import json, sys
+p = sys.argv[1]; d = json.load(open(p, encoding="utf-8"))
+n = 0
+for a in d["Attributes"]:
+    if a["Name"] == "FreezerState":
+        a["File"] = "cgroup.freeze.usbtv-desactivado"; n += 1
+assert n == 1, "task_profiles.json sin atributo FreezerState"
+json.dump(d, open(p, "w", encoding="utf-8"), indent=2); open(p, "a").write("\n")
+PY
 # usbtv.rc del repositorio + consola root de depuracion que build_image.sh agrega al compilar desde cero
 cp "$HERE/usbtv.rc" "$S/etc/init/usbtv.rc"
 cat >> "$S/etc/init/usbtv.rc" <<'RC'
