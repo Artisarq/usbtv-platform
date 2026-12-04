@@ -14,7 +14,7 @@ Objetivo: WCAG 2.2 AA. Herramientas: axe-core 4.11.0 dentro de Playwright 1.63.0
 | Movimiento reducido: sin animación | Sí | Sí | Sí |
 | Sin JavaScript: contenido y fichas visibles | Sí | Sí | Sí |
 
-Corridas: 47009973485 y 47010548516 del workflow `portal-calidad.yml`.
+Corrida de referencia: 47253672635 del workflow `portal-calidad.yml` (4-dic-2026): 118/118 comprobaciones en cada motor.
 
 ## Reglas de UI UX Pro Max convertidas en pruebas
 

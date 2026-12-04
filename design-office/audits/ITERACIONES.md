@@ -9,4 +9,6 @@ Cada iteración: capturas de Playwright en 7 resoluciones → revisión visual d
 | 3 | En móvil el nombre de una funcionalidad se montaba sobre su etiqueta de estado. La prueba no lo detectaba | Revisión visual de 360×800 | Se agregó la comprobación "texto que se sale de su caja", se verificó que detecta la regresión a propósito, y se cambió a tarjeta apilada |
 | 4 | Primera corrida en CI: Chromium bien; Firefox falló 2 comprobaciones de foco; WebKit no cargaba estilos | GitHub Actions (corrida 47009090628) | Firefox: el foco de la prueba se da con teclado (Tab), como lo usa una persona. WebKit: el servidor local de pruebas quita `upgrade-insecure-requests` (WebKit lo aplicaba a `http://127.0.0.1`); en producción la cabecera no cambia |
 
-La iteración 5 queda disponible para cuando entren los datos reales de `FEATURES.json` y `channels.json`.
+| 5 | WebKit seguía con avisos de CSP; titular del hero muy pegado a la bajada en 1440 px; /descargas decía que no había imagen aunque la 0.4.1 está publicada | Diagnóstico por paso en CI (exactamente un aviso por captura: lo inserta Playwright al fotografiar); revisión visual; captura de Manuel | Los avisos de captura se cuentan aparte solo durante la captura, cualquier otro error sigue fallando; enlaces con cursor explícito; margen del titular de 16 a 24 px; tarjeta de USBTV OS generada desde `usb-creator/preparar.json` y `releases/artifacts.json` |
+
+Resultado de la iteración 5 (corrida 47253672635, 4-dic-2026): Chromium, Firefox y WebKit 118/118 cada uno; Lighthouse y auditoría de diseño en verde.
