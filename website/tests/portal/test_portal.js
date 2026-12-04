@@ -122,9 +122,11 @@ async function probarMotor(nombreMotor) {
     const resp = await page.goto(BASE + "/", { waitUntil: "load" });
     ok(resp && resp.status() === 200, `${et}: portal responde 200`, resp && resp.status());
     await page.waitForTimeout(2300); // fin de la animacion del televisor
-    v.errores.paso = "capturas";
+    v.errores.paso = "captura-hero";
     await page.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-hero.png`) });
+    v.errores.paso = "captura-pagina-completa";
     await page.screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-pagina-completa.png`), fullPage: true });
+    v.errores.paso = "desbordes";
     const d = await desbordes(page);
     ok(d.horizontal <= 0, `${et}: sin desborde horizontal`, d.horizontal);
     ok(d.cortados.length === 0, `${et}: sin textos cortados, encimados ni fuera de pantalla`, d.cortados);
@@ -183,7 +185,9 @@ async function probarMotor(nombreMotor) {
       await page.locator("[data-comparador]").screenshot({ caret: "initial", path: path.join(dir, `${w}x${h}-estado-comparador.png`) });
     }
 
-    ok(v.errores.length === 0, `${et}: sin errores de JavaScript`, v.errores);
+    const resumenErrores = {};
+    for (const e of v.errores) resumenErrores[e.replace(/^.*?@/, "@")] = (resumenErrores[e.replace(/^.*?@/, "@")] || 0) + 1;
+    ok(v.errores.length === 0, `${et}: sin errores de JavaScript`, { total: v.errores.length, por_paso: resumenErrores, primero: v.errores[0] });
     ok(v.fallidos.length === 0, `${et}: todos los recursos cargan`, v.fallidos);
     await ctx.close();
   }
