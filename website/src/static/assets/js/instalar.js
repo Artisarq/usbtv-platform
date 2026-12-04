@@ -16,6 +16,20 @@
     return null;
   }
 
+  // Deja "Otro sistema: A · B" sin separadores sobrantes al ocultar el sistema detectado.
+  function limpiarSeparadores(p) {
+    var vis = [];
+    var ls = p.querySelectorAll("a[data-so]");
+    for (var i = 0; i < ls.length; i++) if (!ls[i].hidden) vis.push(ls[i]);
+    while (p.childNodes.length > 1) p.removeChild(p.lastChild);
+    p.firstChild.nodeValue = "Otro sistema: ";
+    for (var j = 0; j < vis.length; j++) {
+      if (j) p.appendChild(p.ownerDocument.createTextNode(" · "));
+      vis[j].hidden = false;
+      p.appendChild(vis[j]);
+    }
+  }
+
   function iniciar(doc, win) {
     var btn = doc.getElementById("btn-instalar");
     var escena = doc.getElementById("escena");
@@ -35,8 +49,16 @@
       var archivo = zip.split("/").pop();
       btn.setAttribute("href", zip);
       btn.setAttribute("download", "");
-      doc.getElementById("instalar-detalle").textContent = "Descarga USBTV Installer para " + NOMBRES[so] + " (" + archivo + ", " +
-        btn.getAttribute("data-tam-" + so) + "). ¿Usas otro sistema? Más abajo están los tres instaladores.";
+      btn.textContent = "Instalar USBTV para " + NOMBRES[so];
+      doc.getElementById("instalar-detalle").textContent = "Detectamos " + NOMBRES[so] + ": descargarás " + archivo + " (" +
+        btn.getAttribute("data-tam-" + so) + ").";
+      var otro = doc.getElementById("instalar-otro");
+      if (otro) {
+        var ls = otro.querySelectorAll("a[data-so]");
+        for (var k = 0; k < ls.length; k++) if (ls[k].getAttribute("data-so") === so) { ls[k].hidden = true; }
+        limpiarSeparadores(otro);
+        otro.hidden = false;
+      }
       var t = doc.getElementById("escena-zip");
       if (t) t.textContent = archivo;
     }
