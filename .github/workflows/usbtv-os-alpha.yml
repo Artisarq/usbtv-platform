@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           K="$W/claves"; mkdir -p "$K"
           export RESMART_STOREPASS=$(openssl rand -hex 16)
-          keytool -genkeypair -keystore "$K/ci.jks" -storepass "$RESMART_STOREPASS" -keypass "$RESMART_STOREPASS" -alias ci \
+          keytool -genkeypair -keystore "$K/ci.jks" -storepass "$RESMART_STOREPASS" -keypass "$RESMART_STOREPASS" -alias resmart \
             -keyalg RSA -keysize 2048 -validity 30 -dname "CN=USBTV CI efimera" >/dev/null
           python3 - "$K" <<'EOF'
           import base64, sys
