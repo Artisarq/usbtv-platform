@@ -14,112 +14,399 @@
   "no_disponible": "Futura, no disponible"
  },
  "modulos": [],
- "funcionalidades": [],
+ "funcionalidades": [
+  {
+   "id": "muestra-0-0",
+   "modulo": "muestra",
+   "nombre": "Sistema operativo Android personalizado 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-0-1",
+   "modulo": "muestra",
+   "nombre": "Sistema operativo Android personalizado 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-1-0",
+   "modulo": "muestra",
+   "nombre": "Interfaz Smart TV 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-1-1",
+   "modulo": "muestra",
+   "nombre": "Interfaz Smart TV 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "sin_validar"
+  },
+  {
+   "id": "muestra-2-0",
+   "modulo": "muestra",
+   "nombre": "Televisión por Internet 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-2-1",
+   "modulo": "muestra",
+   "nombre": "Televisión por Internet 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "desarrollo"
+  },
+  {
+   "id": "muestra-3-0",
+   "modulo": "muestra",
+   "nombre": "Reproducción multimedia 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-3-1",
+   "modulo": "muestra",
+   "nombre": "Reproducción multimedia 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "hardware"
+  },
+  {
+   "id": "muestra-4-0",
+   "modulo": "muestra",
+   "nombre": "Canales nacionales e internacionales autorizados 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "desarrollo"
+  },
+  {
+   "id": "muestra-4-1",
+   "modulo": "muestra",
+   "nombre": "Canales nacionales e internacionales autorizados 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "no_disponible"
+  },
+  {
+   "id": "muestra-5-0",
+   "modulo": "muestra",
+   "nombre": "Aplicaciones Android compatibles 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "no_disponible"
+  },
+  {
+   "id": "muestra-5-1",
+   "modulo": "muestra",
+   "nombre": "Aplicaciones Android compatibles 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "verificada"
+  },
+  {
+   "id": "muestra-6-0",
+   "modulo": "muestra",
+   "nombre": "Navegación por Internet 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "no_disponible"
+  },
+  {
+   "id": "muestra-6-1",
+   "modulo": "muestra",
+   "nombre": "Navegación por Internet 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-7-0",
+   "modulo": "muestra",
+   "nombre": "Control remoto 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "sin_validar"
+  },
+  {
+   "id": "muestra-7-1",
+   "modulo": "muestra",
+   "nombre": "Control remoto 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "sin_validar"
+  },
+  {
+   "id": "muestra-8-0",
+   "modulo": "muestra",
+   "nombre": "Explorador de archivos 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "no_disponible"
+  },
+  {
+   "id": "muestra-8-1",
+   "modulo": "muestra",
+   "nombre": "Explorador de archivos 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "desarrollo"
+  },
+  {
+   "id": "muestra-9-0",
+   "modulo": "muestra",
+   "nombre": "Configuración del sistema 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-9-1",
+   "modulo": "muestra",
+   "nombre": "Configuración del sistema 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "hardware"
+  },
+  {
+   "id": "muestra-10-0",
+   "modulo": "muestra",
+   "nombre": "Actualizaciones 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-10-1",
+   "modulo": "muestra",
+   "nombre": "Actualizaciones 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "no_disponible"
+  },
+  {
+   "id": "muestra-11-0",
+   "modulo": "muestra",
+   "nombre": "Seguridad 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-11-1",
+   "modulo": "muestra",
+   "nombre": "Seguridad 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "verificada"
+  },
+  {
+   "id": "muestra-12-0",
+   "modulo": "muestra",
+   "nombre": "Optimización para hardware antiguo 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "hardware"
+  },
+  {
+   "id": "muestra-12-1",
+   "modulo": "muestra",
+   "nombre": "Optimización para hardware antiguo 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-13-0",
+   "modulo": "muestra",
+   "nombre": "Diagnóstico 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "emulacion"
+  },
+  {
+   "id": "muestra-13-1",
+   "modulo": "muestra",
+   "nombre": "Diagnóstico 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "sin_validar"
+  },
+  {
+   "id": "muestra-14-0",
+   "modulo": "muestra",
+   "nombre": "Recuperación 0",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "sin_validar"
+  },
+  {
+   "id": "muestra-14-1",
+   "modulo": "muestra",
+   "nombre": "Recuperación 1",
+   "descripcion": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "beneficio": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
+   "version": "0.0.0",
+   "estado": "desarrollo"
+  }
+ ],
  "portal": [
   {
    "id": "muestra-0",
    "nombre": "Sistema operativo Android personalizado",
-   "estado": "emulacion",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-0-0",
+    "muestra-0-1"
+   ]
   },
   {
    "id": "muestra-1",
    "nombre": "Interfaz Smart TV",
-   "estado": "emulacion",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-1-0",
+    "muestra-1-1"
+   ]
   },
   {
    "id": "muestra-2",
    "nombre": "Televisión por Internet",
-   "estado": "emulacion",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-2-0",
+    "muestra-2-1"
+   ]
   },
   {
    "id": "muestra-3",
    "nombre": "Reproducción multimedia",
-   "estado": "emulacion",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-3-0",
+    "muestra-3-1"
+   ]
   },
   {
    "id": "muestra-4",
    "nombre": "Canales nacionales e internacionales autorizados",
-   "estado": "desarrollo",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-4-0",
+    "muestra-4-1"
+   ]
   },
   {
    "id": "muestra-5",
    "nombre": "Aplicaciones Android compatibles",
-   "estado": "no_disponible",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-5-0",
+    "muestra-5-1"
+   ]
   },
   {
    "id": "muestra-6",
    "nombre": "Navegación por Internet",
-   "estado": "no_disponible",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-6-0",
+    "muestra-6-1"
+   ]
   },
   {
    "id": "muestra-7",
    "nombre": "Control remoto",
-   "estado": "sin_validar",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-7-0",
+    "muestra-7-1"
+   ]
   },
   {
    "id": "muestra-8",
    "nombre": "Explorador de archivos",
-   "estado": "no_disponible",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-8-0",
+    "muestra-8-1"
+   ]
   },
   {
    "id": "muestra-9",
    "nombre": "Configuración del sistema",
-   "estado": "emulacion",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-9-0",
+    "muestra-9-1"
+   ]
   },
   {
    "id": "muestra-10",
    "nombre": "Actualizaciones",
-   "estado": "emulacion",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-10-0",
+    "muestra-10-1"
+   ]
   },
   {
    "id": "muestra-11",
    "nombre": "Seguridad",
-   "estado": "emulacion",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-11-0",
+    "muestra-11-1"
+   ]
   },
   {
    "id": "muestra-12",
    "nombre": "Optimización para hardware antiguo",
-   "estado": "hardware",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-12-0",
+    "muestra-12-1"
+   ]
   },
   {
    "id": "muestra-13",
    "nombre": "Diagnóstico",
-   "estado": "emulacion",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-13-0",
+    "muestra-13-1"
+   ]
   },
   {
    "id": "muestra-14",
    "nombre": "Recuperación",
-   "estado": "sin_validar",
-   "resumen": "MUESTRA DE PRUEBA: texto ficticio para las pruebas del portal. No publicar.",
-   "funcionalidades": []
+   "funcionalidades": [
+    "muestra-14-0",
+    "muestra-14-1"
+   ]
   }
- ]
+ ],
+ "_formato": "Mismo formato que product/FEATURES.json de scripts/release_os.py (grupos 'portal' que nombran 'funcionalidades')."
 }

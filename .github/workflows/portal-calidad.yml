@@ -44,7 +44,7 @@ jobs:
           cd website
           args=""
           [ -f ../product/FEATURES.json ] || { args="$args --features tests/fixtures/FEATURES.muestra.json"; echo "::warning::product/FEATURES.json no existe: se usa la MUESTRA de pruebas"; }
-          [ -f ../releases/channels.json ] || { args="$args --canales tests/fixtures/channels.muestra.json"; echo "::warning::releases/channels.json no existe: se usa la MUESTRA de pruebas"; }
+          [ -f ../releases/channels.json ] || echo "::notice::releases/channels.json no existe: la versión vigente sale de usb-creator/preparar.json (imagen publicada)"
           python3 build.py --resmart .. --out usbtv $args > construccion.json
           python3 tools/verify_site.py usbtv
       - name: Validar HTML (html-validate)
