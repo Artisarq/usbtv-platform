@@ -296,3 +296,5 @@ section[id], [id].card { scroll-margin-top: 16px; }
   .tablero, .panel-par { grid-template-columns: minmax(0, 1fr); }
   .panel-par .cifra .cifra-v { font-size: 2.8rem; }
 }
+.estados { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.estados li { display: flex; gap: 6px; align-items: center; }

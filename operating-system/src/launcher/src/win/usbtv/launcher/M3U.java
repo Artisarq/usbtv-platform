@@ -7,9 +7,9 @@ import java.util.List;
 /** Lector M3U/M3U8 extendido (#EXTINF con atributos tvg-*, group-title). Elimina URL duplicadas. */
 public final class M3U {
     public static final class Channel {
-        public String name, url, group, list;
-        public boolean unavailable;
-        public String toString() { return (unavailable ? "[no disponible] " : "") + name + (group != null && group.length() > 0 ? "  ·  " + group : ""); }
+        public String name, url, group, list, country;
+        public boolean unavailable, favorite;
+        public String toString() { return (favorite ? "* " : "") + (unavailable ? "[no disponible] " : "") + name + (group != null && group.length() > 0 ? "  ·  " + group : ""); }
     }
 
     static String attr(String line, String key) {
@@ -32,6 +32,7 @@ public final class M3U {
                 int c = l.lastIndexOf(',');
                 cur.name = c >= 0 ? l.substring(c + 1).trim() : "Canal";
                 cur.group = attr(l, "group-title");
+                cur.country = attr(l, "tvg-country");
                 cur.list = list;
             } else if (l.length() > 0 && !l.startsWith("#")) {
                 if (cur == null) { cur = new Channel(); cur.name = l; cur.list = list; }

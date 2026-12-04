@@ -9,13 +9,15 @@ out, hls, key = sys.argv[1], sys.argv[2], sys.argv[3]
 serial = int(sys.argv[4]) if len(sys.argv) > 4 else int(dt.datetime.now(dt.timezone.utc).timestamp())
 os.makedirs(out, exist_ok=True)
 L = {"chile": ["#EXTM3U", "# LABORATORIO USBTV - no es una lista publicada",
-               '#EXTINF:-1 tvg-id="lab-prueba" group-title="laboratorio",USBTV LAB senal de prueba',
+               '#EXTINF:-1 tvg-id="lab-prueba" tvg-country="CL" group-title="laboratorio",USBTV LAB senal de prueba',
                hls + "/prueba.m3u8",
-               '#EXTINF:-1 tvg-id="lab-roto" group-title="laboratorio",USBTV LAB canal caido (prueba de error)',
+               '#EXTINF:-1 tvg-id="lab-roto" tvg-country="CL" group-title="laboratorio",USBTV LAB canal caido (prueba de error)',
                hls + "/no-existe.m3u8",
                '#EXTINF:-1 tvg-id="lab-prueba-dup" group-title="laboratorio",Duplicado (debe eliminarse)',
                hls + "/prueba.m3u8"],
-     "internacional": ["#EXTM3U"], "noticias": ["#EXTM3U"], "cultura": ["#EXTM3U"]}
+     "internacional": ["#EXTM3U", "# LABORATORIO USBTV - no es una lista publicada",
+               '#EXTINF:-1 tvg-id="lab-barras" tvg-country="INT" group-title="pruebas",USBTV LAB barras de color',
+               hls + "/barras.m3u8"], "noticias": ["#EXTM3U"], "cultura": ["#EXTM3U"]}
 idx = {"formato": 2, "serial": serial, "generado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
        "laboratorio": True, "listas": []}
 for n, lines in L.items():

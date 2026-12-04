@@ -1,0 +1,132 @@
+name: USBTV 1.0 Alpha - compilar y probar (canal Alpha)
+# Pipeline de release de USBTV OS. Cada paso falla de verdad si algo no cuadra:
+#  1 descarga la base publicada y verifica su SHA-256      9 graba la imagen con USBTV Installer (archivo-pendrive)
+#  2 compila la app ReSmart TV (APK propia)                10 arranca ESE pendrive en QEMU q35 (KVM si existe)
+#  3 compila el launcher USBTV con claves EFIMERAS         11 ejecuta las 20 pruebas funcionales (test_release.py)
+#  4 genera el contenido multimedia de laboratorio         12 valida product/FEATURES.json contra los resultados
+#  5 genera listas de laboratorio firmadas (clave efimera) 13 prepara la release (manifiesto, docs, canales)
+#  6 compila la imagen derivada (rebuild_from_base.sh)     14 verificacion final (SHA, MBR, kernel, firma, docs)
+#  7 comprime y calcula SHA-256                            15 una prueba critica fallida = version NO aprobada
+#  8 comprueba la imagen descomprimida contra el .zst      16 sube imagen, evidencia y documentos como artefactos
+# Las claves de produccion NUNCA estan en GitHub: aqui todo se firma con claves generadas en el momento y descartadas.
+# La imagen de este workflow es de laboratorio; la publicacion oficial la hace publicar-imagen.yml (Run workflow, a mano).
+on:
+  workflow_dispatch:
+    inputs:
+      release: { description: 'Identificador de release (X.Y.Z-alpha.N)', required: true, default: '1.0.0-alpha.1' }
+  pull_request:
+    paths: ['operating-system/**', 'product/FEATURES.json', 'product/features.py', 'scripts/release_os.py', '.github/workflows/usbtv-os-alpha.yml']
+permissions: { contents: read }
+concurrency:
+  group: usbtv-os-alpha-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  alpha:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      REL: ${{ inputs.release || '1.0.0-alpha.1' }}
+      BASE_URL: https://github.com/${{ github.repository }}/releases/download/usbtv-os-0.4.1/usbtv-os-0.4.1-x86_64.img.zst
+      BASE_SHA_ZST: 5fe5805ee2c3dbf59b63a1e2df9a1daff17c673819ecd3b8248de3b608849448
+      BASE_SHA: 6b60c40b6aac2d48a11271c0c7cb362717c482a19fdac8c5c57b4b63aaf75776
+      W: ${{ github.workspace }}/w-ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias
+        run: |
+          set -euo pipefail
+          echo "$REL" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta|rc)\.[0-9]+$' || { echo "::error::release invalida: $REL"; exit 1; }
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-system-x86 qemu-utils e2fsprogs squashfs-tools mtools dosfstools syslinux \
+            syslinux-common fdisk zstd cpio ffmpeg file >/dev/null
+          pip install -q cryptography==44.0.0 Pillow
+          if [ -e /dev/kvm ]; then
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+            sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          fi
+          mkdir -p "$W"
+      - name: 1. Base publicada (0.4.1) y SHA-256
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$W/base.img.zst" "$BASE_URL"
+          echo "$BASE_SHA_ZST  $W/base.img.zst" | sha256sum -c -
+          zstd -dq --rm "$W/base.img.zst" -o "$W/base.img"
+          echo "$BASE_SHA  $W/base.img" | sha256sum -c -
+      - name: 2-3. Claves efimeras, app ReSmart TV y launcher USBTV
+        run: |
+          set -euo pipefail
+          K="$W/claves"; mkdir -p "$K"
+          export RESMART_STOREPASS=$(openssl rand -hex 16)
+          keytool -genkeypair -keystore "$K/ci.jks" -storepass "$RESMART_STOREPASS" -keypass "$RESMART_STOREPASS" -alias ci \
+            -keyalg RSA -keysize 2048 -validity 30 -dname "CN=USBTV CI efimera" >/dev/null
+          python3 - "$K" <<'EOF'
+          import base64, sys
+          from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+          from cryptography.hazmat.primitives import serialization as s
+          k = Ed25519PrivateKey.generate()
+          open(sys.argv[1] + "/lab.pem", "wb").write(k.private_bytes(s.Encoding.PEM, s.PrivateFormat.PKCS8, s.NoEncryption()))
+          open(sys.argv[1] + "/lab.pub.b64", "w").write(base64.b64encode(k.public_key().public_bytes(s.Encoding.Raw, s.PublicFormat.Raw)).decode())
+          EOF
+          python3 scripts/build_tv_apps.py --target webos --out "$W/apps"
+          python3 platform-adapters/android-tv/build_apk.py --app "$W/apps/webos/ReSmartTV" --tools "$W/tools" --keystore "$K/ci.jks" --out "$W/ReSmartTV-0.1.apk"
+          python3 operating-system/src/launcher/build_launcher.py --repo . --tools "$W/tools" --keystore "$K/ci.jks" \
+            --pubkey "$(cat "$K/lab.pub.b64")" --out "$W/USBTVLauncher.apk"
+      - name: 4-5. Contenido multimedia y listas de laboratorio
+        run: |
+          set -euo pipefail
+          bash operating-system/lab/make_lab_media.sh "$W/media" "$W/ReSmartTV-0.1.apk"
+          L="$W/lab"; mkdir -p "$L/hls"
+          ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc=size=426x240:rate=25:duration=120 -f lavfi -i sine=frequency=1000:duration=120 \
+            -c:v libx264 -pix_fmt yuv420p -g 50 -c:a aac -f hls -hls_time 4 -hls_list_size 0 "$L/hls/prueba.m3u8"
+          ffmpeg -hide_banner -loglevel error -f lavfi -i smptebars=size=426x240:rate=25:duration=120 -f lavfi -i sine=frequency=500:duration=120 \
+            -c:v libx264 -pix_fmt yuv420p -g 50 -c:a aac -f hls -hls_time 4 -hls_list_size 0 -hls_segment_filename "$L/hls/barras%03d.ts" "$L/hls/barras.m3u8"
+          python3 operating-system/lab/make_lab_lists.py "$L/listas" http://10.0.2.2:8088/hls "$W/claves/lab.pem"
+      - name: 6-8. Imagen derivada, compresion y SHA-256
+        run: |
+          set -euo pipefail
+          sudo -E bash operating-system/src/os/rebuild_from_base.sh "$W/base.img" "$BASE_SHA" "$W/USBTVLauncher.apk" "$W/media" "$W/out" "$REL" alpha
+          sudo chown -R "$(id -u):$(id -g)" "$W/out"
+          cd "$W/out" && sha256sum -c SHA256SUMS
+          zstd -dc "usbtv-os-$REL-x86_64.img.zst" | sha256sum | cut -d' ' -f1 > zst-img.sha
+          [ "$(cat zst-img.sha)" = "$(sha256sum "usbtv-os-$REL-x86_64.img" | cut -d' ' -f1)" ]
+      - name: 9. Grabar con USBTV Installer en un archivo-pendrive
+        run: |
+          set -euo pipefail
+          # la imagen de CI tiene claves efimeras, asi que su SHA-256 no es el del catalogo publicado: se usa una copia
+          # del catalogo con el SHA-256 de ESTA compilacion (el instalador sigue verificandolo antes y despues de grabar)
+          python3 - "$W/out/usbtv-os-$REL-x86_64.img" "$W/imagenes-ci.json" <<'EOF'
+          import hashlib, json, sys
+          c = json.load(open("usb-creator/imagenes.json", encoding="utf-8"))
+          h = hashlib.sha256()
+          with open(sys.argv[1], "rb") as f:
+              for b in iter(lambda: f.read(1 << 20), b""):
+                  h.update(b)
+          c["perfiles"][c["perfil_laboratorio"]]["sha256"] = h.hexdigest()
+          json.dump(c, open(sys.argv[2], "w"), indent=1)
+          EOF
+          python3 usb-creator/usbtv_installer.py grabar --catalogo "$W/imagenes-ci.json" --modelo qemu-x86_64-q35 --imagen "$W/out/usbtv-os-$REL-x86_64.img" \
+            --archivo-destino "$W/pendrive.img" --laboratorio --informe "$W/instalador.json"
+      - name: 10-11. Arranque en QEMU y pruebas funcionales
+        run: |
+          set -euo pipefail
+          python3 -u operating-system/lab/test_release.py --image "$W/pendrive.img" --lab "$W/lab" --out "$W/pruebas"
+      - name: 12-15. Catalogo, release y verificacion final
+        run: |
+          set -euo pipefail
+          python3 product/features.py validar --resultados "$W/pruebas/resultados.json"
+          python3 scripts/release_os.py preparar --build "$W/out" --dest "$W/release" --release "$REL" --canal alpha \
+            --pruebas "$W/pruebas" --instalador "$W/instalador.json" --clave-lab "$W/claves/lab.pem" --base-sha "$BASE_SHA"
+          python3 scripts/release_os.py verificar --dest "$W/release" --release "$REL"
+      - name: Descartar claves efimeras
+        if: always()
+        run: rm -rf "$W/claves"
+      - name: 16. Artefactos (imagen, evidencia, documentos)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: usbtv-os-${{ env.REL }}-laboratorio
+          retention-days: 14
+          path: |
+            ${{ env.W }}/release/
+            ${{ env.W }}/pruebas/
+            ${{ env.W }}/instalador.json

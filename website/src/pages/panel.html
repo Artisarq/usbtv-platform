@@ -1,0 +1,35 @@
+{{> head}}
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Panel de avance de USBTV</h1>
+    <p class="lead">Cifras calculadas al publicar desde <a href="https://github.com/Artisarq/usbtv-platform/blob/main/product/FEATURES.json">FEATURES.json</a>, <a href="https://github.com/Artisarq/usbtv-platform/blob/main/releases/channels.json">channels.json</a> y los resultados de la prueba funcional de la versión. El avance del software y el de compatibilidad física se muestran por separado: muchas pruebas en emulación no dicen nada sobre el funcionamiento en un televisor.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="h-soft">
+  <div class="wrap">
+    <h2 id="h-soft">Software (laboratorio y emulación)</h2>
+    <dl class="tablero">{{panel_software}}</dl>
+  </div>
+</section>
+<section class="section section-alt" aria-labelledby="h-hw">
+  <div class="wrap">
+    <h2 id="h-hw">Compatibilidad física (hardware real)</h2>
+    <dl class="tablero">{{panel_hardware}}</dl>
+    <p class="small muted">Canales de TV autorizados y verificados publicados: {{canales_publicados}}. Bloqueo externo principal: ningún televisor no Smart investigado tiene una vía documentada y autorizada para arrancar o ejecutar código desde USB (ver <a href="investigacion.html">Investigación</a>).</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="h-can">
+  <div class="wrap">
+    <h2 id="h-can">Canales de distribución</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Canal</th><th scope="col">Regla</th><th scope="col">Versión vigente</th></tr></thead>
+      <tbody>{{tabla_canales}}</tbody>
+    </table></div>
+  </div>
+</section>
+</main>
+{{> footer}}
