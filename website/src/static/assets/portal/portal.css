@@ -82,7 +82,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero { padding: var(--e5) 0 var(--e6); }
   .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: var(--e5); }
 }
-.hero h1 { font-size: clamp(3.4rem, 8.4vw, 7.4rem); line-height: .86; margin-bottom: var(--e2); text-wrap: balance; }
+.hero h1 { font-size: clamp(3.4rem, 8.4vw, 7.4rem); line-height: .86; margin-bottom: var(--e3); text-wrap: balance; }
 .hero-sub { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--tinta-2); max-width: 36ch; }
 .lema { font: 700 1.6rem/1.1 var(--titular); letter-spacing: .01em; margin: var(--e3) 0; }
 .acciones { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e3); align-items: center; margin-bottom: var(--e3); }

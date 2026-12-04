@@ -19,3 +19,16 @@ Escáner sobre las propuestas: A tuvo C1 (las barras de ajuste: firma de la marc
 **UI UX Pro Max** (`../ui-ux-pro-max/recomendacion-inicial.md`) recomendó "Hero + Features + CTA", estilo minimalista suizo, azul `#2563EB` con CTA naranja y Outfit/Work Sans. **Avoid AI Design** rechazó la paleta y las fuentes (combinación por defecto, primer orden) y aceptó la estructura, el CTA repetido y la lista previa a la entrega.
 
 **Elegida:** A, con el comparador antes/después de C. Contrato en `website/portal/DESIGN.md`.
+
+## Revisión con los referentes de Manuel (3-dic-2026, después de capturarlos)
+
+Revisé de nuevo las tres propuestas frente a las capturas reales de `references/REFERENTES.md`, con ChromeOS Flex + Back Market como referente principal.
+
+| Lo que muestra el referente principal | A · Renacimiento | B · Tecnología invisible | C · Evolución digital |
+|---|---|---|---|
+| Promesa de "no reemplazar, recuperar" en el titular | Sí ("Tu televisor todavía tiene futuro") | Débil (habla de la tecnología) | Parcial |
+| El sistema real dentro del aparato real | Sí (captura real de USBTV OS dentro de un televisor dibujado) | No (abstracto) | Parcial (pantallas sueltas) |
+| Una sola acción principal | Sí | Sí | Sí |
+| Tono ambiental sin culpa, como Back Market | Sí (sección de sostenibilidad sin cifras inventadas) | No | Débil |
+
+La selección no cambia: **A**. Los referentes confirman la estructura y el mensaje de A. No hizo falta cambiar el diseño implementado por esta revisión.
