@@ -59,7 +59,16 @@ def _rep(tpl: str, ctx: dict, src: str) -> str:
     return re.sub(r"\{\{\s*([\w.]+)\s*\}\}", rep, tpl)
 
 
-def items_portal(feat: dict) -> list[dict]:
+def _en_version(fv: str | None, vigente: str | None) -> bool:
+    """La funcionalidad ya esta en la version publicada si su version es anterior a la vigente o igual a ella.
+    Una version posterior (p. ej. 0.4.1-alpha.2 o 1.0.0-alpha.1 frente a la 0.4.1 publicada) todavia no lo esta."""
+    if not fv or not vigente:
+        return True
+    base = lambda v: tuple(int(x) for x in re.findall(r"\d+", v.split("-")[0])[:3])
+    return fv == vigente or base(fv) < base(vigente)
+
+
+def items_portal(feat: dict, vigente: str | None = None) -> list[dict]:
     """Los 15 grupos del portal con su estado y resumen DERIVADOS del catalogo (nada a mano).
 
     Estado del grupo = el de la funcionalidad principal (misma id que el grupo); si no existe, el menos avanzado
@@ -67,7 +76,10 @@ def items_portal(feat: dict) -> list[dict]:
     Se informa ademas cuantas de sus funcionalidades estan en cada estado."""
     estados = feat.get("estados") or {}
     orden = list(estados)
-    por_id = {f["id"]: f for f in feat.get("funcionalidades") or []}
+    # lo que llega en una version posterior a la publicada se muestra "En desarrollo" (si el catalogo tiene ese estado)
+    tardio = "desarrollo" if "desarrollo" in estados else None
+    por_id = {f["id"]: (f if (_en_version(f.get("version"), vigente) or not tardio) else {**f, "estado": tardio})
+              for f in feat.get("funcionalidades") or []}
     out = []
     for p in feat.get("portal") or []:
         subs = [por_id[i] for i in p.get("funcionalidades") or [] if i in por_id]
@@ -89,9 +101,9 @@ def items_portal(feat: dict) -> list[dict]:
     return out
 
 
-def bloque_funciones(feat: dict) -> tuple[str, str, int, dict]:
+def bloque_funciones(feat: dict, vigente: str | None = None) -> tuple[str, str, int, dict]:
     estados = feat.get("estados") or {}
-    portal = items_portal(feat)
+    portal = items_portal(feat, vigente)
     if not portal:
         sys.exit("portal: FEATURES.json no tiene la lista 'portal'")
     cuenta: dict[str, int] = {}
@@ -105,7 +117,7 @@ def bloque_funciones(feat: dict) -> tuple[str, str, int, dict]:
             f'<li class="funcion" data-estado="{E(est)}" id="f-{E(p["id"])}"><h3>{E(p["nombre"])}</h3>'
             f'<span class="estado estado-{E(est)}">{E(estados[est])}</span>'
             f'<p>{E(p.get("resumen") or "")}</p>'
-            + (f'<p class="funcion-detalle">{len(p["detalle"]) and sum(n for _, n in p["detalle"])} funciones en el catálogo: '
+            + (f'<p class="funcion-detalle">{(lambda t: f"{t} función" if t == 1 else f"{t} funciones")(sum(n for _, n in p["detalle"]))} en el catálogo: '
                + E("; ".join(f"{n} {t.lower()}" for t, n in p["detalle"])) + '</p>' if p["detalle"] else "")
             + '</li>')
     # filtros solo para los estados que aparecen, en el orden de 'estados'
@@ -185,7 +197,7 @@ def bloque_version(canal: dict, feat: dict, artefactos: dict | None) -> tuple[st
     n_func = len(feat.get("portal") or [])
     estados = feat.get("estados") or {}
     cuenta: dict[str, int] = {}
-    for p in items_portal(feat):
+    for p in items_portal(feat, v):
         cuenta[p["estado"]] = cuenta.get(p["estado"], 0) + 1
     resumen_func = ", ".join(f"{n} {estados.get(k, k).lower()}" for k, n in cuenta.items())
     if pub == "publicada":
@@ -267,9 +279,10 @@ def construir(raiz: str, out: str, compat: dict, canales_publicados: int, hoy: s
     feat = leer_json(features or os.path.join(raiz, "product", "FEATURES.json"), "FEATURES.json")
     ruta_chan = canales or os.path.join(raiz, "releases", "channels.json")
     chan = leer_json(ruta_chan, "channels.json") if os.path.exists(ruta_chan) else None
-    funciones, filtros, n_func, cuenta = bloque_funciones(feat)
     marcas, n_reg, n_ver = bloque_marcas(compat)
-    ficha, intro, datos = bloque_version(canal_vigente(raiz, chan, n_ver), feat, None)
+    canal = canal_vigente(raiz, chan, n_ver)
+    funciones, filtros, n_func, cuenta = bloque_funciones(feat, canal.get("release") or canal.get("version"))
+    ficha, intro, datos = bloque_version(canal, feat, None)
     datos.update(n_verificados=n_ver, canales=canales_publicados)
     preguntas = faq(datos)
     faq_html = "\n      ".join(f"<details><summary>{q}</summary><div>{a}</div></details>" for q, a in preguntas)
