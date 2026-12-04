@@ -175,6 +175,27 @@ async function newPage(browser, vp, opts = {}) {
     await ctx.close();
   }
 
+  // 5b. inicio de la plataforma: "Instalar USBTV" descarga el instalador y pone en marcha la guía animada
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.escritorio);
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    if (await page.$('#btn-instalar')) {
+      const espera = page.waitForEvent('download', { timeout: 10000 }).catch(() => null);
+      await page.click('#btn-instalar');
+      const d = await espera;
+      const zips = await page.$eval('#btn-instalar', b => ['windows', 'macos', 'linux'].map(s => b.getAttribute('data-zip-' + s)));
+      check('instalar: el botón inicia la descarga de un instalador publicado', d && zips.some(z => z.endsWith('/' + d.suggestedFilename()) && fs.existsSync(path.join(SITE, z))), d && d.suggestedFilename());
+      check('instalar: la guía arranca en el paso 1 y avisa la descarga', (await page.getAttribute('#escena', 'data-paso')) === '1' && await page.isVisible('#guia-descarga'));
+      await page.click('#pasos li[data-paso="6"] .paso-btn');
+      check('instalar: el paso 6 se marca como actual', (await page.getAttribute('#pasos li[data-paso="6"]', 'aria-current')) === 'step');
+      const aviso = await page.textContent('#instalar');
+      check('instalar: la guía dice que el arranque en un TV real aún no se logra', /Aún no logrado en un TV real/.test(aviso) && /emulación/.test(aviso));
+    } else {
+      check('instalar: (portal) sin guía de instalación en esta raíz', true);
+    }
+    await ctx.close();
+  }
+
   // 6. menú móvil y teclado
   {
     const { ctx, page } = await newPage(browser, VIEWPORTS.movil);

@@ -686,6 +686,12 @@ def construir(rs: str, out: str, informe_guardian: str | None, features: str | N
                "os_arquitectura": reg.get("arquitectura", ""), "os_validacion": reg.get("validacion", ""),
                "os_url_sha256": img["url"] + ".sha256", "os_release": img["url"].rsplit("/download/", 1)[0] + "/tag/"
                + img["url"].rsplit("/download/", 1)[1].split("/")[0]}
+    # nombre publico (p. ej. "USBTV 1.0 Alpha"): del canal vigente de releases/channels.json con la misma version
+    canal = next((c.get("vigente") or {} for c in (_leer_json(os.path.join(rs, "releases", "channels.json")) or {}).get("canales", [])
+                  if (c.get("vigente") or {}).get("version") == man["version"]), {})
+    vars_os["os_nombre"] = canal.get("nombre_publico") or f"USBTV OS {man['version']}"
+    vars_os["os_tam_img"] = tam(img.get("bytes_img") or 0)
+    vars_os["os_publicada"] = "si" if canal.get("estado_publicacion") == "publicada" else "no"
 
     # listas del Guardian
     listas = guardian_to_listas.generar(os.path.join(HERE, "data_src", "autorizaciones.json"),

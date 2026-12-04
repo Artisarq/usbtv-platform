@@ -1,0 +1,110 @@
+/* Inicio de app.usbtv.win: botón Instalar USBTV y guía animada (DESIGN.md de la plataforma, v2.1).
+   Manuel pidió el 4-dic-2026 una plataforma gráfica y con movimiento. Tokens de style.css.
+   Toda animación vive dentro de prefers-reduced-motion: no-preference; sin ella se ven los estados finales. */
+.instalar-hero { padding: 48px 0 28px; max-width: 860px; }
+.instalar-hero h1 { font-size: clamp(3rem, 7vw, 5.2rem); line-height: .92; }
+.btn-instalar { font-size: 19px; padding: 16px 30px; }
+.instalar-hero .btn-ghost { font-size: 19px; padding: 14px 26px; }
+.section-guia { background: var(--panel); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: 48px 0 40px; }
+.guia-cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px 40px; align-items: start; }
+.guia-aviso { margin: 0; color: var(--apagado); }
+.guia-aviso .tag { margin-right: 6px; }
+.guia-estado { margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--senal); border-radius: 6px; max-width: var(--lectura); }
+.guia { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; }
+.escena-marco { margin: 0; background: var(--pared); border: 1px solid var(--linea); border-radius: var(--r); padding: 12px 12px 8px; }
+.escena { display: block; width: 100%; height: auto; }
+.escena-marco figcaption { margin-top: 6px; }
+.guia-pie { margin: 24px 0 0; max-width: 90ch; }
+
+/* pasos */
+.pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; }
+.pasos li { border-left: 3px solid var(--linea); padding: 6px 0 6px 14px; margin: 0; }
+.pasos li p { margin: 2px 0 0; color: var(--apagado); font-size: 15px; }
+.paso-btn { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; padding: 4px 0; color: var(--texto); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.paso-btn:hover { color: var(--senal-alta); }
+.paso-n { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--apagado); border-radius: 4px; font-family: var(--titular); font-size: 1.05rem; }
+.pasos li[aria-current="step"] { border-left-color: var(--senal); }
+.pasos li[aria-current="step"] .paso-n { background: var(--senal); border-color: var(--senal); color: var(--pared); }
+.pasos li[aria-current="step"] p { color: var(--texto); }
+.guia-controles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.inicio-panel { padding-top: 56px; }
+
+@media (max-width: 900px) {
+  .guia-cab { grid-template-columns: minmax(0, 1fr); }
+  .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .pasos { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- escena SVG ---------- */
+.e-marco { fill: var(--panel-alto); stroke: var(--linea); stroke-width: 2; }
+.e-trazo { stroke: var(--apagado); stroke-width: 2; }
+.e-relleno-panel { fill: var(--panel); }
+.e-pantalla-pc { fill: #12130F; }
+.e-pantalla-tv { fill: #0B0C0A; }
+.e-puerto { fill: var(--pared); stroke: var(--apagado); stroke-width: 1.5; }
+.e-ventana { fill: var(--panel); stroke: var(--linea); stroke-width: 1.5; }
+.e-caja { fill: var(--panel); stroke: var(--apagado); stroke-width: 1.5; }
+.e-chip { stroke: var(--senal); }
+.e-sel { fill: var(--senal); }
+.e-sello { fill: var(--pared); stroke: var(--baja); stroke-width: 1.5; }
+.e-txt { fill: var(--texto); font: 600 17px var(--sans); }
+.e-txt-c { text-anchor: middle; }
+.e-txt-chico { font-size: 14px; font-weight: 500; }
+.e-txt-fino { fill: var(--apagado); }
+.e-txt-fuerte { font-weight: 700; }
+.e-txt-sel { fill: var(--pared); font-weight: 700; }
+.e-txt-sello { fill: var(--baja); font-weight: 700; }
+.e-ok { fill: var(--sube); }
+.e-logo { font: 700 54px var(--titular); fill: var(--senal); }
+.e-barra-fondo { fill: var(--linea); }
+.e-barra { fill: var(--senal); }
+.e-flujo { stroke: var(--senal); stroke-width: 3; stroke-dasharray: 4 8; }
+.e-ondas { fill: none; stroke: var(--senal); stroke-width: 3; stroke-linecap: round; }
+.e-led { fill: var(--linea); }
+.e-boton-rojo { fill: var(--baja); }
+.e-usb-cuerpo { fill: var(--senal); stroke: var(--pared); stroke-width: 2; }
+.e-usb-conector { fill: #C9CAC2; stroke: var(--pared); stroke-width: 1.5; }
+.e-usb-luz { fill: var(--pared); }
+
+/* qué se ve en cada paso (sin JS el SVG queda en el paso 1, y la lista de pasos lleva toda la información) */
+.pc-s, .tv-s, .e-control, .e-captura, .e-logo { opacity: 0; }
+.e-dentro { opacity: 0; }
+.e-nube { opacity: .35; }
+.e-pendrive { transform: translate(420px, 440px); }
+.escena[data-paso="1"] .pc-s1, .escena[data-paso="2"] .pc-s2, .escena[data-paso="3"] .pc-s3,
+.escena[data-paso="4"] .pc-s4, .escena[data-paso="5"] .pc-s4, .escena[data-paso="6"] .pc-s4 { opacity: 1; }
+.escena[data-paso="1"] .e-nube, .escena[data-paso="2"] .e-nube { opacity: 1; }
+.escena[data-paso="3"] .e-pendrive { transform: translate(374px, 358px); }
+.escena[data-paso="4"] .e-pendrive, .escena[data-paso="5"] .e-pendrive, .escena[data-paso="6"] .e-pendrive { transform: translate(922px, 249px); }
+.escena[data-paso="3"] .e-usb-luz, .escena[data-paso="5"] .e-usb-luz, .escena[data-paso="6"] .e-usb-luz { fill: var(--sube); }
+.escena[data-paso="1"] .tv-s1, .escena[data-paso="2"] .tv-s1, .escena[data-paso="3"] .tv-s1, .escena[data-paso="4"] .tv-s1,
+.escena[data-paso="5"] .tv-s5, .escena[data-paso="6"] .tv-s6 { opacity: 1; }
+.escena[data-paso="5"] .e-led, .escena[data-paso="6"] .e-led { fill: var(--sube); }
+.escena[data-paso="5"] .e-control { opacity: 1; }
+.escena[data-paso="6"] .e-control { opacity: .3; }
+.escena[data-paso="6"] .e-dentro { opacity: 1; }
+.escena[data-paso="6"] .e-captura { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pc-s, .tv-s, .e-control, .e-dentro, .e-nube, .e-led { transition: opacity .5s ease, fill .4s ease; }
+  .e-pendrive { transition: transform 1.6s cubic-bezier(.5, 0, .3, 1); }
+  .e-barra, .e-flujo, .e-ondas, .e-chip { transform-box: fill-box; }
+  .escena[data-paso="1"] .e-flujo, .escena[data-paso="2"] .e-flujo, .escena[data-paso="6"] .e-flujo { animation: e-fluye .9s linear infinite; }
+  .escena[data-paso="1"] .e-barra-va { animation: e-va 1.8s ease-in-out infinite alternate; }
+  .escena[data-paso="3"] .e-barra-llena { transform-origin: left center; animation: e-llena 4.5s ease-out both; }
+  .escena[data-paso="5"] .e-ondas { animation: e-pulso 1s ease-out infinite; }
+  .escena[data-paso="5"] .e-boton-rojo { animation: e-pulso 1s ease-out infinite; }
+  .escena[data-paso="6"] .e-chip { animation: e-chip 1.2s ease-in-out infinite alternate; }
+  /* arranque: pantalla negra, logotipo, luego la captura de USBTV OS */
+  .escena[data-paso="6"] .e-logo { animation: e-logo 2.6s ease both; }
+  .escena[data-paso="6"] .e-captura { animation: e-aparece .8s ease 2.6s both; }
+}
+@keyframes e-fluye { to { stroke-dashoffset: -24; } }
+@keyframes e-va { from { transform: translateX(0); } to { transform: translateX(128px); } }
+@keyframes e-llena { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes e-pulso { 0% { opacity: 1; } 100% { opacity: .2; } }
+@keyframes e-chip { from { stroke-width: 1.5; } to { stroke-width: 5; } }
+@keyframes e-logo { 0% { opacity: 0; } 30%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes e-aparece { from { opacity: 0; } to { opacity: 1; } }

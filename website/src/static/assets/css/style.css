@@ -1,5 +1,5 @@
 /* USBTV · portal usbtv.win. Contrato visual: DESIGN.md v2.0 "Pared" (estilo panel de pared pedido por Manuel, 01-dic-2026).
-   Tokens solo de DESIGN.md. Sin sombras, sin degradados (salvo la tira de barras), sin animaciones.
+   Tokens solo de DESIGN.md. Sin sombras, sin degradados (salvo la tira de barras). Animaciones solo en la guía de instalación (instalar.css, DESIGN.md v2.1).
    Única fuente descargada: Barlow Condensed (OFL 1.1), servida desde este mismo sitio. */
 @font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
