@@ -10,3 +10,4 @@
 {"fecha":"2026-12-04T02:42:07Z","origen":"git-pre-commit","archivos":["website/src/pages/descargas.html"],"codigo":0,"resultado":{"totales":{"P0":0,"P1":0,"P2":0,"total":0},"hallazgos":[]}}
 {"fecha":"2026-12-04T02:42:27Z","origen":"git-pre-commit","archivos":["website/src/pages/descargas.html"],"codigo":0,"resultado":{"totales":{"P0":0,"P1":0,"P2":0,"total":0},"hallazgos":[]}}
 {"fecha":"2026-12-04T03:03:44Z","origen":"git-pre-commit","archivos":["website/src/static/assets/portal/portal.css"],"codigo":0,"resultado":{"totales":{"P0":0,"P1":0,"P2":0,"total":0},"hallazgos":[]}}
+{"fecha":"2026-12-04T03:09:00Z","origen":"git-pre-commit","archivos":["website/portal/index.html","website/src/static/assets/portal/portal.css","website/src/static/assets/portal/portal.js"],"codigo":0,"resultado":{"totales":{"P0":0,"P1":0,"P2":0,"total":0},"hallazgos":[]}}
