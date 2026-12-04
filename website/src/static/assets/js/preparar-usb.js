@@ -29,12 +29,34 @@
     var art = doc.querySelector('.pu-opcion[data-so="' + so + '"]');
     var enlace = art && art.querySelector("a[download]");
     if (!enlace) return;
-    texto.textContent = "Parece que usas " + NOMBRES[so] + ". Si no es así, elige tu sistema más abajo.";
+    texto.textContent = "Detectamos " + NOMBRES[so] + ". Este es tu instalador:";
     boton.textContent = enlace.textContent;
     boton.setAttribute("href", enlace.getAttribute("href"));
     boton.setAttribute("download", "");
     art.className += " pu-opcion-actual";
+    enlace.hidden = true; // el botón principal de arriba ya descarga este mismo archivo
     caja.hidden = false;
+    // Solo se muestra el instalador del sistema detectado; los otros quedan detrás de "Otro sistema".
+    // Sin JavaScript, o si no se reconoce el sistema, se ven los tres.
+    var opciones = doc.getElementById("pu-opciones");
+    var otras = opciones.querySelectorAll(".pu-opcion:not(.pu-opcion-actual)");
+    for (var i = 0; i < otras.length; i++) otras[i].hidden = true;
+    opciones.className += " pu-opciones-una";
+    var otro = doc.createElement("button");
+    otro.type = "button";
+    otro.className = "pu-otro";
+    otro.id = "pu-otro";
+    otro.setAttribute("aria-expanded", "false");
+    otro.setAttribute("aria-controls", "pu-opciones");
+    otro.textContent = "¿No usas " + NOMBRES[so] + "? Ver instaladores para otros sistemas";
+    otro.addEventListener("click", function () {
+      var abrir = otro.getAttribute("aria-expanded") !== "true";
+      for (var j = 0; j < otras.length; j++) otras[j].hidden = !abrir;
+      opciones.className = abrir ? opciones.className.replace(" pu-opciones-una", "") : opciones.className + " pu-opciones-una";
+      otro.setAttribute("aria-expanded", abrir ? "true" : "false");
+      otro.textContent = abrir ? "Mostrar solo el instalador para " + NOMBRES[so] : "¿No usas " + NOMBRES[so] + "? Ver instaladores para otros sistemas";
+    });
+    caja.appendChild(otro);
   }
 
   if (typeof module !== "undefined") { module.exports = { detectar: detectar, aplicar: aplicar }; return; }

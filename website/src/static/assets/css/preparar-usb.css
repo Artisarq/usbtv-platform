@@ -31,4 +31,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .preparar-usb a, .preparar-usb .pu-boton { transition: color .12s, background-color .12s, border-color .12s; }
 }
+.preparar-usb .pu-opciones-una { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.preparar-usb .pu-otro { display: block; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 15px; color: var(--pu-fosforo); text-decoration: underline; text-decoration-color: var(--pu-foco); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+.preparar-usb .pu-otro:hover { color: var(--pu-foco); }
 @media (max-width: 900px) { .preparar-usb .pu-opciones { grid-template-columns: 1fr; } }

@@ -196,6 +196,28 @@ async function newPage(browser, vp, opts = {}) {
     await ctx.close();
   }
 
+  // 5c. instalador según el sistema operativo: solo el del sistema detectado, los otros detrás de un botón
+  for (const [so, ua] of [['macos', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'],
+                          ['windows', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36']]) {
+    const ctx = await browser.newContext({ viewport: VIEWPORTS.escritorio, userAgent: ua });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/descargas', { waitUntil: 'networkidle' });
+    const vis = await page.$$eval('.pu-opcion', a => a.filter(x => !x.hidden).map(x => x.dataset.so));
+    check(`sistema (${so}): solo se ofrece su instalador`, vis.length === 1 && vis[0] === so, vis.join(','));
+    const href = await page.getAttribute('#pu-boton-principal', 'href');
+    check(`sistema (${so}): el botón principal descarga su ZIP`, new RegExp('preparar-' + so + '-').test(href || ''), href);
+    await page.click('#pu-otro');
+    const n = await page.$$eval('.pu-opcion', a => a.filter(x => !x.hidden).length);
+    check(`sistema (${so}): "otros sistemas" muestra los tres`, n === 3 && (await page.getAttribute('#pu-otro', 'aria-expanded')) === 'true', n);
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.movil, { js: false });
+    await page.goto(BASE + '/descargas');
+    check('sin JS: se ven los tres instaladores', (await page.$$eval('.pu-opcion', a => a.filter(x => !x.hidden).length)) === 3);
+    await ctx.close();
+  }
+
   // 6. menú móvil y teclado
   {
     const { ctx, page } = await newPage(browser, VIEWPORTS.movil);

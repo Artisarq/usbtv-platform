@@ -4,6 +4,7 @@
 .instalar-hero { padding: 48px 0 28px; max-width: 860px; }
 .instalar-hero h1 { font-size: clamp(3rem, 7vw, 5.2rem); line-height: .92; }
 .btn-instalar { font-size: 19px; padding: 16px 30px; }
+.instalar-otro { margin: 4px 0 0; color: var(--apagado); }
 .instalar-hero .btn-ghost { font-size: 19px; padding: 14px 26px; }
 .section-guia { background: var(--panel); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: 48px 0 40px; }
 .guia-cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px 40px; align-items: start; }
