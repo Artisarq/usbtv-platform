@@ -1,11 +1,11 @@
 {
- "fecha_utc": "2026-12-04T03:38:02Z",
- "commit": "f3b48b9",
+ "fecha_utc": "2026-12-04T03:39:16Z",
+ "commit": "119b5af",
  "linea_base": "LB-2026-12-04",
  "resumen": {
-  "PASA": 13,
+  "PASA": 14,
   "FALLA": 0,
-  "PENDIENTE": 2,
+  "PENDIENTE": 1,
   "NO_VERIFICABLE": 1
  },
  "comprobaciones": [
@@ -19,8 +19,9 @@
   {
    "id": "G02",
    "nombre": "Botón Instalar USBTV apunta a https://app.usbtv.win (R051)",
-   "resultado": "PENDIENTE",
-   "detalle": "No hay botón 'Instalar USBTV' en esta rama; el portal nuevo está en la rama del hilo del portal"
+   "resultado": "PASA",
+   "detalle": "5 botones, 0 con destino incorrecto",
+   "errores": []
   },
   {
    "id": "G03",

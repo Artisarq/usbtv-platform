@@ -86,7 +86,8 @@ def g01():
         if rel in SMARTV_PERMITIDO or rel == DIRECTIVA.name:
             continue
         for i, ln in enumerate(p.read_text(errors="ignore").split("\n"), 1):
-            if SMARTV.search(ln):
+            # Una línea que nombra smarTV junto con app.usbtv.win documenta el cambio (contexto histórico).
+            if SMARTV.search(ln) and "app.usbtv.win" not in ln:
                 malos.append(f"{rel}:{i}")
     for parte, lineas in partes.items():
         if parte in ("Parte 0", "Parte 2", "Parte 7"):
@@ -100,7 +101,18 @@ def g01():
              apariciones=malos[:50])
 
 
+def plantilla_app():
+    """Valor de {{app}} en las plantillas del portal (website/portal_build.py)."""
+    pb = ROOT / "website" / "portal_build.py"
+    if pb.exists():
+        m = re.search(r'^APP\s*=\s*"([^"]+)"', pb.read_text(), re.M)
+        if m:
+            return m.group(1)
+    return None
+
+
 def g02():
+    app = plantilla_app()
     patron = re.compile(r"<a\b[^>]*>(?:(?!</a>).)*Instalar USBTV(?:(?!</a>).)*</a>", re.S | re.I)
     botones, malos = [], []
     for p in (ROOT / "website").rglob("*.html") if (ROOT / "website").exists() else []:
@@ -108,6 +120,8 @@ def g02():
             continue
         for m in patron.finditer(p.read_text(errors="ignore")):
             href = re.search(r'href="([^"]*)"', m.group(0))
+            if href and app:
+                href = re.match(r"(.*)", href.group(1).replace("{{app}}", app))
             botones.append(p.relative_to(ROOT).as_posix())
             if not href or not re.match(r"^https://app\.usbtv\.win(/|$|\?)", href.group(1)):
                 malos.append(f"{p.relative_to(ROOT).as_posix()}: {href.group(1) if href else 'sin href'}")

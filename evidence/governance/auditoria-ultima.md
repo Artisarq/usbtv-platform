@@ -1,11 +1,11 @@
-# Auditoría de gobernanza — 2026-12-04T03:38:02Z
+# Auditoría de gobernanza — 2026-12-04T03:39:16Z
 
-Commit: `f3b48b9` · Línea base: LB-2026-12-04 · Resumen: {'PASA': 13, 'FALLA': 0, 'PENDIENTE': 2, 'NO_VERIFICABLE': 1}
+Commit: `119b5af` · Línea base: LB-2026-12-04 · Resumen: {'PASA': 14, 'FALLA': 0, 'PENDIENTE': 1, 'NO_VERIFICABLE': 1}
 
 | Id | Comprobación | Resultado | Detalle |
 |---|---|---|---|
 | G01 | Sin smarTV.usbtv.win fuera de contexto histórico (R051) | PASA | 0 apariciones fuera de contexto histórico |
-| G02 | Botón Instalar USBTV apunta a https://app.usbtv.win (R051) | PENDIENTE | No hay botón 'Instalar USBTV' en esta rama; el portal nuevo está en la rama del hilo del portal |
+| G02 | Botón Instalar USBTV apunta a https://app.usbtv.win (R051) | PASA | 5 botones, 0 con destino incorrecto |
 | G03 | usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059) | NO_VERIFICABLE | sin acceso de red a alguno de los dominios desde este entorno |
 | G04 | La directiva declara USBTV 1.0 Alpha (1.0.0-alpha.1) y app.usbtv.win (R051, R052) | PASA | Parte 1 de la directiva |
 | G05 | Existe la distribución 1.0.0-alpha.1 con manifiesto (R052) | PENDIENTE | releases/usbtv-os/1.0.0-alpha.1/manifest.json no está en esta rama (lo produce el hilo de la imagen) |
