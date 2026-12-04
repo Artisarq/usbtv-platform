@@ -53,3 +53,15 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "publico-${{ matrix.motor }}", path: resultados-publico, retention-days: 30 }
+
+  app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { motor: [chromium, firefox, webkit] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: cd website/tests/portal && npm ci --no-audit --no-fund && npx playwright install --with-deps ${{ matrix.motor }}
+      - name: app.usbtv.win publicada (${{ matrix.motor }})
+        run: cd website/tests/portal && node ../app/test_app_publico.js --motor ${{ matrix.motor }}
