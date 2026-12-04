@@ -3,7 +3,8 @@
 //   node website/tests/app/test_app_publico.js --motor firefox [--base https://app.usbtv.win]
 // Informa por consola (los artefactos de Actions no siempre se pueden descargar). Errores de consola que
 // vienen del beacon de Cloudflare Web Analytics se cuentan aparte: los inyecta Cloudflare y la CSP los bloquea.
-const pw = require('playwright');
+// playwright se instala en website/tests/portal: se resuelve desde el directorio de trabajo
+const pw = require(require.resolve('playwright', { paths: [process.cwd(), __dirname] }));
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = arg('base', 'https://app.usbtv.win').replace(/\/$/, '');
 const MOTOR = arg('motor', 'chromium');
