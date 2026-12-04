@@ -1,0 +1,20 @@
+{
+  "name": "usbtv-portal-pruebas",
+  "private": true,
+  "description": "Pruebas del portal usbtv.win y de la integracion con app.usbtv.win (gratuitas, de codigo abierto).",
+  "license": "MIT",
+  "devDependencies": {
+    "axe-core": "4.11.0",
+    "eslint": "9.39.5",
+    "globals": "16.5.0",
+    "html-validate": "9.7.1",
+    "lighthouse": "12.8.2",
+    "playwright": "1.63.0",
+    "stylelint": "16.23.1",
+    "stylelint-config-standard": "39.0.0"
+  },
+  "scripts": {
+    "test": "node test_portal.js",
+    "lint": "eslint ../../src/static/assets/portal/portal.js && stylelint ../../src/static/assets/portal/portal.css && html-validate ../../usbtv/index.html ../../usbtv/creditos.html ../../usbtv/seguridad.html"
+  }
+}

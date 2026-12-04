@@ -75,7 +75,7 @@ async function newPage(browser, vp, opts = {}) {
         check(`${tag} lang es`, seo.lang.startsWith('es'));
         check(`${tag} título`, seo.title.length > 10 && seo.title.length <= 90, seo.title);
         check(`${tag} meta description`, seo.desc.length >= 50 && seo.desc.length <= 200, seo.desc.length);
-        check(`${tag} canonical y Open Graph`, seo.canon.startsWith('https://usbtv.win') && seo.og, seo.canon);
+        check(`${tag} canonical y Open Graph`, seo.canon.startsWith('https://app.usbtv.win') && seo.og, seo.canon);
         check(`${tag} un solo h1`, seo.h1 === 1, seo.h1);
         check(`${tag} jerarquía de títulos sin saltos`, seo.headingOrder.length === 0, seo.headingOrder.join(' | '));
         check(`${tag} ids únicos`, seo.ids.length === 0, seo.ids.join(','));

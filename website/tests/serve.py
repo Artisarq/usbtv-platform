@@ -5,6 +5,7 @@
 
 Imita: cabeceras de _headers (patrones con * al final), URL sin .html (/descargas -> descargas.html,
 y redirige /x.html -> /x con 308), alias de _redirects y 404.html para rutas inexistentes.
+Imita tambien functions/index.js (Host app.usbtv.win en "/" -> plataforma.html).
 Solo escucha en 127.0.0.1. No es un servidor de producción.
 """
 import http.server
@@ -14,6 +15,9 @@ import urllib.parse
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "usbtv")
 PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 8788
+# tercer argumento opcional: dominio que se imita cuando la peticion llega como 127.0.0.1 (p. ej. app.usbtv.win
+# para probar la plataforma funcional con tests/test_site.js). Por defecto se imita usbtv.win (portal).
+HOST_LOCAL = sys.argv[3].lower() if len(sys.argv) > 3 else "usbtv.win"
 
 
 def load_headers():
@@ -66,6 +70,10 @@ class H(http.server.SimpleHTTPRequestHandler):
                 for k, v in hs:
                     merged[k] = v
         for k, v in merged.items():
+            if k.lower() == "content-security-policy":
+                # el servidor local es HTTP: WebKit aplica upgrade-insecure-requests tambien a 127.0.0.1 y pediria
+                # https://127.0.0.1 (que no existe). En produccion (HTTPS) la directiva se mantiene tal cual.
+                v = "; ".join(d for d in v.split("; ") if d.strip() != "upgrade-insecure-requests")
             self.send_header(k, v)
         super().end_headers()
 
@@ -78,6 +86,13 @@ class H(http.server.SimpleHTTPRequestHandler):
     def send_head(self):
         u = urllib.parse.urlsplit(self.path)
         path = urllib.parse.unquote(u.path)
+        # imita functions/index.js: en app.usbtv.win la raiz sirve el inicio de la plataforma
+        host = (self.headers.get("Host") or "").split(":")[0].lower()
+        if host in ("127.0.0.1", "localhost", ""):
+            host = HOST_LOCAL
+        if path == "/" and host == "app.usbtv.win":
+            self.path = "/plataforma.html" + ("?" + u.query if u.query else "")
+            return super().send_head()
         if path in REDIRECTS:
             loc, code = REDIRECTS[path]
             return self._redirect(loc, code)

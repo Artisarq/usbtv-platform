@@ -1,7 +1,7 @@
 name: Verificar dominio
 on:
   push:
-    branches: [claude/project-thread-t82itz]
+    branches: [claude/project-thread-8gu13e]
     paths: [.github/workflows/verificar-dominio.yml]
   workflow_dispatch:
 jobs:
@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for h in usbtv.win www.usbtv.win; do
-            echo "== $h"; dig +short "$h" A || true
+          for h in usbtv.win www.usbtv.win app.usbtv.win; do
+            echo "== $h"; dig +short "$h" A || true; dig +short "$h" CNAME || true
             curl -sS -o /tmp/p.html -w 'http=%{http_code} ip=%{remote_ip}\n' -m 20 "https://$h/" || echo "curl fallo"
             grep -o '<title>[^<]*' /tmp/p.html | head -1 || true
             curl -sSI -m 20 "https://$h/" | grep -iE '^(server|cf-ray|location):' || true

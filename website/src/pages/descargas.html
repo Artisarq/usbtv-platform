@@ -1,4 +1,5 @@
 {{> head}}
+<!-- avoid-ai-design-ignore-file: K7 (el foco visible esta en /assets/css/style.css; tests/test_site.js lo comprueba renderizado) -->
 </head>
 <body class="page-{{pagina}}">
 {{> header}}
@@ -6,21 +7,26 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Descargar USBTV</h1>
-    <p class="lead">USBTV OS para televisores <strong>todavía está en desarrollo</strong> y no tiene una versión descargable. Lo que sí puedes descargar es el paquete de investigación actual, pensado para personas técnicas que quieran ayudar a probarlo.</p>
+    <p class="lead">USBTV OS {{os_version}} está publicado como <strong>versión experimental para PC {{os_arquitectura}}</strong>, probada solo en emulación (QEMU). Televisores verificados: {{n_verificados}}. También puedes descargar el paquete de investigación, pensado para personas técnicas que quieran ayudar a probarlo.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap two-col">
-    <div class="card card-muted">
-      <h2 class="h3">USBTV OS</h2>
+    <div class="card card-muted" id="usbtv-os">
+      <h2 class="h3">USBTV OS {{os_version}}</h2>
       <dl class="specs">
-        <div><dt>Estado</dt><dd><span class="tag tag-inv">En desarrollo</span></dd></div>
-        <div><dt>Última versión</dt><dd>Ninguna todavía</dd></div>
-        <div><dt>Base</dt><dd>Android AOSP (objetivo)</dd></div>
-        <div><dt>Televisores verificados</dt><dd>0</dd></div>
+        <div><dt>Estado</dt><dd><span class="tag tag-inv">Experimental</span> validación {{os_validacion}}, sin pruebas en un televisor</dd></div>
+        <div><dt>Plataforma</dt><dd>{{os_plataforma}} (PC, no televisor)</dd></div>
+        <div><dt>Tamaño</dt><dd>{{os_tam}} ({{os_bytes}} bytes, comprimida .zst)</dd></div>
+        <div><dt>Televisores verificados</dt><dd>{{n_verificados}}</dd></div>
+        <div class="wide"><dt>SHA-256</dt><dd><code class="hash">{{os_sha256}}</code></dd></div>
       </dl>
-      <p class="small muted">No mostramos un botón de descarga porque no existe una imagen. Cuando exista, aparecerá aquí con su tamaño real, su SHA-256 y en <a href="updates.json">updates.json</a>.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{{os_url}}">Descargar imagen ({{os_tam}})</a>
+        <a class="btn btn-ghost" href="{{os_url_sha256}}">Archivo .sha256</a>
+      </div>
+      <p class="small muted">Se aloja en <a href="{{os_release}}">GitHub Releases</a>. La forma recomendada de grabarla es USBTV Installer, más abajo, que comprueba el SHA-256 y la firma.</p>
     </div>
 
     <div class="card card-principal" id="ultima">
