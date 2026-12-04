@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- avoid-ai-design-ignore-file: K7 (el foco visible esta en /assets/portal/portal.css, que el escaner no relaciona con este HTML; tests/portal/test_portal.js lo comprueba renderizado) -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos y licencias de USBTV</title>
+<meta name="description" content="Licencias del software, las tipografías y las herramientas que usa USBTV.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://usbtv.win/creditos">
+<meta name="theme-color" content="#ECEEE9">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="USBTV">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Créditos y licencias de USBTV">
+<meta property="og:description" content="Licencias del software, las tipografías y las herramientas que usa USBTV.">
+<meta property="og:url" content="https://usbtv.win/creditos">
+<meta property="og:image" content="https://usbtv.win/assets/portal/og-portal.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un televisor LCD con un pendrive conectado y la pantalla de inicio de USBTV OS">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/portal/portal.css?v={{v_pcss}}">
+<script src="/assets/portal/portal.js?v={{v_pjs}}" defer></script>
+</head>
+<body>
+{{> cabecera}}
+<main id="contenido" class="simple">
+<div class="marco">
+<h1>Créditos y licencias</h1>
+<p>USBTV es software libre. Todo lo que este sitio usa está alojado en el propio sitio: no hay fuentes, scripts ni imágenes de terceros cargados desde otros servidores.</p>
+<h2>Código de USBTV</h2>
+<ul><li>Repositorio <a href="https://github.com/Artisarq/usbtv-platform">usbtv-platform</a>: licencia MIT.</li>
+<li>Imagen de USBTV OS: {{p_licencia_os}}.</li></ul>
+<h2>Tipografías</h2>
+<ul><li>Barlow Condensed, de Jeremy Tribby. SIL Open Font License 1.1 (<a href="/assets/fonts/OFL-barlow-condensed.txt">texto de la licencia</a>).</li>
+<li>Atkinson Hyperlegible, del Braille Institute of America. SIL Open Font License 1.1 (<a href="/assets/fonts/OFL-atkinson-hyperlegible.txt">texto de la licencia</a>).</li></ul>
+<h2>Imágenes</h2>
+<ul><li>Las capturas de pantalla son de USBTV OS ejecutándose en emulación (QEMU) en el laboratorio del proyecto.</li>
+<li>El televisor, el pendrive y los menús "antes" son dibujos propios hechos con HTML, CSS y SVG.</li></ul>
+<h2>Herramientas de diseño</h2>
+<ul><li>UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill), licencia MIT: guía de experiencia de usuario y accesibilidad.</li>
+<li>Avoid AI Design (funboy322/avoid-ai-design), licencia MIT: auditoría de originalidad visual.</li></ul>
+<h2>Marcas</h2>
+<p>USBTV no está afiliado a ningún fabricante de televisores. Samsung, LG, Sony, Philips, Panasonic, Toshiba, Sharp, TCL, Hisense, Android y las demás marcas mencionadas pertenecen a sus dueños y se nombran solo para identificar equipos.</p>
+</div>
+</main>
+{{> pie}}
+</body>
+</html>

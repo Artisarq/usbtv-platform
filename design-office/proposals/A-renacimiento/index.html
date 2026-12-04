@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta A · Renacimiento tecnológico · USBTV</title>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(../../../website/src/static/assets/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;src:url(../../../website/src/static/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(../../../website/src/static/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{--muro:#ECEEE9;--tinta:#151714;--plastico:#262825;--gris:#575A54;--senal:#F4B740;--led:#C7362B}
+*{box-sizing:border-box}body{margin:0;background:var(--muro);color:var(--tinta);font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+.barras{height:6px;background:linear-gradient(90deg,#BFBFBF 0 14.28%,#BFBF00 0 28.57%,#00BFBF 0 42.85%,#00BF00 0 57.14%,#BF00BF 0 71.42%,#BF0000 0 85.71%,#0000BF 0)}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 4vw}
+.logo{font:700 26px "Barlow Condensed";display:flex;gap:8px;align-items:center}
+nav a{margin-left:20px;color:var(--tinta);text-decoration:none}
+.btn{display:inline-block;background:var(--senal);color:var(--tinta);font-weight:700;padding:14px 22px;text-decoration:none;border:2px solid var(--tinta)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw;align-items:center;padding:4vw 4vw 2vw}
+h1{font:700 clamp(3.2rem,7.4vw,7rem)/.9 "Barlow Condensed";margin:0 0 20px;letter-spacing:-.01em}
+.sub{max-width:34ch;color:var(--gris);font-size:20px}
+.lema{font-weight:700;margin:22px 0}
+.tv{position:relative}
+.tv figcaption{font-size:14px;color:var(--gris);margin-top:10px;max-width:60ch}
+.pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:4vw;border-top:3px solid var(--tinta)}
+.pasos li{list-style:none;padding:16px 16px 0 0;font-weight:700}.pasos span{display:block;font:700 44px "Barlow Condensed"}
+@media(max-width:800px){.hero{grid-template-columns:1fr}nav{display:none}.pasos{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="barras"></div>
+<header><div class="logo"><svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="#151714" stroke-width="2"><rect x="1" y="1" width="28" height="17"/><path d="M10 23h10M15 18v5"/></svg>USBTV</div>
+<nav><a href="#">Cómo funciona</a><a href="#">Funcionalidades</a><a href="#">Compatibilidad</a><a class="btn" href="#">Instalar USBTV</a></nav></header>
+<section class="hero"><div>
+<h1>Tu televisor todavía tiene futuro.</h1>
+<p class="sub">Una nueva generación de software diseñada para transformar televisores antiguos en Smart TV basados en Android, utilizando un pendrive USB.</p>
+<p class="lema">Un USB. Una segunda vida.</p><a class="btn" href="#">Instalar USBTV</a></div>
+<figure class="tv" style="margin:0">
+<svg viewBox="0 0 640 440" role="img" aria-label="Televisor LCD de 2013 con un pendrive conectado al costado">
+<rect x="20" y="10" width="560" height="340" rx="6" fill="#262825"/><rect x="40" y="28" width="520" height="292" fill="#0B1220"/>
+<image href="../../../website/src/static/assets/images/portal/usbtv-os-0.4.1-inicio-640.webp" x="40" y="28" width="520" height="292" preserveAspectRatio="xMidYMid slice"/>
+<circle cx="548" cy="336" r="4" fill="#C7362B"/><path d="M270 350h60l24 60H246z" fill="#262825"/><rect x="200" y="408" width="200" height="12" fill="#262825"/>
+<rect x="580" y="200" width="44" height="20" fill="#F4B740" stroke="#151714" stroke-width="2"/><rect x="572" y="204" width="10" height="12" fill="#9a9c97"/></svg>
+<figcaption>Pantalla: captura real de USBTV OS 0.4.1 en emulación (PC). El televisor es un dibujo.</figcaption></figure></section>
+<ol class="pasos"><li><span>1</span>Selecciona tu televisor</li><li><span>2</span>Descarga USBTV</li><li><span>3</span>Prepara tu pendrive</li><li><span>4</span>Conéctalo al televisor</li><li><span>5</span>Inicia la experiencia Smart TV</li></ol>
+</body></html>

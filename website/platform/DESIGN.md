@@ -1,0 +1,72 @@
+# DESIGN.md · Plataforma funcional app.usbtv.win · "Pared" v2.0
+
+Contrato visual de la plataforma de instalación `https://app.usbtv.win` (instalación, descargas, compatibilidad, USBTV Installer, USBTV OS, Guardian, actualizaciones, diagnóstico, documentación). El portal comercial `https://usbtv.win` tiene su propio contrato en [`../portal/DESIGN.md`](../portal/DESIGN.md).
+
+Fecha: 3 de diciembre de 2026. Esta plataforma **no se rediseñó**: es el sitio publicado el 2-dic-2026 (diseño "Pared", aprobado por Manuel). Este archivo fija su contrato como plataforma independiente; el detalle original sigue en [`../docs/DESIGN-web-v2.md`](../docs/DESIGN-web-v2.md).
+
+## 1. Concepto
+
+Un panel de pared que se lee como la pantalla de un televisor: fondo carbón, titulares condensados grandes y cifras reales del proyecto. Prioriza claridad, eficiencia y facilidad de instalación sobre la expresión.
+
+## 2. Qué cambió el 3-dic-2026 (solo integración, sin rediseño)
+
+| Cambio | Motivo |
+|---|---|
+| El inicio de la plataforma se construye como `plataforma.html` y `functions/index.js` lo sirve en `app.usbtv.win/` | `usbtv.win/` pasa a ser el portal comercial |
+| "Inicio" y el logotipo apuntan a `/` (en app.usbtv.win es el inicio de la plataforma) | Antes apuntaban a `index.html` |
+| El pie agrega "Portal usbtv.win" | Volver al portal |
+| Canonical y sitemap (`sitemap-app.xml`) usan `https://app.usbtv.win` | Un dominio por plataforma |
+| Comentario `avoid-ai-design-ignore-file: K7` en cabecera, pie y 404 | El foco visible está en `style.css`; el escáner analiza cada HTML por separado |
+
+Rutas conservadas (también siguen respondiendo en usbtv.win para no romper enlaces antiguos): `/descargas`, `/compatibilidad`, `/guia`, `/estado`, `/investigacion`, `/versiones`, `/listas`, `/faq`, `/sostenibilidad`, `/privacidad`, `/updates.json`, `/listas/*`, `/data/*`, `/downloads/*`, `/keys/*`, `/api/*`. Verificado: 298 de 298 pruebas de `tests/test_site.js` en modo app.usbtv.win.
+
+## 3. Identidad y coherencia con el portal
+
+Comparte con el portal la tira de barras de ajuste, el logotipo del televisor de línea, Barlow Condensed para titulares y el ámbar `#F4B740` para la acción principal. Se diferencia a propósito en el fondo (carbón aquí, claro en el portal) y en la densidad (aquí tablas, filtros y cifras).
+
+## 4. Tokens
+
+| Token | Valor | Rol |
+|---|---|---|
+| pared | `#1F201E` | fondo dominante |
+| panel | `#282926` | superficies |
+| panel-alto | `#31332F` | cabeceras de tabla |
+| linea | `#43453F` | bordes de 1 px |
+| texto | `#F1F0EA` | texto principal |
+| apagado | `#ABACA4` | texto secundario |
+| senal | `#F4B740` | botón primario, subrayado de enlaces, foco |
+| sube / baja | `#86D69C` / `#F28B82` | notas de cifra, siempre con texto |
+| info | `#8CC8E8` | etiqueta "En investigación" |
+
+Tipografía: Barlow Condensed 600/700 (titulares y cifras), fuente del sistema 17 px / 1.6 (cuerpo), monoespaciada solo para SHA-256 y rutas. Radio 10 px en tarjetas, 6 px en botones. Sin sombras ni animaciones.
+
+## 5. Componentes
+
+Panel, cifra, línea de tendencia (desde `git log`), tablero de indicadores, fichas de compatibilidad con filtros, tabla de descargas con SHA-256, asistente "Preparar USB", listas del Guardian. Detalle en `../docs/DESIGN-web-v2.md`.
+
+## 6. Accesibilidad y responsive
+
+Contraste AA, foco visible ámbar, "Saltar al contenido", menú móvil con Escape, sin JS las fichas siguen visibles, movimiento reducido. Vistas de prueba: escritorio, tablet y móvil (`tests/test_site.js`).
+
+## 7. Reglas
+
+1. Ninguna cifra se escribe a mano: todo sale de archivos del repositorio o de pruebas al publicar.
+2. El detalle técnico del catálogo de funcionalidades se toma de `product/FEATURES.json`, la misma fuente que usa el portal.
+3. No se elimina ninguna función operativa para simplificar.
+
+## 8. Patrones prohibidos
+
+Los del portal, más: gráficos sin datos reales, porcentajes globales de avance, etiquetas de estado solo por color.
+
+## 9. Auditorías
+
+Avoid AI Design: el único hallazgo de código es K7 (falso positivo documentado). Pruebas: 298/298 en Chromium al 3-dic-2026.
+
+## 10. Historial
+
+| Fecha | Decisión |
+|---|---|
+| 2026-11-30 | v1.0 "SMPTE/fósforo" publicada |
+| 2026-12-01 | Manuel pide estilo panel de pared: v2.0 "Pared" |
+| 2026-12-02 | v2.0 publicada en usbtv.win |
+| 2026-12-03 | La plataforma pasa a app.usbtv.win sin rediseño; usbtv.win queda para el portal |

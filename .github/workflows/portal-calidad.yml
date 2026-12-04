@@ -1,0 +1,97 @@
+name: Portal usbtv.win (diseño, pruebas y auditorías)
+# Auditoría Avoid AI Design, lint, pruebas Playwright en Chromium, Firefox y WebKit (7 resoluciones),
+# axe-core y Lighthouse sobre el sitio construido en local. Herramientas gratuitas y de código abierto.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["website/**", "design-office/**", ".claude/**", "product/**", "releases/channels.json", ".github/workflows/portal-calidad.yml"]
+  pull_request:
+    paths: ["website/**", "design-office/**", ".claude/**", "product/**", "releases/channels.json"]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "portal-${{ github.ref }}", cancel-in-progress: true }
+env:
+  PW_DIR: website/tests/portal
+jobs:
+  auditoria-diseno:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Avoid AI Design (detect.mjs) sobre las fuentes del portal
+        run: |
+          bash design-office/hooks/auditar-frontend.sh ci $(git ls-files 'website/portal/*.html' 'website/portal/partials/*.html' 'website/src/static/assets/portal/*')
+          tail -1 design-office/audits/registro.jsonl
+      - name: Lint (ESLint, Stylelint)
+        run: |
+          cd "$PW_DIR" && npm ci --no-audit --no-fund
+          (cd ../../src/static/assets/portal && npx --prefix ../../../../tests/portal eslint -c ../../../../tests/portal/eslint.config.js portal.js)
+          npx stylelint --config .stylelintrc.json ../../src/static/assets/portal/portal.css
+
+  construir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Construir el sitio (catálogo real si existe; si no, la muestra de pruebas marcada como tal)
+        run: |
+          pip install -q cryptography==44.0.0
+          cd website
+          args=""
+          [ -f ../product/FEATURES.json ] || { args="$args --features tests/fixtures/FEATURES.muestra.json"; echo "::warning::product/FEATURES.json no existe: se usa la MUESTRA de pruebas"; }
+          [ -f ../releases/channels.json ] || echo "::notice::releases/channels.json no existe: la versión vigente sale de usb-creator/preparar.json (imagen publicada)"
+          python3 build.py --resmart .. --out usbtv $args > construccion.json
+          python3 tools/verify_site.py usbtv
+      - name: Validar HTML (html-validate)
+        run: |
+          cd "$PW_DIR" && npm ci --no-audit --no-fund
+          npx html-validate --config .htmlvalidate.json ../../usbtv/index.html ../../usbtv/creditos.html ../../usbtv/seguridad.html
+      - uses: actions/upload-artifact@v4
+        with: { name: sitio-construido, path: website/usbtv, retention-days: 7, include-hidden-files: true }
+
+  playwright:
+    needs: construir
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { motor: [chromium, firefox, webkit] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/download-artifact@v4
+        with: { name: sitio-construido, path: website/usbtv }
+      - name: Instalar Playwright y el navegador
+        run: cd "$PW_DIR" && npm ci --no-audit --no-fund && npx playwright install --with-deps ${{ matrix.motor }}
+      - name: Pruebas del portal (${{ matrix.motor }}, 7 resoluciones)
+        run: |
+          (cd website && python3 tests/serve.py usbtv 8789 &) ; sleep 1
+          node "$PW_DIR/test_portal.js" --base http://127.0.0.1:8789 --motores ${{ matrix.motor }} --salida resultados-portal
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "portal-${{ matrix.motor }}", path: resultados-portal, retention-days: 30 }
+
+  lighthouse:
+    needs: construir
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/download-artifact@v4
+        with: { name: sitio-construido, path: website/usbtv }
+      - name: Lighthouse (móvil y escritorio, 3 corridas cada uno)
+        run: |
+          cd "$PW_DIR" && npm ci --no-audit --no-fund && npx playwright install chromium
+          (cd ../.. && python3 tests/serve.py usbtv 8789 &) ; sleep 1
+          node lighthouse.js http://127.0.0.1:8789/ ../../../resultados-lighthouse
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: lighthouse, path: resultados-lighthouse, retention-days: 30 }

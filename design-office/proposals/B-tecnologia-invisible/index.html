@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta B · Tecnología invisible · USBTV</title>
+<style>
+@font-face{font-family:Newsreader;font-weight:400;src:url(newsreader-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Newsreader;font-weight:600;src:url(newsreader-latin-600-normal.woff2) format("woff2")}
+:root{--papel:#FFFFFF;--tinta:#111;--gris:#5C5C5C;--metal:#C9CBCD}
+*{box-sizing:border-box}body{margin:0;background:var(--papel);color:var(--tinta);font:18px/1.6 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;padding:24px 6vw;font-size:15px}header b{font:600 22px Newsreader}
+nav a{margin-left:28px;color:var(--tinta)}
+.hero{min-height:80vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 6vw}
+h1{font:400 clamp(3rem,6vw,6rem)/1 Newsreader;margin:0 0 24px}
+p{max-width:36ch;color:var(--gris)}
+.btn{display:inline-block;margin-top:20px;background:var(--tinta);color:#fff;padding:14px 26px;text-decoration:none;border-radius:999px}
+.pend{justify-self:center}
+.nota{font-size:13px;color:var(--gris);text-align:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:8vw}nav{display:none}}
+</style></head><body>
+<header><b>USBTV</b><nav><a href="#">Producto</a><a href="#">Compatibilidad</a><a href="#">Instalar USBTV</a></nav></header>
+<section class="hero"><div><h1>Tu televisor todavía tiene futuro.</h1>
+<p>Una nueva generación de software diseñada para transformar televisores antiguos en Smart TV basados en Android, utilizando un pendrive USB.</p>
+<a class="btn" href="#">Instalar USBTV</a></div>
+<figure class="pend"><svg width="360" viewBox="0 0 360 520" role="img" aria-label="Pendrive USB convencional dibujado a gran escala">
+<rect x="110" y="20" width="140" height="150" fill="#E6E7E8" stroke="#111" stroke-width="2"/><rect x="150" y="60" width="22" height="22" fill="#111"/><rect x="190" y="60" width="22" height="22" fill="#111"/>
+<rect x="80" y="170" width="200" height="330" rx="18" fill="#111"/><text x="180" y="350" fill="#fff" font-family="Newsreader" font-size="30" text-anchor="middle">USBTV</text></svg>
+<figcaption class="nota">Un pendrive convencional. Ilustración.</figcaption></figure></section>
+</body></html>

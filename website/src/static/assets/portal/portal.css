@@ -1,0 +1,280 @@
+/* USBTV · portal comercial usbtv.win. Contrato: website/portal/DESIGN.md ("Renacimiento", 3-dic-2026).
+   Tokens solo de DESIGN.md. Fuentes propias (OFL): Barlow Condensed (titulares, compartida con app.usbtv.win)
+   y Atkinson Hyperlegible (texto: legibilidad para personas mayores y pantallas de baja calidad). */
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* muro: la pared del living iluminada de día; plastico: la carcasa de un LCD de 2010-2015 */
+  --muro: #ECEEE9; --muro-2: #E0E3DD; --tinta: #151714; --tinta-2: #474A44; --linea: #B4B8B0;
+  --plastico: #232522; --plastico-2: #2E302D; --sobre-plastico: #EEEEE8; --sobre-plastico-2: #B9BBB4;
+  --senal: #F4B740;      /* ambar de USBTV: botones y foco sobre fondo oscuro. Siempre con texto --tinta encima */
+  --led: #C7362B;        /* LED de reposo: solo en la ilustracion del televisor */
+  --pantalla: #0B1220;   /* fondo real de la interfaz de USBTV OS */
+  --osd: #22468F;        /* menu de fuentes de un televisor convencional (dibujo "antes") */
+  --titular: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --texto: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --marco: 1240px; --lectura: 62ch;
+  --e1: 8px; --e2: 16px; --e3: 24px; --e4: 40px; --e5: 64px; --e6: 104px;
+  --entra: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--muro); color: var(--tinta); font: 18px/1.6 var(--texto); overflow-x: hidden; }
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: var(--tinta); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* WebKit calcula cursor:auto en enlaces aunque muestre la mano; se declara explícito (regla de UI UX Pro Max). */
+a:any-link { cursor: pointer; }
+a:hover { text-decoration-color: var(--senal); }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.seccion-oscura :focus-visible, .cierre :focus-visible, .pie :focus-visible { outline-color: var(--senal); }
+h1, h2, h3 { margin: 0 0 var(--e2); line-height: 1.05; }
+h1, h2 { font-family: var(--titular); font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: .95; text-wrap: balance; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 var(--e2); }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.marco { max-width: var(--marco); margin: 0 auto; padding: 0 var(--e2); }
+@media (min-width: 720px) { .marco { padding: 0 var(--e4); } }
+.saltar { position: absolute; left: var(--e2); top: -80px; z-index: 50; background: var(--senal); color: var(--tinta); padding: 10px 14px; font-weight: 700; }
+.saltar:focus { top: var(--e2); }
+
+/* firma compartida con app.usbtv.win: tira de barras de ajuste al 75 % */
+.barras { height: 6px; background: linear-gradient(to right, #BFBFBF 0 14.28%, #BFBF00 14.28% 28.57%, #00BFBF 28.57% 42.85%, #00BF00 42.85% 57.14%, #BF00BF 57.14% 71.42%, #BF0000 71.42% 85.71%, #0000BF 85.71%); } /* avoid-ai-design-ignore: C1 (barras de ajuste de TV: firma de la marca) */
+
+/* ---------- botones */
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px; background: var(--senal); color: var(--tinta); border: 2px solid var(--tinta); font-weight: 700; font-size: 1.05rem; text-decoration: none; cursor: pointer; touch-action: manipulation; }
+.boton:hover { background: #FFC95C; }
+.boton:active { transform: translateY(1px); }
+.boton-grande { min-height: 64px; padding: 16px 36px; font-size: 1.25rem; }
+@media (prefers-reduced-motion: no-preference) { .boton { transition: background-color .15s, transform .08s; } }
+.enlace-flecha { font-weight: 700; display: inline-flex; align-items: center; min-height: 48px; }
+
+/* ---------- cabecera */
+.cabecera { position: sticky; top: 0; z-index: 20; background: var(--muro); border-bottom: 1px solid var(--linea); }
+.cabecera-in { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); min-height: 72px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.75rem/1 var(--titular); text-decoration: none; min-height: 48px; }
+.menu-boton { display: none; }
+.menu { display: flex; align-items: center; gap: var(--e3); }
+.menu ul { display: flex; gap: var(--e1); }
+.menu ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none; font-size: 1rem; }
+.menu ul a:hover { text-decoration: underline; text-decoration-color: var(--senal); }
+.menu ul a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--tinta); }
+.boton-instalar { min-height: 48px; padding: 8px 18px; font-size: 1rem; }
+@media (max-width: 1099px) {
+  .js .menu-boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; background: var(--muro); color: var(--tinta); border: 2px solid var(--tinta); font: 700 1rem var(--texto); cursor: pointer; }
+  .js .menu-boton[aria-expanded="true"] { background: var(--tinta); color: var(--muro); }
+  .js .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--muro); border-bottom: 2px solid var(--tinta); padding: var(--e2) var(--e2) var(--e3); flex-direction: column; align-items: stretch; max-height: calc(100dvh - 78px); overflow-y: auto; }
+  .js .menu.abierto { display: flex; }
+  .js .menu ul { flex-direction: column; gap: 0; }
+  .js .menu ul a { min-height: 52px; font-size: 1.15rem; border-bottom: 1px solid var(--linea); width: 100%; padding: 0 4px; }
+  .js .menu .boton-instalar { min-height: 56px; margin-top: var(--e2); }
+  .menu { flex-wrap: wrap; }
+}
+
+/* ---------- hero */
+.hero { padding: var(--e4) 0 var(--e5); }
+.hero-in { display: grid; gap: var(--e4); align-items: center; }
+@media (min-width: 960px) {
+  .hero { padding: var(--e5) 0 var(--e6); }
+  .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: var(--e5); }
+}
+.hero h1 { font-size: clamp(3.4rem, 8.4vw, 7.4rem); line-height: .86; margin-bottom: var(--e3); text-wrap: balance; }
+.hero-sub { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--tinta-2); max-width: 36ch; }
+.lema { font: 700 1.6rem/1.1 var(--titular); letter-spacing: .01em; margin: var(--e3) 0; }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e3); align-items: center; margin-bottom: var(--e3); }
+.aviso { font-size: .95rem; color: var(--tinta-2); max-width: var(--lectura); }
+
+/* televisor: carcasa de LCD 16:9 con bisel grueso, pie trapezoidal y LED de reposo */
+.tele { margin: 0; position: relative; padding-right: 11%; }
+.tele-cuerpo { position: relative; z-index: 1; background: var(--plastico); border-radius: 6px; padding: 3.2% 3.2% 6%; }
+.tele-pantalla { position: relative; aspect-ratio: 16 / 9; background: var(--pantalla); overflow: hidden; }
+.tele-pantalla img { width: 100%; height: 100%; object-fit: cover; }
+.led { position: absolute; right: 4%; bottom: 2.4%; width: 9px; height: 9px; border-radius: 50%; background: #5B5E58; }
+.tele-pie { width: 34%; height: clamp(34px, 5vw, 60px); margin: 0 auto 0 33%; background: var(--plastico); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+.pendrive { position: absolute; right: 0; top: 58%; width: 14.5%; z-index: 0; }
+.osd { position: absolute; left: 6%; top: 10%; width: 34%; background: var(--osd); color: #fff; border: 2px solid #9DB3E0; padding: 2.5% 3%; font: 700 clamp(.6rem, 1.3vw, 1rem)/1.5 var(--texto); opacity: 0; }
+.osd-titulo { margin: 0 0 4px; border-bottom: 1px solid #9DB3E0; }
+.osd ol { list-style: none; }
+.osd-sel { background: #F4B740; color: var(--tinta); padding: 0 6px; }
+.rotulo { font-size: .9rem; color: var(--tinta-2); margin-top: var(--e2); max-width: 64ch; }
+.rotulo strong { color: var(--tinta); }
+
+/* animacion de conexion (CSS puro, una vez al cargar): el pendrive entra, el LED de reposo se apaga y el menu
+   de fuentes da paso a USBTV OS. Solo transform, opacity y color. Con movimiento reducido se ve el estado final. */
+@media (prefers-reduced-motion: no-preference) {
+  .pendrive { animation: conecta .7s .35s var(--entra) both; }
+  .led { animation: led 1.5s steps(1, end) both; }
+  .osd { animation: osd 1.7s steps(1, end) both; }
+  .tele-pantalla img { animation: enciende .5s 1.6s var(--entra) both; }
+}
+@keyframes conecta { from { transform: translateX(60%); } to { transform: none; } }
+@keyframes osd { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes enciende { from { opacity: 0; } to { opacity: 1; } }
+@keyframes led { 0% { background: var(--led); } 100% { background: #5B5E58; } }
+
+/* ---------- secciones */
+.seccion { padding: var(--e5) 0; border-top: 1px solid var(--linea); }
+@media (min-width: 960px) { .seccion { padding: var(--e6) 0; } }
+.seccion-alterna { background: var(--muro-2); }
+.entrada { font-size: 1.2rem; color: var(--tinta-2); max-width: var(--lectura); margin-bottom: var(--e4); }
+.titulo-con-dato { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--e1) var(--e3); }
+.dato-fuente { font-size: .95rem; color: var(--tinta-2); }
+
+/* recorrido: los cinco pasos sobre un cable que se dibuja al llegar */
+.recorrido { position: relative; display: grid; gap: var(--e3); margin-bottom: var(--e3); counter-reset: paso; }
+.recorrido::before { content: ""; position: absolute; left: 23px; top: 8px; bottom: 8px; width: 3px; background: var(--tinta); transform-origin: top; }
+.recorrido li { position: relative; padding-left: 72px; }
+.paso-num { position: absolute; left: 0; top: 0; width: 49px; height: 49px; display: grid; place-items: center; background: var(--muro); border: 3px solid var(--tinta); font: 700 1.6rem/1 var(--titular); }
+.recorrido li:last-child .paso-num { background: var(--senal); }
+.recorrido h3 { font-size: 1.2rem; margin: 10px 0 4px; }
+.recorrido p { color: var(--tinta-2); margin: 0; max-width: 30ch; }
+@media (min-width: 960px) {
+  .recorrido { grid-template-columns: repeat(5, 1fr); gap: var(--e3); }
+  .recorrido::before { inset: 23px 0 auto; width: auto; height: 3px; transform-origin: left; }
+  .recorrido li { padding: 76px 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .recorrido::before { transform: scaleY(0); transition: transform 1.1s var(--entra); }
+  .js .recorrido.visto::before { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
+  .js .recorrido::before { transform: scaleX(0); }
+  .js .recorrido.visto::before { transform: none; }
+}
+.nota-recorrido { font-size: .95rem; color: var(--tinta-2); max-width: var(--lectura); margin-bottom: var(--e3); }
+
+/* funcionalidades: hoja de especificaciones, como el reverso de la caja de un televisor */
+.leyenda { display: flex; flex-wrap: wrap; gap: var(--e1); margin-bottom: var(--e3); }
+.leyenda .estado { white-space: normal; }
+.filtro { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; background: transparent; color: var(--tinta); border: 2px solid var(--tinta); font: 700 .95rem var(--texto); cursor: pointer; }
+.filtro[aria-pressed="true"] { background: var(--tinta); color: var(--muro); }
+.filtro .cuenta { font-variant-numeric: tabular-nums; }
+.funciones { display: grid; border-top: 3px solid var(--tinta); margin-bottom: var(--e4); }
+@media (min-width: 760px) { .funciones { grid-template-columns: 1fr 1fr; column-gap: var(--e4); } }
+.funcion { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: var(--e2) 0 18px; border-bottom: 1px solid var(--linea); }
+.funcion h3 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; hyphens: auto; }
+.funcion p { grid-column: 1 / -1; margin: 0; color: var(--tinta-2); font-size: 1rem; }
+.funcion .funcion-detalle { margin-top: 4px; font-size: 1rem; }
+.funcion[hidden] { display: none; }
+.estado { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 700; white-space: nowrap; align-self: start; padding-top: 2px; }
+.estado::before { content: ""; width: 14px; height: 14px; border: 2px solid var(--tinta); border-radius: 50%; flex: none; }
+.estado-verificada::before { background: var(--tinta); }
+.estado-emulacion::before { background: linear-gradient(90deg, var(--tinta) 50%, transparent 50%); } /* avoid-ai-design-ignore: C1 (medio circulo: simbolo de estado) */
+.estado-sin_validar::before { border-style: dashed; }
+.estado-hardware::before { border-radius: 0; }
+.estado-desarrollo::before { background: repeating-linear-gradient(45deg, var(--tinta) 0 2px, transparent 2px 5px); } /* avoid-ai-design-ignore: C1 (rayado: simbolo de estado) */
+.estado-no_disponible::before { border-color: var(--tinta-2); border-width: 1px; }
+.funcion .estado { white-space: normal; }
+.vacio { font-weight: 700; }
+
+/* transformacion: comparador antes/despues */
+.seccion-oscura { background: var(--plastico); color: var(--sobre-plastico); border-top: 0; }
+.seccion-oscura a { color: var(--sobre-plastico); }
+.seccion-oscura .entrada { color: var(--sobre-plastico-2); }
+.comparador { position: relative; aspect-ratio: 16 / 9; background: var(--pantalla); border: 14px solid #121311; border-bottom-width: 26px; border-radius: 4px; overflow: hidden; margin-bottom: var(--e4); }
+.comp-capa { position: absolute; inset: 0; }
+.comp-capa img { width: 100%; height: 100%; object-fit: cover; }
+.comp-antes { background: #0F1A33; clip-path: inset(0 50% 0 0); }
+.menu-tv { position: absolute; left: 6%; top: 10%; width: min(46%, 420px); background: var(--osd); border: 3px solid #9DB3E0; color: #fff; padding: 2% 3%; font: 700 clamp(.62rem, 1.5vw, 1.1rem)/1.6 var(--texto); }
+.menu-tv-titulo { margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1px solid #9DB3E0; }
+.menu-tv .sel { background: var(--senal); color: var(--tinta); padding: 0 6px; }
+.comp-linea { position: absolute; inset: 0 auto 0 50%; width: 4px; margin-left: -2px; background: var(--senal); pointer-events: none; }
+.comp-rango { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.comp-rango:focus-visible { opacity: .01; }
+.comparador:has(.comp-rango:focus-visible) { outline: 3px solid var(--senal); outline-offset: 4px; }
+.comp-etiqueta { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: var(--senal); color: var(--tinta); font-weight: 700; font-size: .85rem; padding: 4px 10px; pointer-events: none; white-space: nowrap; }
+.antes-despues { display: grid; gap: var(--e3); margin-bottom: var(--e3); }
+@media (min-width: 760px) { .antes-despues { grid-template-columns: 1fr 1fr; gap: var(--e4); } }
+.antes-despues h3 { font: 700 2rem/1 var(--titular); }
+.antes-despues li { padding: 8px 0; border-bottom: 1px solid #4A4C48; }
+.rotulo-oscuro { color: var(--sobre-plastico-2); }
+.rotulo-oscuro strong { color: var(--sobre-plastico); }
+
+/* compatibilidad */
+.compat-in { display: grid; gap: var(--e4); align-items: start; }
+@media (min-width: 960px) { .compat-in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--e5); } }
+.cifra-compat { font-size: 1.1rem; margin-bottom: var(--e3); }
+.cifra { font: 700 2.6rem/1 var(--titular); font-variant-numeric: tabular-nums; }
+.marcas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border-top: 3px solid var(--tinta); }
+.marcas li { display: flex; flex-direction: column; justify-content: center; min-height: 84px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+.marca-nombre { font: 700 1.55rem/1.1 var(--titular); }
+.marca-dato { font-size: .9rem; color: var(--tinta-2); }
+
+/* sostenibilidad */
+.sost-in { display: grid; gap: var(--e3); }
+@media (min-width: 960px) { .sost-in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--e5); } }
+.sost-lista li { padding: 14px 0; border-bottom: 1px solid var(--linea); }
+.sost-lista { margin-bottom: var(--e3); }
+
+/* version */
+.version-in { display: grid; gap: var(--e4); }
+@media (min-width: 960px) { .version-in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--e5); } }
+.ficha { margin: 0; border-top: 3px solid var(--tinta); }
+.ficha div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+@media (min-width: 600px) { .ficha div { grid-template-columns: minmax(170px, 2fr) minmax(0, 5fr); gap: var(--e2); } }
+.ficha dt { font-weight: 700; }
+.ficha dd { margin: 0; overflow-wrap: anywhere; }
+
+/* preguntas */
+.faq-in { display: grid; gap: var(--e3); }
+@media (min-width: 960px) { .faq-in { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--e5); } }
+.faq { border-top: 3px solid var(--tinta); }
+.faq details { border-bottom: 1px solid var(--linea); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--e2); min-height: 60px; padding: 12px 0; font-weight: 700; font-size: 1.1rem; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 700 1.8rem/1 var(--titular); flex: none; }
+.faq details[open] summary::after { content: "−"; }
+.faq details > div { padding: 0 0 var(--e3); max-width: var(--lectura); color: var(--tinta-2); }
+.faq details > div p:last-child { margin: 0; }
+
+/* cierre */
+.cierre { background: var(--plastico); color: var(--sobre-plastico); padding: var(--e6) 0; }
+.cierre-in { display: grid; gap: var(--e4); justify-items: start; }
+.cierre h2 { font-size: clamp(2.8rem, 7.4vw, 6.4rem); line-height: .9; max-width: 15ch; margin: 0; }
+.cierre .boton { border-color: var(--senal); }
+
+/* pie */
+.pie { background: #191A18; color: var(--sobre-plastico-2); padding: var(--e5) 0 var(--e4); font-size: .95rem; }
+.pie a { color: var(--sobre-plastico); display: inline-flex; min-height: 36px; align-items: center; }
+.pie-in { display: grid; gap: var(--e4); }
+@media (min-width: 960px) { .pie-in { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); } }
+.pie-logo { font: 700 2rem/1 var(--titular); color: var(--sobre-plastico); margin-bottom: var(--e1); }
+.pie-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--e3); }
+.pie-titulo { font: 700 1rem var(--texto); color: var(--sobre-plastico); margin-bottom: var(--e1); }
+.pie-legal { grid-column: 1 / -1; border-top: 1px solid #3A3C38; padding-top: var(--e3); margin: 0; }
+
+/* paginas simples del portal (creditos, seguridad) */
+.simple { padding: var(--e5) 0 var(--e6); }
+.simple h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: .95; }
+.simple h2 { font-size: 2rem; margin-top: var(--e4); }
+.simple p, .simple li { max-width: var(--lectura); }
+.simple ul { list-style: disc; padding-left: 1.2em; }
+.simple li { margin-bottom: 8px; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { .cabecera, .barras, .comparador, .cierre .boton { display: none; } body { background: #fff; } }
+
+/* comparacion con otros proyectos */
+.tabla-desliza { overflow-x: auto; margin-top: var(--e4); border: 2px solid var(--tinta); }
+.tabla-comp { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 1rem; }
+.tabla-comp th, .tabla-comp td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+.tabla-comp thead th { background: var(--muro-2); font-weight: 700; }
+.tabla-comp .fila-objetivo { background: var(--senal); }
+.tabla-comp .fila-objetivo th, .tabla-comp .fila-objetivo td { font-weight: 700; color: var(--tinta); }
+
+/* calculadora con los datos de la persona */
+.calculadora { margin-top: var(--e5); padding: var(--e4); border: 2px solid var(--tinta); background: var(--muro); }
+.calculadora h3 { margin: 0 0 var(--e2); font-size: 1.4rem; }
+.calc-campos { display: grid; gap: var(--e3); margin: var(--e3) 0; }
+.calc-campos label { display: grid; gap: var(--e1); min-width: 0; font-weight: 700; }
+.calc-campos input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; border: 2px solid var(--tinta); background: var(--muro-2); color: var(--tinta); font: 1rem var(--texto); }
+.calc-resultado { display: grid; gap: var(--e2); margin: 0 0 var(--e3); }
+.calc-resultado div { display: grid; gap: 4px; }
+.calc-resultado dt { color: var(--tinta-2); }
+.calc-resultado dd { margin: 0; font: 700 1.6rem var(--titular); }
+@media (min-width: 900px) { .calc-campos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .calc-resultado { grid-template-columns: 1fr 1fr; } }

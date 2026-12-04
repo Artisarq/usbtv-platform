@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta C · Evolución digital · USBTV</title>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(../../../website/src/static/assets/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+:root{--noche:#0E0F12;--texto:#EDEDEA;--apagado:#9A9CA3;--brillo:#3FD3E6;--senal:#F4B740}
+*{box-sizing:border-box}body{margin:0;background:var(--noche);color:var(--texto);font:18px/1.6 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;padding:20px 5vw;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+nav a{color:var(--texto);margin-left:24px;text-decoration:none}
+h1{font:700 clamp(3rem,8vw,8rem)/.88 "Barlow Condensed";text-transform:uppercase;text-align:center;margin:6vw 5vw 2vw}
+.sub{text-align:center;color:var(--apagado);max-width:52ch;margin:0 auto}
+.linea{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:4vw;align-items:end;padding:5vw}
+.linea figure{margin:0;text-align:center;color:var(--apagado);font-size:14px}
+.cta{text-align:center;margin:2vw 0 6vw}.btn{background:var(--senal);color:#111;padding:16px 28px;font-weight:700;text-decoration:none}
+.glow{filter:drop-shadow(0 0 40px rgba(63,211,230,.45))}
+@keyframes enc{from{opacity:.2}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.glow image{animation:enc 2s ease-out}}
+@media(max-width:800px){.linea{grid-template-columns:1fr}nav{display:none}}
+</style></head><body>
+<header><span>USBTV</span><nav><a href="#">Historia</a><a href="#">Funciones</a><a href="#">Instalar USBTV</a></nav></header>
+<h1>Tu televisor todavía tiene futuro</h1><p class="sub">Del LCD convencional a una interfaz Android, con un pendrive USB.</p>
+<div class="linea">
+<figure><svg viewBox="0 0 200 170"><rect x="10" y="10" width="180" height="140" rx="30" fill="#2a2b30"/><rect x="35" y="30" width="130" height="100" rx="20" fill="#3b3d44"/></svg><figcaption>Tubo</figcaption></figure>
+<figure><svg viewBox="0 0 240 170"><rect x="10" y="10" width="220" height="130" fill="#2a2b30"/><rect x="20" y="20" width="200" height="110" fill="#1d3a8a"/><text x="120" y="80" fill="#fff" font-size="14" text-anchor="middle">FUENTE: USB</text></svg><figcaption>LCD convencional</figcaption></figure>
+<figure class="glow"><svg viewBox="0 0 320 200"><rect x="10" y="10" width="300" height="175" fill="#1a1b1f"/><image href="../../../website/src/static/assets/images/portal/usbtv-os-0.4.1-inicio-640.webp" x="20" y="20" width="280" height="157"/></svg><figcaption>Con USBTV (captura en emulación)</figcaption></figure></div>
+<div class="cta"><a class="btn" href="#">Instalar USBTV</a></div>
+</body></html>

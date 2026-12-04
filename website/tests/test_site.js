@@ -75,7 +75,7 @@ async function newPage(browser, vp, opts = {}) {
         check(`${tag} lang es`, seo.lang.startsWith('es'));
         check(`${tag} título`, seo.title.length > 10 && seo.title.length <= 90, seo.title);
         check(`${tag} meta description`, seo.desc.length >= 50 && seo.desc.length <= 200, seo.desc.length);
-        check(`${tag} canonical y Open Graph`, seo.canon.startsWith('https://usbtv.win') && seo.og, seo.canon);
+        check(`${tag} canonical y Open Graph`, seo.canon.startsWith('https://app.usbtv.win') && seo.og, seo.canon);
         check(`${tag} un solo h1`, seo.h1 === 1, seo.h1);
         check(`${tag} jerarquía de títulos sin saltos`, seo.headingOrder.length === 0, seo.headingOrder.join(' | '));
         check(`${tag} ids únicos`, seo.ids.length === 0, seo.ids.join(','));
@@ -100,9 +100,11 @@ async function newPage(browser, vp, opts = {}) {
   for (const l of internal) {
     const [url, hash] = l.split('#');
     const r = await fetch(url, { redirect: 'follow' });
+    // el cuerpo se lee siempre: dejarlo sin consumir hace fallar a undici (assert(!this.paused)) con archivos grandes
+    const body = await r.text();
     if (r.status !== 200) { broken.push(`${l} (${r.status})`); continue; }
     if (hash) {
-      if (!(url in anchorCache)) { anchorCache[url] = await r.text(); }
+      if (!(url in anchorCache)) { anchorCache[url] = body; }
       if (!anchorCache[url].includes(`id="${hash}"`)) { broken.push(`${l} (ancla inexistente)`); }
     }
   }

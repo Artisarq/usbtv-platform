@@ -18,3 +18,4 @@ releases/*.part*
 *.pass
 .dev.vars
 w-ci/
+tests/results/portal/*/
