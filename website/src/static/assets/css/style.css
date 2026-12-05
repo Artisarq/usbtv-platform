@@ -63,7 +63,7 @@ pre code { background: none; border: 0; padding: 0; }
 .header-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
 .brand-bloque { display: flex; flex-direction: column; gap: 2px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--texto); text-decoration: none; font-family: var(--titular); font-weight: 700; font-size: 2.3rem; line-height: 1; letter-spacing: .01em; }
-.autor { margin: 0; font-size: 14px; color: var(--apagado); }
+.autor { margin: 0; white-space: nowrap; font-size: 14px; color: var(--apagado); }
 .autor a { color: var(--texto); }
 @media (max-width: 480px) { .brand { font-size: 1.9rem; } .brand .marca-tv { width: 52px; height: 37px; } }
 .brand:hover { color: var(--texto); }
