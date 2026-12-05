@@ -83,7 +83,7 @@ jobs:
           r2=$?
           set -e
           cat r1.txt r2.txt
-          [ $r1 = 4 ] && grep -q "USB" r1.txt || { echo "::error::sin --prueba-ci debio rechazar el disco virtual por no ser USB"; exit 1; }
+          [ $r1 = 4 ] && grep -Eq "USB|no aparece en la lista" r1.txt || { echo "::error::sin --prueba-ci debio rechazar el disco virtual (no USB o fuera de la lista de discos fisicos)"; exit 1; }
           [ $r2 = 4 ] || { echo "::error::debio rechazar el disco interno disk0"; exit 1; }
           hdiutil detach "$DEV" || true; hdiutil detach "$MNT" || true
       - name: Guardar
