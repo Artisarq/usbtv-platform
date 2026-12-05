@@ -6,6 +6,7 @@
 {{> header}}
 <main id="contenido">
 <link rel="stylesheet" href="assets/css/instalar.css?v={{v_css}}">
+<link rel="stylesheet" href="assets/css/indicadores.css?v={{v_css}}">
 <div class="wrap">
   <div class="instalar-hero">
     <h1>Instala USBTV en tu pendrive.</h1>
@@ -24,7 +25,7 @@
   <div class="wrap">
     <div class="guia-cab">
       <h2 id="h-guia">Qué hacer mientras se descarga</h2>
-      <p class="guia-aviso"><span class="tag tag-no">Aún no logrado en un TV real</span> Los pasos 1 a 3 funcionan hoy. Los pasos 4 a 6 muestran el objetivo: ningún televisor ha arrancado todavía USBTV OS desde un pendrive. La pantalla final es una captura real de USBTV OS en emulación (PC x86_64).</p>
+      <p class="guia-aviso"><span class="tag tag-part">En proceso de implementación</span> Los pasos 1 a 3 ya funcionan. Los pasos 4 a 6 se están implementando: la versión publicada arranca en PC x86_64 y en emulación, y la versión para procesadores de televisor (ARM y MIPS) está en desarrollo. La pantalla final es USBTV OS de verdad, capturado en emulación. Cada televisor que arranque con USBTV OS e internet se suma solo a los <a href="#indicadores">indicadores</a>.</p>
     </div>
     <p class="guia-estado" id="guia-descarga" role="status" hidden></p>
     <div class="guia">
@@ -137,7 +138,7 @@
           <li data-paso="5"><button type="button" class="paso-btn"><span class="paso-n">5</span> Enciende el TV y elige USB</button>
             <p>Con el control remoto, en el menú de fuentes. <span class="tag tag-no">Depende del modelo</span></p></li>
           <li data-paso="6"><button type="button" class="paso-btn"><span class="paso-n">6</span> El televisor arranca USBTV OS</button>
-            <p>El procesador del TV lee el pendrive y carga Android. <span class="tag tag-no">Aún no logrado en un TV real</span> La pantalla es una captura en emulación.</p></li>
+            <p>El procesador del TV lee el pendrive y carga Android. <span class="tag tag-part">En proceso de implementación</span> La pantalla es una captura en emulación.</p></li>
         </ol>
         <div class="guia-controles" id="guia-controles" hidden>
           <button type="button" class="btn btn-ghost btn-sm" data-accion="anterior">Anterior</button>
@@ -151,6 +152,79 @@
   </div>
 </section>
 
+<section class="section section-indicadores" id="indicadores" aria-labelledby="h-ind">
+  <div class="wrap">
+    <div class="ind-cab">
+      <h2 id="h-ind">De chatarra digital a Smart TV</h2>
+      <p class="lead">Cada pendrive que alguien prepara con USBTV Installer y cada televisor que arranca USBTV OS con internet envía un aviso anónimo, si la persona lo acepta. Estos números salen de esos avisos, en vivo.</p>
+    </div>
+    <figure class="ind-escena" aria-labelledby="ind-escena-t">
+      <svg class="ind-svg" viewBox="0 0 1000 300" role="img" aria-labelledby="ind-escena-t" id="ind-svg" data-tv="0">
+        <title id="ind-escena-t">Ilustración conceptual: televisores apilados como chatarra pasan a una casa donde un televisor con USBTV sonríe. No es proporcional a las cifras.</title>
+        <g class="ind-monton">
+          <path class="ind-suelo" d="M40 262 L330 262"/>
+          <g transform="translate(60 196) rotate(-6)"><rect width="92" height="62" rx="6" class="ind-tv-viejo"/><path d="M14 18 l20 20 M60 12 l18 28" class="ind-grieta"/></g>
+          <g transform="translate(158 200) rotate(5)"><rect width="100" height="60" rx="6" class="ind-tv-viejo"/><path d="M22 14 l16 30" class="ind-grieta"/></g>
+          <g transform="translate(250 204) rotate(-3)"><rect width="70" height="56" rx="6" class="ind-tv-viejo"/></g>
+          <g transform="translate(96 138) rotate(4)"><rect width="96" height="62" rx="6" class="ind-tv-viejo"/><path d="M50 10 l-14 26 l16 18" class="ind-grieta"/></g>
+          <g transform="translate(200 146) rotate(-7)"><rect width="84" height="58" rx="6" class="ind-tv-viejo"/></g>
+          <g transform="translate(150 88) rotate(2)"><rect width="80" height="54" rx="6" class="ind-tv-viejo"/><path d="M20 12 l24 24" class="ind-grieta"/></g>
+          <text x="185" y="292" class="ind-txt ind-txt-c">Televisores sin uso</text>
+        </g>
+        <path class="ind-camino" d="M345 200 C 450 120, 560 120, 655 190"/>
+        <g class="ind-viajero" aria-hidden="true">
+          <rect x="-26" y="-18" width="52" height="36" rx="5" class="ind-tv-viajando"/>
+          <rect x="-8" y="16" width="16" height="7" rx="2" class="ind-usb"/>
+        </g>
+        <text x="500" y="108" class="ind-txt ind-txt-c">Un USB. Una segunda vida.</text>
+        <g class="ind-casa">
+          <path d="M660 150 L800 56 L940 150" class="ind-techo"/>
+          <rect x="680" y="146" width="240" height="116" class="ind-muro"/>
+          <rect x="716" y="168" width="132" height="84" rx="8" class="ind-tv-nuevo"/>
+          <g class="ind-cara">
+            <circle cx="764" cy="200" r="5" class="ind-ojo"/><circle cx="800" cy="200" r="5" class="ind-ojo"/>
+            <path class="ind-boca ind-boca-feliz" d="M758 222 Q782 244 806 222"/>
+            <path class="ind-boca ind-boca-espera" d="M762 228 L802 228"/>
+          </g>
+          <rect x="866" y="190" width="34" height="72" rx="3" class="ind-puerta"/>
+          <text x="800" y="292" class="ind-txt ind-txt-c" id="ind-casa-txt">Esperando el primer televisor</text>
+        </g>
+      </svg>
+      <figcaption class="small muted">Ilustración conceptual, no proporcional. Lo que vale son las cifras de abajo.</figcaption>
+    </figure>
+
+    <div class="ind-tablero" id="ind-tablero" data-estado="cargando">
+      <div class="ind-kpi ind-kpi-principal">
+        <p class="ind-kpi-t">Televisores recuperados</p>
+        <p class="ind-kpi-n" id="ind-tv">—</p>
+        <p class="ind-kpi-d">Arrancaron USBTV OS en hardware de televisor y avisaron con internet. Reporte automático del sistema, sin verificación física.</p>
+      </div>
+      <div class="ind-kpi">
+        <p class="ind-kpi-t">Pendrives preparados</p>
+        <p class="ind-kpi-n" id="ind-usb">—</p>
+        <p class="ind-kpi-d">Grabados y verificados por USBTV Installer.</p>
+      </div>
+      <div class="ind-kpi">
+        <p class="ind-kpi-t">Arranques que no cuentan como TV</p>
+        <p class="ind-kpi-n" id="ind-desc">—</p>
+        <p class="ind-kpi-d" id="ind-desc-d">Emulación (QEMU u otra máquina virtual), PC o placa de desarrollo.</p>
+      </div>
+      <div class="ind-grafico">
+        <h3 class="ind-g-t" id="ind-so-t">Pendrives preparados por sistema del computador</h3>
+        <ul class="ind-barras" id="ind-so" aria-labelledby="ind-so-t"></ul>
+      </div>
+      <div class="ind-grafico">
+        <h3 class="ind-g-t" id="ind-mod-t">Por modelo de televisor elegido</h3>
+        <div class="tabla-scroll"><table class="ind-tabla" aria-labelledby="ind-mod-t">
+          <thead><tr><th scope="col">Modelo</th><th scope="col" class="num">Pendrives</th><th scope="col" class="num">TV recuperados</th></tr></thead>
+          <tbody id="ind-mod"><tr><td colspan="3">Cargando…</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+    <p class="small muted" id="ind-pie">Datos de <a href="/api/contadores">/api/contadores</a>. Solo cuentan los pendrives cuyo dueño dejó marcada la casilla del aviso. Sin nombres, correos ni direcciones IP: el detalle está en <a href="privacidad.html#avisos">Privacidad</a>.</p>
+  </div>
+</section>
+
 {{> preparar-usb}}
 
 <div class="wrap">
@@ -161,7 +235,7 @@
       <dl class="hechos">
         <div><dt>Un pendrive</dt><dd>sin TV Box ni HDMI</dd></div>
         <div><dt>Android 12</dt><dd>base AOSP</dd></div>
-        <div><dt>Sin cuentas</dt><dd>ni cookies ni analítica</dd></div>
+        <div><dt>Sin cuentas</dt><dd>ni cookies ni analítica; aviso anónimo opcional</dd></div>
       </dl>
     </div>
     <section class="panel" aria-labelledby="h-panel">
@@ -305,4 +379,5 @@
 </section>
 </main>
 <script src="assets/js/instalar.js?v={{v_js}}" defer></script>
+<script src="assets/js/indicadores.js?v={{v_js}}" defer></script>
 {{> footer}}

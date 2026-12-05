@@ -25,4 +25,20 @@ for i in 1 2 3 4; do curl -s -o /dev/null -X POST -H "content-type: application/
 chk "limite diario por origen -> 429" '[ "$(curl -s -o /dev/null -w %{http_code} -X POST -H "content-type: application/json" -d "{\"fabricante\":\"LG\",\"modelo\":\"y\"}" $B/reportes)" = 429 ]'
 chk "reportes no se vuelven compatibilidad" '[ "$(curl -s $B/estado | python3 -c "import json,sys;print(json.load(sys.stdin)[\"niveles\"].get(\"fisica_verificada\",0))")" = 0 ]'
 chk "ruta desconocida -> 404" '[ "$(curl -s -o /dev/null -w %{http_code} $B/nada)" = 404 ]'
+# --- avisos anonimos: pendrive preparado y arranque reportado
+J='-H content-type:application/json'
+ID=0123456789abcdef0123456789abcdef; TK=$(printf 'f%.0s' $(seq 1 64))
+chk "aviso preparado sin consentimiento -> 400" '[ "$(curl -s -o /dev/null -w %{http_code} -X POST $J -d "{\"id\":\"$ID\",\"token\":\"$TK\"}" $B/avisos/preparado)" = 400 ]'
+chk "aviso preparado -> 201" '[ "$(curl -s -o /dev/null -w %{http_code} -X POST $J -d "{\"id\":\"$ID\",\"token\":\"$TK\",\"consentimiento\":true,\"modelo\":\"samsung-un28f4000-piloto\",\"so\":\"macos\",\"origen\":\"installer_gui\"}" $B/avisos/preparado)" = 201 ]'
+chk "aviso preparado repetido -> 200 (no duplica)" '[ "$(curl -s -o /dev/null -w %{http_code} -X POST $J -d "{\"id\":\"$ID\",\"token\":\"$TK\",\"consentimiento\":true,\"modelo\":\"x\"}" $B/avisos/preparado)" = 200 ]'
+chk "arranque con token falso -> 404" '[ "$(curl -s -o /dev/null -w %{http_code} -X POST $J -d "{\"id\":\"$ID\",\"token\":\"$(printf 'e%.0s' $(seq 1 64))\",\"arquitectura\":\"arm\"}" $B/avisos/arranque)" = 404 ]'
+chk "arranque en QEMU -> se registra como emulacion" 'curl -s -X POST $J -d "{\"id\":\"$ID\",\"token\":\"$TK\",\"arquitectura\":\"x86_64\",\"senales\":{\"dmi_vendor\":\"QEMU\"}}" $B/avisos/arranque | grep -q "\"cuenta_como_tv\":false"'
+C=$(curl -s $B/contadores)
+chk "contadores: 1 USB preparado" '[ "$(echo "$C" | python3 -c "import json,sys;print(json.load(sys.stdin)[\"usb_preparados\"])")" = 1 ]'
+chk "contadores: la emulacion no cuenta como TV" '[ "$(echo "$C" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d[\"tv_recuperados\"], d[\"arranques_descartados\"][\"emulacion\"])")" = "0 1" ]'
+ID2=fedcba9876543210fedcba9876543210
+curl -s -o /dev/null -X POST $J -d "{\"id\":\"$ID2\",\"token\":\"$TK\",\"consentimiento\":true,\"modelo\":\"samsung-un28f4000-piloto\",\"so\":\"windows\"}" $B/avisos/preparado
+chk "arranque ARM sin emulacion -> cuenta como TV" 'curl -s -X POST $J -d "{\"id\":\"$ID2\",\"token\":\"$TK\",\"arquitectura\":\"armeabi-v7a\",\"senales\":{\"hardware\":\"mt5398\"}}" $B/avisos/arranque | grep -q "\"cuenta_como_tv\":true"'
+chk "contadores: 1 TV recuperado" '[ "$(curl -s $B/contadores | python3 -c "import json,sys;print(json.load(sys.stdin)[\"tv_recuperados\"])")" = 1 ]'
+chk "no se guarda la IP en claro" '! "$W" d1 execute usbtv --local --persist-to "$P" --json --command "SELECT * FROM usb_preparados, avisos_limite" 2>/dev/null | grep -q "127.0.0.1"'
 echo "RESUMEN fallos=$fails"; exit $fails

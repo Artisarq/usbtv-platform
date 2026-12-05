@@ -4,3 +4,5 @@ ip_tables iptable_filter iptable_mangle iptable_nat iptable_raw ip6_tables ip6ta
 xt_CT xt_IDLETIMER xt_MASQUERADE xt_NFLOG xt_REDIRECT xt_TCPMSS xt_addrtype xt_bpf xt_comment xt_connmark xt_conntrack
 xt_length xt_limit xt_mark xt_owner xt_pkttype xt_policy xt_quota xt_socket xt_state xt_tcpudp xt_u32 ipt_REJECT ip6t_REJECT
 nf_conntrack_netlink nfnetlink_log snd-hda-intel snd-hda-codec-generic tun
+# particion USBTV_BOOT (FAT32): leer usbtv/registro.json del aviso de arranque
+vfat nls_cp437 nls_iso8859-1

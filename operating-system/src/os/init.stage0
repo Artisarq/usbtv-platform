@@ -17,6 +17,22 @@ if [ -z "$DEV" ]; then log "ERROR: no encuentro la particion $LABEL. Shell de re
 log "particion $LABEL en $DEV (espera ${i}s)"
 mkdir -p /usb /lower /ovl /newroot
 mount -t ext4 -o noatime $DEV /usb || { log "ERROR montando $DEV"; exec sh; }
+# Aviso anonimo de arranque (opcional): el instalador deja usbtv/registro.json en USBTV_BOOT si la persona lo acepto.
+# Se copia a la particion USBTV y sus datos pasan a Android como ro.boot.usbtv_aviso_* (los lee el launcher).
+# Si la persona borra el archivo de USBTV_BOOT o pone "consentimiento": false, no se avisa.
+REG=/usb/boot/registro.json; BOOTP=$(findfs LABEL=USBTV_BOOT 2>/dev/null)
+if [ -n "$BOOTP" ] && mkdir -p /bootp && mount -t vfat -o ro $BOOTP /bootp 2>/dev/null; then
+  if [ -f /bootp/usbtv/registro.json ]; then cp /bootp/usbtv/registro.json $REG; else rm -f $REG; fi
+  umount /bootp
+fi
+AVISO=""
+if [ -f $REG ] && grep -q '"consentimiento": *true' $REG; then
+  for k in id token modelo; do
+    v=$(sed -n "s/.*\"$k\": *\"\([0-9A-Za-z._-]*\)\".*/\1/p" $REG | head -n 1)
+    [ -n "$v" ] && AVISO="$AVISO androidboot.usbtv_aviso_$k=$v"
+  done
+  log "aviso de arranque: activado"
+fi
 . /usb/boot/slot.env 2>/dev/null
 [ -z "$ACTIVE" ] && ACTIVE=a
 TRIES=$(cat /usb/boot/tries_$ACTIVE 2>/dev/null || echo 0)
@@ -52,4 +68,4 @@ CMDL=$(cat /proc/cmdline)
 umount /proc /sys 2>/dev/null; mount --move /dev /newroot/dev 2>/dev/null
 # el init de Android (redroid) toma los androidboot.* de sus argumentos: se reenvian los de la linea del kernel
 BOOTARGS=""; for a in $CMDL; do case $a in androidboot.*) BOOTARGS="$BOOTARGS $a";; esac; done
-exec switch_root /newroot /init qemu=1 androidboot.hardware=redroid $BOOTARGS androidboot.usbtv_slot=$ACTIVE $DNSARGS
+exec switch_root /newroot /init qemu=1 androidboot.hardware=redroid $BOOTARGS androidboot.usbtv_slot=$ACTIVE $DNSARGS $AVISO

@@ -1,0 +1,22 @@
+// Pruebas de website/lib/avisos.mjs (node website/tests/test_avisos.mjs). [UNITARIA]
+import assert from 'node:assert/strict';
+import { clasificarArranque, validarPreparado, validarArranque, normalizarArquitectura } from '../lib/avisos.mjs';
+let n = 0; const t = (nombre, f) => { f(); n++; console.log('PASS', nombre); };
+const id = 'a'.repeat(32), token = 'b'.repeat(64);
+t('QEMU por DMI -> emulacion', () => assert.equal(clasificarArranque({ arquitectura: 'x86_64', senales: { dmi_vendor: 'QEMU', dmi_producto: 'Standard PC (Q35 + ICH9, 2009)' } }).clasificacion, 'emulacion'));
+t('bandera hypervisor -> emulacion', () => assert.equal(clasificarArranque({ arquitectura: 'arm64', senales: { hipervisor: true } }).clasificacion, 'emulacion'));
+t('virtio PCI -> emulacion', () => assert.equal(clasificarArranque({ arquitectura: 'arm64', senales: { pci_vendors: ['0x1af4'] } }).clasificacion, 'emulacion'));
+t('ARM virt (device tree) -> emulacion', () => assert.equal(clasificarArranque({ arquitectura: 'aarch64', senales: { dt_compatible: 'linux,dummy-virt' } }).clasificacion, 'emulacion'));
+t('emulado=true del cliente -> emulacion', () => assert.equal(clasificarArranque({ arquitectura: 'arm', emulado: true }).clasificacion, 'emulacion'));
+t('x86_64 fisico -> pc_fisico (no TV)', () => assert.equal(clasificarArranque({ arquitectura: 'x86_64', senales: { dmi_vendor: 'Dell Inc.' } }).clasificacion, 'pc_fisico'));
+t('Raspberry Pi -> placa_desarrollo', () => assert.equal(clasificarArranque({ arquitectura: 'arm64', senales: { dt_modelo: 'Raspberry Pi 4 Model B Rev 1.4' } }).clasificacion, 'placa_desarrollo'));
+t('ARM sin senales -> tv_candidato', () => assert.equal(clasificarArranque({ arquitectura: 'armeabi-v7a', senales: { hardware: 'mt5398' } }).clasificacion, 'tv_candidato'));
+t('arquitectura desconocida -> descartada', () => assert.equal(clasificarArranque({ arquitectura: 'riscv' }).clasificacion, 'emulacion'));
+t('normaliza arquitecturas', () => { assert.equal(normalizarArquitectura('aarch64'), 'arm64'); assert.equal(normalizarArquitectura('AMD64'), 'x86_64'); assert.equal(normalizarArquitectura('mipsel'), 'mips'); });
+t('preparado sin consentimiento -> error', () => assert.ok(validarPreparado({ id, token, modelo: 'x' }).error));
+t('preparado simulado -> error', () => assert.ok(validarPreparado({ id, token, consentimiento: true, simulacion: true }).error));
+t('preparado id invalido -> error', () => assert.ok(validarPreparado({ id: 'zz', token, consentimiento: true }).error));
+t('preparado valido, modelo raro -> otro', () => { const v = validarPreparado({ id, token, consentimiento: true, modelo: '<b>x</b>', so: 'macos', origen: 'app' }); assert.equal(v.fila.modelo_id, 'otro'); assert.equal(v.fila.so_pc, 'macos'); });
+t('preparado no guarda campos extra', () => { const v = validarPreparado({ id, token, consentimiento: true, modelo: 'samsung-un28f4000-piloto', nombre: 'Juan', email: 'a@b' }); assert.deepEqual(Object.keys(v.fila).sort(), ['id', 'modelo_id', 'origen', 'so_pc', 'token', 'version_instalador', 'version_os']); });
+t('arranque guarda motivos de la clasificacion', () => { const v = validarArranque({ id, token, arquitectura: 'x86_64', senales: { dmi_vendor: 'QEMU' } }); assert.equal(v.fila.clasificacion, 'emulacion'); assert.match(v.fila.senales, /QEMU/); });
+console.log(`RESUMEN ${n} pruebas OK`);

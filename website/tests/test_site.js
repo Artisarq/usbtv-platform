@@ -189,7 +189,13 @@ async function newPage(browser, vp, opts = {}) {
       await page.click('#pasos li[data-paso="6"] .paso-btn');
       check('instalar: el paso 6 se marca como actual', (await page.getAttribute('#pasos li[data-paso="6"]', 'aria-current')) === 'step');
       const aviso = await page.textContent('#instalar');
-      check('instalar: la guía dice que el arranque en un TV real aún no se logra', /Aún no logrado en un TV real/.test(aviso) && /emulación/.test(aviso));
+      check('instalar: la guía dice que los pasos 4 a 6 están en implementación y que la captura es de emulación', /En proceso de implementación/.test(aviso) && /emulación/.test(aviso));
+      await page.waitForFunction(() => document.getElementById('ind-tablero').getAttribute('data-estado') !== 'cargando', null, { timeout: 10000 }).catch(() => {});
+      const ind = await page.evaluate(() => ({ estado: document.getElementById('ind-tablero').getAttribute('data-estado'),
+        tv: document.getElementById('ind-tv').textContent, usb: document.getElementById('ind-usb').textContent }));
+      // el servidor de prueba no tiene /api: las cifras deben quedar en "—" (nunca inventadas); con API deben ser números
+      check('indicadores: cifras solo desde /api/contadores', ind.estado === 'error' ? ind.tv === '—' && ind.usb === '—' : /^\d[\d.]*$/.test(ind.tv) && /^\d[\d.]*$/.test(ind.usb), ind);
+      check('indicadores: la ilustración dice que es conceptual', /no proporcional/.test(await page.textContent('#indicadores')));
     } else {
       check('instalar: (portal) sin guía de instalación en esta raíz', true);
     }
