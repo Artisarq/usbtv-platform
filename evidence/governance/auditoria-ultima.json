@@ -1,11 +1,11 @@
 {
- "fecha_utc": "2026-12-04T07:52:06Z",
- "commit": "772dece",
+ "fecha_utc": "2026-12-05T03:52:19Z",
+ "commit": "111d1fc",
  "linea_base": "LB-2026-12-04",
  "resumen": {
-  "PASA": 14,
+  "PASA": 15,
   "FALLA": 0,
-  "PENDIENTE": 1,
+  "PENDIENTE": 0,
   "NO_VERIFICABLE": 1
  },
  "comprobaciones": [
@@ -48,8 +48,8 @@
   {
    "id": "G05",
    "nombre": "Existe la distribución 1.0.0-alpha.1 con manifiesto (R052)",
-   "resultado": "PENDIENTE",
-   "detalle": "releases/usbtv-os/1.0.0-alpha.1/manifest.json no está en esta rama (lo produce el hilo de la imagen)"
+   "resultado": "PASA",
+   "detalle": "releases/usbtv-os/1.0.0-alpha.1/manifest.json"
   },
   {
    "id": "G06",

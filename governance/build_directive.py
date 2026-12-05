@@ -197,6 +197,7 @@ Versiones anteriores conservadas como antecedentes históricos, experimentales y
 ## Parte 2. Enmienda constitucional E01 (texto íntegro y vigente)
 
 Fecha: {enmienda['fecha_utc']} · Mensaje del propietario `{enmienda['mensaje']}` · Fuente literal: `{enmienda['archivo']}`
+{"".join(chr(10) + f"Reenviada el {x['fecha_utc']} (`{x['mensaje']}`): {x['resultado']}." for x in enmienda.get('reenvios', []))}
 """)
     p.append(e_md)
     p.append(f"""
@@ -239,7 +240,7 @@ Una tarea conserva su estado real. Las simulaciones y la emulación nunca cuenta
 
 | Línea base | Fecha | Cambio | Fuente |
 |---|---|---|---|
-| {LINEA_BASE} | 2026-12-04 | Enmienda constitucional E01 incorporada; consolidación de D01–D{len(previas):02d} y B01–B{len(breves):02d} en un único documento; R051–R062 agregados; smarTV.usbtv.win reemplazado por app.usbtv.win; versión inicial USBTV 1.0 Alpha | `governance/fuentes/E01.txt` |
+| {LINEA_BASE} | 2026-12-04 (reconfirmada 2026-12-05) | Enmienda constitucional E01 incorporada; consolidación de D01–D{len(previas):02d} y B01–B{len(breves):02d} en un único documento; R051–R062 agregados; smarTV.usbtv.win reemplazado por app.usbtv.win; versión inicial USBTV 1.0 Alpha | `governance/fuentes/E01.txt` |
 
 Copia independiente bajo control del propietario: carpeta maestra USBTV del Mac (`USBTV_MASTER_DIRECTIVE.md` y `governance/`).
 """)

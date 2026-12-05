@@ -53,7 +53,9 @@ SMARTV_PERMITIDO = {"AGENTS.md", "governance/requisitos_protegidos.json", "gover
                     "governance/secciones.json", "governance/build_directive.py",
                     "scripts/audit_governance.py", "tests/governance/test_governance.py",
                     "evidence/governance/auditoria-ultima.json", "evidence/governance/auditoria-ultima.md",
-                    "evidence/governance/busqueda-directiva-original.md", "DECISIONS.md", "CHANGELOG.md"}
+                    "evidence/governance/busqueda-directiva-original.md", "DECISIONS.md", "CHANGELOG.md",
+                    # Informe de producción: registra que smartv.usbtv.win nunca existió en DNS.
+                    "documentation/informes/portal/VERIFICACION-PRODUCCION-2026-12-04.md"}
 
 
 def archivos_texto():
@@ -115,7 +117,10 @@ def g02():
     app = plantilla_app()
     patron = re.compile(r"<a\b[^>]*>(?:(?!</a>).)*Instalar USBTV(?:(?!</a>).)*</a>", re.S | re.I)
     botones, malos = [], []
-    for p in (ROOT / "website").rglob("*.html") if (ROOT / "website").exists() else []:
+    # E01§3 rige el botón del portal institucional (website/portal). En la propia
+    # plataforma (website/src, servida en app.usbtv.win) "Instalar USBTV" descarga el instalador.
+    portal = ROOT / "website" / "portal"
+    for p in portal.rglob("*.html") if portal.exists() else []:
         if "node_modules" in p.parts:
             continue
         for m in patron.finditer(p.read_text(errors="ignore")):
@@ -127,7 +132,7 @@ def g02():
                 malos.append(f"{p.relative_to(ROOT).as_posix()}: {href.group(1) if href else 'sin href'}")
     if not botones:
         return r("G02", "Botón Instalar USBTV apunta a https://app.usbtv.win (R051)", "PENDIENTE",
-                 "No hay botón 'Instalar USBTV' en esta rama; el portal nuevo está en la rama del hilo del portal")
+                 "No hay botón 'Instalar USBTV' en website/portal")
     return r("G02", "Botón Instalar USBTV apunta a https://app.usbtv.win (R051)",
              "FALLA" if malos else "PASA", f"{len(botones)} botones, {len(malos)} con destino incorrecto", errores=malos)
 

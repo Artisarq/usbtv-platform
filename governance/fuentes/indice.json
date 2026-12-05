@@ -119,7 +119,14 @@
    "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr1E2Qx3qTohjWh5SrY8XiRH",
    "titulo": "Enmienda constitucional de cumplimiento obligatorio y autonomía de ejecución",
    "archivo": "governance/fuentes/E01.txt",
-   "redaccion": null
+   "redaccion": null,
+   "reenvios": [
+    {
+     "fecha_utc": "2026-12-05T03:51:07Z",
+     "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrCkdJsJXHTknQVLNUktQp6N",
+     "resultado": "texto idéntico a E01 (19 550 caracteres, mismas 20 secciones); no hay cambios que incorporar"
+    }
+   ]
   }
  ]
 }

@@ -1,6 +1,6 @@
-# Auditoría de gobernanza — 2026-12-04T07:52:06Z
+# Auditoría de gobernanza — 2026-12-05T03:52:19Z
 
-Commit: `772dece` · Línea base: LB-2026-12-04 · Resumen: {'PASA': 14, 'FALLA': 0, 'PENDIENTE': 1, 'NO_VERIFICABLE': 1}
+Commit: `111d1fc` · Línea base: LB-2026-12-04 · Resumen: {'PASA': 15, 'FALLA': 0, 'PENDIENTE': 0, 'NO_VERIFICABLE': 1}
 
 | Id | Comprobación | Resultado | Detalle |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Commit: `772dece` · Línea base: LB-2026-12-04 · Resumen: {'PASA': 14, 'FALLA'
 | G02 | Botón Instalar USBTV apunta a https://app.usbtv.win (R051) | PASA | 5 botones, 0 con destino incorrecto |
 | G03 | usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059) | NO_VERIFICABLE | sin acceso de red a alguno de los dominios desde este entorno |
 | G04 | La directiva declara USBTV 1.0 Alpha (1.0.0-alpha.1) y app.usbtv.win (R051, R052) | PASA | Parte 1 de la directiva |
-| G05 | Existe la distribución 1.0.0-alpha.1 con manifiesto (R052) | PENDIENTE | releases/usbtv-os/1.0.0-alpha.1/manifest.json no está en esta rama (lo produce el hilo de la imagen) |
+| G05 | Existe la distribución 1.0.0-alpha.1 con manifiesto (R052) | PASA | releases/usbtv-os/1.0.0-alpha.1/manifest.json |
 | G06 | El texto de reemplazo de E01§6 está en la directiva (R053) | PASA | búsqueda literal |
 | G07 | La frase eliminada por E01§6 no rige en ningún documento (R053) | PASA | solo aparece citada dentro de la enmienda |
 | G08 | AGENTS.md y CLAUDE.md contienen las reglas de E01 (R054, R056, R057) | PASA | completo |

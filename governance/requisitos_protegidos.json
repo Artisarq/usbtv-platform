@@ -51,8 +51,8 @@
     "documentation/informes/portal/VERIFICACION-PRODUCCION-2026-12-04.md"
    ],
    "responsable": "hilo Crear portal de bienvenida usbtv.win (sitio) y hilo de gobernanza (texto)",
-   "estado": "En integración",
-   "nota": "Verificación en producción del hilo del portal (run de Actions 47260117172, 04-dic): DNS, HTTPS y certificados OK en usbtv.win, www y app; 5 botones Instalar USBTV a https://app.usbtv.win/; rutas 200 en ambos dominios. El informe entra a main con el PR del portal (rama claude/project-thread-8gu13e)."
+   "estado": "En auditoría",
+   "nota": "Verificación en producción del hilo del portal (run de Actions 47260117172, 04-dic): DNS, HTTPS y certificados OK en usbtv.win, www y app; 5 botones Instalar USBTV a https://app.usbtv.win/; rutas 200 en ambos dominios. El informe entra a main con el PR del portal (rama claude/project-thread-8gu13e). No pasa a 'Verificado en producción' porque G03 depende de red y la regla de R062 exige que todas sus pruebas pasen en cada ejecución, también sin red."
   },
   {
    "id": "R052",
@@ -78,8 +78,8 @@
     "product/FEATURES.json"
    ],
    "responsable": "hilo Entregar USBTV OS 0.4.1 Alpha como producto (imagen) y hilo de gobernanza (texto)",
-   "estado": "En corrección",
-   "nota": "Hilo de la imagen, 04-dic 07:51Z: artefactos de 'USBTV 1.0 Alpha — Edición de laboratorio' (1.0.0-alpha.1) en el PR #15 (borrador). Solo emulación QEMU: 18/20 pruebas OK, las 11 críticas OK; T13 falla por reinicio de system_server (defecto abierto) y T10 (AVI) no disponible. Falta fusionar el PR #15 y ejecutar publicar-imagen.yml."
+   "estado": "Publicado",
+   "nota": "Publicada el 2026-12-04T16:35:50Z como prerelease de GitHub (etiqueta usbtv-os-1.0.0-alpha.1, 14 archivos), canal Alpha de releases/channels.json, nombre público 'USBTV 1.0 Alpha — Edición de laboratorio'. Validación solo en emulación QEMU: 18/20 pruebas OK, 11/11 críticas; T13 (reinicio de system_server) es un defecto abierto y T10 (AVI) no está disponible. No es una versión estable ni está probada en un televisor."
   },
   {
    "id": "R053",
@@ -240,8 +240,8 @@
     "documentation/informes/portal/VERIFICACION-PRODUCCION-2026-12-04.md"
    ],
    "responsable": "hilo Crear portal de bienvenida usbtv.win",
-   "estado": "En integración",
-   "nota": "A 2026-12-04 no existe registro DNS smartv en la zona usbtv.win (solo @, app y www), así que no hay servicio anterior que redirigir. Verificación en producción del hilo del portal (run de Actions 47260117172, 04-dic): DNS, HTTPS y certificados OK en usbtv.win, www y app; 5 botones Instalar USBTV a https://app.usbtv.win/; rutas 200 en ambos dominios. El informe entra a main con el PR del portal (rama claude/project-thread-8gu13e)."
+   "estado": "En auditoría",
+   "nota": "A 2026-12-04 no existe registro DNS smartv en la zona usbtv.win (solo @, app y www), así que no hay servicio anterior que redirigir. Verificación en producción del hilo del portal (run de Actions 47260117172, 04-dic): DNS, HTTPS y certificados OK en usbtv.win, www y app; 5 botones Instalar USBTV a https://app.usbtv.win/; rutas 200 en ambos dominios. El informe entra a main con el PR del portal (rama claude/project-thread-8gu13e). No pasa a 'Verificado en producción' porque G03 depende de red y la regla de R062 exige que todas sus pruebas pasen en cada ejecución, también sin red."
   },
   {
    "id": "R060",

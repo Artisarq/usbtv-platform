@@ -33,6 +33,8 @@ Versiones anteriores conservadas como antecedentes históricos, experimentales y
 
 Fecha: 2026-12-04T02:59Z · Mensaje del propietario `cmsg_01TFCoqdSSy3jW1PcswAP6qr1E2Qx3qTohjWh5SrY8XiRH` · Fuente literal: `governance/fuentes/E01.txt`
 
+Reenviada el 2026-12-05T03:51:07Z (`cmsg_01TFCoqdSSy3jW1PcswAP6qrCkdJsJXHTknQVLNUktQp6N`): texto idéntico a E01 (19 550 caracteres, mismas 20 secciones); no hay cambios que incorporar.
+
 USBTV — ENMIENDA CONSTITUCIONAL DE CUMPLIMIENTO OBLIGATORIO Y AUTONOMÍA DE EJECUCIÓN  
 
 #### S001 · E01 §1. Aplicación transversal
@@ -584,15 +586,15 @@ Detalle completo (criterios de aceptación, pruebas, evidencias y responsables) 
 | ID | Requisito | Estado | Pruebas | Secciones |
 |---|---|---|---|---|
 | R001–R050 | Requisitos protegidos anteriores (texto original no localizado) | Bloqueado con evidencia | — | — |
-| R051 | Plataforma funcional oficial app.usbtv.win. | En integración | G01, G02, G03 | E01§2, E01§3, E01§17, D13§2, D13§3, D14 |
-| R052 | Versión inicial USBTV 1.0 Alpha. | En corrección | G04, G05 | E01§2, E01§4, E01§16 |
+| R051 | Plataforma funcional oficial app.usbtv.win. | En auditoría | G01, G02, G03 | E01§2, E01§3, E01§17, D13§2, D13§3, D14 |
+| R052 | Versión inicial USBTV 1.0 Alpha. | Publicado | G04, G05 | E01§2, E01§4, E01§16 |
 | R053 | Inmutabilidad del alcance hasta completar el proyecto. | En auditoría | G06, G07 | E01§6, E01§20, D03§24 |
 | R054 | Autonomía de ejecución ordinaria. | En auditoría | G08, G09 | E01§7, E01§12, E01§18, D03§2, D05§1 |
 | R055 | Prohibición de confirmaciones innecesarias. | En auditoría | G10 | E01§7, E01§20 |
 | R056 | Resolución autónoma de decisiones técnicas. | En auditoría | G08 | E01§8 |
 | R057 | Prohibición de trasladar tareas ejecutables al propietario. | En auditoría | G08, G11 | E01§9, D07§12 |
 | R058 | Continuidad entre tareas y sesiones. | En implementación | G11, G12 | E01§12, D02§15, D03§23, D05§7 |
-| R059 | Migración de dominio sin interrupciones injustificadas. | En integración | G03 | E01§3, D13§24 |
+| R059 | Migración de dominio sin interrupciones injustificadas. | En auditoría | G03 | E01§3, D13§24 |
 | R060 | Conservación de versiones históricas. | En auditoría | G13 | E01§4 |
 | R061 | Verificación de ausencia de instrucciones contradictorias. | Bloqueado con evidencia | G09, G14 | E01§1, E01§14 |
 | R062 | Prohibición de declarar terminado un proyecto incompleto. | En auditoría | G15, G16 | E01§13, E01§19, D03§24 |
@@ -5667,6 +5669,6 @@ cambia traslado de la plataforma funcional a smarTV.usbtv.win a app.usbtv.win �
 
 | Línea base | Fecha | Cambio | Fuente |
 |---|---|---|---|
-| LB-2026-12-04 | 2026-12-04 | Enmienda constitucional E01 incorporada; consolidación de D01–D14 y B01–B09 en un único documento; R051–R062 agregados; smarTV.usbtv.win reemplazado por app.usbtv.win; versión inicial USBTV 1.0 Alpha | `governance/fuentes/E01.txt` |
+| LB-2026-12-04 | 2026-12-04 (reconfirmada 2026-12-05) | Enmienda constitucional E01 incorporada; consolidación de D01–D14 y B01–B09 en un único documento; R051–R062 agregados; smarTV.usbtv.win reemplazado por app.usbtv.win; versión inicial USBTV 1.0 Alpha | `governance/fuentes/E01.txt` |
 
 Copia independiente bajo control del propietario: carpeta maestra USBTV del Mac (`USBTV_MASTER_DIRECTIVE.md` y `governance/`).
