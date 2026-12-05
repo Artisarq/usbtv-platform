@@ -1,0 +1,664 @@
+{
+ "formato": "usbtv-rtm/1",
+ "fecha": "2026-12-05",
+ "linea_base": "LB-2026-12-05",
+ "metodo": "Revisión del repositorio (rama main al 05-dic + PR 21), resultados de pruebas versionados, corridas de GitHub Actions y la release publicada. Cumplido = criterio de aceptación de la especificación satisfecho con evidencia; Parcial = hay implementación pero falta parte del criterio; Pendiente = no hay implementación o falta la prueba física. Emulación no cuenta como hardware real.",
+ "resumen": {
+  "Pendiente": 10,
+  "Parcial": 31,
+  "Cumplido": 9
+ },
+ "resumen_hardware_real": "0 requisitos verificados en un TV físico",
+ "requisitos": [
+  {
+   "id": "R001",
+   "nombre": "Pendrive convencional",
+   "trazabilidad": [
+    "S003",
+    "T003"
+   ],
+   "aceptacion": "Demostración física reproducible por modelo.",
+   "resultado": "Pendiente",
+   "nivel": "hardware_real",
+   "evidencia": "Pilotos y perfiles documentados (documentation/tv-piloto-UN28F4000AG.md, compatibility/seed.json).",
+   "falta": "Ningún TV físico ha arrancado nada desde un pendrive. Falta demostración física por modelo."
+  },
+  {
+   "id": "R002",
+   "nombre": "Conexión directa",
+   "trazabilidad": [
+    "S003",
+    "T003"
+   ],
+   "aceptacion": "Demostración física reproducible por modelo.",
+   "resultado": "Pendiente",
+   "nivel": "hardware_real",
+   "evidencia": "Sin evidencia física.",
+   "falta": "Demostración con el pendrive conectado directo al USB del TV."
+  },
+  {
+   "id": "R003",
+   "nombre": "Android personalizado",
+   "trazabilidad": [
+    "S026",
+    "T026"
+   ],
+   "aceptacion": "Imagen arranca y servicios declarados pasan pruebas.",
+   "resultado": "Parcial",
+   "nivel": "emulacion",
+   "evidencia": "releases/usbtv-os/1.0.0-alpha.1/TEST-REPORT.md: Android 12 personalizado arranca desde pendrive USB emulado en QEMU x86_64, 19/20 pruebas OK.",
+   "falta": "La base es una imagen redroid precompilada (userdebug, test-keys), no AOSP compilado desde fuente; solo x86_64; no hay imagen para el SoC de ningún TV (ARM/MediaTek)."
+  },
+  {
+   "id": "R004",
+   "nombre": "CPU original",
+   "trazabilidad": [
+    "S003",
+    "T003"
+   ],
+   "aceptacion": "Demostración física reproducible por modelo.",
+   "resultado": "Pendiente",
+   "nivel": "hardware_real",
+   "evidencia": "Solo QEMU (CPU emulada).",
+   "falta": "Ejecución en el procesador original de un TV."
+  },
+  {
+   "id": "R005",
+   "nombre": "No Smart prioritario",
+   "trazabilidad": [
+    "S020",
+    "T020"
+   ],
+   "aceptacion": "Registros sustentados, prioridad no Smart.",
+   "resultado": "Parcial",
+   "nivel": "investigacion",
+   "evidencia": "compatibility/seed.json: 21 registros con fuentes; TV piloto no Smart Samsung UN28F4000AG.",
+   "falta": "S020 pide 17 fabricantes con prioridad no Smart; los 21 registros son mayoritariamente familias Smart (Orsay, Tizen, webOS). La investigación de perfiles MT53xx/Sony 2015 está en el PR 5, sin fusionar."
+  },
+  {
+   "id": "R006",
+   "nombre": "USB 1.0+",
+   "trazabilidad": [
+    "S022",
+    "T022"
+   ],
+   "aceptacion": "Benchmark por plataforma; no inferir ejecución por reconocimiento.",
+   "resultado": "Pendiente",
+   "nivel": "investigacion",
+   "evidencia": "Kit de medición USB (core/research/probe_kit.py) solo en el PR 5, sin fusionar.",
+   "falta": "Benchmark USB por plataforma (Low/Full/High Speed, latencia, alimentación)."
+  },
+  {
+   "id": "R007",
+   "nombre": "Configuración web",
+   "trazabilidad": [
+    "S035",
+    "T035"
+   ],
+   "aceptacion": "Asistente consulta Core y usa imágenes precompiladas.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "app.usbtv.win: compatibilidad con filtro por fabricante, descargas de la imagen 1.0.0-alpha.1 e instalador.",
+   "falta": "No existe el asistente de S035 (fabricante, modelo, variante, año, idioma, resolución, apps) que consulte Core y elija una imagen precompilada; hoy hay una sola imagen x86_64."
+  },
+  {
+   "id": "R008",
+   "nombre": "Entry Launcher",
+   "trazabilidad": [
+    "S023",
+    "T023"
+   ],
+   "aceptacion": "Binario específico y prueba en entorno declarado; no APK universal.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "launcher/src/hello.c: binario nativo de prueba (zig+musl, reproducible) validado en QEMU.",
+   "falta": "Binario específico por arquitectura de TV que identifique dispositivo, perfil, integridad y recuperación, probado en el entorno declarado."
+  },
+  {
+   "id": "R009",
+   "nombre": "Sin HDMI externo",
+   "trazabilidad": [
+    "S004",
+    "T004"
+   ],
+   "aceptacion": "Inspección del montaje y ejecución local.",
+   "resultado": "Pendiente",
+   "nivel": "hardware_real",
+   "evidencia": "Nada usa HDMI externo, pero no hay montaje físico que inspeccionar.",
+   "falta": "Inspección del montaje real."
+  },
+  {
+   "id": "R010",
+   "nombre": "Sin PC durante uso",
+   "trazabilidad": [
+    "S004",
+    "T004"
+   ],
+   "aceptacion": "Inspección del montaje y ejecución local.",
+   "resultado": "Pendiente",
+   "nivel": "hardware_real",
+   "evidencia": "En QEMU el sistema funciona sin PC adicional, pero eso es emulación.",
+   "falta": "Prueba en TV real sin PC conectado."
+  },
+  {
+   "id": "R011",
+   "nombre": "USD 0",
+   "trazabilidad": [
+    "S006",
+    "T006"
+   ],
+   "aceptacion": "Auditoría de cuotas y facturación cero.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "No se registran cobros ni tarjetas; infraestructura gratuita (GitHub Actions público, Cloudflare Pages/D1).",
+   "falta": "Falta INFRASTRUCTURE.md con cuotas y fecha, y la auditoría de facturación cero (S006, S044)."
+  },
+  {
+   "id": "R012",
+   "nombre": "Conservación",
+   "trazabilidad": [
+    "S007",
+    "T007"
+   ],
+   "aceptacion": "Diff, respaldo y regresión aprobada.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "Versiones 0.x conservadas; respaldos en /mnt/project-files y la copia maestra del Mac; regresión en CI.",
+   "falta": "Los PR 5, 6 y 9 (Core, Guardian/Apps, Nano) siguen abiertos sin integrar. La copia del Mac no tiene la línea base LB-2026-12-05."
+  },
+  {
+   "id": "R013",
+   "nombre": "Descargas reales",
+   "trazabilidad": [
+    "S053",
+    "T053"
+   ],
+   "aceptacion": "Descarga real y arranque reproducible; no certificar TV.",
+   "resultado": "Cumplido",
+   "nivel": "laboratorio",
+   "evidencia": "Release usbtv-os-1.0.0-alpha.1 publicada (prerelease, 14 archivos); SHA-256 verificado descargando; usbtv.win/descargas la enlaza.",
+   "falta": "Solo edición de laboratorio x86_64; no certifica ningún TV."
+  },
+  {
+   "id": "R014",
+   "nombre": "Emulación separada",
+   "trazabilidad": [
+    "S091",
+    "T091"
+   ],
+   "aceptacion": "Evidencia específica por nivel y modelo.",
+   "resultado": "Cumplido",
+   "nivel": "proceso",
+   "evidencia": "TEST-REPORT dice 'Esto es emulación'; la plataforma separa indicadores de desarrollo, emulación, hardware e integral (estado.html).",
+   "falta": ""
+  },
+  {
+   "id": "R015",
+   "nombre": "Firmware protegido",
+   "trazabilidad": [
+    "S018",
+    "T018"
+   ],
+   "aceptacion": "Prototipos o evidencia; sin modificación persistente no autorizada.",
+   "resultado": "Parcial",
+   "nivel": "investigacion",
+   "evidencia": "No se ha modificado ningún firmware. firmware-registry/research/execution-methods.json.",
+   "falta": "S018 pide prototipos o evidencia de arranque externo autorizado (RAM, chainload reversible, recuperación oficial). No hay prototipo."
+  },
+  {
+   "id": "R016",
+   "nombre": "Recuperación",
+   "trazabilidad": [
+    "S040",
+    "T040"
+   ],
+   "aceptacion": "Recuperación reproducible; no garantizar extracción USB sin prueba.",
+   "resultado": "Parcial",
+   "nivel": "emulacion",
+   "evidencia": "Ranuras A/B con vuelta automática probada en QEMU (tests/results/usbtv-os/prueba-rollback-qemu.txt); RECOVERY.md; documentation/manual-recuperacion.md.",
+   "falta": "Recuperación por plataforma de TV real."
+  },
+  {
+   "id": "R017",
+   "nombre": "Dos dominios",
+   "trazabilidad": [
+    "S056",
+    "T056"
+   ],
+   "aceptacion": "HTTPS, navegación y E2E en ambos.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "usbtv.win y app.usbtv.win con HTTPS; botón Instalar apunta a app (A02 PASA).",
+   "falta": "La última corrida de 'Verificar producción' en main (05-dic 04:11 UTC) falla: el beacon de Cloudflare Web Analytics que Cloudflare inyecta lo bloquea la CSP y la prueba lo cuenta como error de JavaScript."
+  },
+  {
+   "id": "R018",
+   "nombre": "Catálogo verificable",
+   "trazabilidad": [
+    "S032",
+    "T032"
+   ],
+   "aceptacion": "Ambos sitios generados desde fuente central.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "product/FEATURES.json central; website/build.py y portal_build.py lo leen.",
+   "falta": "Verificar que cada entrada tenga todos los campos de S032 (arquitectura, plataforma, nivel, evidencia, límites, fecha)."
+  },
+  {
+   "id": "R019",
+   "nombre": "Autenticidad",
+   "trazabilidad": [
+    "S050",
+    "T050"
+   ],
+   "aceptacion": "Installer verifica autenticidad e integridad; secretos ausentes.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "Firmas Ed25519 en listas, manifiestos y actualizaciones; el instalador verifica (usb-creator/installer_gui/motor.py, claves-publicas.json); workflow firma.yml.",
+   "falta": "Sin SBOM, escaneo de vulnerabilidades ni de secretos en CI (S050: Syft/Grype/Trivy/Cosign a evaluar)."
+  },
+  {
+   "id": "R020",
+   "nombre": "Sin cambios unilaterales",
+   "trazabilidad": [
+    "S010",
+    "T010"
+   ],
+   "aceptacion": "Cambio no autorizado rechazado en prueba controlada.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "Directiva generada desde fuentes literales con SHA-256; la auditoría falla si se cambia el alcance.",
+   "falta": "La rama main no tiene protección (API: protected=false). No hay prueba controlada de rechazo de un cambio no autorizado (S010)."
+  },
+  {
+   "id": "R021",
+   "nombre": "Sostenibilidad",
+   "trazabilidad": [
+    "S005",
+    "T005"
+   ],
+   "aceptacion": "Portal comunica propósito y distingue impacto potencial de real.",
+   "resultado": "Cumplido",
+   "nivel": "web",
+   "evidencia": "El portal comunica reutilización y separa impacto potencial de real ('Hoy USBTV no funciona en ningún televisor verificado').",
+   "falta": ""
+  },
+  {
+   "id": "R022",
+   "nombre": "Economía circular",
+   "trazabilidad": [
+    "S005",
+    "T005"
+   ],
+   "aceptacion": "Portal comunica propósito y distingue impacto potencial de real.",
+   "resultado": "Cumplido",
+   "nivel": "web",
+   "evidencia": "Igual que R021: sección de sostenibilidad y calculadora con aviso de impacto potencial.",
+   "falta": ""
+  },
+  {
+   "id": "R023",
+   "nombre": "Inclusión",
+   "trazabilidad": [
+    "S065",
+    "T065"
+   ],
+   "aceptacion": "Lenguaje sencillo y pruebas de comprensión.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "Lenguaje sencillo en portal y guía.",
+   "falta": "Faltan las pruebas de comprensión con público objetivo (S065)."
+  },
+  {
+   "id": "R024",
+   "nombre": "Portal educativo",
+   "trazabilidad": [
+    "S059",
+    "T059"
+   ],
+   "aceptacion": "Animación funcional y ligera en Pages.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "Portal en HTML/CSS/JS propio, sin Flash, recursos locales.",
+   "falta": "No verifiqué una animación educativa funcional en Pages (S059)."
+  },
+  {
+   "id": "R025",
+   "nombre": "Diseño accesible",
+   "trazabilidad": [
+    "S071",
+    "T071"
+   ],
+   "aceptacion": "Auditoría automática y manual; presupuesto de rendimiento.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "axe sin violaciones en 1440x900 y 390x844 (website/tests/results/portal/chromium); Lighthouse configurado.",
+   "falta": "Revisión manual WCAG 2.2 AA y presupuesto de rendimiento documentado; axe solo cubre el portal en 2 tamaños."
+  },
+  {
+   "id": "R026",
+   "nombre": "UI UX Pro Max",
+   "trazabilidad": [
+    "S067",
+    "T067"
+   ],
+   "aceptacion": "Ejecución real demostrada de ambos.",
+   "resultado": "Cumplido",
+   "nivel": "diseno",
+   "evidencia": "UI UX Pro Max integrado (.claude/skills, design-office/ui-ux-pro-max) y usado en las propuestas de diseño.",
+   "falta": ""
+  },
+  {
+   "id": "R027",
+   "nombre": "Avoid AI Design",
+   "trazabilidad": [
+    "S070",
+    "T070"
+   ],
+   "aceptacion": "Prueba controlada del hook.",
+   "resultado": "Cumplido",
+   "nivel": "diseno",
+   "evidencia": "Avoid AI Design con hook y workflow (design-office/hooks, portal-calidad.yml).",
+   "falta": ""
+  },
+  {
+   "id": "R028",
+   "nombre": "Infraestructura gratuita",
+   "trazabilidad": [
+    "S044",
+    "T044"
+   ],
+   "aceptacion": "Verificar condiciones oficiales y costo cero.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "Solo servicios gratuitos en uso.",
+   "falta": "INFRASTRUCTURE.md con condiciones oficiales, cuotas y fecha (S044)."
+  },
+  {
+   "id": "R029",
+   "nombre": "Evidencias",
+   "trazabilidad": [
+    "S094",
+    "T094"
+   ],
+   "aceptacion": "Cálculo desde evidencias; sin porcentajes inventados.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "Evidencias por release y auditoría de gobernanza.",
+   "falta": "PROJECT_STATE.json, TASK_QUEUE.json y BLOCKERS.json están desactualizados (28-nov); S094 pide sincronizarlos."
+  },
+  {
+   "id": "R030",
+   "nombre": "Líneas complementarias",
+   "trazabilidad": [
+    "S033",
+    "T033"
+   ],
+   "aceptacion": "Pruebas e indicadores separados.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "platform-adapters/ con Orsay, Tizen, webOS, Android TV y web-tv.",
+   "falta": "La versión con pruebas y catálogo firmado está en el PR 6, sin fusionar; no hay indicadores separados por plataforma Smart."
+  },
+  {
+   "id": "R031",
+   "nombre": "Privacidad",
+   "trazabilidad": [
+    "S051",
+    "T051"
+   ],
+   "aceptacion": "Auditoría de red, inventario y permisos de redistribución.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "Sin cookies ni formularios; CSP estricta; página de privacidad.",
+   "falta": "Cloudflare Web Analytics está activado en la zona e inyecta un beacon (bloqueado por la CSP). Falta el inventario de licencias de redistribución de la imagen Android (redroid, kernel, firmware)."
+  },
+  {
+   "id": "R032",
+   "nombre": "Contenidos legales",
+   "trazabilidad": [
+    "S043",
+    "T043"
+   ],
+   "aceptacion": "Cero canales sin autorización publicada.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "Guardian sin fuentes de terceros; solo canales con autorización documentada; listas propias firmadas.",
+   "falta": "Registro completo por fuente (titular, licencia, restricciones, fecha, resultado) de S043."
+  },
+  {
+   "id": "R033",
+   "nombre": "Persistencia",
+   "trazabilidad": [
+    "S095",
+    "T095"
+   ],
+   "aceptacion": "Inventario y restauración; secretos protegidos.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "Copias en GitHub, /mnt/project-files y carpeta USBTV del Mac.",
+   "falta": "La copia del Mac no tiene lo hecho desde el 04-dic; falta prueba de restauración (S095)."
+  },
+  {
+   "id": "R034",
+   "nombre": "Pruebas reproducibles",
+   "trazabilidad": [
+    "S092",
+    "T092"
+   ],
+   "aceptacion": "Logs con plataforma, configuración, fecha, versión y resultado.",
+   "resultado": "Cumplido",
+   "nivel": "emulacion",
+   "evidencia": "Registros con plataforma, configuración, fecha, versión y resultado en TEST-REPORT y tests/results.",
+   "falta": "Cubre emulación; no hay registros de hardware real."
+  },
+  {
+   "id": "R035",
+   "nombre": "Sin ficción",
+   "trazabilidad": [
+    "S088",
+    "T088"
+   ],
+   "aceptacion": "Auditoría de diff y resultados inmutables.",
+   "resultado": "Cumplido",
+   "nivel": "proceso",
+   "evidencia": "Pruebas fallidas y no disponibles se informan (T10); correcciones publicadas cuando hubo errores de informe.",
+   "falta": ""
+  },
+  {
+   "id": "R036",
+   "nombre": "Benchmark",
+   "trazabilidad": [
+    "S072",
+    "T072"
+   ],
+   "aceptacion": "URLs verificadas e inventario de 14 sitios.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "design-office/references/REFERENTES.md: 11 de 12 referentes capturados (Xiaomi 403 documentado).",
+   "falta": "S072 pide inventario de 14 sitios (incluidos los dos propios) con URLs verificadas."
+  },
+  {
+   "id": "R037",
+   "nombre": "Capturas reales",
+   "trazabilidad": [
+    "S074",
+    "T074"
+   ],
+   "aceptacion": "Archivos reales o bloqueo individual documentado; no eludir controles.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "Capturas reales con Playwright: referentes en 1440x900 y 390x844 (artefacto de la corrida 47010548466), propuestas de diseño.",
+   "falta": "S074 pide 4 tamaños (1920x1080, 1440x900, 768x1024, 390x844), viewport y página completa: 112 previstas. Hay unas 22 de referentes."
+  },
+  {
+   "id": "R038",
+   "nombre": "Siluetas",
+   "trazabilidad": [
+    "S076",
+    "T076"
+   ],
+   "aceptacion": "Derivados reproducibles por captura válida.",
+   "resultado": "Pendiente",
+   "nivel": "web",
+   "evidencia": "No hay derivados.",
+   "falta": "Siluetas (gris, desenfoque, contraste, bordes, bloques, densidad) por captura válida (S076)."
+  },
+  {
+   "id": "R039",
+   "nombre": "Simulador",
+   "trazabilidad": [
+    "S062",
+    "T062"
+   ],
+   "aceptacion": "Interacción real y etiqueta conceptual visible.",
+   "resultado": "Pendiente",
+   "nivel": "web",
+   "evidencia": "Solo un 'antes/después' estático rotulado 'Simulación visual'.",
+   "falta": "Simulador interactivo de S062 (elegir TV/USB, conectar, elegir launcher, arranque conceptual)."
+  },
+  {
+   "id": "R040",
+   "nombre": "Calculadora",
+   "trazabilidad": [
+    "S063",
+    "T063"
+   ],
+   "aceptacion": "Fórmulas verificadas y supuestos visibles.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "Calculadora en el portal: peso y dos precios, sin factores inventados.",
+   "falta": "Faltan cantidad, años, costos, residuos aplazados, años acumulados y ahorro bruto/neto (S063)."
+  },
+  {
+   "id": "R041",
+   "nombre": "ADR",
+   "trazabilidad": [
+    "S082",
+    "T082"
+   ],
+   "aceptacion": "ADR completo antes de decisión importante.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "DECISIONS.md con hechos y decisiones.",
+   "falta": "No sigue el formato ADR de S082 (alternativas, costos, seguridad, reversibilidad, PoC)."
+  },
+  {
+   "id": "R042",
+   "nombre": "Regresión",
+   "trazabilidad": [
+    "S085",
+    "T085"
+   ],
+   "aceptacion": "Todas puertas aplicables aprobadas.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "CI con pruebas y regresión en cada PR.",
+   "falta": "No se aplican formalmente las 12 Quality Gates G0-G11 por entregable (S085)."
+  },
+  {
+   "id": "R043",
+   "nombre": "Control de parciales",
+   "trazabilidad": [
+    "S086",
+    "T086"
+   ],
+   "aceptacion": "Inspección funcional y estado honesto.",
+   "resultado": "Cumplido",
+   "nivel": "proceso",
+   "evidencia": "Estados honestos: la release se llama 'Edición de laboratorio'; la web marca la simulación; nada se presenta como terminado.",
+   "falta": ""
+  },
+  {
+   "id": "R044",
+   "nombre": "Auditoría independiente",
+   "trazabilidad": [
+    "S089",
+    "T089"
+   ],
+   "aceptacion": "Registrar independencia real o limitación.",
+   "resultado": "Pendiente",
+   "nivel": "proceso",
+   "evidencia": "Sin registro.",
+   "falta": "Registrar la independencia real o la limitación, con segunda revisión explícita (S089)."
+  },
+  {
+   "id": "R045",
+   "nombre": "Trazabilidad",
+   "trazabilidad": [
+    "S084",
+    "T084"
+   ],
+   "aceptacion": "Sin requisitos huérfanos.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "governance/TRAZABILIDAD.md y este archivo; A17 sin huérfanos.",
+   "falta": "Completar implementación, prueba y responsable por requisito a medida que se cierren."
+  },
+  {
+   "id": "R046",
+   "nombre": "Control de cambios",
+   "trazabilidad": [
+    "S010",
+    "T010"
+   ],
+   "aceptacion": "Cambio no autorizado rechazado en prueba controlada.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "Igual que R020.",
+   "falta": "Protección de rama y prueba controlada."
+  },
+  {
+   "id": "R047",
+   "nombre": "Continuidad",
+   "trazabilidad": [
+    "S097",
+    "T097"
+   ],
+   "aceptacion": "Nueva sesión recupera estado sin reiniciar.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "AGENTS.md y directiva describen cómo reanudar.",
+   "falta": "Faltan NEXT_ACTIONS y RISK, y PROJECT_STATE al día (S097)."
+  },
+  {
+   "id": "R048",
+   "nombre": "Bloqueos",
+   "trazabilidad": [
+    "S090",
+    "T090"
+   ],
+   "aceptacion": "Registro con próxima acción; no detener líneas independientes.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "BLOCKERS.json existe.",
+   "falta": "Está desactualizado: B02 y B03 ya se resolvieron (DNS y sitio activos desde el 04-dic) y no figuran bloqueos actuales."
+  },
+  {
+   "id": "R049",
+   "nombre": "Verificación producción",
+   "trazabilidad": [
+    "S093",
+    "T093"
+   ],
+   "aceptacion": "E2E y capturas; separar web de hardware.",
+   "resultado": "Parcial",
+   "nivel": "web",
+   "evidencia": "Workflow verificar-produccion.yml con Chromium, Firefox y WebKit en ambos dominios.",
+   "falta": "La última corrida falla por el beacon de Cloudflare (ver R017)."
+  },
+  {
+   "id": "R050",
+   "nombre": "Cierre objetivo",
+   "trazabilidad": [
+    "S099",
+    "T099"
+   ],
+   "aceptacion": "Inventario completo y aceptación física por modelo.",
+   "resultado": "Pendiente",
+   "nivel": "integral",
+   "evidencia": "Alpha de laboratorio publicada.",
+   "falta": "Cierre real: TV no Smart físico arrancando Android desde pendrive, con aceptación por modelo, y los 58 entregables."
+  }
+ ]
+}

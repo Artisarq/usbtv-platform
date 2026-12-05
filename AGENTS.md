@@ -1,6 +1,6 @@
 # AGENTS.md — Reglas para agentes que trabajan en USBTV
 
-Línea base: **LB-2026-12-04**. Norma superior: `USBTV_MASTER_DIRECTIVE.md` (Parte 2, enmienda E01). Si este archivo y la directiva difieren, manda la directiva.
+Línea base: **LB-2026-12-05**. Norma superior: `USBTV_MASTER_DIRECTIVE.md` (Parte 2, enmienda E01). Si este archivo y la directiva difieren, manda la directiva.
 
 ## Identificación
 
@@ -68,5 +68,5 @@ Toda interfaz usa UI UX Pro Max (experiencia) y Avoid AI Design (dirección art�
 ## Gobernanza automática
 
 - `python3 governance/build_directive.py` regenera la directiva y la matriz desde `governance/fuentes/`.
-- `python3 scripts/audit_governance.py` ejecuta las comprobaciones G01–G16 y escribe `evidence/governance/auditoria-ultima.json`.
+- `python3 scripts/audit_governance.py` ejecuta las comprobaciones A01–A17 y escribe `evidence/governance/auditoria-ultima.json`.
 - CI: `.github/workflows/gobernanza.yml`.

@@ -51,6 +51,34 @@ class TestDirectiva(unittest.TestCase):
             self.assertIn(q["estado"], req["estados_validos"])
 
 
+class TestEspecificacion(unittest.TestCase):
+    def test_conteos_de_la_especificacion_integral(self):
+        e = json.loads((ROOT / "governance" / "especificacion.json").read_text())
+        self.assertEqual(sorted(e["secciones"]), [f"S{i:03d}" for i in range(1, 101)])
+        self.assertTrue(all(v["prueba"] == "T" + k[1:] for k, v in e["secciones"].items()))
+        self.assertEqual(sorted(e["requisitos"]), [f"R{i:03d}" for i in range(1, 63)])
+        self.assertEqual(len(e["entregables"]), 58)
+        self.assertEqual(len(e["quality_gates"]), 12)
+        self.assertEqual(len(e["lineas"]), 12)
+        self.assertEqual(e["capturas_previstas"], 112)
+
+    def test_fuente_o01_sin_ruta_local(self):
+        self.assertNotIn("/Users/", (ROOT / "governance" / "fuentes" / "O01.txt").read_text())
+
+    def test_matriz_r001_r050(self):
+        m = json.loads((ROOT / "governance" / "REQUIREMENTS_TRACEABILITY_MATRIX.json").read_text())
+        ids = [r["id"] for r in m["requisitos"]]
+        self.assertEqual(ids, [f"R{i:03d}" for i in range(1, 51)])
+        for r in m["requisitos"]:
+            self.assertIn(r["resultado"], {"Cumplido", "Parcial", "Pendiente"})
+            self.assertTrue(r["evidencia"])
+            if r["resultado"] != "Cumplido":
+                self.assertTrue(r["falta"], r["id"])
+            # Nada se declara cumplido en hardware real sin evidencia física (R062).
+            if r["nivel"] in {"hardware_real", "integral"}:
+                self.assertNotEqual(r["resultado"], "Cumplido", r["id"])
+
+
 class TestAuditoria(unittest.TestCase):
     def test_auditoria_sin_fallas(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "audit_governance.py"), "--sin-red"],
