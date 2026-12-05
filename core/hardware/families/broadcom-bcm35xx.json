@@ -1,0 +1,60 @@
+{
+ "id": "broadcom-bcm35xx",
+ "nombre": "Broadcom BCM35xx DTV (2008-2009, MIPS)",
+ "campos": {
+  "arquitectura": {
+   "v": "mips",
+   "src": [
+    "bcm3556",
+    "bcm3548-3549"
+   ]
+  },
+  "anio": {
+   "v": 2008,
+   "src": [
+    "bcm3556"
+   ]
+  },
+  "controlador_usb": {
+   "v": "2 × USB 2.0",
+   "src": [
+    "bcm3556",
+    "bcm3548-3549"
+   ]
+  },
+  "conectividad": {
+   "v": "Ethernet MAC+PHY integrados en el SoC (el TV puede no tener el conector)",
+   "src": [
+    "bcm3556",
+    "bcm3548-3549"
+   ]
+  }
+ },
+ "mecanismos": [],
+ "lineas_investigacion": [
+  {
+   "id": "bcm35xx-modelos",
+   "titulo": "Identificar televisores anteriores a 2010 con BCM3548/3549/3556",
+   "causa": "Las fuentes describen el chip, no los televisores que lo usan.",
+   "componentes": [
+    "SoC MIPS32 400 MHz",
+    "USB 2.0"
+   ],
+   "siguiente_paso": "Buscar códigos GPL de TV 2008-2010 (Sony, LG, Panasonic) que mencionen bcm35xx.",
+   "reutilizacion": "Generación MIPS 2008-2010"
+  },
+  {
+   "id": "bcm35xx-android",
+   "titulo": "Viabilidad de Android en MIPS32 a 400 MHz",
+   "causa": "Edición Nano: hay que medir si un Android mínimo cabe y responde.",
+   "componentes": [
+    "MIPS32",
+    "RAM desconocida"
+   ],
+   "siguiente_paso": "Medir en QEMU MIPS (malta) un userspace mínimo; el launcher USBTV ya corre en mipsel (ciclo 1).",
+   "reutilizacion": "Cualquier TV MIPS"
+  }
+ ],
+ "notas": "Familia anterior a 2010, incluida por la sección 9.",
+ "ultima_revision": "2026-11-30"
+}

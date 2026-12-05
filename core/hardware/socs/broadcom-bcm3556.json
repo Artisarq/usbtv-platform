@@ -1,0 +1,39 @@
+{
+ "id": "broadcom-bcm3556",
+ "vendor": "Broadcom",
+ "nombre": "BCM3556",
+ "familia": "broadcom-bcm35xx",
+ "campos": {
+  "arquitectura": {
+   "v": "mips",
+   "src": [
+    "bcm3556"
+   ]
+  },
+  "procesador": {
+   "v": "MIPS32 doble núcleo CMT, 400 MHz",
+   "src": [
+    "bcm3556"
+   ]
+  },
+  "controlador_usb": {
+   "v": "2 × USB 2.0",
+   "src": [
+    "bcm3556"
+   ]
+  },
+  "conectividad": {
+   "v": "Ethernet MAC+PHY integrados",
+   "src": [
+    "bcm3556"
+   ]
+  },
+  "anio": {
+   "v": 2008,
+   "src": [
+    "bcm3556"
+   ]
+  }
+ },
+ "ultima_revision": "2026-11-30"
+}

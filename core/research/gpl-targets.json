@@ -1,0 +1,5 @@
+{"nota": "Páginas de código GPL a analizar con gpl_probe.py en GitHub Actions (el proxy de las sesiones cloud bloquea estos sitios).",
+ "paginas": [
+  {"modelo": "sony-kdl-32r300c", "url": "https://oss.sony.net/Products/Linux/TV/KDL-32R300C_Ver9137.html"},
+  {"modelo": "sony-kdl-32r500c", "url": "https://oss.sony.net/Products/Linux/TV/KDL-32R500C.html"}
+ ]}

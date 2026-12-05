@@ -32,6 +32,13 @@ jobs:
           set -o pipefail
           (cd tests/updater && python -m unittest -v test_updater.py) 2>&1 | tee -a resultados.txt
           (cd tests/installer && python -m unittest -v test_installer.py) 2>&1 | tee -a resultados.txt
+      - name: "[SIMULADA] USBTV Core: perfiles tecnicos, kit de caracterizacion USB y sonda GPL"
+        run: |
+          set -o pipefail
+          python core/profiles/usbtv_core.py validar | tee -a resultados.txt
+          python -m unittest -v tests/core_profiles/test_core_profiles.py 2>&1 | tee -a resultados.txt
+          python core/profiles/usbtv_core.py exportar /tmp/core-index.json
+          diff -q core/hardware/core-index.json /tmp/core-index.json || { echo "core-index.json desactualizado: ejecutar usbtv_core.py exportar core/hardware/core-index.json"; exit 1; }
       - name: Validar Firmware Registry
         run: python firmware-registry/tools/registry.py validar | tee -a resultados.txt
       - name: "[SIMULADA] API + D1 local (wrangler)"

@@ -1,0 +1,10 @@
+{"nota": "Criterios para ordenar candidatos a la PRIMERA prueba física. Solo cuentan datos con fuente. Un puntaje alto no significa que el TV pueda arrancar USBTV OS.",
+ "criterios": [
+  {"id": "via_no_permanente", "puntos": 10, "texto": "Tiene una vía de ejecución desde USB documentada y no permanente"},
+  {"id": "codigo_fuente_por_modelo", "puntos": 4, "texto": "El fabricante publica el código GPL (kernel, bootloader) de ese modelo exacto"},
+  {"id": "kernel_publico_familia", "puntos": 3, "texto": "Hay un kernel conocido (versión o código) para el modelo o su familia"},
+  {"id": "arquitectura_con_fuente", "puntos": 2, "texto": "La arquitectura de CPU está identificada con fuente"},
+  {"id": "ram_conocida", "puntos": 1, "texto": "La RAM está identificada con fuente"},
+  {"id": "red_integrada", "puntos": 1, "texto": "Tiene Ethernet o Wi-Fi integrados (necesario para TV por Internet)"},
+  {"id": "usb_reproduce_video", "puntos": 1, "texto": "El USB reproduce video según documentación oficial (permite caracterizar la interfaz)"}
+ ]}

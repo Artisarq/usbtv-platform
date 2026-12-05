@@ -1,0 +1,108 @@
+{
+ "familia": "samsung-2013-mst",
+ "vinculo_src": [
+  "samsung-uk-f5000"
+ ],
+ "patrones": [
+  "ue\\d\\df5000a[a-z]+"
+ ],
+ "smart": {
+  "v": null,
+  "src": []
+ },
+ "campos": {
+  "marca": {
+   "v": "Samsung",
+   "src": [
+    "samsung-uk-f5000"
+   ]
+  },
+  "modelo": {
+   "v": "UE50F5000AK",
+   "src": [
+    "samsung-uk-f5000"
+   ]
+  },
+  "anio": {
+   "v": 2013,
+   "src": [
+    "samsung-uk-f5000"
+   ]
+  },
+  "placa_principal": {
+   "v": null,
+   "src": []
+  },
+  "procesador": {
+   "v": null,
+   "src": []
+  },
+  "arquitectura": {
+   "v": null,
+   "src": []
+  },
+  "ram_mb": {
+   "v": null,
+   "src": []
+  },
+  "flash": {
+   "v": null,
+   "src": []
+  },
+  "firmware": {
+   "v": "T-MST13DEUC 1024.2",
+   "src": [
+    "samsung-uk-f5000"
+   ]
+  },
+  "bootloader": {
+   "v": null,
+   "src": []
+  },
+  "controlador_usb": {
+   "v": null,
+   "src": []
+  },
+  "subsistema_grafico": {
+   "v": null,
+   "src": []
+  },
+  "audio": {
+   "v": null,
+   "src": []
+  },
+  "conectividad": {
+   "v": null,
+   "src": []
+  },
+  "mecanismos_arranque": {
+   "v": "Actualización oficial de firmware por USB",
+   "src": [
+    "samsung-uk-f5000"
+   ]
+  },
+  "kernel_compatible": {
+   "v": null,
+   "src": []
+  },
+  "controladores": {
+   "v": null,
+   "src": []
+  },
+  "imagen_usbtv_os": {
+   "v": null,
+   "src": []
+  },
+  "procedimiento_instalacion": {
+   "v": null,
+   "src": []
+  },
+  "procedimiento_recuperacion": {
+   "v": null,
+   "src": []
+  }
+ },
+ "notas": "Año inferido del nombre del firmware y de la guía '2013_TV_Firmware_Upgrade_Instruction' de la misma página. Smart: desconocido.",
+ "id": "samsung-ue50f5000ak",
+ "ultima_revision": "2026-11-30"
+}

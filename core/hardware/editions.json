@@ -1,0 +1,6 @@
+{"nota": "Parámetros de DISEÑO de USBTV, provisionales. No son requisitos oficiales de Google ni de AOSP. Se ajustarán con mediciones reales de USBTV OS (consumo de RAM medido en QEMU y en hardware).",
+ "ediciones": [
+  {"id": "standard", "ram_min_mb": 1536, "arquitecturas": ["arm64", "arm", "x86_64"], "descripcion": "Android completo con launcher TV, IPTV y navegador."},
+  {"id": "lite", "ram_min_mb": 768, "arquitecturas": ["arm64", "arm", "x86_64"], "descripcion": "Android reducido: sin servicios innecesarios, zram, launcher USBTV."},
+  {"id": "nano", "ram_min_mb": 256, "arquitecturas": ["arm64", "arm", "x86_64", "mips"], "descripcion": "Experimental. Puede no ser Android completo; su viabilidad debe demostrarse con compilaciones."}
+ ]}

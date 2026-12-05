@@ -1,0 +1,33 @@
+{
+ "id": "mediatek-mt5597",
+ "vendor": "MediaTek",
+ "nombre": "MT5597",
+ "familia": "mediatek-mt55xx",
+ "campos": {
+  "arquitectura": {
+   "v": "arm64",
+   "src": [
+    "mtk-mt5597"
+   ]
+  },
+  "procesador": {
+   "v": "4 × Cortex-A53, 1 GHz, 64 bits",
+   "src": [
+    "mtk-mt5597"
+   ]
+  },
+  "subsistema_grafico": {
+   "v": "Arm Mali",
+   "src": [
+    "mtk-mt5597"
+   ]
+  },
+  "controlador_usb": {
+   "v": "1 × USB 3.0 + 2 × USB 2.0",
+   "src": [
+    "mtk-mt5597"
+   ]
+  }
+ },
+ "ultima_revision": "2026-11-30"
+}

@@ -1,0 +1,51 @@
+{
+ "id": "mstar-mboot",
+ "nombre": "MStar con bootloader MBoot (varias generaciones, MIPS o ARM)",
+ "campos": {
+  "bootloader": {
+   "v": "MBoot (U-Boot 1.1.6 modificado)",
+   "src": [
+    "mboot-intro"
+   ]
+  }
+ },
+ "mecanismos": [
+  {
+   "metodo": "firmware_update",
+   "estado": "documentado",
+   "src": [
+    "mboot-intro"
+   ],
+   "nota": "Actualización por USB: escritura permanente; USBTV no la usa como vía de arranque."
+  },
+  {
+   "metodo": "uart_console",
+   "estado": "documentado",
+   "src": [
+    "mboot-intro"
+   ],
+   "nota": "Requiere abrir el TV; no cumple 'solo un pendrive'."
+  },
+  {
+   "metodo": "usb_boot",
+   "estado": "no_identificado",
+   "src": [],
+   "nota": null
+  }
+ ],
+ "lineas_investigacion": [
+  {
+   "id": "mstar-arranque-temporal",
+   "titulo": "¿MBoot ofrece una carga temporal desde USB documentada?",
+   "causa": "Solo se documentan actualización (permanente) y consola serie.",
+   "componentes": [
+    "MBoot",
+    "U-Boot 1.1.6"
+   ],
+   "siguiente_paso": "Buscar código GPL de MBoot publicado por fabricantes de TV y documentar sus comandos de USB, sin usar vulnerabilidades.",
+   "reutilizacion": "Muchas marcas OEM de TV económicos"
+  }
+ ],
+ "notas": null,
+ "ultima_revision": "2026-11-30"
+}

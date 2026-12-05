@@ -1,0 +1,23 @@
+{
+ "id": "realtek-rtd-tv",
+ "nombre": "Realtek RTD (SoC de TV)",
+ "campos": {
+  "arquitectura": {
+   "v": null,
+   "src": []
+  }
+ },
+ "mecanismos": [],
+ "lineas_investigacion": [
+  {
+   "id": "realtek-fuentes",
+   "titulo": "Conseguir documentación verificable de SoC de TV Realtek",
+   "causa": "Las búsquedas de este ciclo solo devolvieron SoC Realtek de TV Box (RTD1295/1395), que no son televisores.",
+   "componentes": [],
+   "siguiente_paso": "Buscar código GPL de TV con 'rtd2' o 'rtk' en portales de fabricantes.",
+   "reutilizacion": "Desconocida"
+  }
+ ],
+ "notas": null,
+ "ultima_revision": "2026-11-30"
+}

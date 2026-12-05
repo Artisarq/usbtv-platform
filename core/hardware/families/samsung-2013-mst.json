@@ -1,0 +1,31 @@
+{
+ "id": "samsung-2013-mst",
+ "nombre": "Samsung 2013, firmware T-MST13 (F5000 Europa)",
+ "campos": {
+  "firmware": {
+   "v": "T-MST13DEUC",
+   "src": [
+    "samsung-uk-f5000"
+   ]
+  }
+ },
+ "mecanismos": [
+  {
+   "metodo": "firmware_update",
+   "estado": "documentado",
+   "src": [
+    "samsung-uk-f5000"
+   ],
+   "nota": null
+  },
+  {
+   "metodo": "usb_boot",
+   "estado": "no_identificado",
+   "src": [],
+   "nota": null
+  }
+ ],
+ "lineas_investigacion": [],
+ "notas": "El prefijo 'MST' no prueba que el SoC sea MStar: no hay fuente que lo diga.",
+ "ultima_revision": "2026-11-30"
+}

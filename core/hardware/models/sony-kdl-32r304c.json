@@ -1,0 +1,112 @@
+{
+ "familia": "sony-2015-gn1s",
+ "vinculo_src": [
+  "gpl-sony-r300c-leido",
+  "sony-oss-r300c"
+ ],
+ "smart": {
+  "v": false,
+  "src": [
+   "sony-r300c-manual"
+  ]
+ },
+ "campos": {
+  "marca": {
+   "v": "Sony",
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "modelo": {
+   "v": "KDL-32R304C",
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "anio": {
+   "v": 2015,
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "placa_principal": {
+   "v": null,
+   "src": []
+  },
+  "procesador": {
+   "v": null,
+   "src": []
+  },
+  "arquitectura": {
+   "v": null,
+   "src": []
+  },
+  "ram_mb": {
+   "v": null,
+   "src": []
+  },
+  "flash": {
+   "v": null,
+   "src": []
+  },
+  "firmware": {
+   "v": null,
+   "src": []
+  },
+  "bootloader": {
+   "v": "U-Boot 2011.12 (paquete compartido con KDL-32R300C)",
+   "src": [
+    "sony-oss-r300c"
+   ]
+  },
+  "controlador_usb": {
+   "v": "USB: foto, música y video desde almacenamiento USB",
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "subsistema_grafico": {
+   "v": null,
+   "src": []
+  },
+  "audio": {
+   "v": null,
+   "src": []
+  },
+  "conectividad": {
+   "v": "ninguna documentada en el manual",
+   "src": [
+    "sony-r300c-manual"
+   ]
+  },
+  "mecanismos_arranque": {
+   "v": null,
+   "src": []
+  },
+  "kernel_compatible": {
+   "v": "Linux 3.10.79 (paquete compartido con KDL-32R300C, kernel MediaTek MT53xx)",
+   "src": [
+    "gpl-sony-r300c-leido"
+   ]
+  },
+  "controladores": {
+   "v": null,
+   "src": []
+  },
+  "imagen_usbtv_os": {
+   "v": null,
+   "src": []
+  },
+  "procedimiento_instalacion": {
+   "v": null,
+   "src": []
+  },
+  "procedimiento_recuperacion": {
+   "v": null,
+   "src": []
+  }
+ },
+ "notas": "Variante del KDL-32R300C; figura en el mismo manual y en el mismo paquete GPL.",
+ "id": "sony-kdl-32r304c",
+ "ultima_revision": "2026-11-30"
+}

@@ -1,0 +1,122 @@
+{
+ "familia": "samsung-2013-mx",
+ "vinculo_src": [
+  "samsung-mx-f4000"
+ ],
+ "piloto": true,
+ "patrones": [
+  "un28f4000a[a-z]+"
+ ],
+ "smart": {
+  "v": false,
+  "src": [
+   "fullspecs-ua28f4000",
+   "etiqueta-piloto"
+  ]
+ },
+ "campos": {
+  "marca": {
+   "v": "Samsung",
+   "src": [
+    "etiqueta-piloto"
+   ]
+  },
+  "modelo": {
+   "v": "UN28F4000AG",
+   "src": [
+    "etiqueta-piloto"
+   ]
+  },
+  "anio": {
+   "v": 2013,
+   "src": [
+    "etiqueta-piloto"
+   ]
+  },
+  "placa_principal": {
+   "v": null,
+   "src": []
+  },
+  "procesador": {
+   "v": null,
+   "src": []
+  },
+  "arquitectura": {
+   "v": null,
+   "src": []
+  },
+  "ram_mb": {
+   "v": null,
+   "src": []
+  },
+  "flash": {
+   "v": null,
+   "src": []
+  },
+  "firmware": {
+   "v": "T-MX13AUSC (publicado para la variante UN28F4000AF; se asume la misma familia de firmware)",
+   "src": [
+    "samsung-mx-f4000"
+   ]
+  },
+  "bootloader": {
+   "v": null,
+   "src": []
+  },
+  "controlador_usb": {
+   "v": "USB 2.0 (ConnectShare Movie)",
+   "src": [
+    "fullspecs-ua28f4000"
+   ]
+  },
+  "subsistema_grafico": {
+   "v": null,
+   "src": []
+  },
+  "audio": {
+   "v": null,
+   "src": []
+  },
+  "conectividad": {
+   "v": "ninguna documentada (sin Wi-Fi, LAN ni Smart Hub)",
+   "src": [
+    "fullspecs-ua28f4000"
+   ]
+  },
+  "mecanismos_arranque": {
+   "v": "Solo actualización oficial de firmware (permanente) y reproducción multimedia",
+   "src": [
+    "samsung-mx-f4000",
+    "fullspecs-ua28f4000"
+   ]
+  },
+  "kernel_compatible": {
+   "v": null,
+   "src": []
+  },
+  "controladores": {
+   "v": null,
+   "src": []
+  },
+  "imagen_usbtv_os": {
+   "v": null,
+   "src": []
+  },
+  "procedimiento_instalacion": {
+   "v": null,
+   "src": []
+  },
+  "procedimiento_recuperacion": {
+   "v": "Reinstalar firmware oficial T-MX13AUSC por USB o servicio técnico",
+   "src": [
+    "samsung-mx-f4000"
+   ]
+  }
+ },
+ "evidencia": [
+  "samsung-2013-fw-instr"
+ ],
+ "notas": "TV piloto (UN28F4000AGXZS, versión LS02, México). Se mantiene como piloto según la directriz; su investigación sigue en documentation/tv-piloto-UN28F4000AG.md. Kit de caracterización USB aplicable sin riesgo.",
+ "id": "samsung-un28f4000ag",
+ "ultima_revision": "2026-11-30"
+}

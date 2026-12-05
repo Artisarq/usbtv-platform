@@ -1,0 +1,144 @@
+Extracto leído por USBTV Research el 2026-11-30 del repositorio público https://github.com/spartan263/vizio_oss
+commit: 74270002d874391148119b48882db6816e7deedc
+Comando: git clone --depth 1 --filter=blob:none + sparse checkout de los archivos citados.
+
+== sha256 de los archivos citados
+5d90506f3817beb0f90519220332c7ffb3cccdf6e0738de519ef2aa3fd9a6b8d  linux-3.0/Makefile
+dc07f09d18de09b2af403719691870c51eaa0b8860fe0fdff2b7c641b14f8e90  linux-3.0/arch/arm/configs/mt5396_android_mod_defconfig
+3bb81a6d54c02faa7b77f5dc7d2364ca71507e15e9c093fe44dacd4ee4e336ae  linux-3.0/arch/arm/mach-mt53xx/Kconfig
+e2c5b100470f3566becb3f4d3ab1f252dabcf715a69d8b8c11a49c9648711ea1  uboot/u-boot-2011.12/include/configs/mt5396.h
+
+== linux-3.0/Makefile (cabecera)
+VERSION = 3
+PATCHLEVEL = 0
+SUBLEVEL = 13
+EXTRAVERSION =
+
+== linux-3.0/arch/arm/mach-mt53xx/Kconfig (entradas MACH)
+14:config MACH_MT5368
+15-	bool "MediaTek MT5368(Cortex-A9 single-core)"
+--
+24:config MACH_MT5396
+25-	bool "MediaTek MT5396(Cortex-A9 dual-core)"
+--
+36:config MACH_MT5369
+37-	bool "MediaTek MT5369(Cortex-A9 single-core)"
+--
+47:config MACH_MT5389
+48-	bool "MediaTek MT5389(Arm11)"
+--
+57:config MACH_MT5398
+58-	bool "MediaTek MT5398(Cobra Cortex-A9 dual-core)"
+--
+67:config MACH_MT5880
+68-	bool "MediaTek MT5880(Viper Cortex-A9)"
+--
+76:config MACH_MT5881
+77-	bool "MediaTek MT5881(Arm11)"
+--
+84:config MACH_MT5368_FPGA
+85-	bool "MediaTek MT5368_FPGA(ARM11)"
+--
+92:config MACH_MT5396_FPGA
+93-	bool "MediaTek MT5396_FPGA(ARM11)"
+--
+101:config ARCH_MT5368
+102-	bool "MediaTek MT5368" if MACH_MT5368 || MACH_MT5368_FPGA
+--
+109:config ARCH_MT5396
+110-	bool "MediaTek MT5396" if MACH_MT5396 || MACH_MT5396_FPGA
+--
+118:config ARCH_MT5389
+119-	bool "MediaTek MT5389" if MACH_MT5389
+--
+126:config ARCH_MT5398
+127-	bool "MediaTek MT5398" if MACH_MT5398
+--
+135:config ARCH_MT5880
+136-	bool "MediaTek MT5880" if MACH_MT5880
+--
+143:config ARCH_MT5881
+144-	bool "MediaTek MT5880" if MACH_MT5881
+
+== mt5396_android_mod_defconfig (líneas relevantes)
+128:CONFIG_ASHMEM=y
+295:CONFIG_CPU_V7=y
+356:CONFIG_SMP=y
+364:CONFIG_NR_CPUS=2
+1375:CONFIG_USB_HID=y
+1482:CONFIG_USB_STORAGE=y
+1666:CONFIG_ANDROID=y
+1719:CONFIG_EXT4_FS=y
+1764:CONFIG_VFAT_FS=y
+1801:CONFIG_SQUASHFS=y
+
+== uboot/u-boot-2011.12/include/configs/mt5396.h (líneas relevantes)
+111:#define CONFIG_CMD_FAT
+112:#define CONFIG_CMD_USB
+127:#define CONFIG_BOOTDELAY    0
+172:#define CONFIG_ZERO_BOOTDELAY_CHECK /* check keypress when bootdelay = 0 */
+173:#define CONFIG_SILENT_CONSOLE   /* enable silent startup support    */
+318:    "usbfile_env=setenv bootargs root=/dev/ram console=ttyMT0,115200n1 mtdparts=${mtdparts}\0"
+345:    #define RECOVERY_ENV "recovery_cmd=eboot recovery\0"
+347:#define RECOVERY_ENV "recovery_cmd=nboot recovery\0"
+361:            #define BOOTCMD_ENV "bootcmd=eboot boot\0"
+363:            #define BOOTCMD_ENV "bootcmd=eboot.jffs2 kernel rootfs\0"
+366:        #define BOOTCMD_ENV "bootcmd=eboot kernelA rootfsA\0"
+371:        #define BOOTCMD_ENV "bootcmd=nboot boot\0"
+373:        #define BOOTCMD_ENV "bootcmd=nboot.jffs2 kernel rootfs\0"
+376:        #define BOOTCMD_ENV "bootcmd=nboot.jffs2 kernelA rootfsA\0"
+457:#define CONFIG_USB_STORAGE
+
+== Lista de board/ y defconfig del árbol (desde git ls-tree)
+uboot/board/mt5398
+uboot/board/mt53xx_com
+uboot/board/mt5880
+linux-3.0/arch/arm/configs/mt5369_defconfig
+linux-3.0/arch/arm/configs/mt5396_android_mod_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5396_android_mod_defconfig
+linux-3.0/arch/arm/configs/mt5396_defconfig
+linux-3.0/arch/arm/configs/mt5396_dmverity.cdiff
+linux-3.0/arch/arm/configs/mt5396_extfs.cdiff
+linux-3.0/arch/arm/configs/mt5396_ipv6.cdiff
+linux-3.0/arch/arm/configs/mt5396_mod_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5396_mod_defconfig
+linux-3.0/arch/arm/configs/mt5398_dmverity.cdiff
+linux-3.0/arch/arm/configs/mt5398_emmc.cdiff
+linux-3.0/arch/arm/configs/mt5398_extfs.cdiff
+linux-3.0/arch/arm/configs/mt5398_ipv6.cdiff
+linux-3.0/arch/arm/configs/mt5398_mod_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5398_mod_defconfig
+linux-3.0/arch/arm/configs/mt5398_pq_tool.cdiff
+linux-3.0/arch/arm/configs/mt5398_sdio.cdiff
+linux-3.0/arch/arm/configs/mt5398_sdmmc.cdiff
+linux-3.0/arch/arm/configs/mt5398_smp_mod_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5398_smp_mod_defconfig
+linux-3.0/arch/arm/configs/mt5399_extfs.cdiff
+linux-3.0/arch/arm/configs/mt5880_android_mod_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5880_android_mod_defconfig
+linux-3.0/arch/arm/configs/mt5880_android_smp_mod_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5880_android_smp_mod_defconfig
+linux-3.0/arch/arm/configs/mt5880_dmverity.cdiff
+linux-3.0/arch/arm/configs/mt5880_emmc.cdiff
+linux-3.0/arch/arm/configs/mt5880_extfs.cdiff
+linux-3.0/arch/arm/configs/mt5880_ipv6.cdiff
+linux-3.0/arch/arm/configs/mt5880_mod_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5880_mod_defconfig
+linux-3.0/arch/arm/configs/mt5880_mod_vfy_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5880_mod_vfy_defconfig
+linux-3.0/arch/arm/configs/mt5880_sdio.cdiff
+linux-3.0/arch/arm/configs/mt5880_sdmmc.cdiff
+linux-3.0/arch/arm/configs/mt5880_smp_mod_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5880_smp_mod_defconfig
+linux-3.0/arch/arm/configs/mt5880_smp_mod_vfy_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5880_smp_mod_vfy_defconfig
+linux-3.0/arch/arm/configs/mt5880_stram.cdiff
+linux-3.0/arch/arm/configs/mt5881_extfs.cdiff
+linux-3.0/arch/arm/configs/mt5881_mod_vfy_dbg_defconfig
+linux-3.0/arch/arm/configs/mt5881_mod_vfy_defconfig
+
+== Salida de core/research/gpl_probe.py sobre esos archivos
+kernel 3.0.13
+mach de SoC de TV: arm/mach-mt53xx
+1 defconfig: mt5396_android_mod_defconfig
+u-boot mt5396.h: CONFIG_ANDROID, CONFIG_BOOTDELAY, CONFIG_CMD_FAT, CONFIG_CMD_USB, CONFIG_SILENT_CONSOLE, CONFIG_USB_STORAGE, CONFIG_ZERO_BOOTDELAY_CHECK

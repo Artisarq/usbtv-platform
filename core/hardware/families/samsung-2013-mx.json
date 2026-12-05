@@ -1,0 +1,52 @@
+{
+ "id": "samsung-2013-mx",
+ "nombre": "Samsung 2013, firmware T-MX13 (piloto)",
+ "campos": {
+  "firmware": {
+   "v": "T-MX13AUSC",
+   "src": [
+    "samsung-mx-f4000",
+    "samsung-2013-fw-instr"
+   ]
+  }
+ },
+ "mecanismos": [
+  {
+   "metodo": "firmware_update",
+   "estado": "documentado",
+   "src": [
+    "samsung-mx-f4000",
+    "samsung-2013-fw-instr"
+   ],
+   "nota": null
+  },
+  {
+   "metodo": "media_playback",
+   "estado": "documentado",
+   "src": [
+    "fullspecs-ua28f4000"
+   ],
+   "nota": null
+  },
+  {
+   "metodo": "usb_boot",
+   "estado": "no_identificado",
+   "src": [],
+   "nota": null
+  }
+ ],
+ "lineas_investigacion": [
+  {
+   "id": "samsung-mx13-soc",
+   "titulo": "Identificar SoC y kernel del piloto",
+   "causa": "Samsung no publica la placa ni el SoC; no se encontró código GPL de este modelo.",
+   "componentes": [
+    "firmware T-MX13AUSC"
+   ],
+   "siguiente_paso": "Buscar en opensource.samsung.com (Release Center) por 'T-MX13' o 'F4000'; si existe, analizarlo con research-gpl.yml.",
+   "reutilizacion": "Samsung 2013 de gama básica con T-MX13"
+  }
+ ],
+ "notas": null,
+ "ultima_revision": "2026-11-30"
+}
