@@ -402,10 +402,12 @@ def a17():
 
 
 def a18():
-    nombre = "Directiva oficial O02 completa, incorporada y coherente con O01 (S001, S009, S084)"
+    nombre = "Directiva oficial (S001–S100 y 121–135) completa, incorporada y coherente con O01 y O02 (S001, S009, S084)"
     f = ROOT / "governance" / "directiva_oficial.json"
-    fuente = ROOT / "governance" / "fuentes" / "O02.md"
-    if not f.exists() or not fuente.exists():
+    if not f.exists():
+        return r("A18", nombre, "NO_VERIFICABLE", "falta governance/directiva_oficial.json")
+    fuente = ROOT / json.loads(f.read_text())["fuente"]
+    if not fuente.exists():
         return r("A18", nombre, "NO_VERIFICABLE", "falta governance/directiva_oficial.json o la fuente O02")
     o = json.loads(f.read_text())
     txt = DIRECTIVA.read_text()
@@ -435,10 +437,55 @@ def a18():
              "; ".join(malos) or "100 secciones con procedimiento, 121–135, R063–R075, D59–D65; 0 diferencias con O01")
 
 
+def a19():
+    nombre = "Parte IV de la directiva oficial (NotBrowser, RF/HU/RNF/KPI/KRI) completa, registrada (§151) y congelada"
+    f = ROOT / "governance" / "directiva_oficial.json"
+    if not f.exists():
+        return r("A19", nombre, "NO_VERIFICABLE", "falta governance/directiva_oficial.json")
+    o = json.loads(f.read_text())
+    if "parte4" not in o:
+        return r("A19", nombre, "NO_VERIFICABLE", "la fuente oficial no tiene Parte IV")
+    txt = DIRECTIVA.read_text()
+    malos = []
+    if sorted(o["parte4"]) != [str(n) for n in range(136, 152)]:
+        malos.append(f"Parte IV: {sorted(o['parte4'])}")
+    if sorted(o["requisitos_notbrowser"]) != [f"R{n:03d}" for n in range(76, 86)]:
+        malos.append("R076–R085 incompletos")
+    if sorted(o["entregables_notbrowser"]) != [f"D{n}" for n in range(66, 73)]:
+        malos.append("D66–D72 incompletos")
+    esperado = {"FUNCTIONAL_REQUIREMENTS.json": ("RF", 1, 150, 3), "USER_STORIES.json": ("HU", 15, 164, 3),
+                "NONFUNCTIONAL_REQUIREMENTS.json": ("RNF", 1, 72, 3), "KPI_REGISTER.json": ("KPI", 1, 24, 3),
+                "KRI_REGISTER.json": ("KRI", 1, 22, 3)}
+    rf = set()
+    for nombre_f, (pre, a, b, ancho) in esperado.items():
+        p = ROOT / "governance" / "registros" / nombre_f
+        if not p.exists():
+            malos.append(f"falta {nombre_f}")
+            continue
+        filas = json.loads(p.read_text())["filas"]
+        ids = [x["ID"] for x in filas]
+        if ids != [f"{pre}{n:0{ancho}d}" for n in range(a, b + 1)]:
+            malos.append(f"{nombre_f}: IDs no correlativos o duplicados")
+        if pre == "RF":
+            rf = set(ids)
+        faltan = [i for i in ids if f"| {i} |" not in txt]
+        if faltan:
+            malos.append(f"{nombre_f}: {len(faltan)} filas no aparecen en la directiva")
+    hu = ROOT / "governance" / "registros" / "USER_STORIES.json"
+    if hu.exists() and rf:
+        rotas = [x["ID"] for x in json.loads(hu.read_text())["filas"] if x["RF / prueba"].split(" / ")[0] not in rf]
+        if rotas:
+            malos.append(f"HU con RF inexistente: {rotas[:5]}")
+    if "Congelamiento de la directiva hasta producción" not in txt:
+        malos.append("falta el registro del congelamiento")
+    return r("A19", nombre, "FALLA" if malos else "PASA",
+             "; ".join(malos) or "136–151, 150 RF, 150 HU, 72 RNF, 24 KPI, 22 KRI, R076–R085, D66–D72; congelamiento registrado")
+
+
 def main():
     sin_red = "--sin-red" in sys.argv
     res = [g01(), g02(), g03(sin_red), g04(), g05(), g06(), g07(), g08(), g09(), g10(),
-           g11(), g12(), g13(), g14(), g16(), a17(), a18()]
+           g11(), g12(), g13(), g14(), g16(), a17(), a18(), a19()]
     res.insert(14, g15(res))
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     informe = {

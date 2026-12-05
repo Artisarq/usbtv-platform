@@ -37,3 +37,10 @@
 - Decisión: O02 es la fuente oficial de S001–S100 (Parte 3c, con su procedimiento) y de 121–135 (Parte 3d). O01 se conserva como antecedente literal en la Parte 6. E01 se conserva y prevalece en lo que O02 resume de ella.
 - Decisión: R063–R075 quedan "En auditoría". O02 no asigna una sección a cada uno; se registra literal su indicación ("S023–S025, S044–S52, S82–S94 y S99 según corresponda") en lugar de inventar un mapeo.
 - Decisión: la verificación se rehízo contra los criterios de O02. Como la aceptación de R001–R050 no cambió, sus resultados se mantienen; se agregaron R063–R075. Nueva comprobación A18.
+
+## 2026-12-05: línea base LB-2026-12-05c (directiva oficial ampliada O03) y congelamiento
+- Hecho: a las 14:59 UTC el propietario entregó `USBTV_MASTER_DIRECTIVE_AMPLIADO.md` y escribió "Considera esta nueva version como la oficial. De aqui en adelante, hasta que este todo en produccion, no mas cambios".
+- Hecho (comparación automática): las Partes I a III son idénticas, línea por línea, a O02. O03 agrega la Parte IV (secciones 136–151): NotBrowser, R076–R085, D66–D72, 150 RF, 150 HU (HU015–HU164), 72 RNF, 24 KPI y 22 KRI.
+- Decisión: O03 reemplaza a O02 como fuente oficial; O02 y O01 se conservan como antecedentes. E01 se conserva.
+- Decisión: la directiva queda congelada en LB-2026-12-05c hasta que todo esté en producción (Parte 0, punto 8). Solo se registran estados, evidencias y resultados.
+- Decisión (§151): los catálogos se importan literal a `governance/registros/` con estado inicial "no auditado"; la auditoría A19 valida IDs, referencias HU→RF, conteos y presencia en la directiva. `NOTBROWSER_ARCHITECTURE.md` y la implementación de NotBrowser quedan para la línea de trabajo del sistema operativo: no se escriben aquí sin prototipos medidos (§137).

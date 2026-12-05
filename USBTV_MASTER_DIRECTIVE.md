@@ -2,7 +2,7 @@
 
 **USBTV — Un USB. Una segunda vida.**
 
-Línea base oficial: **LB-2026-12-05b** (Enmienda constitucional del 2026-12-04, E01).
+Línea base oficial: **LB-2026-12-05c** (Enmienda constitucional del 2026-12-04, E01).
 Documento generado por `governance/build_directive.py` desde el texto literal de las directivas del propietario. No editar a mano: editar las fuentes o las anotaciones y regenerar.
 
 ## Parte 0. Alcance y forma de leer este documento
@@ -12,7 +12,9 @@ Documento generado por `governance/build_directive.py` desde el texto literal de
 3. El texto de cada directiva se conserva literal. Donde E01 cambia o acota una cláusula, la línea lleva una anotación entre ⟦ ⟧. Así se mantiene la trazabilidad histórica sin dejar instrucciones contradictorias vigentes.
 4. Las 100 secciones normativas S001–S100 y sus pruebas T001–T100 son las de la especificación integral O01 (Parte 3c). Las cláusulas de las directivas textuales llevan un identificador global C001, C002… en orden de aparición: 20 de la enmienda y 188 de las directivas anteriores.
 5. **Sobre las "100 secciones" y R001–R050.** Fuente: `governance/fuentes/O01.txt`, texto de USBTV_Especificacion_Integral.docx (SHA-256 `61e31081572bc49a6ee8a3c76b9451fff4c4dba18dbf73b8f8eafe0bac14d2a4`), entregado por el propietario el 2026-12-05. El propio documento advierte: "Consolida la directiva de 100 secciones y su enmienda de 20 secciones, presentes en la conversación. No constituye certificación de implementación ni inspección del repositorio. Los diseños de datos, identificadores de prueba y umbrales adicionales de este documento son especificaciones propuestas, no resultados observados." Por eso sus secciones, requisitos y entregables se incorporan como norma vigente, y su estado de implementación se registra como no auditado hasta que haya evidencia. Donde O01 resume la enmienda (E02–E20), manda el texto literal de E01 (Parte 2).
-6. **Documento oficial de 100 secciones (O02).** El 2026-12-05 el propietario entregó `USBTV_MASTER_DIRECTIVE.md` (SHA-256 del original `4cebc18b16ca15f32e0a2d9e51a9791ed7df83c7aeafda3f4c4fdfd648ba72f0`, mensaje `cmsg_01TFCoqdSSy3jW1PcswAP6qrCQGoXYwFtvPH1Y5eXnqHb4`) con la instrucción: "Considera este documento como el oficial de 100 secciones". Es la fuente oficial de las secciones S001–S100 (Parte 3c) y de los controles 121–135 (Parte 3d). Su texto literal está en `governance/fuentes/O02.md` (ruta local del propietario reemplazada por un marcador). El documento dice de sí mismo: "Esta reconstrucción normativa utiliza el historial y la especificación USBTV_Especificacion_Integral.docx recuperada de la biblioteca. Los procedimientos ampliados son instrucciones de implementación, no resultados observados. No se ha auditado el repositorio ni certificado hardware en la preparación de este documento." Comparación con O01: obligación, prueba y aceptación de las 100 secciones, R001–R062 y D01–D58 son idénticos (0 diferencias de contenido). O02 agrega Procedimiento de ejecución en cada una de las 100 secciones; Parte III: secciones 121–135; Requisitos protegidos adicionales R063–R075 (13); Entregables adicionales D59–D65 (7). El documento salta de la sección 100 a la 121: no hay secciones 101–120 con ese número. La enmienda E01 (Parte 2) se conserva y prevalece en lo que O02 resume de ella.
+6. **Documento de 100 secciones O02 (oficial del 2026-12-05 14:41 UTC hasta su reemplazo por O03).** El 2026-12-05 el propietario entregó `USBTV_MASTER_DIRECTIVE.md` (SHA-256 del original `4cebc18b16ca15f32e0a2d9e51a9791ed7df83c7aeafda3f4c4fdfd648ba72f0`, mensaje `cmsg_01TFCoqdSSy3jW1PcswAP6qrCQGoXYwFtvPH1Y5eXnqHb4`) con la instrucción: "Considera este documento como el oficial de 100 secciones". Su texto literal está en `governance/fuentes/O02.md` (ruta local del propietario reemplazada por un marcador). El documento dice de sí mismo: "Esta reconstrucción normativa utiliza el historial y la especificación USBTV_Especificacion_Integral.docx recuperada de la biblioteca. Los procedimientos ampliados son instrucciones de implementación, no resultados observados. No se ha auditado el repositorio ni certificado hardware en la preparación de este documento." Comparación con O01: obligación, prueba y aceptación de las 100 secciones, R001–R062 y D01–D58 son idénticos (0 diferencias de contenido). O02 agrega Procedimiento de ejecución en cada una de las 100 secciones; Parte III: secciones 121–135; Requisitos protegidos adicionales R063–R075 (13); Entregables adicionales D59–D65 (7). El documento salta de la sección 100 a la 121: no hay secciones 101–120 con ese número. La enmienda E01 (Parte 2) se conserva y prevalece en lo que O02 resume de ella.
+7. **Directiva oficial vigente (O03).** El 2026-12-05 a las 14:59 UTC el propietario entregó `USBTV_MASTER_DIRECTIVE_AMPLIADO.md` (SHA-256 del original `7f2f0073ed2b5549336bd25e4237c4672b160f43d1242ea084b56896bbf4f176`, mensaje `cmsg_01TFCoqdSSy3jW1PcswAP6qrSRbA2h5rey8b152sRQ6dpL`) con la instrucción: "Considera esta nueva version como la oficial. De aqui en adelante, hasta que este todo en produccion, no mas cambios". Es la fuente oficial de S001–S100 (Parte 3c), de los controles 121–135 (Parte 3d) y de la Parte IV, secciones 136–151 (Parte 3e). Texto literal: `governance/fuentes/O03.md` (ruta local del propietario reemplazada por un marcador). Partes I a III idénticas a O02: sí. Agrega: Parte IV: secciones 136–151 (NotBrowser, 150 RF, 150 HU, 72 RNF, 24 KPI, 22 KRI, R076–R085, D66–D72).
+8. **Congelamiento de la directiva hasta producción.** Por instrucción del propietario del 2026-12-05 ("De aqui en adelante, hasta que este todo en produccion, no mas cambios"), el texto normativo queda congelado en la línea base LB-2026-12-05c hasta que todo esté en producción. Ningún agente agrega, quita ni modifica secciones, requisitos, entregables, criterios de aceptación ni alcance. Siguen permitidos, porque no cambian la norma: registrar estados, evidencias y resultados de pruebas; corregir errores de transcripción con evidencia; y la implementación de lo ya exigido. Este congelamiento coincide con E01§6 y R053.
 
 ## Parte 1. Identificación oficial del proyecto (E01§2)
 
@@ -648,19 +650,29 @@ Detalle completo (criterios de aceptación, pruebas, evidencias y responsables) 
 | R060 | Conservación de versiones históricas. | En auditoría | A13 | E01§4, S046, T046, E04 |
 | R061 | Verificación de ausencia de instrucciones contradictorias. | Bloqueado con evidencia | A09, A14 | E01§1, E01§14, S084, T084, E14 |
 | R062 | Prohibición de declarar terminado un proyecto incompleto. | En auditoría | A15, A16 | E01§13, E01§19, D03§24, S099, T099, E19 |
-| R063 | Verificación de fuentes técnicas | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R064 | Evaluación de alternativas | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R065 | Causa raíz | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R066 | Dependencias | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R067 | Control preventivo de costos | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R068 | Compilaciones reproducibles | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R069 | Integración extremo a extremo | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R070 | Indicadores no manipulados | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R071 | Ausencia de funcionalidades ficticias | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R072 | Protección de datos y credenciales | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R073 | Artefactos publicados verificados | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R074 | Protección de funcionalidades existentes | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
-| R075 | Evidencia física | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R063 | Verificación de fuentes técnicas | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R064 | Evaluación de alternativas | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R065 | Causa raíz | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R066 | Dependencias | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R067 | Control preventivo de costos | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R068 | Compilaciones reproducibles | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R069 | Integración extremo a extremo | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R070 | Indicadores no manipulados | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R071 | Ausencia de funcionalidades ficticias | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R072 | Protección de datos y credenciales | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R073 | Artefactos publicados verificados | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R074 | Protección de funcionalidades existentes | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R075 | Evidencia física | En auditoría | por definir (O02/O03 §121) | O02/O03 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R076 | NotBrowser obligatorio | En auditoría | por definir (O03 §145) | O03 §145: NotBrowser, secciones 136–144; RF/HU/RNF de §146–148 |
+| R077 | Escritorio funcional | En auditoría | por definir (O03 §145) | O03 §145: NotBrowser, secciones 136–144; RF/HU/RNF de §146–148 |
+| R078 | MI PC acceso Drive | En auditoría | por definir (O03 §145) | O03 §145: NotBrowser, secciones 136–144; RF/HU/RNF de §146–148 |
+| R079 | OAuth oficial | En auditoría | por definir (O03 §145) | O03 §145: NotBrowser, secciones 136–144; RF/HU/RNF de §146–148 |
+| R080 | Navegación real | En auditoría | por definir (O03 §145) | O03 §145: NotBrowser, secciones 136–144; RF/HU/RNF de §146–148 |
+| R081 | Aislamiento y privacidad | En auditoría | por definir (O03 §145) | O03 §145: NotBrowser, secciones 136–144; RF/HU/RNF de §146–148 |
+| R082 | Control remoto | En auditoría | por definir (O03 §145) | O03 §145: NotBrowser, secciones 136–144; RF/HU/RNF de §146–148 |
+| R083 | Recursos por perfil | En auditoría | por definir (O03 §145) | O03 §145: NotBrowser, secciones 136–144; RF/HU/RNF de §146–148 |
+| R084 | Investigación Wasm | En auditoría | por definir (O03 §145) | O03 §145: NotBrowser, secciones 136–144; RF/HU/RNF de §146–148 |
+| R085 | Trazabilidad y aceptación | En auditoría | por definir (O03 §145) | O03 §145: NotBrowser, secciones 136–144; RF/HU/RNF de §146–148 |
 
 ### Parte 3b. Invariantes protegidos que la auditoría comprueba (E01§14)
 
@@ -680,9 +692,9 @@ Detalle completo (criterios de aceptación, pruebas, evidencias y responsables) 
 | Versión inicial oficial USBTV 1.0 Alpha | E01§2, E01§4, E01§16 |
 | Sin sustitutos HDMI, Raspberry Pi, TV Box o Chromecast | D03§4, D11§26, D12§2 |
 
-## Parte 3c. Directiva oficial de 100 secciones (O02): S001–S100
+## Parte 3c. Directiva oficial: S001–S100 (O03, idéntico a O02)
 
-Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tiene la prueba de aceptación T con el mismo número. Resumen en tabla (idéntico en O01 y O02) y, a continuación, el texto oficial completo de cada sección con su procedimiento de ejecución, tomado literalmente de `governance/fuentes/O02.md`.
+Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tiene la prueba de aceptación T con el mismo número. Resumen en tabla (idéntico en O01 y O02) y, a continuación, el texto oficial completo de cada sección con su procedimiento de ejecución, tomado literalmente de `governance/fuentes/O03.md`.
 
 | Sección | Tipo | Requisito obligatorio | Prueba | Aceptación / evidencia |
 |---|---|---|---|---|
@@ -787,7 +799,7 @@ Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tie
 | S099 | NF/G | Entregables: 58 entregables de la directiva; Alpha real de laboratorio y producto físico integral son cierres distintos. | T099 | Inventario completo y aceptación física por modelo. |
 | S100 | NF/G | Mandato: Ejecutar, investigar, construir, probar, corregir, publicar con permisos existentes, verificar y continuar sin confirmaciones ordinarias. | T100 | No cerrar con trabajo ejecutable pendiente ni afirmar resultados inexistentes. |
 
-### Texto oficial de las 100 secciones (O02)
+### Texto oficial de las 100 secciones (O03, idéntico a O02)
 
 #### S001 · 001. Autoridad (NF/G)
 
@@ -1589,9 +1601,9 @@ Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tie
 
 **Aceptación obligatoria:** T100: No cerrar con trabajo ejecutable pendiente ni afirmar resultados inexistentes.
 
-### Entregables D01–D58 y D59–D65 (O02 §133)
+### Entregables D01–D58, D59–D65 (§133) y D66–D72 (§145)
 
-D01 Directiva maestra · D02 Contrato de requisitos · D03 Arquitectura · D04 Auditoría inicial · D05 USBTV 1.0 Alpha · D06 Imagen descargable · D07 Installer · D08 Builder · D09 Entry Launcher · D10 Boot Manager · D11 HAL · D12 Perfiles · D13 Core · D14 Guardian · D15 Update · D16 Recovery · D17 Contenedores · D18 Dockerfiles/Containerfiles · D19 Workflows · D20 Releases · D21 Manifiestos · D22 Firmas · D23 SBOM · D24 Pruebas · D25 Catálogo funcional · D26 Portal · D27 Plataforma app · D28 Animaciones · D29 Simulador · D30 Calculadora · D31 Investigación ambiental · D32 Documentación · D33 Capturas Playwright · D34 Auditorías visuales · D35 Auditoría seguridad · D36 Informe costos · D37 Registro cambios · D38 Inventario artefactos · D39 Protocolo físico · D40 Evidencias reproducibles · D41 Capturas competitivas · D42 Inventario capturas · D43 Siluetas · D44 Mapas contraste · D45 Panel comparativo · D46 Matriz competitiva · D47 Evaluaciones · D48 Tres propuestas · D49 Iteraciones · D50 Antes/después · D51 Matriz trazabilidad · D52 Registro decisiones · D53 Registro riesgos · D54 Quality Gates · D55 Registro bloqueos · D56 Estado persistente · D57 Continuidad · D58 Verificación producción · D59 migración verificada · D60 versionado oficial · D61 control preventivo de costos · D62 evidencia de autonomía · D63 informe de cumplimiento de requisitos · D64 regresión · D65 integración extremo a extremo
+D01 Directiva maestra · D02 Contrato de requisitos · D03 Arquitectura · D04 Auditoría inicial · D05 USBTV 1.0 Alpha · D06 Imagen descargable · D07 Installer · D08 Builder · D09 Entry Launcher · D10 Boot Manager · D11 HAL · D12 Perfiles · D13 Core · D14 Guardian · D15 Update · D16 Recovery · D17 Contenedores · D18 Dockerfiles/Containerfiles · D19 Workflows · D20 Releases · D21 Manifiestos · D22 Firmas · D23 SBOM · D24 Pruebas · D25 Catálogo funcional · D26 Portal · D27 Plataforma app · D28 Animaciones · D29 Simulador · D30 Calculadora · D31 Investigación ambiental · D32 Documentación · D33 Capturas Playwright · D34 Auditorías visuales · D35 Auditoría seguridad · D36 Informe costos · D37 Registro cambios · D38 Inventario artefactos · D39 Protocolo físico · D40 Evidencias reproducibles · D41 Capturas competitivas · D42 Inventario capturas · D43 Siluetas · D44 Mapas contraste · D45 Panel comparativo · D46 Matriz competitiva · D47 Evaluaciones · D48 Tres propuestas · D49 Iteraciones · D50 Antes/después · D51 Matriz trazabilidad · D52 Registro decisiones · D53 Registro riesgos · D54 Quality Gates · D55 Registro bloqueos · D56 Estado persistente · D57 Continuidad · D58 Verificación producción · D59 migración verificada · D60 versionado oficial · D61 control preventivo de costos · D62 evidencia de autonomía · D63 informe de cumplimiento de requisitos · D64 regresión · D65 integración extremo a extremo · D66 código NotBrowser · D67 adaptador Drive · D68 informe OAuth y seguridad · D69 prototipos comparativos · D70 pruebas y evidencias · D71 catálogo RF/HU/RNF · D72 registro KPI/KRI
 
 ### Quality Gates (12) y líneas de desarrollo (12)
 
@@ -1601,9 +1613,9 @@ Líneas (S096): Distribución, infraestructura, no Smart, Android, app, portal, 
 
 Capturas competitivas previstas (S074): 112.
 
-## Parte 3d. Controles adicionales de implementación y ejecución (O02, secciones 121–135)
+## Parte 3d. Controles adicionales de implementación y ejecución (O03, secciones 121–135)
 
-Texto literal de la Parte III de `governance/fuentes/O02.md`.
+Texto literal de la Parte III de `governance/fuentes/O03.md`.
 
 ### 121. Requisitos adicionales protegidos
 
@@ -1702,6 +1714,507 @@ manufacturer 1:N tv_model; soc 1:N board; board 1:N tv_model
 ### 135. Mandato final
 
 No redefinas el producto, no reduzcas requisitos, no sustituyas Android ni el pendrive pasivo, no conviertas simulación en evidencia física, no introduzcas costos, no inventes resultados, no ocultes bloqueos y no abandones líneas complementarias. Investiga, decide, construye, compila, integra, prueba, audita, corrige, optimiza, documenta, publica con permisos existentes, verifica, conserva y continúa. El proyecto estará LISTO únicamente al satisfacer la totalidad de criterios aplicables y demostrar físicamente el objetivo principal. COMIENZA LA EJECUCIÓN EFECTIVA DEL PROYECTO.
+
+## Parte 3e. Ampliación normativa de NotBrowser y especificación detallada de requisitos (O03, secciones 136–151)
+
+Texto literal de la Parte IV de `governance/fuentes/O03.md`. Los catálogos de las secciones 146–150 también están como registros versionados en `governance/registros/` (§151): RF 150, HU 150, RNF 72, KPI 24, KRI 22.
+
+### 136. NotBrowser: alcance obligatorio
+
+NotBrowser forma parte de USBTV OS 1.0 Alpha y se ejecuta sobre Android real, localmente en el hardware declarado. Es el componente 21 de la arquitectura; no sustituye Android, Entry Launcher ni Boot Manager. Su escritorio debe ser funcional, no una imagen ni una maqueta. El icono MI PC representa el acceso a Google Drive, no un disco local ficticio. Mantener separado el explorador local. Incorporar al catálogo, manifiestos, instalador, documentación, pruebas, actualización y recuperación.
+
+### 137. Arquitectura y decisión tecnológica
+
+Implementar como primera opción un escritorio web liviano empaquetado localmente dentro de una aplicación Android, con HTML/CSS/JS, gestor de ventanas, foco, preferencias y adaptador de navegación. Evaluar OS.js y Win11 in React como referencias, y https://emupedia.net/ y https://github.com/copy/v86 como referencias de emulación Wasm. Auditar licencias, mantenimiento, tamaño, seguridad y consumo antes de incorporar código. No copiar marcas o iconos propietarios: usar pictograma genérico de computador reconocible con etiqueta MI PC. Comparar escritorio web, emulación Wasm y arquitectura híbrida mediante prototipos medidos; Wasm será opcional por perfil, no requisito de ejecución en hardware incapaz. No usar imágenes de Windows sin licencia. El escritorio web no es un sistema operativo invitado; si se ofrece emulación, identificar el sistema invitado y sus límites.
+
+### 138. Navegación real
+
+Usar motor Android WebView actualizado para interfaz local y navegador compatible para sitios externos; evaluar motor alternativo mantenido si el perfil lo permite. No depender de iframes para navegar arbitrariamente: CSP y X-Frame-Options pueden impedirlo. Abrir sitios en superficie de navegación aislada o navegador externo compatible; mantener retorno al escritorio. No desactivar políticas de origen, TLS ni controles de sitios. No prometer compatibilidad universal con sitios web.
+
+### 139. MI PC y autenticación Google
+
+Al seleccionar MI PC, abrir modal propio con descripción de acceso, cuenta conectada si existe y botón Conectar con Google. La introducción de credenciales ocurre exclusivamente en la interfaz oficial de Google mediante navegador del sistema o Custom Tabs compatible, nunca formulario propio ni WebView de autenticación embebido. Para integración API usar OAuth 2.0 Authorization Code con PKCE S256 cuando corresponda al cliente, state, redirect registrado y validación de respuesta; no incluir secreto de cliente confidencial en APK. Registrar proyecto y cliente OAuth gratuitos con permisos efectivos; verificar requisitos de consentimiento y verificación de Google. Si no hay cliente autorizado, ofrecer enlace oficial https://drive.google.com/ en navegador compatible, sin simular conexión API. No declarar integración completa hasta probarla.
+
+### 140. Drive, permisos y sesión
+
+Separar modo enlace oficial y modo API. Para listar o buscar archivos solicitar únicamente ámbitos necesarios; drive.file no equivale a acceso a todos los archivos. Evaluar selector oficial y permisos por archivo; acceso amplio requiere justificación y verificación aplicable. Guardar tokens en almacenamiento protegido de Android cuando disponible, nunca en logs, URLs o localStorage. Gestionar expiración, revocación, cancelación y cambio de cuenta. No almacenar contraseñas. Si el motor no cumple seguridad moderna, bloquear autenticación sensible en ese perfil, registrar impedimento y continuar desarrollo.
+
+### 141. Ventanas, entradas y almacenamiento
+
+Implementar escritorio, barra de tareas, ventanas con estados normal/minimizado/maximizado/cerrado, foco único, navegación por D-pad, teclado virtual y entradas físicas compatibles. Persistir preferencias locales y marcadores; historial optativo y borrado efectivo. Descargas con consentimiento, límites y selector de archivos Android. Aislar contenido externo de puentes nativos; no permitir ejecución automática de descargas.
+
+### 142. Presupuesto de recursos y emulación
+
+Medir CPU, RAM, tamaño, latencia, temperatura disponible y estabilidad en perfiles de referencia. Fijar límites por perfil antes de probar. Suspender pestañas inactivas, limitar ventanas, recuperar memoria y preservar estado no sensible. Habilitar Wasm solo tras comprobar soporte, imagen legal, aislamiento y recursos. Probar detener emulación y liberar memoria. No trasladar procesamiento a nube ni exigir hardware adicional.
+
+### 143. Datos y contratos NotBrowser
+
+Agregar entidades desktop_preference(id, profile_id, scale, theme, history_enabled), bookmark(id, title, url, created_at), window_state(id, session_id, bounds, state), download(id, status, bytes, local_ref), oauth_connection(id, provider, account_label, scopes, status, secure_token_ref), browser_test(id, profile_id, engine_version, result, evidence_id). Tokens reales fuera de base exportable. Contratos: Launcher→NotBrowser intent local; MI PC→adaptador OAuth/Drive; escritorio→motor web aislado; descargas→selector Android; diagnóstico→registro redactado. Exportaciones públicas nunca incluyen cuentas, historial ni archivos del usuario.
+
+### 144. Aceptación NotBrowser
+
+Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.
+
+### 145. Protección y entregables adicionales
+
+Agregar R076 NotBrowser obligatorio; R077 escritorio funcional; R078 MI PC acceso Drive; R079 OAuth oficial; R080 navegación real; R081 aislamiento y privacidad; R082 control remoto; R083 recursos por perfil; R084 investigación Wasm; R085 trazabilidad y aceptación. Agregar D66 código NotBrowser, D67 adaptador Drive, D68 informe OAuth y seguridad, D69 prototipos comparativos, D70 pruebas y evidencias, D71 catálogo RF/HU/RNF, D72 registro KPI/KRI. Mantener R001–R075 y D01–D65.
+
+### 146. Tabla de requerimientos funcionales
+
+Cada RF es obligatorio dentro de su aplicabilidad documentada. No eliminar requisitos por falta de implementación. Identificador de prueba TF con mismo número; prioridad obligatoria, estado inicial no auditado. Los requisitos de laboratorio y físicos se verifican en su plataforma, no se sustituyen entre sí.
+
+| ID | Componente | Requerimiento funcional | Criterio de aceptación verificable | Origen | Prueba |
+|---|---|---|---|---|---|
+| RF001 | Portal institucional | Consultar misión | La portada explica reutilización y distingue objetivo de capacidad demostrada | S56–S66 | TF001 |
+| RF002 | Portal institucional | Iniciar instalación | El CTA navega a https://app.usbtv.win sin enlace roto | S56–S66 | TF002 |
+| RF003 | Portal institucional | Consultar estado | Los niveles físicos y de laboratorio se muestran por separado | S56–S66 | TF003 |
+| RF004 | Portal institucional | Reproducir narrativa | Las siete escenas se reproducen en orden | S56–S66 | TF004 |
+| RF005 | Portal institucional | Pausar narrativa | La escena se detiene y conserva posición | S56–S66 | TF005 |
+| RF006 | Portal institucional | Navegar escenas | Anterior, siguiente y repetir funcionan con teclado | S56–S66 | TF006 |
+| RF007 | Portal institucional | Consultar alternativa estática | El contenido completo es legible sin animaciones | S56–S66 | TF007 |
+| RF008 | Portal institucional | Simular conexión USB | La interacción muestra conexión conceptual sin afirmar arranque real | S56–S66 | TF008 |
+| RF009 | Portal institucional | Explorar escritorio simulado | La demo se identifica como conceptual en todas sus pantallas | S56–S66 | TF009 |
+| RF010 | Portal institucional | Calcular residuos aplazados | Cantidad por peso devuelve kg y muestra supuestos | S56–S66 | TF010 |
+| RF011 | Portal institucional | Calcular ahorro | El resultado neto resta costos totales al reemplazo evitado | S56–S66 | TF011 |
+| RF012 | Portal institucional | Consultar fuentes ambientales | Cada cifra enlaza fuente, año y metodología | S56–S66 | TF012 |
+| RF013 | Portal institucional | Consultar FAQ | Las respuestas distinguen reconocimiento USB de ejecución | S56–S66 | TF013 |
+| RF014 | Portal institucional | Consultar privacidad | La política identifica datos y servicios externos realmente utilizados | S56–S66 | TF014 |
+| RF015 | Core y Builder | Seleccionar fabricante | Solo aparecen fabricantes registrados con identificador estable | S16–S17, S34–S36 | TF015 |
+| RF016 | Core y Builder | Seleccionar modelo | La lista se filtra por fabricante | S16–S17, S34–S36 | TF016 |
+| RF017 | Core y Builder | Seleccionar variante | El perfil distingue región y placa cuando se conocen | S16–S17, S34–S36 | TF017 |
+| RF018 | Core y Builder | Consultar modelo desconocido | Se muestra investigación pendiente sin certificar compatibilidad | S16–S17, S34–S36 | TF018 |
+| RF019 | Core y Builder | Consultar evidencia | El perfil enlaza pruebas y fuentes por versión de firmware | S16–S17, S34–S36 | TF019 |
+| RF020 | Core y Builder | Consultar requisitos de USB | Se informa capacidad y formato según perfil | S16–S17, S34–S36 | TF020 |
+| RF021 | Core y Builder | Seleccionar idioma | La configuración conserva el idioma elegido | S16–S17, S34–S36 | TF021 |
+| RF022 | Core y Builder | Seleccionar resolución | Se rechazan resoluciones incompatibles con el perfil | S16–S17, S34–S36 | TF022 |
+| RF023 | Core y Builder | Seleccionar funciones | Se muestran dependencias y limitaciones antes de generar paquete | S16–S17, S34–S36 | TF023 |
+| RF024 | Core y Builder | Seleccionar aplicaciones | Solo se ofrecen paquetes compatibles y redistribuibles | S16–S17, S34–S36 | TF024 |
+| RF025 | Core y Builder | Configurar multimedia | Las preferencias se serializan y validan | S16–S17, S34–S36 | TF025 |
+| RF026 | Core y Builder | Configurar actualizaciones | La elección se conserva en manifiesto | S16–S17, S34–S36 | TF026 |
+| RF027 | Core y Builder | Generar manifiesto | Incluye perfil, versión, arquitectura, archivos, hashes y firma | S16–S17, S34–S36 | TF027 |
+| RF028 | Core y Builder | Descargar paquete | La URL devuelve el artefacto exacto declarado | S16–S17, S34–S36 | TF028 |
+| RF029 | Core y Builder | Consultar historial de versiones | Se distinguen versiones experimentales y oficiales | S16–S17, S34–S36 | TF029 |
+| RF030 | Core y Builder | Validar configuración | Campos inválidos producen errores específicos sin generar paquete | S16–S17, S34–S36 | TF030 |
+| RF031 | Installer | Ejecutar instalador en Windows | El flujo completo se prueba en Windows declarado | S37–S38 | TF031 |
+| RF032 | Installer | Ejecutar instalador en macOS | El flujo completo se prueba en macOS declarado | S37–S38 | TF032 |
+| RF033 | Installer | Ejecutar instalador en Linux | El flujo completo se prueba en Linux declarado | S37–S38 | TF033 |
+| RF034 | Installer | Detectar unidades extraíbles | Se muestran identificador, tamaño y tipo de cada unidad | S37–S38 | TF034 |
+| RF035 | Installer | Proteger discos internos | Una selección interna es rechazada antes de escribir | S37–S38 | TF035 |
+| RF036 | Installer | Confirmar formateo | No se borra ningún dato antes de consentimiento explícito | S37–S38 | TF036 |
+| RF037 | Installer | Validar capacidad | Un medio insuficiente se rechaza antes de grabar | S37–S38 | TF037 |
+| RF038 | Installer | Verificar manifiesto | Una firma inválida impide continuar | S37–S38 | TF038 |
+| RF039 | Installer | Verificar descarga | Un hash alterado impide escribir | S37–S38 | TF039 |
+| RF040 | Installer | Preparar particiones | El esquema coincide con el perfil seleccionado | S37–S38 | TF040 |
+| RF041 | Installer | Copiar archivos | El árbol final coincide con manifiesto | S37–S38 | TF041 |
+| RF042 | Installer | Grabar imagen | La lectura posterior coincide con imagen en región escrita | S37–S38 | TF042 |
+| RF043 | Installer | Cancelar instalación | Se detiene en punto seguro e informa estado del medio | S37–S38 | TF043 |
+| RF044 | Installer | Consultar progreso | Se muestran bytes reales y etapa actual | S37–S38 | TF044 |
+| RF045 | Installer | Obtener informe | El informe incluye versión, resultado y errores sin secretos | S37–S38 | TF045 |
+| RF046 | Investigación y arranque | Registrar televisor | El registro incluye modelo exacto y condición originalmente no Smart | S18–S28 | TF046 |
+| RF047 | Investigación y arranque | Registrar placa y SoC | Los campos desconocidos permanecen nulos | S18–S28 | TF047 |
+| RF048 | Investigación y arranque | Registrar firmware | Se conserva versión y fuente de identificación | S18–S28 | TF048 |
+| RF049 | Investigación y arranque | Registrar mecanismo candidato | Se indica base de autorización y reversibilidad | S18–S28 | TF049 |
+| RF050 | Investigación y arranque | Investigar piloto Samsung | El perfil UN28F4000AG conserva evidencias y desconocidos | S18–S28 | TF050 |
+| RF051 | Investigación y arranque | Medir USB | Se registra velocidad efectiva, versión y método de prueba | S18–S28 | TF051 |
+| RF052 | Investigación y arranque | Compilar Entry Launcher | El binario identifica arquitectura y ABI reales | S18–S28 | TF052 |
+| RF053 | Investigación y arranque | Validar perfil al iniciar | Un perfil incompatible se rechaza con diagnóstico | S18–S28 | TF053 |
+| RF054 | Investigación y arranque | Validar integridad de arranque | Un componente corrupto impide cargar kernel | S18–S28 | TF054 |
+| RF055 | Investigación y arranque | Preparar memoria | Se comprueba mapa y disponibilidad antes de cargar | S18–S28 | TF055 |
+| RF056 | Investigación y arranque | Cargar ramdisk | El registro confirma carga en plataforma declarada | S18–S28 | TF056 |
+| RF057 | Investigación y arranque | Iniciar kernel | La consola o evidencia equivalente acredita inicio real | S18–S28 | TF057 |
+| RF058 | Investigación y arranque | Inicializar pantalla | Se verifica salida gráfica en hardware declarado | S18–S28 | TF058 |
+| RF059 | Investigación y arranque | Inicializar audio | Se reproduce señal de prueba en salida original cuando compatible | S18–S28 | TF059 |
+| RF060 | Investigación y arranque | Inicializar control remoto | Los códigos físicos se mapean a acciones verificadas | S18–S28 | TF060 |
+| RF061 | Investigación y arranque | Registrar prueba física | Se identifica modelo, firmware, medio y resultado sin mezclar QEMU | S18–S28 | TF061 |
+| RF062 | Investigación y arranque | Recuperar estado original | El procedimiento se repite y documenta por perfil | S18–S28 | TF062 |
+| RF063 | Android y multimedia | Iniciar Android | Se verifica sistema real y servicios esenciales | S26–S33 | TF063 |
+| RF064 | Android y multimedia | Abrir launcher | La pantalla inicial responde a navegación | S26–S33 | TF064 |
+| RF065 | Android y multimedia | Navegar con flechas | El foco cambia en orden visible | S26–S33 | TF065 |
+| RF066 | Android y multimedia | Seleccionar con remoto | La acción enfocada se ejecuta una vez | S26–S33 | TF066 |
+| RF067 | Android y multimedia | Retroceder | Se retorna al estado anterior sin perder datos inesperadamente | S26–S33 | TF067 |
+| RF068 | Android y multimedia | Ajustar volumen | La salida cambia dentro de límites del dispositivo | S26–S33 | TF068 |
+| RF069 | Android y multimedia | Reproducir video local | Se registra duración, cuadros descartados y audio | S26–S33 | TF069 |
+| RF070 | Android y multimedia | Reproducir audio local | Se verifica salida sostenida sin cortes fuera del umbral del perfil | S26–S33 | TF070 |
+| RF071 | Android y multimedia | Visualizar fotografías | Se abren formatos declarados y se informa error en otros | S26–S33 | TF071 |
+| RF072 | Android y multimedia | Activar subtítulos | El texto sincroniza con archivo de prueba | S26–S33 | TF072 |
+| RF073 | Android y multimedia | Explorar almacenamiento | Se listan archivos permitidos sin escapar del ámbito autorizado | S26–S33 | TF073 |
+| RF074 | Android y multimedia | Crear lista de reproducción | La lista persiste tras reinicio | S26–S33 | TF074 |
+| RF075 | Android y multimedia | Abrir IPTV autorizado | Se reproduce una fuente con evidencia legal y técnica | S26–S33 | TF075 |
+| RF076 | Android y multimedia | Buscar canales | Se filtra por texto y categoría | S26–S33 | TF076 |
+| RF077 | Android y multimedia | Guardar favoritos | Los favoritos persisten localmente | S26–S33 | TF077 |
+| RF078 | Android y multimedia | Consultar EPG | Se muestran datos de fuente autorizada o ausencia explícita | S26–S33 | TF078 |
+| RF079 | Android y multimedia | Instalar APK compatible | Se valida ABI, permisos y procedencia antes de instalar | S26–S33 | TF079 |
+| RF080 | Android y multimedia | Desinstalar aplicación | Se elimina la aplicación seleccionada sin afectar otras | S26–S33 | TF080 |
+| RF081 | Android y multimedia | Configurar Ethernet | Se verifica conectividad cuando existe interfaz | S26–S33 | TF081 |
+| RF082 | Android y multimedia | Configurar Wi-Fi | Se conecta a red elegida sin registrar contraseña | S26–S33 | TF082 |
+| RF083 | Android y multimedia | Consultar diagnóstico | Se muestran CPU, RAM, versión y estado de red reales | S26–S33 | TF083 |
+| RF084 | Android y multimedia | Abrir teclado virtual | Permite introducir texto mediante remoto | S26–S33 | TF084 |
+| RF085 | Guardian, Update y Recovery | Registrar fuente de canal | Se exige titular y evidencia de autorización | S39–S43 | TF085 |
+| RF086 | Guardian, Update y Recovery | Verificar disponibilidad | Se registra fecha y resultado HTTP y de decodificación | S39–S43 | TF086 |
+| RF087 | Guardian, Update y Recovery | Detectar duplicados | Se conserva identidad estable y no se publican duplicados | S39–S43 | TF087 |
+| RF088 | Guardian, Update y Recovery | Excluir canal no autorizado | El canal queda fuera de listas públicas | S39–S43 | TF088 |
+| RF089 | Guardian, Update y Recovery | Generar listas M3U | Las listas se validan y solo incluyen fuentes aprobadas | S39–S43 | TF089 |
+| RF090 | Guardian, Update y Recovery | Publicar índice de listas | El índice coincide con archivos y hashes publicados | S39–S43 | TF090 |
+| RF091 | Guardian, Update y Recovery | Consultar actualización | Se ofrece solo versión compatible con perfil | S39–S43 | TF091 |
+| RF092 | Guardian, Update y Recovery | Verificar actualización | Firma inválida o revocada impide aplicar | S39–S43 | TF092 |
+| RF093 | Guardian, Update y Recovery | Aplicar actualización | Se registra resultado y versión activa | S39–S43 | TF093 |
+| RF094 | Guardian, Update y Recovery | Revertir actualización | Se restaura versión anterior validada cuando el perfil lo permite | S39–S43 | TF094 |
+| RF095 | Guardian, Update y Recovery | Restaurar configuración | Se recupera copia válida sin borrar datos ajenos | S39–S43 | TF095 |
+| RF096 | Guardian, Update y Recovery | Exportar diagnóstico | Se redactan tokens, contraseñas y datos personales | S39–S43 | TF096 |
+| RF097 | NotBrowser | Abrir NotBrowser desde launcher | El icono abre un escritorio web real dentro de Android | S26–S32, N136–N145 | TF097 |
+| RF098 | NotBrowser | Visualizar escritorio | Se muestran fondo, iconos, barra de tareas y reloj local | S26–S32, N136–N145 | TF098 |
+| RF099 | NotBrowser | Abrir MI PC | El icono de computador abre acceso a Google Drive o conexión de cuenta | S26–S32, N136–N145 | TF099 |
+| RF100 | NotBrowser | Conectar Google Drive | El modal explica permisos y abre autenticación oficial en navegador compatible | S26–S32, N136–N145 | TF100 |
+| RF101 | NotBrowser | Cancelar conexión Google | Se retorna al escritorio sin token ni sesión nueva | S26–S32, N136–N145 | TF101 |
+| RF102 | NotBrowser | Consultar cuenta conectada | Se muestra identidad autorizada sin exponer token | S26–S32, N136–N145 | TF102 |
+| RF103 | NotBrowser | Abrir Drive | Se abre la interfaz oficial o integración autorizada según capacidad | S26–S32, N136–N145 | TF103 |
+| RF104 | NotBrowser | Listar archivos Drive | Con permiso explícito se listan archivos accesibles o se informa limitación | S26–S32, N136–N145 | TF104 |
+| RF105 | NotBrowser | Buscar archivos Drive | La consulta devuelve resultados autorizados sin indexar datos ajenos | S26–S32, N136–N145 | TF105 |
+| RF106 | NotBrowser | Abrir archivo Drive | Se utiliza visor compatible o enlace oficial con manejo de errores | S26–S32, N136–N145 | TF106 |
+| RF107 | NotBrowser | Desconectar Google | Se eliminan tokens locales y se revoca acceso cuando corresponda | S26–S32, N136–N145 | TF107 |
+| RF108 | NotBrowser | Navegar a URL | La barra valida esquema y abre HTTPS mediante motor compatible | S26–S32, N136–N145 | TF108 |
+| RF109 | NotBrowser | Buscar en web | El texto se envía al buscador configurado con codificación correcta | S26–S32, N136–N145 | TF109 |
+| RF110 | NotBrowser | Retroceder en navegación | Se restaura página anterior de la sesión | S26–S32, N136–N145 | TF110 |
+| RF111 | NotBrowser | Avanzar en navegación | Se recupera página siguiente cuando existe | S26–S32, N136–N145 | TF111 |
+| RF112 | NotBrowser | Recargar página | Se actualiza la página y se informa fallo de red | S26–S32, N136–N145 | TF112 |
+| RF113 | NotBrowser | Abrir nueva ventana | Se crea ventana con foco y estado independiente | S26–S32, N136–N145 | TF113 |
+| RF114 | NotBrowser | Minimizar ventana | La ventana permanece accesible desde barra de tareas | S26–S32, N136–N145 | TF114 |
+| RF115 | NotBrowser | Maximizar ventana | La ventana ocupa área útil sin ocultar controles esenciales | S26–S32, N136–N145 | TF115 |
+| RF116 | NotBrowser | Cerrar ventana | Se liberan recursos y se advierte pérdida de datos si procede | S26–S32, N136–N145 | TF116 |
+| RF117 | NotBrowser | Cambiar ventana activa | El remoto permite alternar entre ventanas abiertas | S26–S32, N136–N145 | TF117 |
+| RF118 | NotBrowser | Guardar marcador | La URL y título persisten localmente | S26–S32, N136–N145 | TF118 |
+| RF119 | NotBrowser | Eliminar marcador | El marcador desaparece sin afectar otros | S26–S32, N136–N145 | TF119 |
+| RF120 | NotBrowser | Consultar historial | Se muestran visitas locales si el usuario habilitó historial | S26–S32, N136–N145 | TF120 |
+| RF121 | NotBrowser | Borrar historial | Se eliminan datos seleccionados y se confirma resultado | S26–S32, N136–N145 | TF121 |
+| RF122 | NotBrowser | Activar sesión privada | No se conserva historial local de esa sesión | S26–S32, N136–N145 | TF122 |
+| RF123 | NotBrowser | Abrir descargas | Se muestran archivos descargados y estado real | S26–S32, N136–N145 | TF123 |
+| RF124 | NotBrowser | Cancelar descarga | Se detiene transferencia y se limpia archivo parcial según política | S26–S32, N136–N145 | TF124 |
+| RF125 | NotBrowser | Abrir archivo local | Se utiliza selector Android y permiso limitado al archivo | S26–S32, N136–N145 | TF125 |
+| RF126 | NotBrowser | Usar teclado virtual | Se puede escribir URL y texto con remoto | S26–S32, N136–N145 | TF126 |
+| RF127 | NotBrowser | Usar teclado físico | Las teclas y atajos declarados funcionan en dispositivo compatible | S26–S32, N136–N145 | TF127 |
+| RF128 | NotBrowser | Usar mouse compatible | Se verifica selección y desplazamiento sin depender del mouse | S26–S32, N136–N145 | TF128 |
+| RF129 | NotBrowser | Cambiar escala de interfaz | Texto y controles siguen legibles a distancia | S26–S32, N136–N145 | TF129 |
+| RF130 | NotBrowser | Activar modo liviano | Se limitan ventanas y recursos según perfil sin perder sesión | S26–S32, N136–N145 | TF130 |
+| RF131 | NotBrowser | Recuperar tras falta de memoria | Se cierra tarea afectada y se ofrece restauración segura | S26–S32, N136–N145 | TF131 |
+| RF132 | NotBrowser | Mostrar estado sin conexión | Se informa indisponibilidad y se conservan funciones locales | S26–S32, N136–N145 | TF132 |
+| RF133 | NotBrowser | Ejecutar demo Wasm | Solo se habilita en perfil probado con imagen legal y límites de recursos | S26–S32, N136–N145 | TF133 |
+| RF134 | NotBrowser | Detener emulación Wasm | Se liberan memoria y CPU sin afectar Android | S26–S32, N136–N145 | TF134 |
+| RF135 | NotBrowser | Consultar privacidad NotBrowser | Se explican almacenamiento, permisos y servicios externos | S26–S32, N136–N145 | TF135 |
+| RF136 | NotBrowser | Restablecer escritorio | Se restauran preferencias tras confirmación sin borrar Drive | S26–S32, N136–N145 | TF136 |
+| RF137 | Operación y calidad | Construir imagen Alpha | Existe artefacto Android arrancable en plataforma declarada | S44–S55, S72–S100 | TF137 |
+| RF138 | Operación y calidad | Generar SBOM | El inventario corresponde al artefacto exacto | S44–S55, S72–S100 | TF138 |
+| RF139 | Operación y calidad | Firmar release | La firma se verifica con clave de confianza | S44–S55, S72–S100 | TF139 |
+| RF140 | Operación y calidad | Publicar release | La descarga externa coincide con hash y tamaño | S44–S55, S72–S100 | TF140 |
+| RF141 | Operación y calidad | Construir contenedor | El digest corresponde a imagen probada | S44–S55, S72–S100 | TF141 |
+| RF142 | Operación y calidad | Validar requisitos | Una modificación de línea base se detecta | S44–S55, S72–S100 | TF142 |
+| RF143 | Operación y calidad | Ejecutar regresión | Se conservan resultados de pruebas fallidas y aprobadas | S44–S55, S72–S100 | TF143 |
+| RF144 | Operación y calidad | Capturar competidores | Cada captura registra URL, viewport y hash | S44–S55, S72–S100 | TF144 |
+| RF145 | Operación y calidad | Generar siluetas | Cada imagen derivada enlaza captura original | S44–S55, S72–S100 | TF145 |
+| RF146 | Operación y calidad | Comparar propuestas | Tres diseños se evalúan con rúbrica y evidencia | S44–S55, S72–S100 | TF146 |
+| RF147 | Operación y calidad | Verificar producción | Ambos dominios y CTA se prueban tras despliegue | S44–S55, S72–S100 | TF147 |
+| RF148 | Operación y calidad | Reanudar tareas | El agente lee estado y ejecuta siguiente tarea viable | S44–S55, S72–S100 | TF148 |
+| RF149 | Operación y calidad | Registrar bloqueo | Se conserva causa, evidencia y alternativa | S44–S55, S72–S100 | TF149 |
+| RF150 | Operación y calidad | Actualizar indicadores | Los valores se derivan de registros y no de estimaciones inventadas | S44–S55, S72–S100 | TF150 |
+
+### 147. Tabla de historias de usuario
+
+Cada historia nueva es independiente de las 14 históricas, que se conservan. La aceptación exige evidencia y resultado de la prueba vinculada.
+
+| ID | Como | Quiero | Para | Aceptación | RF / prueba |
+|---|---|---|---|---|---|
+| HU015 | Visitante | Consultar misión | comprender y utilizar la propuesta sin información engañosa | La portada explica reutilización y distingue objetivo de capacidad demostrada | RF001 / TF001 |
+| HU016 | Visitante | Iniciar instalación | comprender y utilizar la propuesta sin información engañosa | El CTA navega a https://app.usbtv.win sin enlace roto | RF002 / TF002 |
+| HU017 | Visitante | Consultar estado | comprender y utilizar la propuesta sin información engañosa | Los niveles físicos y de laboratorio se muestran por separado | RF003 / TF003 |
+| HU018 | Visitante | Reproducir narrativa | comprender y utilizar la propuesta sin información engañosa | Las siete escenas se reproducen en orden | RF004 / TF004 |
+| HU019 | Visitante | Pausar narrativa | comprender y utilizar la propuesta sin información engañosa | La escena se detiene y conserva posición | RF005 / TF005 |
+| HU020 | Visitante | Navegar escenas | comprender y utilizar la propuesta sin información engañosa | Anterior, siguiente y repetir funcionan con teclado | RF006 / TF006 |
+| HU021 | Visitante | Consultar alternativa estática | comprender y utilizar la propuesta sin información engañosa | El contenido completo es legible sin animaciones | RF007 / TF007 |
+| HU022 | Visitante | Simular conexión USB | comprender y utilizar la propuesta sin información engañosa | La interacción muestra conexión conceptual sin afirmar arranque real | RF008 / TF008 |
+| HU023 | Visitante | Explorar escritorio simulado | comprender y utilizar la propuesta sin información engañosa | La demo se identifica como conceptual en todas sus pantallas | RF009 / TF009 |
+| HU024 | Visitante | Calcular residuos aplazados | comprender y utilizar la propuesta sin información engañosa | Cantidad por peso devuelve kg y muestra supuestos | RF010 / TF010 |
+| HU025 | Visitante | Calcular ahorro | comprender y utilizar la propuesta sin información engañosa | El resultado neto resta costos totales al reemplazo evitado | RF011 / TF011 |
+| HU026 | Visitante | Consultar fuentes ambientales | comprender y utilizar la propuesta sin información engañosa | Cada cifra enlaza fuente, año y metodología | RF012 / TF012 |
+| HU027 | Visitante | Consultar FAQ | comprender y utilizar la propuesta sin información engañosa | Las respuestas distinguen reconocimiento USB de ejecución | RF013 / TF013 |
+| HU028 | Visitante | Consultar privacidad | comprender y utilizar la propuesta sin información engañosa | La política identifica datos y servicios externos realmente utilizados | RF014 / TF014 |
+| HU029 | Propietario de TV | Seleccionar fabricante | preparar un paquete adecuado a mi televisor | Solo aparecen fabricantes registrados con identificador estable | RF015 / TF015 |
+| HU030 | Propietario de TV | Seleccionar modelo | preparar un paquete adecuado a mi televisor | La lista se filtra por fabricante | RF016 / TF016 |
+| HU031 | Propietario de TV | Seleccionar variante | preparar un paquete adecuado a mi televisor | El perfil distingue región y placa cuando se conocen | RF017 / TF017 |
+| HU032 | Propietario de TV | Consultar modelo desconocido | preparar un paquete adecuado a mi televisor | Se muestra investigación pendiente sin certificar compatibilidad | RF018 / TF018 |
+| HU033 | Propietario de TV | Consultar evidencia | preparar un paquete adecuado a mi televisor | El perfil enlaza pruebas y fuentes por versión de firmware | RF019 / TF019 |
+| HU034 | Propietario de TV | Consultar requisitos de USB | preparar un paquete adecuado a mi televisor | Se informa capacidad y formato según perfil | RF020 / TF020 |
+| HU035 | Propietario de TV | Seleccionar idioma | preparar un paquete adecuado a mi televisor | La configuración conserva el idioma elegido | RF021 / TF021 |
+| HU036 | Propietario de TV | Seleccionar resolución | preparar un paquete adecuado a mi televisor | Se rechazan resoluciones incompatibles con el perfil | RF022 / TF022 |
+| HU037 | Propietario de TV | Seleccionar funciones | preparar un paquete adecuado a mi televisor | Se muestran dependencias y limitaciones antes de generar paquete | RF023 / TF023 |
+| HU038 | Propietario de TV | Seleccionar aplicaciones | preparar un paquete adecuado a mi televisor | Solo se ofrecen paquetes compatibles y redistribuibles | RF024 / TF024 |
+| HU039 | Propietario de TV | Configurar multimedia | preparar un paquete adecuado a mi televisor | Las preferencias se serializan y validan | RF025 / TF025 |
+| HU040 | Propietario de TV | Configurar actualizaciones | preparar un paquete adecuado a mi televisor | La elección se conserva en manifiesto | RF026 / TF026 |
+| HU041 | Propietario de TV | Generar manifiesto | preparar un paquete adecuado a mi televisor | Incluye perfil, versión, arquitectura, archivos, hashes y firma | RF027 / TF027 |
+| HU042 | Propietario de TV | Descargar paquete | preparar un paquete adecuado a mi televisor | La URL devuelve el artefacto exacto declarado | RF028 / TF028 |
+| HU043 | Propietario de TV | Consultar historial de versiones | preparar un paquete adecuado a mi televisor | Se distinguen versiones experimentales y oficiales | RF029 / TF029 |
+| HU044 | Propietario de TV | Validar configuración | preparar un paquete adecuado a mi televisor | Campos inválidos producen errores específicos sin generar paquete | RF030 / TF030 |
+| HU045 | Usuario instalador | Ejecutar instalador en Windows | preparar el medio sin comprometer otros datos | El flujo completo se prueba en Windows declarado | RF031 / TF031 |
+| HU046 | Usuario instalador | Ejecutar instalador en macOS | preparar el medio sin comprometer otros datos | El flujo completo se prueba en macOS declarado | RF032 / TF032 |
+| HU047 | Usuario instalador | Ejecutar instalador en Linux | preparar el medio sin comprometer otros datos | El flujo completo se prueba en Linux declarado | RF033 / TF033 |
+| HU048 | Usuario instalador | Detectar unidades extraíbles | preparar el medio sin comprometer otros datos | Se muestran identificador, tamaño y tipo de cada unidad | RF034 / TF034 |
+| HU049 | Usuario instalador | Proteger discos internos | preparar el medio sin comprometer otros datos | Una selección interna es rechazada antes de escribir | RF035 / TF035 |
+| HU050 | Usuario instalador | Confirmar formateo | preparar el medio sin comprometer otros datos | No se borra ningún dato antes de consentimiento explícito | RF036 / TF036 |
+| HU051 | Usuario instalador | Validar capacidad | preparar el medio sin comprometer otros datos | Un medio insuficiente se rechaza antes de grabar | RF037 / TF037 |
+| HU052 | Usuario instalador | Verificar manifiesto | preparar el medio sin comprometer otros datos | Una firma inválida impide continuar | RF038 / TF038 |
+| HU053 | Usuario instalador | Verificar descarga | preparar el medio sin comprometer otros datos | Un hash alterado impide escribir | RF039 / TF039 |
+| HU054 | Usuario instalador | Preparar particiones | preparar el medio sin comprometer otros datos | El esquema coincide con el perfil seleccionado | RF040 / TF040 |
+| HU055 | Usuario instalador | Copiar archivos | preparar el medio sin comprometer otros datos | El árbol final coincide con manifiesto | RF041 / TF041 |
+| HU056 | Usuario instalador | Grabar imagen | preparar el medio sin comprometer otros datos | La lectura posterior coincide con imagen en región escrita | RF042 / TF042 |
+| HU057 | Usuario instalador | Cancelar instalación | preparar el medio sin comprometer otros datos | Se detiene en punto seguro e informa estado del medio | RF043 / TF043 |
+| HU058 | Usuario instalador | Consultar progreso | preparar el medio sin comprometer otros datos | Se muestran bytes reales y etapa actual | RF044 / TF044 |
+| HU059 | Usuario instalador | Obtener informe | preparar el medio sin comprometer otros datos | El informe incluye versión, resultado y errores sin secretos | RF045 / TF045 |
+| HU060 | Investigador de hardware | Registrar televisor | demostrar compatibilidad reproducible | El registro incluye modelo exacto y condición originalmente no Smart | RF046 / TF046 |
+| HU061 | Investigador de hardware | Registrar placa y SoC | demostrar compatibilidad reproducible | Los campos desconocidos permanecen nulos | RF047 / TF047 |
+| HU062 | Investigador de hardware | Registrar firmware | demostrar compatibilidad reproducible | Se conserva versión y fuente de identificación | RF048 / TF048 |
+| HU063 | Investigador de hardware | Registrar mecanismo candidato | demostrar compatibilidad reproducible | Se indica base de autorización y reversibilidad | RF049 / TF049 |
+| HU064 | Investigador de hardware | Investigar piloto Samsung | demostrar compatibilidad reproducible | El perfil UN28F4000AG conserva evidencias y desconocidos | RF050 / TF050 |
+| HU065 | Investigador de hardware | Medir USB | demostrar compatibilidad reproducible | Se registra velocidad efectiva, versión y método de prueba | RF051 / TF051 |
+| HU066 | Investigador de hardware | Compilar Entry Launcher | demostrar compatibilidad reproducible | El binario identifica arquitectura y ABI reales | RF052 / TF052 |
+| HU067 | Investigador de hardware | Validar perfil al iniciar | demostrar compatibilidad reproducible | Un perfil incompatible se rechaza con diagnóstico | RF053 / TF053 |
+| HU068 | Investigador de hardware | Validar integridad de arranque | demostrar compatibilidad reproducible | Un componente corrupto impide cargar kernel | RF054 / TF054 |
+| HU069 | Investigador de hardware | Preparar memoria | demostrar compatibilidad reproducible | Se comprueba mapa y disponibilidad antes de cargar | RF055 / TF055 |
+| HU070 | Investigador de hardware | Cargar ramdisk | demostrar compatibilidad reproducible | El registro confirma carga en plataforma declarada | RF056 / TF056 |
+| HU071 | Investigador de hardware | Iniciar kernel | demostrar compatibilidad reproducible | La consola o evidencia equivalente acredita inicio real | RF057 / TF057 |
+| HU072 | Investigador de hardware | Inicializar pantalla | demostrar compatibilidad reproducible | Se verifica salida gráfica en hardware declarado | RF058 / TF058 |
+| HU073 | Investigador de hardware | Inicializar audio | demostrar compatibilidad reproducible | Se reproduce señal de prueba en salida original cuando compatible | RF059 / TF059 |
+| HU074 | Investigador de hardware | Inicializar control remoto | demostrar compatibilidad reproducible | Los códigos físicos se mapean a acciones verificadas | RF060 / TF060 |
+| HU075 | Investigador de hardware | Registrar prueba física | demostrar compatibilidad reproducible | Se identifica modelo, firmware, medio y resultado sin mezclar QEMU | RF061 / TF061 |
+| HU076 | Investigador de hardware | Recuperar estado original | demostrar compatibilidad reproducible | El procedimiento se repite y documenta por perfil | RF062 / TF062 |
+| HU077 | Usuario de USBTV | Iniciar Android | utilizar el televisor como Smart TV | Se verifica sistema real y servicios esenciales | RF063 / TF063 |
+| HU078 | Usuario de USBTV | Abrir launcher | utilizar el televisor como Smart TV | La pantalla inicial responde a navegación | RF064 / TF064 |
+| HU079 | Usuario de USBTV | Navegar con flechas | utilizar el televisor como Smart TV | El foco cambia en orden visible | RF065 / TF065 |
+| HU080 | Usuario de USBTV | Seleccionar con remoto | utilizar el televisor como Smart TV | La acción enfocada se ejecuta una vez | RF066 / TF066 |
+| HU081 | Usuario de USBTV | Retroceder | utilizar el televisor como Smart TV | Se retorna al estado anterior sin perder datos inesperadamente | RF067 / TF067 |
+| HU082 | Usuario de USBTV | Ajustar volumen | utilizar el televisor como Smart TV | La salida cambia dentro de límites del dispositivo | RF068 / TF068 |
+| HU083 | Usuario de USBTV | Reproducir video local | utilizar el televisor como Smart TV | Se registra duración, cuadros descartados y audio | RF069 / TF069 |
+| HU084 | Usuario de USBTV | Reproducir audio local | utilizar el televisor como Smart TV | Se verifica salida sostenida sin cortes fuera del umbral del perfil | RF070 / TF070 |
+| HU085 | Usuario de USBTV | Visualizar fotografías | utilizar el televisor como Smart TV | Se abren formatos declarados y se informa error en otros | RF071 / TF071 |
+| HU086 | Usuario de USBTV | Activar subtítulos | utilizar el televisor como Smart TV | El texto sincroniza con archivo de prueba | RF072 / TF072 |
+| HU087 | Usuario de USBTV | Explorar almacenamiento | utilizar el televisor como Smart TV | Se listan archivos permitidos sin escapar del ámbito autorizado | RF073 / TF073 |
+| HU088 | Usuario de USBTV | Crear lista de reproducción | utilizar el televisor como Smart TV | La lista persiste tras reinicio | RF074 / TF074 |
+| HU089 | Usuario de USBTV | Abrir IPTV autorizado | utilizar el televisor como Smart TV | Se reproduce una fuente con evidencia legal y técnica | RF075 / TF075 |
+| HU090 | Usuario de USBTV | Buscar canales | utilizar el televisor como Smart TV | Se filtra por texto y categoría | RF076 / TF076 |
+| HU091 | Usuario de USBTV | Guardar favoritos | utilizar el televisor como Smart TV | Los favoritos persisten localmente | RF077 / TF077 |
+| HU092 | Usuario de USBTV | Consultar EPG | utilizar el televisor como Smart TV | Se muestran datos de fuente autorizada o ausencia explícita | RF078 / TF078 |
+| HU093 | Usuario de USBTV | Instalar APK compatible | utilizar el televisor como Smart TV | Se valida ABI, permisos y procedencia antes de instalar | RF079 / TF079 |
+| HU094 | Usuario de USBTV | Desinstalar aplicación | utilizar el televisor como Smart TV | Se elimina la aplicación seleccionada sin afectar otras | RF080 / TF080 |
+| HU095 | Usuario de USBTV | Configurar Ethernet | utilizar el televisor como Smart TV | Se verifica conectividad cuando existe interfaz | RF081 / TF081 |
+| HU096 | Usuario de USBTV | Configurar Wi-Fi | utilizar el televisor como Smart TV | Se conecta a red elegida sin registrar contraseña | RF082 / TF082 |
+| HU097 | Usuario de USBTV | Consultar diagnóstico | utilizar el televisor como Smart TV | Se muestran CPU, RAM, versión y estado de red reales | RF083 / TF083 |
+| HU098 | Usuario de USBTV | Abrir teclado virtual | utilizar el televisor como Smart TV | Permite introducir texto mediante remoto | RF084 / TF084 |
+| HU099 | Administrador de USBTV | Registrar fuente de canal | mantener contenido y sistema confiables | Se exige titular y evidencia de autorización | RF085 / TF085 |
+| HU100 | Administrador de USBTV | Verificar disponibilidad | mantener contenido y sistema confiables | Se registra fecha y resultado HTTP y de decodificación | RF086 / TF086 |
+| HU101 | Administrador de USBTV | Detectar duplicados | mantener contenido y sistema confiables | Se conserva identidad estable y no se publican duplicados | RF087 / TF087 |
+| HU102 | Administrador de USBTV | Excluir canal no autorizado | mantener contenido y sistema confiables | El canal queda fuera de listas públicas | RF088 / TF088 |
+| HU103 | Administrador de USBTV | Generar listas M3U | mantener contenido y sistema confiables | Las listas se validan y solo incluyen fuentes aprobadas | RF089 / TF089 |
+| HU104 | Administrador de USBTV | Publicar índice de listas | mantener contenido y sistema confiables | El índice coincide con archivos y hashes publicados | RF090 / TF090 |
+| HU105 | Administrador de USBTV | Consultar actualización | mantener contenido y sistema confiables | Se ofrece solo versión compatible con perfil | RF091 / TF091 |
+| HU106 | Administrador de USBTV | Verificar actualización | mantener contenido y sistema confiables | Firma inválida o revocada impide aplicar | RF092 / TF092 |
+| HU107 | Administrador de USBTV | Aplicar actualización | mantener contenido y sistema confiables | Se registra resultado y versión activa | RF093 / TF093 |
+| HU108 | Administrador de USBTV | Revertir actualización | mantener contenido y sistema confiables | Se restaura versión anterior validada cuando el perfil lo permite | RF094 / TF094 |
+| HU109 | Administrador de USBTV | Restaurar configuración | mantener contenido y sistema confiables | Se recupera copia válida sin borrar datos ajenos | RF095 / TF095 |
+| HU110 | Administrador de USBTV | Exportar diagnóstico | mantener contenido y sistema confiables | Se redactan tokens, contraseñas y datos personales | RF096 / TF096 |
+| HU111 | Usuario de NotBrowser | Abrir NotBrowser desde launcher | utilizar el escritorio y sus servicios de forma segura | El icono abre un escritorio web real dentro de Android | RF097 / TF097 |
+| HU112 | Usuario de NotBrowser | Visualizar escritorio | utilizar el escritorio y sus servicios de forma segura | Se muestran fondo, iconos, barra de tareas y reloj local | RF098 / TF098 |
+| HU113 | Usuario de NotBrowser | Abrir MI PC | utilizar el escritorio y sus servicios de forma segura | El icono de computador abre acceso a Google Drive o conexión de cuenta | RF099 / TF099 |
+| HU114 | Usuario de NotBrowser | Conectar Google Drive | utilizar el escritorio y sus servicios de forma segura | El modal explica permisos y abre autenticación oficial en navegador compatible | RF100 / TF100 |
+| HU115 | Usuario de NotBrowser | Cancelar conexión Google | utilizar el escritorio y sus servicios de forma segura | Se retorna al escritorio sin token ni sesión nueva | RF101 / TF101 |
+| HU116 | Usuario de NotBrowser | Consultar cuenta conectada | utilizar el escritorio y sus servicios de forma segura | Se muestra identidad autorizada sin exponer token | RF102 / TF102 |
+| HU117 | Usuario de NotBrowser | Abrir Drive | utilizar el escritorio y sus servicios de forma segura | Se abre la interfaz oficial o integración autorizada según capacidad | RF103 / TF103 |
+| HU118 | Usuario de NotBrowser | Listar archivos Drive | utilizar el escritorio y sus servicios de forma segura | Con permiso explícito se listan archivos accesibles o se informa limitación | RF104 / TF104 |
+| HU119 | Usuario de NotBrowser | Buscar archivos Drive | utilizar el escritorio y sus servicios de forma segura | La consulta devuelve resultados autorizados sin indexar datos ajenos | RF105 / TF105 |
+| HU120 | Usuario de NotBrowser | Abrir archivo Drive | utilizar el escritorio y sus servicios de forma segura | Se utiliza visor compatible o enlace oficial con manejo de errores | RF106 / TF106 |
+| HU121 | Usuario de NotBrowser | Desconectar Google | utilizar el escritorio y sus servicios de forma segura | Se eliminan tokens locales y se revoca acceso cuando corresponda | RF107 / TF107 |
+| HU122 | Usuario de NotBrowser | Navegar a URL | utilizar el escritorio y sus servicios de forma segura | La barra valida esquema y abre HTTPS mediante motor compatible | RF108 / TF108 |
+| HU123 | Usuario de NotBrowser | Buscar en web | utilizar el escritorio y sus servicios de forma segura | El texto se envía al buscador configurado con codificación correcta | RF109 / TF109 |
+| HU124 | Usuario de NotBrowser | Retroceder en navegación | utilizar el escritorio y sus servicios de forma segura | Se restaura página anterior de la sesión | RF110 / TF110 |
+| HU125 | Usuario de NotBrowser | Avanzar en navegación | utilizar el escritorio y sus servicios de forma segura | Se recupera página siguiente cuando existe | RF111 / TF111 |
+| HU126 | Usuario de NotBrowser | Recargar página | utilizar el escritorio y sus servicios de forma segura | Se actualiza la página y se informa fallo de red | RF112 / TF112 |
+| HU127 | Usuario de NotBrowser | Abrir nueva ventana | utilizar el escritorio y sus servicios de forma segura | Se crea ventana con foco y estado independiente | RF113 / TF113 |
+| HU128 | Usuario de NotBrowser | Minimizar ventana | utilizar el escritorio y sus servicios de forma segura | La ventana permanece accesible desde barra de tareas | RF114 / TF114 |
+| HU129 | Usuario de NotBrowser | Maximizar ventana | utilizar el escritorio y sus servicios de forma segura | La ventana ocupa área útil sin ocultar controles esenciales | RF115 / TF115 |
+| HU130 | Usuario de NotBrowser | Cerrar ventana | utilizar el escritorio y sus servicios de forma segura | Se liberan recursos y se advierte pérdida de datos si procede | RF116 / TF116 |
+| HU131 | Usuario de NotBrowser | Cambiar ventana activa | utilizar el escritorio y sus servicios de forma segura | El remoto permite alternar entre ventanas abiertas | RF117 / TF117 |
+| HU132 | Usuario de NotBrowser | Guardar marcador | utilizar el escritorio y sus servicios de forma segura | La URL y título persisten localmente | RF118 / TF118 |
+| HU133 | Usuario de NotBrowser | Eliminar marcador | utilizar el escritorio y sus servicios de forma segura | El marcador desaparece sin afectar otros | RF119 / TF119 |
+| HU134 | Usuario de NotBrowser | Consultar historial | utilizar el escritorio y sus servicios de forma segura | Se muestran visitas locales si el usuario habilitó historial | RF120 / TF120 |
+| HU135 | Usuario de NotBrowser | Borrar historial | utilizar el escritorio y sus servicios de forma segura | Se eliminan datos seleccionados y se confirma resultado | RF121 / TF121 |
+| HU136 | Usuario de NotBrowser | Activar sesión privada | utilizar el escritorio y sus servicios de forma segura | No se conserva historial local de esa sesión | RF122 / TF122 |
+| HU137 | Usuario de NotBrowser | Abrir descargas | utilizar el escritorio y sus servicios de forma segura | Se muestran archivos descargados y estado real | RF123 / TF123 |
+| HU138 | Usuario de NotBrowser | Cancelar descarga | utilizar el escritorio y sus servicios de forma segura | Se detiene transferencia y se limpia archivo parcial según política | RF124 / TF124 |
+| HU139 | Usuario de NotBrowser | Abrir archivo local | utilizar el escritorio y sus servicios de forma segura | Se utiliza selector Android y permiso limitado al archivo | RF125 / TF125 |
+| HU140 | Usuario de NotBrowser | Usar teclado virtual | utilizar el escritorio y sus servicios de forma segura | Se puede escribir URL y texto con remoto | RF126 / TF126 |
+| HU141 | Usuario de NotBrowser | Usar teclado físico | utilizar el escritorio y sus servicios de forma segura | Las teclas y atajos declarados funcionan en dispositivo compatible | RF127 / TF127 |
+| HU142 | Usuario de NotBrowser | Usar mouse compatible | utilizar el escritorio y sus servicios de forma segura | Se verifica selección y desplazamiento sin depender del mouse | RF128 / TF128 |
+| HU143 | Usuario de NotBrowser | Cambiar escala de interfaz | utilizar el escritorio y sus servicios de forma segura | Texto y controles siguen legibles a distancia | RF129 / TF129 |
+| HU144 | Usuario de NotBrowser | Activar modo liviano | utilizar el escritorio y sus servicios de forma segura | Se limitan ventanas y recursos según perfil sin perder sesión | RF130 / TF130 |
+| HU145 | Usuario de NotBrowser | Recuperar tras falta de memoria | utilizar el escritorio y sus servicios de forma segura | Se cierra tarea afectada y se ofrece restauración segura | RF131 / TF131 |
+| HU146 | Usuario de NotBrowser | Mostrar estado sin conexión | utilizar el escritorio y sus servicios de forma segura | Se informa indisponibilidad y se conservan funciones locales | RF132 / TF132 |
+| HU147 | Usuario de NotBrowser | Ejecutar demo Wasm | utilizar el escritorio y sus servicios de forma segura | Solo se habilita en perfil probado con imagen legal y límites de recursos | RF133 / TF133 |
+| HU148 | Usuario de NotBrowser | Detener emulación Wasm | utilizar el escritorio y sus servicios de forma segura | Se liberan memoria y CPU sin afectar Android | RF134 / TF134 |
+| HU149 | Usuario de NotBrowser | Consultar privacidad NotBrowser | utilizar el escritorio y sus servicios de forma segura | Se explican almacenamiento, permisos y servicios externos | RF135 / TF135 |
+| HU150 | Usuario de NotBrowser | Restablecer escritorio | utilizar el escritorio y sus servicios de forma segura | Se restauran preferencias tras confirmación sin borrar Drive | RF136 / TF136 |
+| HU151 | Agente de ingeniería | Construir imagen Alpha | entregar resultados verificables | Existe artefacto Android arrancable en plataforma declarada | RF137 / TF137 |
+| HU152 | Agente de ingeniería | Generar SBOM | entregar resultados verificables | El inventario corresponde al artefacto exacto | RF138 / TF138 |
+| HU153 | Agente de ingeniería | Firmar release | entregar resultados verificables | La firma se verifica con clave de confianza | RF139 / TF139 |
+| HU154 | Agente de ingeniería | Publicar release | entregar resultados verificables | La descarga externa coincide con hash y tamaño | RF140 / TF140 |
+| HU155 | Agente de ingeniería | Construir contenedor | entregar resultados verificables | El digest corresponde a imagen probada | RF141 / TF141 |
+| HU156 | Agente de ingeniería | Validar requisitos | entregar resultados verificables | Una modificación de línea base se detecta | RF142 / TF142 |
+| HU157 | Agente de ingeniería | Ejecutar regresión | entregar resultados verificables | Se conservan resultados de pruebas fallidas y aprobadas | RF143 / TF143 |
+| HU158 | Agente de ingeniería | Capturar competidores | entregar resultados verificables | Cada captura registra URL, viewport y hash | RF144 / TF144 |
+| HU159 | Agente de ingeniería | Generar siluetas | entregar resultados verificables | Cada imagen derivada enlaza captura original | RF145 / TF145 |
+| HU160 | Agente de ingeniería | Comparar propuestas | entregar resultados verificables | Tres diseños se evalúan con rúbrica y evidencia | RF146 / TF146 |
+| HU161 | Agente de ingeniería | Verificar producción | entregar resultados verificables | Ambos dominios y CTA se prueban tras despliegue | RF147 / TF147 |
+| HU162 | Agente de ingeniería | Reanudar tareas | entregar resultados verificables | El agente lee estado y ejecuta siguiente tarea viable | RF148 / TF148 |
+| HU163 | Agente de ingeniería | Registrar bloqueo | entregar resultados verificables | Se conserva causa, evidencia y alternativa | RF149 / TF149 |
+| HU164 | Agente de ingeniería | Actualizar indicadores | entregar resultados verificables | Los valores se derivan de registros y no de estimaciones inventadas | RF150 / TF150 |
+
+### 148. Tabla de requerimientos no funcionales y especificaciones de calidad
+
+Los umbrales numéricos nuevos son metas normativas de ingeniería propuestas, no mediciones existentes. Los perfiles físicos deben fijar presupuestos antes de probar, con evidencia de capacidad; no reducir umbrales para aprobar. Los objetivos web se miden en entorno documentado.
+
+| ID | Atributo | Especificación | Umbral / criterio | Método de verificación | Prueba |
+|---|---|---|---|---|---|
+| RNF001 | Seguridad y privacidad | Integridad de artefactos | 100% hashes coincidentes | Alterar un byte y verificar rechazo | TNF001 |
+| RNF002 | Seguridad y privacidad | Autenticidad | 100% firmas válidas antes de instalación | Probar firma inválida y clave desconocida | TNF002 |
+| RNF003 | Seguridad y privacidad | Secretos | 0 secretos expuestos | Escanear repositorio, logs y artefactos | TNF003 |
+| RNF004 | Seguridad y privacidad | OAuth | 0 contraseñas Google capturadas | Inspeccionar formularios y tráfico de prueba | TNF004 |
+| RNF005 | Seguridad y privacidad | OAuth PKCE | S256 y state verificados cuando aplique | Simular callback alterado | TNF005 |
+| RNF006 | Seguridad y privacidad | Tokens | 0 tokens en URL, logs o almacenamiento web inseguro | Inspeccionar almacenamiento y registros | TNF006 |
+| RNF007 | Seguridad y privacidad | Permisos Drive | Solo ámbitos mínimos necesarios | Revisar consentimiento y llamadas API | TNF007 |
+| RNF008 | Seguridad y privacidad | Revocación | 100% sesiones desconectadas eliminan token local | Desconectar y reabrir aplicación | TNF008 |
+| RNF009 | Seguridad y privacidad | Aislamiento web | 0 acceso web arbitrario a puente Android privilegiado | Probar página no confiable | TNF009 |
+| RNF010 | Seguridad y privacidad | TLS | 0 excepciones silenciosas de certificado | Probar certificado inválido | TNF010 |
+| RNF011 | Seguridad y privacidad | Navegación | 0 ejecución de esquemas peligrosos no autorizados | Probar javascript, file e intent no permitidos | TNF011 |
+| RNF012 | Seguridad y privacidad | Descargas | 0 ejecución automática de archivos descargados | Descargar archivo ejecutable de prueba | TNF012 |
+| RNF013 | Seguridad y privacidad | Datos personales | 0 telemetría personal sin consentimiento | Inspeccionar tráfico y configuración | TNF013 |
+| RNF014 | Seguridad y privacidad | Dependencias | 0 vulnerabilidades críticas sin tratamiento | Escanear SBOM y revisar hallazgos | TNF014 |
+| RNF015 | Seguridad y privacidad | Licencias | 100% componentes redistribuidos con licencia registrada | Auditar inventario | TNF015 |
+| RNF016 | Seguridad y privacidad | Sesión privada | 0 historial persistente propio tras cierre | Abrir páginas de prueba y revisar almacenamiento | TNF016 |
+| RNF017 | Seguridad y privacidad | Separación de orígenes | 0 lectura de datos de otro origen sin autorización | Pruebas de aislamiento | TNF017 |
+| RNF018 | Rendimiento y recursos | Arranque Android | P95 dentro del presupuesto congelado por perfil | Medir al menos 10 arranques fríos | TNF018 |
+| RNF019 | Rendimiento y recursos | Arranque NotBrowser | P95 ≤ 5 s en perfil de referencia de laboratorio | Medir 20 aperturas frías | TNF019 |
+| RNF020 | Rendimiento y recursos | Respuesta escritorio | P95 ≤ 250 ms en perfil de referencia | Medir 100 acciones locales | TNF020 |
+| RNF021 | Rendimiento y recursos | Navegación remota | P95 ≤ 250 ms en perfil de referencia | Medir eventos de foco | TNF021 |
+| RNF022 | Rendimiento y recursos | Memoria Android | Pico dentro de RAM utilizable por perfil | Medir arranque y carga sostenida | TNF022 |
+| RNF023 | Rendimiento y recursos | Memoria NotBrowser | Presupuesto por perfil fijado antes de pruebas | Medir ventanas, navegación y cierre | TNF023 |
+| RNF024 | Rendimiento y recursos | Memoria Wasm | No superar límite configurado por perfil | Forzar agotamiento controlado | TNF024 |
+| RNF025 | Rendimiento y recursos | CPU | Presupuesto por perfil fijado antes de pruebas | Medir reposo y carga multimedia | TNF025 |
+| RNF026 | Rendimiento y recursos | Temperatura | No exceder límites documentados del hardware | Medir cuando exista sensor | TNF026 |
+| RNF027 | Rendimiento y recursos | Video | FPS y descartes dentro de presupuesto por formato | Reproducir 30 minutos y registrar | TNF027 |
+| RNF028 | Rendimiento y recursos | Audio | Sincronía dentro del presupuesto por perfil | Medir desfase con clip de referencia | TNF028 |
+| RNF029 | Rendimiento y recursos | USB | Velocidad efectiva registrada por perfil | Medir lectura secuencial y aleatoria | TNF029 |
+| RNF030 | Rendimiento y recursos | Imagen OS | Tamaño dentro de capacidad mínima declarada | Verificar bytes y espacio de trabajo | TNF030 |
+| RNF031 | Rendimiento y recursos | Web rendimiento | Lighthouse ≥95 como meta no certificación | Ejecutar tres mediciones por sitio | TNF031 |
+| RNF032 | Rendimiento y recursos | Web carga | LCP ≤2,5 s en perfil web de referencia | Medir entorno y red controlados | TNF032 |
+| RNF033 | Rendimiento y recursos | Web estabilidad | CLS ≤0,1 en páginas críticas | Medir carga y navegación | TNF033 |
+| RNF034 | Rendimiento y recursos | Web interacción | INP ≤200 ms como objetivo | Medir interacciones representativas | TNF034 |
+| RNF035 | Fiabilidad y recuperación | Arranque repetible | 10 de 10 arranques de laboratorio por perfil publicado | Repetir arranque frío | TNF035 |
+| RNF036 | Fiabilidad y recuperación | Estabilidad | 0 cierres inesperados en sesión de 2 h de laboratorio | Ejecutar flujo multimedia y escritorio | TNF036 |
+| RNF037 | Fiabilidad y recuperación | Recuperación | 100% escenarios críticos aplicables recuperados | Probar corrupción y fallo de actualización | TNF037 |
+| RNF038 | Fiabilidad y recuperación | Discos internos | 0 escrituras no autorizadas | Instrumentar discos virtuales | TNF038 |
+| RNF039 | Fiabilidad y recuperación | Actualización | 0 activaciones de paquetes incompatibles | Probar arquitectura y firma incorrectas | TNF039 |
+| RNF040 | Fiabilidad y recuperación | Persistencia | 100% preferencias declaradas sobreviven reinicio | Comparar estado antes y después | TNF040 |
+| RNF041 | Fiabilidad y recuperación | Sin conexión | Funciones locales disponibles sin red | Desconectar red durante sesión | TNF041 |
+| RNF042 | Fiabilidad y recuperación | Errores | 100% fallos críticos con código y mensaje | Inyectar errores controlados | TNF042 |
+| RNF043 | Fiabilidad y recuperación | Idempotencia | Repetir exportación no duplica registros | Ejecutar dos veces y comparar | TNF043 |
+| RNF044 | Fiabilidad y recuperación | Integridad de datos | 0 referencias huérfanas | Validar FK y esquemas | TNF044 |
+| RNF045 | Fiabilidad y recuperación | Descarga interrumpida | 0 archivos parciales marcados válidos | Interrumpir transferencia | TNF045 |
+| RNF046 | Fiabilidad y recuperación | Recuperación de memoria | 0 reinicios del OS en prueba de límite NotBrowser | Forzar límite y verificar escritorio | TNF046 |
+| RNF047 | Usabilidad y accesibilidad | Contraste | WCAG AA aplicable 4,5:1 texto normal y 3:1 texto grande | Medir colores y estados | TNF047 |
+| RNF048 | Usabilidad y accesibilidad | Foco | 100% controles críticos con foco visible | Recorrer con teclado y remoto | TNF048 |
+| RNF049 | Usabilidad y accesibilidad | Teclado | 100% flujos críticos web sin mouse | Ejecutar recorridos completos | TNF049 |
+| RNF050 | Usabilidad y accesibilidad | Remoto | 100% flujos críticos OS sin mouse en perfil certificado | Ejecutar con control físico | TNF050 |
+| RNF051 | Usabilidad y accesibilidad | Movimiento reducido | 100% animaciones no esenciales desactivables | Activar preferencia del sistema | TNF051 |
+| RNF052 | Usabilidad y accesibilidad | Etiquetas | 100% controles críticos con nombre accesible | Inspeccionar árbol accesible | TNF052 |
+| RNF053 | Usabilidad y accesibilidad | Errores de formulario | 100% campos inválidos identificados | Enviar datos incorrectos | TNF053 |
+| RNF054 | Usabilidad y accesibilidad | Responsive | 0 desbordamientos críticos en cuatro resoluciones | Capturar 1920, 1440, 768 y 390 px | TNF054 |
+| RNF055 | Usabilidad y accesibilidad | Legibilidad TV | Texto crítico legible a distancia de prueba documentada | Evaluación manual en pantalla real | TNF055 |
+| RNF056 | Usabilidad y accesibilidad | Idioma | 100% textos críticos disponibles en español | Auditar cadenas y mensajes | TNF056 |
+| RNF057 | Usabilidad y accesibilidad | Accesibilidad global | 0 incumplimientos AA aplicables al cierre | Auditoría manual y automática | TNF057 |
+| RNF058 | Mantenibilidad y operación | Trazabilidad | 100% requisitos aplicables vinculados a pruebas | Validar IDs y referencias | TNF058 |
+| RNF059 | Mantenibilidad y operación | Regresión | 100% pruebas críticas aprobadas | Ejecutar suite completa | TNF059 |
+| RNF060 | Mantenibilidad y operación | Reproducibilidad | 100% builds publicados con fuentes y comandos | Reconstruir en entorno limpio | TNF060 |
+| RNF061 | Mantenibilidad y operación | Versionado | 100% artefactos con versión inmutable | Comparar manifiestos y releases | TNF061 |
+| RNF062 | Mantenibilidad y operación | Documentación | 100% componentes con instalación, prueba y recuperación | Revisar inventario | TNF062 |
+| RNF063 | Mantenibilidad y operación | Costos | USD 0 adicionales | Auditar cuotas y cargos | TNF063 |
+| RNF064 | Mantenibilidad y operación | Compatibilidad | 0 perfiles certificados sin prueba física | Cruzar estados con evidencia | TNF064 |
+| RNF065 | Mantenibilidad y operación | Publicación | 100% descargas publicadas verificadas | Descargar desde URL pública | TNF065 |
+| RNF066 | Mantenibilidad y operación | Continuidad | 100% bloqueos con causa y siguiente acción | Validar registro | TNF066 |
+| RNF067 | Mantenibilidad y operación | Indicadores | 100% métricas con fuente y denominador | Recalcular desde registros | TNF067 |
+| RNF068 | Mantenibilidad y operación | Diseño | 112 capturas previstas con evidencia o bloqueo explícito | Auditar inventario | TNF068 |
+| RNF069 | Mantenibilidad y operación | Guardian | 100% canales publicados autorizados | Cruzar licencia y prueba | TNF069 |
+| RNF070 | Mantenibilidad y operación | Impacto ambiental | 0 estimaciones presentadas como impacto real | Revisar etiquetas y fuentes | TNF070 |
+| RNF071 | Mantenibilidad y operación | Portabilidad | Windows, macOS y Linux probados por versión declarada | Ejecutar instalador por plataforma | TNF071 |
+| RNF072 | Mantenibilidad y operación | Configuración | 100% JSON públicos válidos contra esquema | Validar en CI | TNF072 |
+
+### 149. KPI — indicadores de desempeño
+
+Responsable: QA y responsable del componente medido. Registrar valor, unidad, fecha UTC, versión, perfil, muestra, fuente y evidencia. Denominador cero = no aplicable a la medición, nunca 100%. No confundir meta con resultado.
+
+| ID | Indicador | Fórmula o medición | Meta | Frecuencia |
+|---|---|---|---|---|
+| KPI001 | Cobertura funcional | RF aprobados / RF aplicables ×100 | 100% al cierre | Por build |
+| KPI002 | Cobertura historias | HU aceptadas / HU aplicables ×100 | 100% al cierre | Por release |
+| KPI003 | Cobertura no funcional | RNF aprobados / RNF aplicables ×100 | 100% al cierre | Por release |
+| KPI004 | Regresión crítica | Pruebas críticas aprobadas / ejecutadas ×100 | 100% y ninguna omitida | Por build |
+| KPI005 | Arranque físico | Arranques exitosos / intentos por perfil ×100 | 100% en serie de certificación | Por perfil |
+| KPI006 | TV certificados | Conteo modelos con nivel 7 | ≥1 y no extrapolar | Por release |
+| KPI007 | Tiempo arranque | P95 segundos Entry a UI | Presupuesto por perfil | Por build |
+| KPI008 | Inicio NotBrowser | P95 segundos launcher a escritorio | ≤5 s laboratorio referencia | Por build |
+| KPI009 | Respuesta NotBrowser | P95 ms acción a respuesta | ≤250 ms laboratorio referencia | Por build |
+| KPI010 | Conexión Drive | Conexiones exitosas / intentos válidos ×100 | ≥95% en entorno controlado | Por release |
+| KPI011 | Flujo MI PC | Pruebas completas aprobadas / ejecutadas ×100 | 100% críticas | Por release |
+| KPI012 | Estabilidad escritorio | Sesiones sin cierre / sesiones ×100 | 100% serie de laboratorio | Por build |
+| KPI013 | Memoria NotBrowser | Pico MiB por perfil | Dentro presupuesto congelado | Por build |
+| KPI014 | Multimedia | Cuadros descartados / cuadros totales ×100 | Presupuesto por formato | Por perfil |
+| KPI015 | Descargas íntegras | Artefactos válidos / publicados ×100 | 100% | Por publicación |
+| KPI016 | Guardian legal | Canales autorizados / publicados ×100 | 100% si existen canales | Por actualización |
+| KPI017 | Disponibilidad portales | Sondas exitosas / sondas ejecutadas ×100 | ≥99% mensual observado | Diario |
+| KPI018 | Accesibilidad | Incumplimientos AA aplicables | 0 al cierre | Por despliegue |
+| KPI019 | Benchmark | Capturas válidas / 112 ×100 | 100% objetivo | Por iteración |
+| KPI020 | Costo | Suma cargos adicionales USD | 0 | Antes y después de operación |
+| KPI021 | Continuidad | Tareas bloqueadas con siguiente acción / bloqueadas ×100 | 100% | Por ciclo |
+| KPI022 | Impacto verificado | Suma kg de equipos reutilizados con evidencia | Reportar valor real sin meta inventada | Mensual |
+| KPI023 | Tiempo recuperación | P95 segundos desde fallo a estado recuperado | Presupuesto por perfil | Por release |
+| KPI024 | Éxito instalación | Instalaciones verificadas / intentos válidos ×100 | 100% serie de aceptación | Por plataforma |
+
+### 150. KRI — indicadores de riesgo
+
+Responsable: seguridad, QA u operación según riesgo. Umbrales expresados como alerta / crítico; cuando el primer valor es cero representa estado normal sin alerta y cualquier hallazgo crítico activa respuesta inmediata. Registrar responsable, causa, impacto, evidencia, mitigación y fecha de revisión.
+
+| ID | Riesgo | Medición | Alerta / crítico | Acción obligatoria |
+|---|---|---|---|---|
+| KRI001 | Desviación de alcance | Número de cambios protegidos no autorizados | 0 / ≥1 | Bloquear merge y restaurar línea base |
+| KRI002 | Riesgo de costo | USD adicionales proyectados o reales | 0 / >0 | Detener operación facturable y buscar alternativa |
+| KRI003 | Secretos expuestos | Hallazgos confirmados | 0 / ≥1 | Contener, revocar y rotar |
+| KRI004 | Vulnerabilidades críticas | Hallazgos sin tratamiento | 0 / ≥1 | Bloquear distribución afectada |
+| KRI005 | Firmware irreversible | Operaciones persistentes sin consentimiento | 0 / ≥1 | Detener operación física |
+| KRI006 | Falsa certificación | Perfiles publicados sin evidencia física | 0 / ≥1 | Retirar afirmación y corregir catálogo |
+| KRI007 | Artefacto corrupto | Descargas con hash inválido | 0 / ≥1 | Retirar artefacto y reconstruir |
+| KRI008 | OAuth inseguro | Captura de contraseña o token expuesto | 0 / ≥1 | Deshabilitar conexión afectada y revocar |
+| KRI009 | Permisos excesivos Drive | Ámbitos sin justificación | 0 / ≥1 | Reducir ámbitos y revisar consentimiento |
+| KRI010 | Motor web obsoleto | Motor sin soporte de seguridad usado para cuentas | 0 / ≥1 | Bloquear acceso sensible y buscar motor soportado |
+| KRI011 | Agotamiento memoria | Pico / presupuesto por perfil ×100 | ≥80% / ≥100% | Limitar ventanas y suspender Wasm |
+| KRI012 | Fallos escritorio | Cierres inesperados por sesión de prueba | 1 / ≥2 | Analizar causa y bloquear release si crítico |
+| KRI013 | Riesgo térmico | Temperatura respecto límite documentado | A 5 °C del límite / alcanza límite | Reducir carga y detener prueba si crítico |
+| KRI014 | Regresión | Pruebas críticas fallidas | 0 / ≥1 | Bloquear gate y corregir |
+| KRI015 | Dependencia sin licencia | Componentes redistribuidos sin permiso | 0 / ≥1 | Excluir distribución afectada |
+| KRI016 | Canal no autorizado | Canales publicados sin evidencia | 0 / ≥1 | Retirar canal |
+| KRI017 | Cuota gratuita | Consumo / cuota gratuita ×100 | ≥80% / ≥95% | Migrar carga local antes de costo |
+| KRI018 | Bloqueo estancado | Días sin acción viable registrada | ≥3 / ≥7 | Revisar alternativas y continuar otras líneas |
+| KRI019 | Pérdida de evidencia | Registros sin archivo o hash requerido | 0 / ≥1 | Recuperar evidencia o repetir prueba |
+| KRI020 | Fallo de producción | Sondas fallidas consecutivas | 1 / ≥3 | Diagnosticar y revertir despliegue si procede |
+| KRI021 | Datos ambientales engañosos | Estimaciones etiquetadas como verificadas | 0 / ≥1 | Corregir publicación |
+| KRI022 | Incompatibilidad de paquetes | Paquetes ofrecidos a perfil incorrecto | 0 / ≥1 | Bloquear descarga afectada |
+
+### 151. Integración de catálogos y control de cierre
+
+Crear registros versionados FUNCTIONAL_REQUIREMENTS.json, NONFUNCTIONAL_REQUIREMENTS.json, USER_STORIES.json, KPI_REGISTER.json, KRI_REGISTER.json y NOTBROWSER_ARCHITECTURE.md. Importar todas las filas de esta directiva con identificadores estables, prueba, responsable, estado, evidencia y dependencias. Validar unicidad, referencias y conteos mínimos en CI. Cada TF y TNF requiere caso positivo, negativo cuando corresponda, precondiciones, pasos, resultado esperado, resultado observado y evidencia. Mantener los requisitos históricos y sus pruebas. No marcar aprobado por mera existencia de código. Los KRI críticos bloquean la operación afectada; continuar líneas independientes. Incorporar NotBrowser a G0–G11 según nivel y a la definición de cierre. Actualizar AGENTS.md y CLAUDE.md para cargar esta ampliación junto al contenido histórico del mismo archivo. Ejecutar sin esperar OK ordinario.
 
 ## Parte 4. Hoja de ruta oficial (E01§5)
 
@@ -7578,5 +8091,6 @@ Orden de ejecución: proteger línea base, auditar, construir trazabilidad y gat
 | LB-2026-12-04 | 2026-12-04 (reconfirmada 2026-12-05) | Enmienda constitucional E01 incorporada; consolidación de D01–D14 y B01–B09; R051–R062; smarTV.usbtv.win → app.usbtv.win; versión inicial USBTV 1.0 Alpha | `governance/fuentes/E01.txt` |
 | LB-2026-12-05 | 2026-12-05 | Especificación integral O01 incorporada: S001–S100 con T001–T100, R001–R050, D01–D58, 12 Quality Gates, 12 líneas, 112 capturas previstas. Las anotaciones de E01 se conservan | `governance/fuentes/O01.txt` |
 | LB-2026-12-05b | 2026-12-05 | Directiva oficial de 100 secciones O02 incorporada por declaración del propietario: procedimiento de ejecución en S001–S100, controles 121–135, R063–R075, D59–D65. Sin diferencias de contenido con O01 en S001–S100, R001–R062 ni D01–D58. E01 se conserva | `governance/fuentes/O02.md` |
+| LB-2026-12-05c | 2026-12-05 | Directiva oficial ampliada O03 (reemplaza a O02 en prioridad; partes I–III idénticas): Parte IV con NotBrowser, RF001–RF150, HU015–HU164, RNF001–RNF072, KPI001–KPI024, KRI001–KRI022, R076–R085, D66–D72. **Directiva congelada hasta que todo esté en producción** (Parte 0, punto 8). E01 se conserva | `governance/fuentes/O03.md` |
 
 Copia independiente bajo control del propietario: carpeta maestra USBTV del Mac (`USBTV_MASTER_DIRECTIVE.md` y `governance/`).

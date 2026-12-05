@@ -1,0 +1,728 @@
+{
+ "formato": "usbtv-registro/1",
+ "fuente": "governance/fuentes/O03.md §148",
+ "nota": "Importado literal de la directiva oficial. Estado inicial 'no auditado' (§146); KPI y KRI sin mediciones registradas todavía.",
+ "total": 72,
+ "filas": [
+  {
+   "ID": "RNF001",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Integridad de artefactos",
+   "Umbral / criterio": "100% hashes coincidentes",
+   "Método de verificación": "Alterar un byte y verificar rechazo",
+   "Prueba": "TNF001",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF002",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Autenticidad",
+   "Umbral / criterio": "100% firmas válidas antes de instalación",
+   "Método de verificación": "Probar firma inválida y clave desconocida",
+   "Prueba": "TNF002",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF003",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Secretos",
+   "Umbral / criterio": "0 secretos expuestos",
+   "Método de verificación": "Escanear repositorio, logs y artefactos",
+   "Prueba": "TNF003",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF004",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "OAuth",
+   "Umbral / criterio": "0 contraseñas Google capturadas",
+   "Método de verificación": "Inspeccionar formularios y tráfico de prueba",
+   "Prueba": "TNF004",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF005",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "OAuth PKCE",
+   "Umbral / criterio": "S256 y state verificados cuando aplique",
+   "Método de verificación": "Simular callback alterado",
+   "Prueba": "TNF005",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF006",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Tokens",
+   "Umbral / criterio": "0 tokens en URL, logs o almacenamiento web inseguro",
+   "Método de verificación": "Inspeccionar almacenamiento y registros",
+   "Prueba": "TNF006",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF007",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Permisos Drive",
+   "Umbral / criterio": "Solo ámbitos mínimos necesarios",
+   "Método de verificación": "Revisar consentimiento y llamadas API",
+   "Prueba": "TNF007",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF008",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Revocación",
+   "Umbral / criterio": "100% sesiones desconectadas eliminan token local",
+   "Método de verificación": "Desconectar y reabrir aplicación",
+   "Prueba": "TNF008",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF009",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Aislamiento web",
+   "Umbral / criterio": "0 acceso web arbitrario a puente Android privilegiado",
+   "Método de verificación": "Probar página no confiable",
+   "Prueba": "TNF009",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF010",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "TLS",
+   "Umbral / criterio": "0 excepciones silenciosas de certificado",
+   "Método de verificación": "Probar certificado inválido",
+   "Prueba": "TNF010",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF011",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Navegación",
+   "Umbral / criterio": "0 ejecución de esquemas peligrosos no autorizados",
+   "Método de verificación": "Probar javascript, file e intent no permitidos",
+   "Prueba": "TNF011",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF012",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Descargas",
+   "Umbral / criterio": "0 ejecución automática de archivos descargados",
+   "Método de verificación": "Descargar archivo ejecutable de prueba",
+   "Prueba": "TNF012",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF013",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Datos personales",
+   "Umbral / criterio": "0 telemetría personal sin consentimiento",
+   "Método de verificación": "Inspeccionar tráfico y configuración",
+   "Prueba": "TNF013",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF014",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Dependencias",
+   "Umbral / criterio": "0 vulnerabilidades críticas sin tratamiento",
+   "Método de verificación": "Escanear SBOM y revisar hallazgos",
+   "Prueba": "TNF014",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF015",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Licencias",
+   "Umbral / criterio": "100% componentes redistribuidos con licencia registrada",
+   "Método de verificación": "Auditar inventario",
+   "Prueba": "TNF015",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF016",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Sesión privada",
+   "Umbral / criterio": "0 historial persistente propio tras cierre",
+   "Método de verificación": "Abrir páginas de prueba y revisar almacenamiento",
+   "Prueba": "TNF016",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF017",
+   "Atributo": "Seguridad y privacidad",
+   "Especificación": "Separación de orígenes",
+   "Umbral / criterio": "0 lectura de datos de otro origen sin autorización",
+   "Método de verificación": "Pruebas de aislamiento",
+   "Prueba": "TNF017",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF018",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Arranque Android",
+   "Umbral / criterio": "P95 dentro del presupuesto congelado por perfil",
+   "Método de verificación": "Medir al menos 10 arranques fríos",
+   "Prueba": "TNF018",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF019",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Arranque NotBrowser",
+   "Umbral / criterio": "P95 ≤ 5 s en perfil de referencia de laboratorio",
+   "Método de verificación": "Medir 20 aperturas frías",
+   "Prueba": "TNF019",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF020",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Respuesta escritorio",
+   "Umbral / criterio": "P95 ≤ 250 ms en perfil de referencia",
+   "Método de verificación": "Medir 100 acciones locales",
+   "Prueba": "TNF020",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF021",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Navegación remota",
+   "Umbral / criterio": "P95 ≤ 250 ms en perfil de referencia",
+   "Método de verificación": "Medir eventos de foco",
+   "Prueba": "TNF021",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF022",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Memoria Android",
+   "Umbral / criterio": "Pico dentro de RAM utilizable por perfil",
+   "Método de verificación": "Medir arranque y carga sostenida",
+   "Prueba": "TNF022",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF023",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Memoria NotBrowser",
+   "Umbral / criterio": "Presupuesto por perfil fijado antes de pruebas",
+   "Método de verificación": "Medir ventanas, navegación y cierre",
+   "Prueba": "TNF023",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF024",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Memoria Wasm",
+   "Umbral / criterio": "No superar límite configurado por perfil",
+   "Método de verificación": "Forzar agotamiento controlado",
+   "Prueba": "TNF024",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF025",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "CPU",
+   "Umbral / criterio": "Presupuesto por perfil fijado antes de pruebas",
+   "Método de verificación": "Medir reposo y carga multimedia",
+   "Prueba": "TNF025",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF026",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Temperatura",
+   "Umbral / criterio": "No exceder límites documentados del hardware",
+   "Método de verificación": "Medir cuando exista sensor",
+   "Prueba": "TNF026",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF027",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Video",
+   "Umbral / criterio": "FPS y descartes dentro de presupuesto por formato",
+   "Método de verificación": "Reproducir 30 minutos y registrar",
+   "Prueba": "TNF027",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF028",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Audio",
+   "Umbral / criterio": "Sincronía dentro del presupuesto por perfil",
+   "Método de verificación": "Medir desfase con clip de referencia",
+   "Prueba": "TNF028",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF029",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "USB",
+   "Umbral / criterio": "Velocidad efectiva registrada por perfil",
+   "Método de verificación": "Medir lectura secuencial y aleatoria",
+   "Prueba": "TNF029",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF030",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Imagen OS",
+   "Umbral / criterio": "Tamaño dentro de capacidad mínima declarada",
+   "Método de verificación": "Verificar bytes y espacio de trabajo",
+   "Prueba": "TNF030",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF031",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Web rendimiento",
+   "Umbral / criterio": "Lighthouse ≥95 como meta no certificación",
+   "Método de verificación": "Ejecutar tres mediciones por sitio",
+   "Prueba": "TNF031",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF032",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Web carga",
+   "Umbral / criterio": "LCP ≤2,5 s en perfil web de referencia",
+   "Método de verificación": "Medir entorno y red controlados",
+   "Prueba": "TNF032",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF033",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Web estabilidad",
+   "Umbral / criterio": "CLS ≤0,1 en páginas críticas",
+   "Método de verificación": "Medir carga y navegación",
+   "Prueba": "TNF033",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF034",
+   "Atributo": "Rendimiento y recursos",
+   "Especificación": "Web interacción",
+   "Umbral / criterio": "INP ≤200 ms como objetivo",
+   "Método de verificación": "Medir interacciones representativas",
+   "Prueba": "TNF034",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF035",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Arranque repetible",
+   "Umbral / criterio": "10 de 10 arranques de laboratorio por perfil publicado",
+   "Método de verificación": "Repetir arranque frío",
+   "Prueba": "TNF035",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF036",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Estabilidad",
+   "Umbral / criterio": "0 cierres inesperados en sesión de 2 h de laboratorio",
+   "Método de verificación": "Ejecutar flujo multimedia y escritorio",
+   "Prueba": "TNF036",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF037",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Recuperación",
+   "Umbral / criterio": "100% escenarios críticos aplicables recuperados",
+   "Método de verificación": "Probar corrupción y fallo de actualización",
+   "Prueba": "TNF037",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF038",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Discos internos",
+   "Umbral / criterio": "0 escrituras no autorizadas",
+   "Método de verificación": "Instrumentar discos virtuales",
+   "Prueba": "TNF038",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF039",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Actualización",
+   "Umbral / criterio": "0 activaciones de paquetes incompatibles",
+   "Método de verificación": "Probar arquitectura y firma incorrectas",
+   "Prueba": "TNF039",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF040",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Persistencia",
+   "Umbral / criterio": "100% preferencias declaradas sobreviven reinicio",
+   "Método de verificación": "Comparar estado antes y después",
+   "Prueba": "TNF040",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF041",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Sin conexión",
+   "Umbral / criterio": "Funciones locales disponibles sin red",
+   "Método de verificación": "Desconectar red durante sesión",
+   "Prueba": "TNF041",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF042",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Errores",
+   "Umbral / criterio": "100% fallos críticos con código y mensaje",
+   "Método de verificación": "Inyectar errores controlados",
+   "Prueba": "TNF042",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF043",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Idempotencia",
+   "Umbral / criterio": "Repetir exportación no duplica registros",
+   "Método de verificación": "Ejecutar dos veces y comparar",
+   "Prueba": "TNF043",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF044",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Integridad de datos",
+   "Umbral / criterio": "0 referencias huérfanas",
+   "Método de verificación": "Validar FK y esquemas",
+   "Prueba": "TNF044",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF045",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Descarga interrumpida",
+   "Umbral / criterio": "0 archivos parciales marcados válidos",
+   "Método de verificación": "Interrumpir transferencia",
+   "Prueba": "TNF045",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF046",
+   "Atributo": "Fiabilidad y recuperación",
+   "Especificación": "Recuperación de memoria",
+   "Umbral / criterio": "0 reinicios del OS en prueba de límite NotBrowser",
+   "Método de verificación": "Forzar límite y verificar escritorio",
+   "Prueba": "TNF046",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF047",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Contraste",
+   "Umbral / criterio": "WCAG AA aplicable 4,5:1 texto normal y 3:1 texto grande",
+   "Método de verificación": "Medir colores y estados",
+   "Prueba": "TNF047",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF048",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Foco",
+   "Umbral / criterio": "100% controles críticos con foco visible",
+   "Método de verificación": "Recorrer con teclado y remoto",
+   "Prueba": "TNF048",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF049",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Teclado",
+   "Umbral / criterio": "100% flujos críticos web sin mouse",
+   "Método de verificación": "Ejecutar recorridos completos",
+   "Prueba": "TNF049",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF050",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Remoto",
+   "Umbral / criterio": "100% flujos críticos OS sin mouse en perfil certificado",
+   "Método de verificación": "Ejecutar con control físico",
+   "Prueba": "TNF050",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF051",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Movimiento reducido",
+   "Umbral / criterio": "100% animaciones no esenciales desactivables",
+   "Método de verificación": "Activar preferencia del sistema",
+   "Prueba": "TNF051",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF052",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Etiquetas",
+   "Umbral / criterio": "100% controles críticos con nombre accesible",
+   "Método de verificación": "Inspeccionar árbol accesible",
+   "Prueba": "TNF052",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF053",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Errores de formulario",
+   "Umbral / criterio": "100% campos inválidos identificados",
+   "Método de verificación": "Enviar datos incorrectos",
+   "Prueba": "TNF053",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF054",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Responsive",
+   "Umbral / criterio": "0 desbordamientos críticos en cuatro resoluciones",
+   "Método de verificación": "Capturar 1920, 1440, 768 y 390 px",
+   "Prueba": "TNF054",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF055",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Legibilidad TV",
+   "Umbral / criterio": "Texto crítico legible a distancia de prueba documentada",
+   "Método de verificación": "Evaluación manual en pantalla real",
+   "Prueba": "TNF055",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF056",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Idioma",
+   "Umbral / criterio": "100% textos críticos disponibles en español",
+   "Método de verificación": "Auditar cadenas y mensajes",
+   "Prueba": "TNF056",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF057",
+   "Atributo": "Usabilidad y accesibilidad",
+   "Especificación": "Accesibilidad global",
+   "Umbral / criterio": "0 incumplimientos AA aplicables al cierre",
+   "Método de verificación": "Auditoría manual y automática",
+   "Prueba": "TNF057",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF058",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Trazabilidad",
+   "Umbral / criterio": "100% requisitos aplicables vinculados a pruebas",
+   "Método de verificación": "Validar IDs y referencias",
+   "Prueba": "TNF058",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF059",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Regresión",
+   "Umbral / criterio": "100% pruebas críticas aprobadas",
+   "Método de verificación": "Ejecutar suite completa",
+   "Prueba": "TNF059",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF060",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Reproducibilidad",
+   "Umbral / criterio": "100% builds publicados con fuentes y comandos",
+   "Método de verificación": "Reconstruir en entorno limpio",
+   "Prueba": "TNF060",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF061",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Versionado",
+   "Umbral / criterio": "100% artefactos con versión inmutable",
+   "Método de verificación": "Comparar manifiestos y releases",
+   "Prueba": "TNF061",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF062",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Documentación",
+   "Umbral / criterio": "100% componentes con instalación, prueba y recuperación",
+   "Método de verificación": "Revisar inventario",
+   "Prueba": "TNF062",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF063",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Costos",
+   "Umbral / criterio": "USD 0 adicionales",
+   "Método de verificación": "Auditar cuotas y cargos",
+   "Prueba": "TNF063",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF064",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Compatibilidad",
+   "Umbral / criterio": "0 perfiles certificados sin prueba física",
+   "Método de verificación": "Cruzar estados con evidencia",
+   "Prueba": "TNF064",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF065",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Publicación",
+   "Umbral / criterio": "100% descargas publicadas verificadas",
+   "Método de verificación": "Descargar desde URL pública",
+   "Prueba": "TNF065",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF066",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Continuidad",
+   "Umbral / criterio": "100% bloqueos con causa y siguiente acción",
+   "Método de verificación": "Validar registro",
+   "Prueba": "TNF066",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF067",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Indicadores",
+   "Umbral / criterio": "100% métricas con fuente y denominador",
+   "Método de verificación": "Recalcular desde registros",
+   "Prueba": "TNF067",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF068",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Diseño",
+   "Umbral / criterio": "112 capturas previstas con evidencia o bloqueo explícito",
+   "Método de verificación": "Auditar inventario",
+   "Prueba": "TNF068",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF069",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Guardian",
+   "Umbral / criterio": "100% canales publicados autorizados",
+   "Método de verificación": "Cruzar licencia y prueba",
+   "Prueba": "TNF069",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF070",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Impacto ambiental",
+   "Umbral / criterio": "0 estimaciones presentadas como impacto real",
+   "Método de verificación": "Revisar etiquetas y fuentes",
+   "Prueba": "TNF070",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF071",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Portabilidad",
+   "Umbral / criterio": "Windows, macOS y Linux probados por versión declarada",
+   "Método de verificación": "Ejecutar instalador por plataforma",
+   "Prueba": "TNF071",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RNF072",
+   "Atributo": "Mantenibilidad y operación",
+   "Especificación": "Configuración",
+   "Umbral / criterio": "100% JSON públicos válidos contra esquema",
+   "Método de verificación": "Validar en CI",
+   "Prueba": "TNF072",
+   "estado": "no auditado",
+   "evidencia": null
+  }
+ ]
+}
