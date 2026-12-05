@@ -59,9 +59,10 @@ jobs:
           MNT=$(hdiutil attach -nobrowse -readonly "USBTV-Instalador-${{ steps.v.outputs.version }}.dmg" | tail -1 | cut -f3-)
           BIN="$MNT/USBTV Instalador.app/Contents/MacOS/USBTV Instalador"
           "$BIN" --autoprueba --log auto.json; cat auto.json
-          ("$BIN" --autoprueba-gui 6 --log gui.json &) ; sleep 4; screencapture -x ventana-macos.png || echo "sin captura"
+          ("$BIN" --autoprueba-gui 7 --log gui.json &) ; sleep 1.5; screencapture -x ventana-politica-macos.png || echo "sin captura"
+          sleep 3; screencapture -x ventana-macos.png || echo "sin captura"
           sleep 4; cat gui.json
-          if [ -f ventana-macos.png ]; then sips -Z 1200 ventana-macos.png --out ventana-chica.png >/dev/null; echo "CAPTURA-BASE64-INICIO"; base64 -i ventana-chica.png; echo "CAPTURA-BASE64-FIN"; fi
+          for c in ventana-politica-macos ventana-macos; do if [ -f $c.png ]; then sips -Z 1200 $c.png --out chica.png >/dev/null; echo "CAPTURA-BASE64-INICIO $c"; base64 -i chica.png; echo "CAPTURA-BASE64-FIN"; fi; done
           python -c "import json;d=json.loads(open('gui.json').read().splitlines()[-1]);assert d['aptos']==['/dev/disk4'],d"
           echo "MNT=$MNT" >> "$GITHUB_ENV"
       - name: "[CI] Grabacion real en un disco virtual (RAM) y rechazos"
@@ -98,6 +99,7 @@ jobs:
             gui.json
             grabacion.json
             ventana-macos.png
+            ventana-politica-macos.png
           retention-days: 30
 
   windows:
@@ -131,17 +133,20 @@ jobs:
           $exe = (Resolve-Path "USBTV-Instalador-*.exe").Path
           $p = Start-Process -FilePath $exe -ArgumentList "--autoprueba","--log","auto.json" -Wait -PassThru
           Get-Content auto.json; if ($p.ExitCode -ne 0) { throw "autoprueba fallo ($($p.ExitCode))" }
-          $g = Start-Process -FilePath $exe -ArgumentList "--autoprueba-gui","8","--log","gui.json" -PassThru
-          Start-Sleep 6
-          try {
-            Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
-            $bmp.Save("ventana-windows.png")
-          } catch { Write-Host "sin captura: $_" }
+          function Captura($nombre) {
+            try {
+              Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+              $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+              $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+              [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+              $bmp.Save($nombre)
+            } catch { Write-Host "sin captura: $_" }
+          }
+          $g = Start-Process -FilePath $exe -ArgumentList "--autoprueba-gui","10","--log","gui.json" -PassThru
+          Start-Sleep 2; Captura "ventana-politica-windows.png"
+          Start-Sleep 5; Captura "ventana-windows.png"
           $g.WaitForExit(); Get-Content gui.json
-          if (Test-Path ventana-windows.png) { "CAPTURA-BASE64-INICIO"; [Convert]::ToBase64String([IO.File]::ReadAllBytes("ventana-windows.png")); "CAPTURA-BASE64-FIN" }
+          foreach ($c in "ventana-politica-windows","ventana-windows") { if (Test-Path "$c.png") { "CAPTURA-BASE64-INICIO $c"; [Convert]::ToBase64String([IO.File]::ReadAllBytes("$c.png")); "CAPTURA-BASE64-FIN" } }
       - name: "[CI] Grabacion real en un disco virtual (VHD) y rechazos"
         shell: pwsh
         env: { USBTV_PRUEBA_CI: "1" }
@@ -179,6 +184,7 @@ jobs:
             gui.json
             grabacion.json
             ventana-windows.png
+            ventana-politica-windows.png
           retention-days: 30
 
   publicar:

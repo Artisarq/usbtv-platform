@@ -1,5 +1,8 @@
 # Changelog
 
+## USBTV Instalador 1.2.0 (2026-12-05)
+- Al abrir la app se muestra la política de privacidad. «Siguiente» la acepta y autoriza el aviso anónimo de pendrive preparado; «No acepto» cierra la app sin tocar ningún disco. Se quita la casilla opcional de 1.1.0.
+
 ## USBTV Instalador 1.1.0 (2026-12-05), app de un clic
 - macOS: USBTV-Instalador-1.1.0.dmg con una app. Windows: USBTV-Instalador-1.1.0.exe. Reemplazan a los ZIP con scripts como descarga principal (los ZIP siguen como versión avanzada; Linux sigue con ZIP).
 - Detecta sola los pendrives USB (los discos internos y el del sistema nunca aparecen), pide confirmar el disco, descarga USBTV OS, comprueba firma Ed25519 y SHA-256, graba (tabla de particiones al final), relee todo y, en macOS, expulsa el pendrive.
