@@ -58,7 +58,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cabecera-in { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); min-height: 72px; }
 .logo-bloque { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; }
 .logo { display: inline-flex; align-items: center; gap: 12px; font: 700 2.3rem/1 var(--titular); text-decoration: none; min-height: 48px; }
-.autor { margin: 0; font-size: .875rem; color: var(--tinta-2); }
+.autor { margin: 0; white-space: nowrap; font-size: .875rem; color: var(--tinta-2); }
 @media (max-width: 480px) { .logo { font-size: 1.9rem; } .logo .marca-tv { width: 52px; height: 37px; } }
 .menu-boton { display: none; }
 .menu { display: flex; align-items: center; gap: var(--e3); }
