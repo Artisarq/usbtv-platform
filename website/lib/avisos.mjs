@@ -9,7 +9,7 @@
 
 export const ID_RE = /^[0-9a-f]{32}$/;
 export const SO = ['windows', 'macos', 'linux', 'otro'];
-export const ORIGENES = ['installer_gui', 'app', 'cli'];
+export const ORIGENES = ['installer_gui', 'app', 'app-macos', 'app-windows', 'app-linux', 'cli'];
 export const LIMITE_DIA = { preparado: 20, arranque: 10 };
 
 // Fabricantes y productos de maquinas virtuales tal como aparecen en DMI, cpuinfo o device tree.

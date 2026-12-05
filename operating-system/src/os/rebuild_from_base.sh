@@ -31,7 +31,19 @@ mcopy -o -i "$W/fat.img" ::/vmlinuz "$W/vmlinuz"; mcopy -o -i "$W/fat.img" ::/in
 CMD=$(awk '/^LABEL usbtv$/{f=1} f&&/APPEND/{sub(/^ *APPEND /,""); print; exit}' "$W/syslinux.base.cfg")
 [ -n "$CMD" ] || { echo "no encuentro la linea APPEND de la base"; exit 1; }
 mkdir -p "$W/ird"; (cd "$W/ird" && zcat ../initrd.img | cpio -idm 2>/dev/null)
-cmp -s "$W/ird/init" "$HERE/init.stage0" && echo "initramfs: init igual a src/os/init.stage0" || { echo "AVISO: el init del initramfs de la base difiere de src/os/init.stage0"; exit 1; }
+if cmp -s "$W/ird/init" "$HERE/init.stage0"; then echo "initramfs: init igual a src/os/init.stage0"
+else
+  # El init del repositorio cambio (p. ej. aviso de arranque). No se reempaqueta el initramfs de la base (al extraerlo
+  # sin root se pierden nodos de /dev): se le agrega un segundo archivo cpio solo con /init. Linux desempaqueta los
+  # cpio concatenados en orden y el /init del segundo reemplaza al de la base. Kernel y modulos quedan intactos.
+  echo "initramfs: init de la base distinto de src/os/init.stage0: se agrega una capa cpio con el init del repositorio"
+  mkdir -p "$W/ird2"; install -m 0755 "$HERE/init.stage0" "$W/ird2/init"
+  (cd "$W/ird2" && echo init | cpio -o -H newc -R 0:0 --quiet | gzip -9n) > "$W/init-capa.cpio.gz"
+  cat "$W/init-capa.cpio.gz" >> "$W/initrd.img"
+  mkdir -p "$W/ird-ver"; (cd "$W/ird-ver" && zcat ../initrd.img | cpio -idm 2>/dev/null)
+  cmp -s "$W/ird-ver/init" "$HERE/init.stage0" || { echo "ERROR: la capa del init no reemplazo al de la base"; exit 1; }
+  echo "initramfs: init reemplazado y verificado (sha256 $(sha256sum "$HERE/init.stage0" | cut -c1-16)…)"
+fi
 
 log "3. contenido de la particion USBTV de la base"
 mkdir -p "$W/part"; debugfs -R "rdump / $W/part" "$W/p2.img" 2>/dev/null

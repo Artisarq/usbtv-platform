@@ -20,8 +20,10 @@ mount -t ext4 -o noatime $DEV /usb || { log "ERROR montando $DEV"; exec sh; }
 # Aviso anonimo de arranque (opcional): el instalador deja usbtv/registro.json en USBTV_BOOT si la persona lo acepto.
 # Se copia a la particion USBTV y sus datos pasan a Android como ro.boot.usbtv_aviso_* (los lee el launcher).
 # Si la persona borra el archivo de USBTV_BOOT o pone "consentimiento": false, no se avisa.
+# vfat y nls_cp437 vienen integrados en el kernel de la base; nls_iso8859-1 no: si el iocharset por omision falta,
+# se monta con la tabla "default" de nls_base (el nombre usbtv/registro.json es ASCII).
 REG=/usb/boot/registro.json; BOOTP=$(findfs LABEL=USBTV_BOOT 2>/dev/null)
-if [ -n "$BOOTP" ] && mkdir -p /bootp && mount -t vfat -o ro $BOOTP /bootp 2>/dev/null; then
+if [ -n "$BOOTP" ] && mkdir -p /bootp && { mount -t vfat -o ro $BOOTP /bootp 2>/dev/null || mount -t vfat -o ro,iocharset=default $BOOTP /bootp 2>/dev/null; }; then
   if [ -f /bootp/usbtv/registro.json ]; then cp /bootp/usbtv/registro.json $REG; else rm -f $REG; fi
   umount /bootp
 fi
