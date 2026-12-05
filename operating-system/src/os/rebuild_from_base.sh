@@ -40,8 +40,10 @@ else
   mkdir -p "$W/ird2"; install -m 0755 "$HERE/init.stage0" "$W/ird2/init"
   (cd "$W/ird2" && echo init | cpio -o -H newc -R 0:0 --quiet | gzip -9n) > "$W/init-capa.cpio.gz"
   cat "$W/init-capa.cpio.gz" >> "$W/initrd.img"
-  mkdir -p "$W/ird-ver"; (cd "$W/ird-ver" && zcat ../initrd.img | cpio -idm 2>/dev/null)
-  cmp -s "$W/ird-ver/init" "$HERE/init.stage0" || { echo "ERROR: la capa del init no reemplazo al de la base"; exit 1; }
+  # cpio -i se detiene en el primer TRAILER; el kernel sigue con los siguientes. Se verifica igual que el kernel:
+  # recorriendo todos los cpio concatenados y quedandose con la ultima entrada "init".
+  zcat "$W/initrd.img" | python3 "$HERE/initrd_ultimo.py" init > "$W/init-efectivo"
+  cmp -s "$W/init-efectivo" "$HERE/init.stage0" || { echo "ERROR: la capa del init no reemplazo al de la base"; exit 1; }
   echo "initramfs: init reemplazado y verificado (sha256 $(sha256sum "$HERE/init.stage0" | cut -c1-16)…)"
 fi
 
