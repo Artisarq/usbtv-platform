@@ -72,7 +72,7 @@ jobs:
           DEV=$(hdiutil attach -nomount ram://65536 | awk '{print $1}'); ID=${DEV#/dev/}; echo "disco virtual: $DEV"
           diskutil info "$DEV" | grep -E "Protocol|Internal|Removable|Virtual" || true
           sudo env USBTV_PRUEBA_CI=1 "$BIN" --escribir --origen "$RUNNER_TEMP/p/prueba.img.zst" --disco "$ID" \
-            --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json" --prueba-ci --estado "$RUNNER_TEMP/estado.json" --log grabacion.json
+            --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json" --prueba-ci --estado "$RUNNER_TEMP/estado.json" --log grabacion.json || { cat grabacion.json; exit 1; }
           cat grabacion.json; cat "$RUNNER_TEMP/estado.json"
           sudo "$(which python)" usb-creator/app/prueba_ci.py comprobar --disco "/dev/r$ID" --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json"
           set +e

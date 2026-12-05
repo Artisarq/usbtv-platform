@@ -213,13 +213,14 @@ def disco_mac_listo(disco, tam, prueba=False, max_gb=MAX_GB):
     """Revisa de nuevo el disco (diskN) y lo desmonta. Devuelve la ruta sin cache /dev/rdiskN."""
     if not re.fullmatch(r"disk\d+", disco or ""):
         raise Bloqueo(f"identificador de disco no valido: {disco!r}")
-    info = I.discos_macos()
     ruta = "/dev/" + disco
-    if prueba:
-        bus = I._plist(["diskutil", "info", "-plist", disco]).get("BusProtocol", "")
-        _revisar_prueba(info, ruta, tam, max_gb, bus)
+    if prueba:  # los discos virtuales no salen en 'diskutil list physical': se lee solo ese disco
+        datos = I._plist(["diskutil", "info", "-plist", disco])
+        info = I.normalizar_macos(I._plist(["diskutil", "list", "-plist", disco]), {disco: datos},
+                                  I.discos_sistema_macos(I._plist(["diskutil", "info", "-plist", "/"])))
+        _revisar_prueba(info, ruta, tam, max_gb, datos.get("BusProtocol", ""))
     else:
-        I.revisar_disco(info, ruta, tam, max_gb)
+        I.revisar_disco(I.discos_macos(), ruta, tam, max_gb)
     r = subprocess.run(["diskutil", "unmountDisk", "force", ruta], capture_output=True, text=True, timeout=120)
     if r.returncode:
         raise Bloqueo("macOS no dejo desmontar el pendrive: " + (r.stderr or r.stdout).strip())
