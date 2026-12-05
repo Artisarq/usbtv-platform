@@ -30,3 +30,10 @@
 - Decisión: R001–R050 pasan de "Bloqueado con evidencia" a "En auditoría": el documento los declara "no auditado" y ninguno se da por cumplido.
 - Decisión: las comprobaciones de la auditoría se renombran A01–A17 para no confundirlas con las Quality Gates G0–G11. A14 verifica los conteos contra O01; A17 verifica que R001–R062 tracen a secciones existentes.
 - 2026-12-05 (verificación R001–R050): se revisó cada requisito contra el repositorio, las pruebas, las corridas de Actions y la release. Resultado en `governance/REQUIREMENTS_TRACEABILITY_MATRIX.json` (generado por `governance/verificacion_r001_r050.py`): 9 Cumplido, 31 Parcial, 10 Pendiente, 0 en hardware real. El estado global sigue "En auditoría".
+
+## 2026-12-05: línea base LB-2026-12-05b (directiva oficial O02)
+- Hecho: a las 14:41 UTC el propietario entregó `USBTV_MASTER_DIRECTIVE.md` y escribió "Considera este documento como el oficial de 100 secciones". El propio documento dice que es una reconstrucción normativa hecha desde el historial y la especificación O01.
+- Hecho (comparación automática, `governance/directiva_oficial.py`): obligación, prueba T y aceptación de S001–S100, R001–R062 y D01–D58 son idénticos a O01. O02 agrega un "Procedimiento de ejecución" por sección, la Parte III (secciones 121–135), R063–R075 y D59–D65. No hay secciones numeradas 101–120.
+- Decisión: O02 es la fuente oficial de S001–S100 (Parte 3c, con su procedimiento) y de 121–135 (Parte 3d). O01 se conserva como antecedente literal en la Parte 6. E01 se conserva y prevalece en lo que O02 resume de ella.
+- Decisión: R063–R075 quedan "En auditoría". O02 no asigna una sección a cada uno; se registra literal su indicación ("S023–S025, S044–S52, S82–S94 y S99 según corresponda") en lugar de inventar un mapeo.
+- Decisión: la verificación se rehízo contra los criterios de O02. Como la aceptación de R001–R050 no cambió, sus resultados se mantienen; se agregaron R063–R075. Nueva comprobación A18.

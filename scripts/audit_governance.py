@@ -401,10 +401,44 @@ def a17():
              "FALLA" if malos else "PASA", "; ".join(malos) or "62 requisitos trazados")
 
 
+def a18():
+    nombre = "Directiva oficial O02 completa, incorporada y coherente con O01 (S001, S009, S084)"
+    f = ROOT / "governance" / "directiva_oficial.json"
+    fuente = ROOT / "governance" / "fuentes" / "O02.md"
+    if not f.exists() or not fuente.exists():
+        return r("A18", nombre, "NO_VERIFICABLE", "falta governance/directiva_oficial.json o la fuente O02")
+    o = json.loads(f.read_text())
+    txt = DIRECTIVA.read_text()
+    malos = []
+    if sorted(o["secciones"]) != [f"S{i:03d}" for i in range(1, 101)]:
+        malos.append(f"secciones: {len(o['secciones'])} de 100")
+    sin_proc = [k for k, v in o["secciones"].items() if not v["procedimiento"]]
+    if sin_proc:
+        malos.append(f"sin procedimiento: {sin_proc}")
+    if sorted(o["parte3"]) != [str(n) for n in range(121, 136)]:
+        malos.append(f"Parte III: {sorted(o['parte3'])}")
+    if sorted(o["requisitos_adicionales"]) != [f"R{n:03d}" for n in range(63, 76)]:
+        malos.append("R063–R075 incompletos")
+    if sorted(o["entregables_adicionales"]) != [f"D{n}" for n in range(59, 66)]:
+        malos.append("D59–D65 incompletos")
+    if o["comparacion_con_O01"]["diferencias_de_contenido"]:
+        malos.append(f"diferencias con O01: {o['comparacion_con_O01']['diferencias_de_contenido'][:5]}")
+    faltan = [k for k in o["secciones"] if f"#### {k} · " not in txt]
+    faltan += [n for n in o["parte3"] if f"### {n}. " not in txt]
+    faltan += [k for k in o["requisitos_adicionales"] if f"| {k} |" not in txt]
+    faltan += [k for k in o["entregables_adicionales"] if f"{k} " not in txt]
+    if faltan:
+        malos.append(f"no aparecen en la directiva: {faltan[:10]}")
+    if "/Users/" in fuente.read_text():
+        malos.append("la fuente pública contiene la ruta local del propietario")
+    return r("A18", nombre, "FALLA" if malos else "PASA",
+             "; ".join(malos) or "100 secciones con procedimiento, 121–135, R063–R075, D59–D65; 0 diferencias con O01")
+
+
 def main():
     sin_red = "--sin-red" in sys.argv
     res = [g01(), g02(), g03(sin_red), g04(), g05(), g06(), g07(), g08(), g09(), g10(),
-           g11(), g12(), g13(), g14(), g16(), a17()]
+           g11(), g12(), g13(), g14(), g16(), a17(), a18()]
     res.insert(14, g15(res))
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     informe = {

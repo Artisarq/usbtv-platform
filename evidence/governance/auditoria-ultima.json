@@ -1,9 +1,9 @@
 {
- "fecha_utc": "2026-12-05T12:39:24Z",
- "commit": "e37e70c",
- "linea_base": "LB-2026-12-05",
+ "fecha_utc": "2026-12-05T14:44:40Z",
+ "commit": "6e0b664",
+ "linea_base": "LB-2026-12-05b",
  "resumen": {
-  "PASA": 16,
+  "PASA": 17,
   "FALLA": 0,
   "PENDIENTE": 0,
   "NO_VERIFICABLE": 1
@@ -196,6 +196,12 @@
    "nombre": "R001–R062 trazados a secciones S existentes, sin huérfanos (S009, S084)",
    "resultado": "PASA",
    "detalle": "62 requisitos trazados"
+  },
+  {
+   "id": "A18",
+   "nombre": "Directiva oficial O02 completa, incorporada y coherente con O01 (S001, S009, S084)",
+   "resultado": "PASA",
+   "detalle": "100 secciones con procedimiento, 121–135, R063–R075, D59–D65; 0 diferencias con O01"
   }
  ]
 }
