@@ -252,7 +252,7 @@ class Motor:
 
     # ------------------------------------------------------------ aviso anonimo (contador de USB preparados)
     def _avisar(self, model_id, disco):
-        """Solo pendrives con USBTV OS grabado y verificado, nunca en simulacion, y solo con la casilla marcada."""
+        """Solo pendrives con USBTV OS grabado y verificado, nunca en simulacion; la politica aceptada al inicio lo autoriza."""
         if not self.trabajo.get("avisar") or self.simulacion:
             self.trabajo["resultado"]["aviso"] = {"enviado": False, "detalle": "aviso desactivado"}
             return

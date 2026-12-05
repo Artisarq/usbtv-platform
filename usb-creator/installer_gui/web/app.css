@@ -74,3 +74,5 @@ summary { cursor: pointer; }
   a, .boton, .opcion, select, input { transition: color .12s, background-color .12s, border-color .12s; }
 }
 @media (max-width: 600px) { .paso { padding: 16px; } th { width: 45%; } }
+.politica { font-family: inherit; font-size: 16px; line-height: 1.55; max-height: 420px; overflow-y: auto; }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }

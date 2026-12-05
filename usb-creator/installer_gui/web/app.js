@@ -27,6 +27,27 @@
   function estado(clave, texto) { return el("span", { "class": "estado " + (CLASE[clave] || "e-pendiente"), texto: texto }); }
   function mostrar(id, si) { $(id).hidden = !si; }
 
+  // ---------------------------------------------------------------- 0. politica de privacidad (obligatoria)
+  function cargarPolitica() {
+    api("politica").then(function (p) {
+      $("texto-politica").textContent = p.texto;
+      $("url-politica").textContent = p.url;
+      $("aceptar-politica").disabled = false;
+    }).catch(function (e) { error(e.message); });
+  }
+  $("aceptar-politica").addEventListener("click", function () {
+    st.privacidad = true;
+    mostrar("politica-rechazada", false);
+    mostrar("paso-privacidad", false);
+    mostrar("paso-tv", true);
+    cargarFabricantes();
+    $("fabricante").focus();
+  });
+  $("rechazar-politica").addEventListener("click", function () {
+    st.privacidad = false;
+    mostrar("politica-rechazada", true);
+  });
+
   // ---------------------------------------------------------------- 1. fabricante y modelo
   function cargarFabricantes() {
     api("fabricantes").then(function (fs) {
@@ -157,8 +178,6 @@
       : "Se copiarán los archivos de prueba a " + st.destino + " (sin formatear) y se comprobará cada uno.";
     mostrar("caja-experimental", p.experimental);
     $("acepto-experimental").checked = false;
-    // el aviso anonimo solo aplica a pendrives con USBTV OS grabado (no a la copia de archivos)
-    mostrar("caja-aviso", disco);
     $("texto-experimental").textContent = "Entiendo que es una prueba experimental: " + p.motivo + ".";
     $("etiqueta-confirmacion").textContent = "Para continuar escribe exactamente: " + esperado();
     $("confirmacion").value = "";
@@ -179,11 +198,10 @@
     error("");
     $("preparar").disabled = true;
     api("preparar", { id: st.modelo, destino: st.destino, confirmacion: $("confirmacion").value.trim(),
-                      acepto_experimental: $("acepto-experimental").checked, avisar: disco_y_aviso() })
+                      acepto_experimental: $("acepto-experimental").checked, acepto_privacidad: st.privacidad === true })
       .then(function () { mostrar("paso-progreso", true); vaciar($("resultado")); seguir(); })
       .catch(function (e) { error(e.message); validar(); });
   });
-  function disco_y_aviso() { return st.discos.modo === "disco" && $("avisar").checked; }
   function seguir() {
     api("progreso").then(function (t) {
       $("estado-trabajo").textContent = t.estado === "trabajando" ? "Preparando… no desconectes el pendrive." : t.estado === "listo" ? "Terminado." : "Detenido.";
@@ -238,5 +256,5 @@
     }).catch(function (e) { error(e.message); });
   });
 
-  cargarFabricantes();
+  cargarPolitica();
 })();

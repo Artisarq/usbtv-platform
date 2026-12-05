@@ -95,16 +95,19 @@ def crear_servidor(motor: Motor, puerto=0, token=None):
                     return self._json(200, {"texto": motor.instrucciones(q.get("id", ""))})
                 if metodo == "GET" and r == "recuperacion":
                     return self._json(200, motor.recuperacion(q.get("id", "")))
-                if metodo == "GET" and r == "aviso":
-                    return self._json(200, {"texto": aviso_uso.TEXTO_CONSENTIMIENTO})
+                if metodo == "GET" and r == "politica":
+                    return self._json(200, {"texto": aviso_uso.TEXTO_POLITICA, "url": aviso_uso.POLITICA_URL})
                 if metodo == "GET" and r == "diagnostico":
                     return self._json(200, motor.diagnostico())
                 if metodo == "POST" and r == "comprobar-descarga":
                     return self._json(200, motor.comprobar_descarga())
                 if metodo == "POST" and r == "preparar":
+                    # aceptar la politica de privacidad es condicion para instalar y autoriza el aviso anonimo
+                    if cuerpo.get("acepto_privacidad") is not True:
+                        return self._json(409, {"error": "hay que aceptar la política de privacidad para continuar"})
                     return self._json(200, motor.iniciar(cuerpo.get("id", ""), cuerpo.get("destino", ""),
                                                          cuerpo.get("confirmacion", ""), bool(cuerpo.get("acepto_experimental")),
-                                                         avisar=cuerpo.get("avisar", True) is not False))
+                                                         avisar=True))
             except (I.Bloqueo, RC.CreatorError) as e:
                 return self._json(409, {"error": str(e)})
             return self._json(404, {"error": "no existe"})

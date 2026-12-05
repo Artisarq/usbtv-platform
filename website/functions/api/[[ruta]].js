@@ -164,7 +164,7 @@ const rutas = {
           SUM(CASE WHEN a.clasificacion='tv_candidato' THEN 1 ELSE 0 END) tv_recuperados
         FROM usb_preparados p LEFT JOIN usb_arranques a ON a.usb_id=p.id GROUP BY 1 ORDER BY 2 DESC LIMIT 20`).all()).results,
       desde: ((await db.prepare('SELECT MIN(creado) n FROM usb_preparados').first()) || {}).n || null,
-      nota: 'Avisos anonimos y voluntarios. Solo se cuentan pendrives cuyo dueno acepto el aviso en el instalador. '
+      nota: 'Avisos anonimos. Los autoriza la politica de privacidad que USBTV Installer muestra al empezar; sin aceptarla no se instala. '
         + 'Un arranque cuenta como TV recuperado solo si USBTV OS no detecto emulacion ni un PC: es un reporte automatico, no una verificacion fisica.'
     };
   },
