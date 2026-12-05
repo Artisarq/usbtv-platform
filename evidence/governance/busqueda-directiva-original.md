@@ -19,3 +19,7 @@ La enmienda E01 (punto 1 y punto 14) pide actualizar "las 100 secciones existent
 El documento de 100 secciones no está en ningún lugar al que este proyecto tiene acceso. Puede haberse escrito en otra herramienta o en otra carpeta del Mac fuera de la carpeta USBTV. No se reconstruye de memoria porque eso sería inventar requisitos del propietario.
 
 Lo que sí se hizo: USBTV_MASTER_DIRECTIVE.md consolida la enmienda y las 15 directivas reales, con su texto literal, y la auditoría marca como NO_VERIFICABLE los seis puntos que dependen del original. Cuando aparezca el archivo, se agrega a `governance/fuentes/`, se regenera la directiva y se vuelve a auditar.
+
+## Actualización 2026-12-05
+
+El 05-dic a las 12:32 UTC el propietario subió `USBTV_Especificacion_Integral.docx`. Es una especificación consolidada, producida en otra conversación, que resume las 100 secciones con su requisito, prueba y criterio de aceptación, y trae R001–R050, 58 entregables, 12 líneas, 12 Quality Gates y 112 capturas previstas. No es el texto literal del documento de 100 secciones, pero cubre todo lo que la enmienda pide verificar. Se incorporó como fuente O01 (línea base LB-2026-12-05) y los seis puntos que estaban NO_VERIFICABLE ahora pasan.

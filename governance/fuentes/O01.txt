@@ -1,0 +1,809 @@
+Especificación integral de requisitos y arquitectura
+
+Un USB. Una segunda vida.
+
+Línea base consolidada • USBTV 1.0 Alpha • 5 de diciembre de 2026
+
+Portal institucional: https://usbtv.win
+Plataforma funcional: https://app.usbtv.win
+Repositorio de referencia: https://github.com/Artisarq/usbtv-platform
+Presupuesto adicional: USD 0
+
+Documento normativo para agentes de desarrollo, arquitectura, calidad y auditoría. Consolida la directiva de 100 secciones y su enmienda de 20 secciones, presentes en la conversación. No constituye certificación de implementación ni inspección del repositorio.
+
+Índice de contenido
+
+1. Alcance y reglas de gobierno
+2. Catálogo normativo y trazabilidad (100 secciones + 20 enmiendas)
+3. Historias de usuario y aceptación
+4. Arquitectura y diagramas
+5. Modelo de datos conceptual, lógico y físico
+6. Indicadores, pruebas y puertas de calidad
+7. Entregables, versiones y cierre
+
+1. Alcance y reglas de gobierno
+
+Transformar televisores LCD/LED originalmente no Smart mediante un pendrive pasivo conectado directamente al USB, ejecutando Android personalizado sobre el procesador original. USB 1.0 y superiores son objetivos de investigación, no compatibilidad garantizada. No se admite hardware externo HDMI, procesamiento remoto ni simulación como sustituto. La misión ambiental es prolongar la vida útil y reducir residuos prematuros.
+
+El propietario no autoriza cambios de alcance, objetivos, restricciones ni criterios de aceptación hasta que el proyecto esté LISTO. El agente decide autónomamente la implementación, sin pedir OK para tareas ordinarias. No puede generar costos, eludir permisos, exponer secretos ni realizar operaciones destructivas o modificaciones permanentes de firmware sin consentimiento específico. Ante impedimentos reales, documentar y continuar tareas independientes.
+
+Fuentes: directiva maestra de 100 secciones y enmienda de 20 secciones de esta conversación. Los diseños de datos, identificadores de prueba y umbrales adicionales de este documento son especificaciones propuestas, no resultados observados. Las cifras históricas requieren auditoría.
+
+2. Catálogo normativo y matriz de trazabilidad
+
+S001–S100 corresponden uno a uno a las secciones originales. Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada fila define obligación y prueba de aceptación T con el mismo número. Estado inicial de verificación: no auditado. Todas son obligatorias; las capacidades dependientes de hardware requieren evidencia por plataforma.
+
+S001–S010
+
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ID / tipo     Requisito obligatorio                                                                                                                                                                          Aceptación / evidencia
+  ------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------
+  S001 / NF/G   Autoridad: Conservar USBTV_MASTER_DIRECTIVE.md como única línea base; prohibir cambios de alcance.                                                                                             T001: Comparar con copia independiente y rechazar divergencias.
+
+  S002 / NF/G   Equipo: Cubrir ingeniería AOSP, electrónica, seguridad, QA, diseño, sostenibilidad y competencia; no simular agentes.                                                                          T002: Inventario de roles y evidencias reales.
+
+  S003 / NF/G   Objetivo: Android desde pendrive pasivo directo en LCD/LED no Smart con hardware original; investigar USB 1.0+.                                                                                T003: Demostración física reproducible por modelo.
+
+  S004 / NF/G   Sustitutos: Prohibir TV Box, Chromecast, Raspberry Pi, HDMI externo, PC permanente, teléfono, nube y HTML como sustitutos.                                                                     T004: Inspección del montaje y ejecución local.
+
+  S005 / NF/G   Misión: Reutilización, economía circular, inclusión, gratuidad e innovación abierta.                                                                                                           T005: Portal comunica propósito y distingue impacto potencial de real.
+
+  S006 / NF/G   Costo: USD 0 adicional; sin tarjetas, suscripciones, APIs pagadas ni sobreconsumo facturable.                                                                                                  T006: Auditoría de cuotas y facturación cero.
+
+  S007 / NF/G   Conservación: Auditar, respaldar y probar antes de cambiar; no reiniciar ni eliminar componentes.                                                                                              T007: Diff, respaldo y regresión aprobada.
+
+  S008 / NF/G   Gobernanza: Mantener constitución, contrato, requisitos, aceptación, cambios, costos, AGENTS, CLAUDE y registros de decisiones, riesgos, evidencia, entregables, estado y próximas acciones.   T008: Archivos no vacíos, coherentes y versionados.
+
+  S009 / NF/G   Requisitos protegidos: Mantener R001–R062 con implementación, pruebas, estado y evidencia.                                                                                                     T009: Matriz completa sin identificadores huérfanos.
+
+  S010 / NF/G   Protección: SHA-256, copia independiente, permisos y ramas protegidas cuando sean gratuitos; sin autoaprobación.                                                                               T010: Cambio no autorizado rechazado en prueba controlada.
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+S011–S020
+
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ID / tipo     Requisito obligatorio                                                                                                                                                                                                                                                  Aceptación / evidencia
+  ------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------------------
+  S011 / NF/G   Componentes: Conservar Portal, Builder, Core, Installer, Entry Launcher, Boot Manager, HAL, OS, Android Launcher, Guardian, Update, Recovery, Research, Security, Lab, Design Office, Environmental Impact, Knowledge Base, Competitive Intelligence y Quality Gate.   T011: Inventario de 20 componentes y contratos.
+
+  S012 / NF/G   Recorrido: Portal → app → modelo/variante → perfil → configuración → descarga → PC prepara USB → TV reconoce → lanzador → kernel → Android → control remoto → recuperación.                                                                                            T012: E2E con evidencia por etapa; separar laboratorio de físico.
+
+  S013 / NF/G   Lanzadores: Distinguir Entry Launcher previo a Android, Boot Manager y Android Launcher gráfico.                                                                                                                                                                       T013: Pruebas separadas de ejecución, arranque e interfaz.
+
+  S014 / NF/G   Auditoría: Contrastar repositorio, dominios y archivos locales; verificar 19 TV, 10 familias, 5 binarios compilados, 4 emulados, 2 imágenes, 4 apps, 298 pruebas web y ceros físicos históricos.                                                                       T014: Informe con inventario y diferencias, sin asumir cifras actuales.
+
+  S015 / NF/G   Arquitectura: Diagramar componentes, dependencias, datos, instalación, arranque, distribución, seguridad y recuperación.                                                                                                                                               T015: Diagramas versionados y análisis de impacto.
+
+  S016 / F      Compatibilidad: Registrar fabricante, modelo, variante, año, placa, SoC, ABI, RAM, almacenamiento, firmware, bootloader, USB, GPU, pantalla, audio, remoto, red, mecanismo, perfil y evidencia.                                                                        T016: Esquema validado; PC no cuenta como TV.
+
+  S017 / F      Estados: Separar investigación, identificación, candidato, documentado, prototipo, emulación, ejecución física, kernel, Android, parcial, integral, incompatibilidad demostrada y autorización adicional.                                                              T017: Transiciones respaldadas por evidencia; desconocido no equivale a incompatible.
+
+  S018 / F      Arranque externo: Investigar ejecución autorizada, Linux embebido, RAM, chainload reversible, diagnóstico y recuperación oficial.                                                                                                                                      T018: Prototipos o evidencia; sin modificación persistente no autorizada.
+
+  S019 / F      Tecnologías: Investigar U-Boot, MBoot, ATF, Device Tree, BSP, toolchains, ABI, USB, filesystem, gráficos y carga modular.                                                                                                                                              T019: Resultado nuevo verificable por ciclo.
+
+  S020 / F      Fabricantes: Samsung, LG, Sony, Panasonic, Philips, TCL, Toshiba, Sharp, AOC, JVC, RCA, Haier, Sanyo, Hisense, OEM, MStar y MediaTek; sin corte arbitrario de año.                                                                                                     T020: Registros sustentados, prioridad no Smart.
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+S021–S030
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ID / tipo   Requisito obligatorio                                                                                                                                                                    Aceptación / evidencia
+  ----------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------
+  S021 / F    Piloto: Samsung UN28F4000AG 2013, 28 pulgadas; verificar variante, placa, SoC, RAM, firmware, USB, audio, video, remoto y recuperación.                                                  T021: Perfil con fuentes y desconocidos explícitos; continuar otras familias.
+
+  S022 / F    USB: Evaluar Low/Full Speed, USB 2/3, almacenamiento, latencia, alimentación, filesystem y firmware; Full Speed máximo teórico 12 Mbit/s.                                                T022: Benchmark por plataforma; no inferir ejecución por reconocimiento.
+
+  S023 / F    Entry Launcher: Identificar dispositivo, arquitectura, memoria, perfil, integridad, autenticidad, mecanismo, errores y recuperación.                                                     T023: Binario específico y prueba en entorno declarado; no APK universal.
+
+  S024 / F    Boot Manager: Seleccionar perfil/kernel, validar, preparar memoria, almacenamiento, ramdisk, entorno y recuperación.                                                                     T024: Registro de arranque y fallo controlado.
+
+  S025 / F    HAL: Adaptar CPU, RAM, pantalla, GPU, framebuffer, audio, USB, almacenamiento, remoto, Ethernet, Wi-Fi y energía.                                                                        T025: Prueba por controlador y licencia.
+
+  S026 / F    OS: Android 12 AOSP como base inicial histórica; kernel, ramdisk, filesystem, servicios, HAL, gráficos, multimedia, memoria, audio, red, launcher, Guardian, Update y Recovery reales.   T026: Imagen arranca y servicios declarados pasan pruebas.
+
+  S027 / F    Arquitecturas: Investigar x86_64, ARM64, ARM32, ARMv7, ARMv6 y MIPS; versiones AOSP alternativas con riesgos documentados.                                                               T027: Matriz distingue binario nativo de Android completo.
+
+  S028 / F    Optimización: Evaluar 64/128/256/512 MB y 1/2 GB; servicios mínimos, compresión, ZRAM, caché, carga modular, solo lectura, decodificación y resolución adaptativa.                       T028: Medir RAM, CPU, arranque, tamaño, FPS, descartes, audio y estabilidad.
+
+  S029 / F    Multimedia: Video, audio, fotos, subtítulos, explorador, listas, formatos y reproducción local.                                                                                          T029: Prueba sostenida por formato; un cuadro no basta.
+
+  S030 / F    Smart TV: IPTV M3U/M3U8/HLS, favoritos, búsqueda, categorías, EPG autorizado, APK compatibles, permisos, navegador, red, teclado, configuración y recuperación.                          T030: Pruebas por función; no prometer DRM/Google Play sin certificación.
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+S031–S040
+
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ID / tipo   Requisito obligatorio                                                                                                                                                          Aceptación / evidencia
+  ----------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ ---------------------------------------------------------------------------
+  S031 / F    Remoto: Flechas, selección, retroceso, volumen, canales, accesos, reproducción y teclado virtual.                                                                              T031: Prueba física de remoto separada de teclado.
+
+  S032 / F    Catálogo: FEATURES.json con ID, nombre, descripción, categoría, versión, arquitectura, plataforma, dependencias, estado, nivel, evidencia, límites y fecha.                    T032: Ambos sitios generados desde fuente central.
+
+  S033 / F    Apps complementarias: Conservar Orsay, Tizen, NetCast, webOS y Android TV sin sustituir objetivo.                                                                              T033: Pruebas e indicadores separados.
+
+  S034 / F    USB estructura: launcher, boot, android, kernel, drivers, profiles, apps, media, config, recovery, diagnostics, updates y manifest; adaptar particiones FAT32/exFAT u otras.   T034: Validación por perfil; distinguir copia de grabación.
+
+  S035 / F    Builder: app.usbtv.win: fabricante, modelo, variante, año, capacidad, idioma, resolución, funciones, apps, multimedia y actualizaciones.                                       T035: Asistente consulta Core y usa imágenes precompiladas.
+
+  S036 / F    Paquetes: Manifiesto con modelo, arquitectura, perfil, versión, launcher, kernel, drivers, apps, config, archivos, SHA, firma, nivel e instrucciones.                          T036: Validación de esquema y rechazo de incompatibles.
+
+  S037 / F    Installer: Windows/macOS/Linux: descargar, verificar, detectar USB, preparar, grabar/copiar, verificar escritura e informar.                                                   T037: Pruebas por SO; no asumir WebUSB universal.
+
+  S038 / F    Protección discos: Identificar unidad, capacidad, advertir pérdida, confirmar formateo, proteger internos, cancelar cuando seguro.                                             T038: Pruebas negativas con discos virtuales y consentimiento.
+
+  S039 / F    Update: Manifiestos firmados, versiones compatibles, integridad, revocación, rollback y A/B si viable.                                                                         T039: Rechazo de firma inválida y recuperación comprobada.
+
+  S040 / F    Recovery: Diagnóstico, restauración, procedimientos reversibles, logs e instrucciones por plataforma.                                                                          T040: Recuperación reproducible; no garantizar extracción USB sin prueba.
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+S041–S050
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ID / tipo     Requisito obligatorio                                                                                                                                                                   Aceptación / evidencia
+  ------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------
+  S041 / F      Guardian: Fuentes públicas, educativas, culturales, gubernamentales, dominio público o autorizadas; verificar licencia, estabilidad, resolución, duplicados, geografía y DRM.           T041: Evidencia técnica y legal por canal.
+
+  S042 / F      Listas: chile, latinoamerica, internacional, noticias, cultura, educacion .m3u e index.json; no depender directamente de m3u.cl.                                                        T042: OS consume listas USBTV verificadas.
+
+  S043 / F      Legal contenidos: Registrar fuente, URL, titular, licencia, restricciones, fecha, resultado y evidencia; usar medios propios/autorizados si no hay canales.                             T043: Cero canales sin autorización publicada.
+
+  S044 / NF/G   Infraestructura: Cloudflare Pages, GitHub, Releases, GHCR, Actions gratuitos, Podman/Docker, QEMU; INFRASTRUCTURE.md con cuotas y fecha.                                                T044: Verificar condiciones oficiales y costo cero.
+
+  S045 / NF/G   Distribución: GitHub Releases para imágenes grandes; no Pages ni LFS como primera opción; compresión/fragmentación verificable.                                                         T045: Descarga completa y hash coincidente.
+
+  S046 / NF/G   Imágenes históricas: Auditar 0.4.0 y 0.4.1, recuperar o reconstruir sin sobrescribir; revisión nueva si hash cambia.                                                                    T046: Inventario, hashes recalculados y evidencia.
+
+  S047 / NF/G   OCI: Contenedores builder, guardian, emulator, packager, security, compatibility en GHCR; Dockerfile, versión, pruebas, usuario no privilegiado, etiquetas, digest, SBOM y auditoría.   T047: Build y pull verificables, sin secretos ni solo latest.
+
+  S048 / NF/G   Ejecución OCI: Ejecutar localmente o Actions gratuito; GHCR almacena, Pages no ejecuta Docker, Workers no ejecuta Android completo.                                                     T048: Prueba real del entorno y cuotas.
+
+  S049 / NF/G   CI/CD: Workflows de requisitos, launcher, kernel, Android, QEMU, OCI, seguridad, SBOM, release, descarga, Guardian, catálogo, portales, producción, benchmark, visual y quality gate.   T049: Ejecuciones con logs; sin runners pagados.
+
+  S050 / NF/G   Cadena suministro: SHA-256, firmas, SBOM, vulnerabilidades, secretos, dependencias, OCI, claves, revocación y recuperación; evaluar Cosign/Sigstore/Trivy/Syft/Grype.                   T050: Installer verifica autenticidad e integridad; secretos ausentes.
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+S051–S060
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ID / tipo     Requisito obligatorio                                                                                                                                                                               Aceptación / evidencia
+  ------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------
+  S051 / NF/G   Privacidad: Sin rastreadores, publicidad invasiva, cookies no esenciales ni datos injustificados; licencias de Android, kernel, firmware, drivers y apps.                                           T051: Auditoría de red, inventario y permisos de redistribución.
+
+  S052 / NF/G   Cuotas: Control preventivo; detener solo operación que genere cargos, buscar alternativa y continuar.                                                                                               T052: Prueba de límite y registro de costo.
+
+  S053 / NF/G   Alpha: Publicar USBTV 1.0 Alpha real, inicialmente laboratorio x86_64 si validado; tamaño, hash, firma, fecha, funciones, límites e instrucciones.                                                  T053: Descarga real y arranque reproducible; no certificar TV.
+
+  S054 / NF/G   Artefactos: img, img.zst, SHA, firma, manifiesto, SBOM, installer, fuente, notas, documentación, pruebas y recuperación según plataforma.                                                           T054: Inventario de release y verificación externa.
+
+  S055 / NF/G   Versiones: Conservar 0.x históricos; nueva serie 1.0 Alpha a 1.9 Beta y 2.0 Stable propuesta; separar canales.                                                                                      T055: Versionado coherente y evidencia por release.
+
+  S056 / F      Dominios: usbtv.win institucional; app.usbtv.win funcional; CTA Instalar apunta a app.                                                                                                              T056: HTTPS, navegación y E2E en ambos.
+
+  S057 / F      Identidad: Tu televisor no está viejo. Solo necesita una segunda oportunidad. Un USB. Una segunda vida.                                                                                             T057: Mensaje claro sin ocultar limitaciones.
+
+  S058 / F      Portal: Inicio, misión, residuos, funcionamiento, demo, simulador, funciones, impacto, calculadora, compatibilidad, descargas, estado, comunidad, FAQ, investigación, documentación y privacidad.   T058: Rutas y contenido verificables.
+
+  S059 / F      Multimedia web: HTML5/SVG/CSS/Canvas/Web Animations/JS; Three.js, GSAP o Lottie si aportan valor y licencia; no Flash, recursos locales.                                                            T059: Animación funcional y ligera en Pages.
+
+  S060 / F      Siete escenas: TV olvidado, residuos, USB, configuración, transformación conceptual, segunda vida y economía circular; CTA final.                                                                   T060: Siete escenas navegables, sin fingir prueba física.
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+S061–S070
+
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ID / tipo     Requisito obligatorio                                                                                                                          Aceptación / evidencia
+  ------------- ---------------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------
+  S061 / F      Controles: Reproducir, pausar, retroceder, avanzar, repetir, seleccionar escenas, explicaciones y CTA; audio no automático.                    T061: Teclado, táctil, alternativa estática y movimiento reducido.
+
+  S062 / F      Simulador: Seleccionar TV/USB, conectar virtualmente, elegir launcher, arranque conceptual, explorar Android y beneficio ambiental.            T062: Interacción real y etiqueta conceptual visible.
+
+  S063 / F      Calculadora: Cantidad, peso, años, precio, costos; residuos aplazados, años acumulados, ahorro bruto/neto y sustituciones potenciales.         T063: Fórmulas verificadas y supuestos visibles.
+
+  S064 / F      Fuentes ambientales: Global E-waste Monitor, ONU, UIT, UNITAR, MMA Chile, Ley REP, academia; environmental-impact.json.                        T064: Fuente, año, método, unidad, país, enlace y fecha; separar potencial/estimado/verificado.
+
+  S065 / F      Inclusión: Adultos mayores, familias, escuelas, bibliotecas, comunidad, fundaciones, ruralidad y cultura.                                      T065: Lenguaje sencillo y pruebas de comprensión.
+
+  S066 / F      Guía: Identificación, compatibilidad, configuración, descarga, autenticidad, USB, launcher, Android, uso, recuperación y reporte.              T066: Distinguir procedimientos reales y objetivo; firmware no equivale a arranque externo.
+
+  S067 / NF/G   Diseño herramientas: Integrar UI UX Pro Max y Avoid AI Design de repositorios oficiales; auditar código, licencias, permisos y hooks.          T067: Ejecución real demostrada de ambos.
+
+  S068 / NF/G   Roles diseño: Pro Max: UX, accesibilidad, IA, navegación, sistema de diseño; Avoid: arte, originalidad, composición, tipografía y narrativa.   T068: Informes separados; accesibilidad y función prevalecen.
+
+  S069 / NF/G   Método diseño: Referentes, usuarios, tres propuestas, selección, DESIGN.md por sitio, implementación, capturas, auditoría y corrección.        T069: Tres alternativas y evidencia antes/después.
+
+  S070 / NF/G   Hooks: Ejecutar Avoid tras cambios frontend o adaptación local verificable; detectar patrones genéricos, contraste, densidad y responsive.     T070: Prueba controlada del hook.
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+S071–S080
+
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ID / tipo     Requisito obligatorio                                                                                                                                                  Aceptación / evidencia
+  ------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------
+  S071 / NF/G   Accesibilidad: Responsive, conexiones lentas, carga diferida, reduced motion, teclado, alternativas, contraste, WCAG 2.2 AA; Lighthouse/axe.                           T071: Auditoría automática y manual; presupuesto de rendimiento.
+
+  S072 / NF/G   Referentes: ChromeOS Flex/Back Market, LibreELEC, CoreELEC, LineageOS, Etcher, Kodi, Google TV, Roku, Xiaomi, Back Market, iFixit, Fairphone y ambos sitios propios.   T072: URLs verificadas e inventario de 14 sitios.
+
+  S073 / NF/G   Competencia directa: Investigar OS USB, Android embebido, firmware alternativo, reutilización, repositorios, academia y productos.                                     T073: Matriz con fuentes; no declarar unicidad mundial sin evidencia.
+
+  S074 / NF/G   Capturas: Playwright Chromium, 1920×1080, 1440×900, 768×1024, 390×844; viewport y página completa; 112 previstas.                                                      T074: Archivos reales o bloqueo individual documentado; no eludir controles.
+
+  S075 / NF/G   Inventario capturas: URL inicial/final, fecha, hora, resolución, navegador, HTTP, resultado, SHA y observaciones.                                                      T075: Registro por captura.
+
+  S076 / NF/G   Siluetas: Original, gris, desenfoque, contraste, bordes, bloques, silueta y densidad; analizar jerarquía, proporciones, ritmo, espacios, tipografía y narrativa.       T076: Derivados reproducibles por captura válida.
+
+  S077 / NF/G   Panel: HTML local con comparación lado a lado, resolución, zoom, antes/después, observaciones y puntuaciones.                                                          T077: Interacciones y enlaces a evidencias probados.
+
+  S078 / NF/G   Rúbrica: Originalidad 15; identidad, jerarquía, claridad, UX, narrativa, ambiente y accesibilidad 10 cada uno; rendimiento, responsive e instalación 5 cada uno.       T078: 100 puntos, justificación y distinción cualitativa/automática.
+
+  S079 / NF/G   Diferenciación: Comparar hardware, OS, USB, procesamiento, accesorios, instalación, compatibilidad, funciones, costo, sostenibilidad, accesibilidad, UX y madurez.     T079: Matriz respaldada; no copiar diseños.
+
+  S080 / NF/G   Iteraciones: Tres propuestas y hasta cinco ciclos de captura, comparación, auditoría, corrección y evaluación; críticos no se aprueban.                                T080: Historial de iteraciones y regresión.
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+S081–S090
+
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ID / tipo     Requisito obligatorio                                                                                                                                                                            Aceptación / evidencia
+  ------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------
+  S081 / NF/G   Persistencia benchmark: research/competitive-benchmark con sources, screenshots, silhouettes, contrast/edge maps, comparison, iterations, reports, dashboard, scripts y benchmark.json.          T081: Archivos internos; no redistribuir capturas sin revisar derechos.
+
+  S082 / NF/G   Decisiones: ADR con problema, requisitos, fuentes, alternativas, costos, seguridad, compatibilidad, rendimiento, dependencias, reversibilidad, PoC y pruebas; tres alternativas si razonables.   T082: ADR completo antes de decisión importante.
+
+  S083 / NF/G   Decisiones incompletas: No concluir por primera búsqueda, opinión, hipótesis o fallo aislado; distinguir hechos e hipótesis.                                                                     T083: Revisión de evidencia y alternativas.
+
+  S084 / NF/G   Trazabilidad: REQUIREMENTS_TRACEABILITY_MATRIX.json con ID, componente, implementación, archivo, prueba, evidencia, resultado, dependencia, estado, versión, responsable y fecha.                T084: Sin requisitos huérfanos.
+
+  S085 / NF/G   Terminado: Implementación real, integrada, compilada, pruebas, regresión, seguridad, documentación, evidencia, reproducibilidad y persistencia.                                                  T085: Todas puertas aplicables aprobadas.
+
+  S086 / NF/G   Parcial: Prohibir presentar mocks, archivos vacíos, botones inertes, APIs ficticias, instaladores incompletos y pruebas no ejecutadas como finales.                                              T086: Inspección funcional y estado honesto.
+
+  S087 / NF/G   Quality Gates: G0 requisitos, G1 arquitectura, G2 implementación, G3 unitarias, G4 integración, G5 regresión, G6 seguridad, G7 UX, G8 distribución, G9 producción, G10 hardware, G11 entrega.    T087: Puerta crítica fallida bloquea cierre correspondiente.
+
+  S088 / NF/G   Manipulación: No eliminar pruebas fallidas, reducir umbrales, ocultar errores, sustituir pruebas reales por mocks ni fabricar evidencia.                                                         T088: Auditoría de diff y resultados inmutables.
+
+  S089 / NF/G   Auditoría independiente: Separar implementador, investigador, auditor, seguridad, pruebas y diseño si entorno permite; si no, segunda revisión explícita.                                        T089: Registrar independencia real o limitación.
+
+  S090 / NF/G   Bloqueos: Error, causa, requisitos, fuentes, alternativas seguras, prototipos, pruebas, evidencia y continuidad.                                                                                 T090: Registro con próxima acción; no detener líneas independientes.
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+S091–S100
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ID / tipo     Requisito obligatorio                                                                                                                                                                                                           Aceptación / evidencia
+  ------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------
+  S091 / NF/G   Niveles: 0 código, 1 unitarias, 2 emulación, 3 integración, 4 hardware, 5 Android TV, 6 Smart funcional, 7 integral.                                                                                                            T091: Evidencia específica por nivel y modelo.
+
+  S092 / NF/G   Pruebas técnicas: Arranque, kernel, initramfs, particiones, Android, interfaz, CPU/RAM, multimedia, red, almacenamiento, remoto, apps, update, recovery, corrupción, firmas, incompatibles y corte de energía en laboratorio.   T092: Logs con plataforma, configuración, fecha, versión y resultado.
+
+  S093 / NF/G   Pruebas web: Playwright Chromium/Firefox/WebKit si disponibles; rutas, CTA, modelos, manifiestos, descargas, catálogo, demo, calculadora, móvil, accesibilidad y consola.                                                       T093: E2E y capturas; separar web de hardware.
+
+  S094 / NF/G   Indicadores: Ingeniería, investigación, emulación, físico, integral, distribución, seguridad, diseño y ambiente; sincronizar JSON centrales.                                                                                    T094: Cálculo desde evidencias; sin porcentajes inventados.
+
+  S095 / NF/G   Persistencia: Ruta local del proyecto; conservar código, imágenes, OCI, scripts, pruebas, logs, docs, perfiles, releases, respaldos, capturas, auditorías y decisiones.                                                         T095: Inventario y restauración; secretos protegidos.
+
+  S096 / NF/G   Líneas: Distribución, infraestructura, no Smart, Android, app, portal, Guardian, diseño, ambiente, apps complementarias, competencia y seguridad/calidad.                                                                       T096: 12 líneas con estado y siguiente acción; prioridad arranque USB.
+
+  S097 / NF/G   Continuidad: PROJECT_STATE, NEXT_ACTIONS, EVIDENCE, DELIVERABLES, DECISION y RISK; última tarea, archivos, comandos, resultados, bloqueos y reanudación.                                                                        T097: Nueva sesión recupera estado sin reiniciar.
+
+  S098 / NF/G   Informe ciclo: Requisitos, código, archivos, artefactos, comandos, pruebas, resultados, versiones, URLs, hashes, digests, evidencia, defectos, decisiones, alternativas, bloqueos, riesgos, costos y próxima tarea/script.      T098: Informe respaldado por archivos reales.
+
+  S099 / NF/G   Entregables: 58 entregables de la directiva; Alpha real de laboratorio y producto físico integral son cierres distintos.                                                                                                        T099: Inventario completo y aceptación física por modelo.
+
+  S100 / NF/G   Mandato: Ejecutar, investigar, construir, probar, corregir, publicar con permisos existentes, verificar y continuar sin confirmaciones ordinarias.                                                                              T100: No cerrar con trabajo ejecutable pendiente ni afirmar resultados inexistentes.
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2.1 Enmienda vinculante (E01–E20)
+
+E01 — Consolidar las 100 secciones sin contradicciones.
+
+E02 — Identidad: usbtv.win, app.usbtv.win, USBTV 1.0 Alpha, Android AOSP, USD 0.
+
+E03 — Migrar referencias activas, DNS/HTTPS, CTA, SEO, rutas, pruebas y configuraciones; preservar históricos y redirigir dominio anterior si viable.
+
+E04 — Conservar 0.1–0.4.1 como investigación; construir release real 1.0.0-alpha.1, no solo renombrar.
+
+E05 — Hoja de ruta 1.0–1.8 Alpha, 1.9 Beta, 2.0 Stable propuesta.
+
+E06 — Alcance, objetivos, restricciones y aceptación inmutables hasta proyecto LISTO.
+
+E07 — Autonomía para investigar, programar, compilar, instalar dependencias auditadas, probar, publicar con permisos y continuar.
+
+E08 — Decidir implementación con ADR, alternativas y evidencia; no pedir selección técnica innecesaria.
+
+E09 — No trasladar tareas ejecutables al propietario; comprobar herramientas, acceso, alternativas y automatización.
+
+E10 — Resolver bloqueos con causa raíz, alternativas seguras y continuidad.
+
+E11 — No costos, secretos expuestos, evasión, destrucción ni firmware persistente sin consentimiento específico.
+
+E12 — Ciclo continuo de implementación, pruebas, auditoría, publicación y siguiente tarea; persistir al límite de sesión.
+
+E13 — Estados reales: no iniciado, investigación, implementación, pruebas, corrección, integración, auditoría, bloqueado, aprobado, publicado, verificado.
+
+E14 — Auditar conservación de 100 secciones, 50 requisitos previos, 58 entregables, 12 líneas, 12 gates y 112 capturas previstas.
+
+E15 — Agregar R051–R062 y sus pruebas.
+
+E16 — Alpha con Android real, kernel, ramdisk, servicios, interfaz, multimedia, configuración, diagnóstico, Guardian, Update, Recovery, installer, firma, hash y descarga.
+
+E17 — Actualizar ambos portales con todas sus funciones; comprobar migración.
+
+E18 — Ejecutar auditoría, migración, build, distribución, diseño, benchmark, investigación y gates sin esperar OK ordinario.
+
+E19 — Cierre exige demostración física y totalidad de requisitos; Alpha no es cierre.
+
+E20 — Mandato autónomo: construir, integrar, probar, corregir, publicar, verificar y continuar.
+
+2.2 Registro de requisitos protegidos
+
+  --------------------------------------------------------------------------
+  ID                      Requisito                  Trazabilidad primaria
+  ----------------------- -------------------------- -----------------------
+  R001                    Pendrive convencional      S003 / T003
+
+  R002                    Conexión directa           S003 / T003
+
+  R003                    Android personalizado      S026 / T026
+
+  R004                    CPU original               S003 / T003
+
+  R005                    No Smart prioritario       S020 / T020
+
+  R006                    USB 1.0+                   S022 / T022
+
+  R007                    Configuración web          S035 / T035
+
+  R008                    Entry Launcher             S023 / T023
+
+  R009                    Sin HDMI externo           S004 / T004
+
+  R010                    Sin PC durante uso         S004 / T004
+
+  R011                    USD 0                      S006 / T006
+
+  R012                    Conservación               S007 / T007
+
+  R013                    Descargas reales           S053 / T053
+
+  R014                    Emulación separada         S091 / T091
+
+  R015                    Firmware protegido         S018 / T018
+
+  R016                    Recuperación               S040 / T040
+
+  R017                    Dos dominios               S056 / T056
+
+  R018                    Catálogo verificable       S032 / T032
+
+  R019                    Autenticidad               S050 / T050
+
+  R020                    Sin cambios unilaterales   S010 / T010
+
+  R021                    Sostenibilidad             S005 / T005
+  --------------------------------------------------------------------------
+
+  --------------------------------------------------------------------------
+  ID                      Requisito                  Trazabilidad primaria
+  ----------------------- -------------------------- -----------------------
+  R022                    Economía circular          S005 / T005
+
+  R023                    Inclusión                  S065 / T065
+
+  R024                    Portal educativo           S059 / T059
+
+  R025                    Diseño accesible           S071 / T071
+
+  R026                    UI UX Pro Max              S067 / T067
+
+  R027                    Avoid AI Design            S070 / T070
+
+  R028                    Infraestructura gratuita   S044 / T044
+
+  R029                    Evidencias                 S094 / T094
+
+  R030                    Líneas complementarias     S033 / T033
+
+  R031                    Privacidad                 S051 / T051
+
+  R032                    Contenidos legales         S043 / T043
+
+  R033                    Persistencia               S095 / T095
+
+  R034                    Pruebas reproducibles      S092 / T092
+
+  R035                    Sin ficción                S088 / T088
+
+  R036                    Benchmark                  S072 / T072
+
+  R037                    Capturas reales            S074 / T074
+
+  R038                    Siluetas                   S076 / T076
+
+  R039                    Simulador                  S062 / T062
+
+  R040                    Calculadora                S063 / T063
+
+  R041                    ADR                        S082 / T082
+
+  R042                    Regresión                  S085 / T085
+  --------------------------------------------------------------------------
+
+  ----------------------------------------------------------------------------
+  ID                      Requisito                    Trazabilidad primaria
+  ----------------------- ---------------------------- -----------------------
+  R043                    Control de parciales         S086 / T086
+
+  R044                    Auditoría independiente      S089 / T089
+
+  R045                    Trazabilidad                 S084 / T084
+
+  R046                    Control de cambios           S010 / T010
+
+  R047                    Continuidad                  S097 / T097
+
+  R048                    Bloqueos                     S090 / T090
+
+  R049                    Verificación producción      S093 / T093
+
+  R050                    Cierre objetivo              S099 / T099
+
+  R051                    app.usbtv.win                S056 / T056 / E03
+
+  R052                    USBTV 1.0 Alpha              S053 / T053 / E04
+
+  R053                    Alcance inmutable            S001 / T001 / E06
+
+  R054                    Autonomía ordinaria          S100 / T100 / E07
+
+  R055                    Sin OK innecesario           S100 / T100 / E07
+
+  R056                    Decisión técnica autónoma    S082 / T082 / E08
+
+  R057                    No trasladar tareas          S098 / T098 / E09
+
+  R058                    Continuidad sesiones         S097 / T097 / E12
+
+  R059                    Migración sin interrupción   S056 / T056 / E03
+
+  R060                    Históricos                   S046 / T046 / E04
+
+  R061                    Sin contradicciones          S084 / T084 / E14
+
+  R062                    Sin cierre incompleto        S099 / T099 / E19
+  ----------------------------------------------------------------------------
+
+3. Historias de usuario y criterios de aceptación
+
+HU01 · Visitante
+
+Como Visitante, quiero comprender la misión sin conocimientos técnicos para aprovechar USBTV de manera verificable.
+
+Aceptación: Las siete escenas, alternativa estática y CTA funcionan; demo identificada como conceptual. | Origen: S57–S65
+
+HU02 · Propietario de TV
+
+Como Propietario de TV, quiero consultar modelo y variante para aprovechar USBTV de manera verificable.
+
+Aceptación: Si perfil desconocido, mostrar investigación pendiente; nunca ofrecer instalación certificada. | Origen: S16–S17, S35
+
+HU03 · Usuario
+
+Como Usuario, quiero configurar usb por perfil para aprovechar USBTV de manera verificable.
+
+Aceptación: Manifiesto válido con versión, archivos, firma, hash y nivel de validación. | Origen: S34–S36
+
+HU04 · Usuario
+
+Como Usuario, quiero preparar usb sin perder otros discos para aprovechar USBTV de manera verificable.
+
+Aceptación: Unidad extraíble identificada; confirmación antes de borrar; internos protegidos. | Origen: S37–S38
+
+HU05 · Usuario de TV compatible
+
+Como Usuario de TV compatible, quiero iniciar android con control remoto para aprovechar USBTV de manera verificable.
+
+Aceptación: Evidencia física de Entry Launcher, kernel, Android, pantalla, remoto y multimedia. | Origen: S23–S31
+
+HU06 · Usuario
+
+Como Usuario, quiero recuperar funcionamiento anterior para aprovechar USBTV de manera verificable.
+
+Aceptación: Procedimiento por modelo probado; corrupción o firma inválida no produce instalación. | Origen: S39–S40
+
+HU07 · Usuario multimedia
+
+Como Usuario multimedia, quiero ver contenido autorizado para aprovechar USBTV de manera verificable.
+
+Aceptación: Reproducción sostenida y fuente con evidencia legal; sin canal no autorizado. | Origen: S29–S30, S41–S43
+
+HU08 · Docente
+
+Como Docente, quiero explicar reutilización y ahorro para aprovechar USBTV de manera verificable.
+
+Aceptación: Simulador accesible; cálculo reproducible y supuestos visibles. | Origen: S62–S65
+
+HU09 · Investigador
+
+Como Investigador, quiero registrar hardware y mecanismos para aprovechar USBTV de manera verificable.
+
+Aceptación: Fuentes, desconocidos y pruebas diferenciadas por plataforma. | Origen: S16–S22
+
+HU10 · Desarrollador
+
+Como Desarrollador, quiero publicar alpha verificable para aprovechar USBTV de manera verificable.
+
+Aceptación: Imagen real, firma, hash, SBOM, descarga y arranque de laboratorio. | Origen: S44–S55
+
+HU11 · Diseñador
+
+Como Diseñador, quiero comparar siluetas y mejorar portal para aprovechar USBTV de manera verificable.
+
+Aceptación: Capturas reales, tres propuestas, rúbrica y hasta cinco iteraciones. | Origen: S67–S81
+
+HU12 · Auditor
+
+Como Auditor, quiero impedir cierre falso para aprovechar USBTV de manera verificable.
+
+Aceptación: Gate crítico fallido bloquea cierre; evidencia y trazabilidad completas. | Origen: S82–S94
+
+HU13 · Agente
+
+Como Agente, quiero reanudar sin esperar ok para aprovechar USBTV de manera verificable.
+
+Aceptación: Lee estado, ejecuta siguiente tarea segura y conserva registros. | Origen: S95–S100, E07–E12
+
+HU14 · Administrador
+
+Como Administrador, quiero migrar plataforma funcional para aprovechar USBTV de manera verificable.
+
+Aceptación: CTA a app.usbtv.win, HTTPS, rutas y descargas verificadas; histórico preservado. | Origen: E03, E17
+
+4. Arquitectura de referencia
+
+Diseño objetivo, no inventario de componentes ya desplegados. El punto crítico es la ejecución inicial autorizada en firmware original. Si no existe, no se puede iniciar Android desde un pendrive pasivo por el mero hecho de reconocerlo.
+
+[]
+
+Figura 1. Arquitectura funcional y flujo de instalación. La flecha USB → Entry es una condición de viabilidad, no una capacidad universal.
+
+4.1 Despliegue y seguridad
+
+[]
+
+Figura 2. Infraestructura objetivo gratuita. GHCR almacena contenedores; no los ejecuta como servidor permanente.
+
+4.2 Contratos de integración
+
+  ------------------------------------------------------------------------------------------------------------------------
+  Interfaz                            Contrato
+  ----------------------------------- ------------------------------------------------------------------------------------
+  Builder → Core                      Consulta por fabricante/modelo/variante; respuesta con perfil, evidencia y estado.
+
+  Builder → Installer                 Manifiesto versionado, firmado; archivos y hashes; nivel de prueba.
+
+  Installer → USB                     Copia o grabación según perfil; confirmación destructiva y verificación posterior.
+
+  Entry → Boot → HAL                  ABI, perfil, memoria, kernel y controladores compatibles; fallo seguro.
+
+  OS → Guardian/Update                Listas y releases autorizados, autenticidad, compatibilidad y recuperación.
+
+  CI → portales                       JSON centrales, artefactos y resultados de gates; despliegue verificable.
+  ------------------------------------------------------------------------------------------------------------------------
+
+4.3 Secuencia y estados
+
+[]
+
+Figura 3. Secuencia de instalación con control de compatibilidad.
+
+Estados de hardware: sin investigar → investigación → identificado → mecanismo candidato → documentado → prototipo → emulación → ejecución física → kernel → Android → parcial → integral. Incompatibilidad demostrada y bloqueo son ramas con evidencia, no atajos. Estados de tarea: no iniciado → investigación → implementación → pruebas → corrección → integración → auditoría → aprobado → publicado → verificado; bloqueo documentado puede regresar a investigación.
+
+5. Modelo de datos
+
+[]
+
+Figura 4. Modelo conceptual; relaciones N:M se resuelven mediante tablas puente.
+
+Modelo físico propuesto: SQLite local para investigación y registros; exportaciones JSON estáticas versionadas para Pages. No exige base de datos de pago ni backend permanente. Identificadores TEXT estables, fechas ISO 8601 UTC, tamaños en bytes, SHA-256 hexadecimal de 64 caracteres. FK activas, índices en claves externas y restricciones UNIQUE por identidad de negocio.
+
+5.1 Diccionario lógico y físico propuesto
+
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Entidad                             Campos y restricciones
+  ----------------------------------- --------------------------------------------------------------------------------------------------------------------------------
+  manufacturer                        id PK, name UNIQUE
+
+  soc                                 id PK, vendor, model, arch, abi
+
+  board                               id PK, soc_id FK, revision, ram_bytes, storage_bytes
+
+  tv_model                            id PK, manufacturer_id FK, board_id FK nullable, model, variant, year, originally_smart; UNIQUE(manufacturer_id,model,variant)
+
+  hardware_profile                    id PK, tv_id FK, firmware, bootloader, usb_version, gpu, display, audio, remote, network, status, revision
+
+  boot_mechanism                      id PK, profile_id FK, type, authorization_basis, reversible, status
+
+  release                             id PK, version UNIQUE, channel, arch, date, status
+
+  artifact                            id PK, release_id FK, kind, url, bytes, sha256, signature_ref, sbom_ref
+
+  feature                             id PK, name, description, category
+
+  release_feature                     release_id FK, feature_id FK, profile_id FK nullable, status, level, limits; clave compuesta o ID estable
+
+  manifest                            id PK, profile_id FK, release_id FK, config_json, sha256, signature_ref
+
+  manifest_artifact                   manifest_id FK, artifact_id FK, path; PK compuesta
+
+  requirement                         id PK, source_section, type, statement, acceptance, status
+
+  test_run                            id PK, platform, arch, release_id FK, profile_id FK nullable, level, result, date, config_json
+
+  requirement_test                    requirement_id FK, test_id FK; PK compuesta
+
+  evidence                            id PK, test_id FK nullable, source_url, path, sha256, date, kind
+
+  mechanism_evidence                  mechanism_id FK, evidence_id FK; PK compuesta
+
+  channel                             id PK, title, url, owner, license, region, technical_status, legal_status, checked_at
+
+  capture                             id PK, source_url, final_url, viewport, browser, http_status, path, sha256, date, result
+
+  design_audit                        id PK, capture_id FK, iteration, criterion, score, evidence_id FK
+
+  environment_metric                  id PK, source, year, country, unit, method, value, classification, checked_at
+
+  decision                            id PK, problem, alternatives_json, rationale, risk, evidence_id FK
+
+  gate_result                         id PK, release_id FK, gate_code, result, evidence_id FK
+
+  task                                id PK, requirement_id FK, status, blocker, next_action, updated_at
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Reglas: valores desconocidos = NULL, no cero inventado; no guardar credenciales; publicación solo desde registros validados; evidencia de laboratorio no cambia automáticamente estado físico. JSON: FEATURES.json, compatibility.json, indicators.json, updates.json, environmental-impact.json; validar esquemas y referencias antes de publicar.
+
+6. Indicadores y criterios de calidad
+
+Umbrales siguientes son criterios operativos propuestos para instrumentar las obligaciones existentes; no son resultados medidos. Los umbrales de rendimiento físico se fijan por perfil antes de la prueba, sin rebajarlos para aprobar.
+
+  -----------------------------------------------------------------------------------------------------------------------------------------------
+  Indicador                Medición                                                        Criterio
+  ------------------------ --------------------------------------------------------------- ------------------------------------------------------
+  Cobertura trazabilidad   Requisitos con prueba y evidencia / requisitos aplicables       100% al cierre
+
+  Regresión                Pruebas aprobadas / ejecutadas                                  100% críticas; no ocultar fallos
+
+  Descargas                Artefactos descargados con hash y firma válidos / publicados    100%
+
+  Seguridad                Vulnerabilidades críticas sin tratamiento; secretos expuestos   0
+
+  Costo                    Cargos adicionales efectivos                                    USD 0
+
+  Compatibilidad física    TV no Smart con evidencia nivel 7                               ≥1 para demostración inicial; certificar por modelo
+
+  Capturas                 Capturas válidas / 112 previstas                                112 objetivo; bloqueos explícitos, no éxito ficticio
+
+  Accesibilidad            Incumplimientos WCAG 2.2 AA aplicables                          0 al cierre; revisión manual y automática
+
+  Rendimiento web          Lighthouse por sitio y dispositivo                              Meta propuesta ≥95; registrar entorno
+
+  Multimedia               FPS, descartes, audio, duración, CPU/RAM                        Medir por perfil y formato; no inferir por un cuadro
+
+  Arranque                 Tiempo desde Entry hasta UI, éxito / intentos                   Registrar distribución y fallos por perfil
+
+  Guardian                 Canales publicados con autorización y prueba técnica / total    100%; cero si no hay fuentes válidas
+
+  Impacto ambiental        kg de equipos reutilizados con evidencia                        Separar potencial y verificado
+
+  Continuidad              Tareas bloqueadas con causa y siguiente acción / bloqueadas     100%
+  -----------------------------------------------------------------------------------------------------------------------------------------------
+
+6.1 Fórmulas ambientales
+
+Residuos potencialmente aplazados (kg) = cantidad × peso medio; vida útil acumulada = cantidad × años; ahorro bruto = cantidad × precio de reemplazo; ahorro neto = bruto − costos totales. No equivale a residuos eliminados. Emisiones solo con factores documentados.
+
+6.2 Puertas de calidad y pruebas de aceptación
+
+  ------------------------------------------------------------------------------------------
+  Gate                    Control                        Evidencia mínima
+  ----------------------- ------------------------------ -----------------------------------
+  G0                      Requisitos y trazabilidad      Matriz S/R/E completa
+
+  G1                      Arquitectura y ADR             ADR, diagramas, riesgos
+
+  G2                      Implementación y compilación   Código y build real
+
+  G3                      Pruebas unitarias              Logs de pruebas
+
+  G4                      Integración                    E2E por componente
+
+  G5                      Regresión                      Comparación con línea base
+
+  G6                      Seguridad y licencias          Escaneo, SBOM, permisos
+
+  G7                      UX y accesibilidad             Playwright, axe, revisión manual
+
+  G8                      Distribución y firmas          Descarga, hash, firma
+
+  G9                      Producción                     HTTPS, rutas y smoke tests
+
+  G10                     Hardware físico                Modelo, video/logs, recuperación
+
+  G11                     Entrega y persistencia         Inventario, documentación, estado
+  ------------------------------------------------------------------------------------------
+
+Casos negativos obligatorios: modelo desconocido, perfil incompatible, firma inválida, hash incorrecto, USB insuficiente, disco interno seleccionado, cancelación, archivo corrupto, actualización incompatible, pérdida de energía en laboratorio, fuente multimedia sin licencia, CTA roto y cambio no autorizado de requisitos. Cada prueba registra precondición, pasos, resultado esperado, observado, evidencia y estado. T001–T100 del catálogo son criterios de aceptación; convertirlos en scripts o protocolos manuales reproducibles.
+
+7. Entregables y cierre
+
+D01 Directiva maestra • D02 Contrato de requisitos
+
+D03 Arquitectura • D04 Auditoría inicial
+
+D05 USBTV 1.0 Alpha • D06 Imagen descargable
+
+D07 Installer • D08 Builder
+
+D09 Entry Launcher • D10 Boot Manager
+
+D11 HAL • D12 Perfiles
+
+D13 Core • D14 Guardian
+
+D15 Update • D16 Recovery
+
+D17 Contenedores • D18 Dockerfiles/Containerfiles
+
+D19 Workflows • D20 Releases
+
+D21 Manifiestos • D22 Firmas
+
+D23 SBOM • D24 Pruebas
+
+D25 Catálogo funcional • D26 Portal
+
+D27 Plataforma app • D28 Animaciones
+
+D29 Simulador • D30 Calculadora
+
+D31 Investigación ambiental • D32 Documentación
+
+D33 Capturas Playwright • D34 Auditorías visuales
+
+D35 Auditoría seguridad • D36 Informe costos
+
+D37 Registro cambios • D38 Inventario artefactos
+
+D39 Protocolo físico • D40 Evidencias reproducibles
+
+D41 Capturas competitivas • D42 Inventario capturas
+
+D43 Siluetas • D44 Mapas contraste
+
+D45 Panel comparativo • D46 Matriz competitiva
+
+D47 Evaluaciones • D48 Tres propuestas
+
+D49 Iteraciones • D50 Antes/después
+
+D51 Matriz trazabilidad • D52 Registro decisiones
+
+D53 Registro riesgos • D54 Quality Gates
+
+D55 Registro bloqueos • D56 Estado persistente
+
+D57 Continuidad • D58 Verificación producción
+
+Estado de todos los entregables: no auditado en esta especificación. Ruta local: [carpeta maestra USBTV del propietario]
+
+7.1 Referencias históricas de imágenes
+
+0.4.0: 505,23 MiB; SHA-256 d8088f86c129520e7557b453364d898b1ed891f744789b9b6cb430e4cd917392
+0.4.1: 504,41 MiB; SHA-256 5fe5805ee2c3dbf59b63a1e2df9a1daff17c673819ecd3b8248de3b608849448. Valores informados, no recalculados aquí.
+
+7.2 Cierre
+
+Alpha: imagen Android real, arranque reproducible, interfaz, funciones declaradas probadas, instalación, firma, hash, descarga, documentación y recuperación. Producto: televisor originalmente no Smart con USB pasivo, Entry Launcher, Boot Manager, kernel, Android, pantalla original, navegación, multimedia, recuperación y repetibilidad sin HDMI ni PC durante uso. Además, todos los requisitos y gates aplicables deben cumplirse. No declarar terminado ante bloqueos críticos.
+
+Orden de ejecución: proteger línea base, auditar, construir trazabilidad y gates, recuperar imágenes, migrar app, construir Alpha, investigar hardware, mantener líneas complementarias, implementar portal y benchmark, probar, publicar con permisos existentes, verificar y persistir. Continuar sin OK ordinario.

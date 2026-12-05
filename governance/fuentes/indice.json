@@ -127,6 +127,16 @@
      "resultado": "texto idéntico a E01 (19 550 caracteres, mismas 20 secciones); no hay cambios que incorporar"
     }
    ]
+  },
+  {
+   "id": "O01",
+   "fecha_utc": "2026-12-05T12:32:15Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrCU3FWLTHWhTFAr6xyWFPvS",
+   "titulo": "Especificación integral de requisitos y arquitectura (USBTV_Especificacion_Integral.docx)",
+   "archivo": "governance/fuentes/O01.txt",
+   "sha256_docx": "61e31081572bc49a6ee8a3c76b9451fff4c4dba18dbf73b8f8eafe0bac14d2a4",
+   "extraccion": "pandoc -t plain --wrap=none; las figuras del documento no se conservan",
+   "redaccion": "ruta local del propietario reemplazada por un marcador"
   }
  ]
 }

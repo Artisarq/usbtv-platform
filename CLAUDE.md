@@ -1,6 +1,6 @@
 # CLAUDE.md — USBTV
 
-Lee primero `AGENTS.md`: tiene las reglas de trabajo vigentes (línea base LB-2026-12-04). La norma superior es `USBTV_MASTER_DIRECTIVE.md`.
+Lee primero `AGENTS.md`: tiene las reglas de trabajo vigentes (línea base LB-2026-12-05). La norma superior es `USBTV_MASTER_DIRECTIVE.md`.
 
 Resumen operativo:
 

@@ -1,0 +1,1261 @@
+{
+ "fuente": "governance/fuentes/O01.txt",
+ "documento": "USBTV_Especificacion_Integral.docx",
+ "sha256_docx": "61e31081572bc49a6ee8a3c76b9451fff4c4dba18dbf73b8f8eafe0bac14d2a4",
+ "advertencia_del_documento": "Consolida la directiva de 100 secciones y su enmienda de 20 secciones, presentes en la conversación. No constituye certificación de implementación ni inspección del repositorio. Los diseños de datos, identificadores de prueba y umbrales adicionales de este documento son especificaciones propuestas, no resultados observados.",
+ "secciones": {
+  "S001": {
+   "tipo": "NF/G",
+   "requisito": "Autoridad: Conservar USBTV_MASTER_DIRECTIVE.md como única línea base; prohibir cambios de alcance.",
+   "prueba": "T001",
+   "aceptacion": "Comparar con copia independiente y rechazar divergencias."
+  },
+  "S002": {
+   "tipo": "NF/G",
+   "requisito": "Equipo: Cubrir ingeniería AOSP, electrónica, seguridad, QA, diseño, sostenibilidad y competencia; no simular agentes.",
+   "prueba": "T002",
+   "aceptacion": "Inventario de roles y evidencias reales."
+  },
+  "S003": {
+   "tipo": "NF/G",
+   "requisito": "Objetivo: Android desde pendrive pasivo directo en LCD/LED no Smart con hardware original; investigar USB 1.0+.",
+   "prueba": "T003",
+   "aceptacion": "Demostración física reproducible por modelo."
+  },
+  "S004": {
+   "tipo": "NF/G",
+   "requisito": "Sustitutos: Prohibir TV Box, Chromecast, Raspberry Pi, HDMI externo, PC permanente, teléfono, nube y HTML como sustitutos.",
+   "prueba": "T004",
+   "aceptacion": "Inspección del montaje y ejecución local."
+  },
+  "S005": {
+   "tipo": "NF/G",
+   "requisito": "Misión: Reutilización, economía circular, inclusión, gratuidad e innovación abierta.",
+   "prueba": "T005",
+   "aceptacion": "Portal comunica propósito y distingue impacto potencial de real."
+  },
+  "S006": {
+   "tipo": "NF/G",
+   "requisito": "Costo: USD 0 adicional; sin tarjetas, suscripciones, APIs pagadas ni sobreconsumo facturable.",
+   "prueba": "T006",
+   "aceptacion": "Auditoría de cuotas y facturación cero."
+  },
+  "S007": {
+   "tipo": "NF/G",
+   "requisito": "Conservación: Auditar, respaldar y probar antes de cambiar; no reiniciar ni eliminar componentes.",
+   "prueba": "T007",
+   "aceptacion": "Diff, respaldo y regresión aprobada."
+  },
+  "S008": {
+   "tipo": "NF/G",
+   "requisito": "Gobernanza: Mantener constitución, contrato, requisitos, aceptación, cambios, costos, AGENTS, CLAUDE y registros de decisiones, riesgos, evidencia, entregables, estado y próximas acciones.",
+   "prueba": "T008",
+   "aceptacion": "Archivos no vacíos, coherentes y versionados."
+  },
+  "S009": {
+   "tipo": "NF/G",
+   "requisito": "Requisitos protegidos: Mantener R001–R062 con implementación, pruebas, estado y evidencia.",
+   "prueba": "T009",
+   "aceptacion": "Matriz completa sin identificadores huérfanos."
+  },
+  "S010": {
+   "tipo": "NF/G",
+   "requisito": "Protección: SHA-256, copia independiente, permisos y ramas protegidas cuando sean gratuitos; sin autoaprobación.",
+   "prueba": "T010",
+   "aceptacion": "Cambio no autorizado rechazado en prueba controlada."
+  },
+  "S011": {
+   "tipo": "NF/G",
+   "requisito": "Componentes: Conservar Portal, Builder, Core, Installer, Entry Launcher, Boot Manager, HAL, OS, Android Launcher, Guardian, Update, Recovery, Research, Security, Lab, Design Office, Environmental Impact, Knowledge Base, Competitive Intelligence y Quality Gate.",
+   "prueba": "T011",
+   "aceptacion": "Inventario de 20 componentes y contratos."
+  },
+  "S012": {
+   "tipo": "NF/G",
+   "requisito": "Recorrido: Portal → app → modelo/variante → perfil → configuración → descarga → PC prepara USB → TV reconoce → lanzador → kernel → Android → control remoto → recuperación.",
+   "prueba": "T012",
+   "aceptacion": "E2E con evidencia por etapa; separar laboratorio de físico."
+  },
+  "S013": {
+   "tipo": "NF/G",
+   "requisito": "Lanzadores: Distinguir Entry Launcher previo a Android, Boot Manager y Android Launcher gráfico.",
+   "prueba": "T013",
+   "aceptacion": "Pruebas separadas de ejecución, arranque e interfaz."
+  },
+  "S014": {
+   "tipo": "NF/G",
+   "requisito": "Auditoría: Contrastar repositorio, dominios y archivos locales; verificar 19 TV, 10 familias, 5 binarios compilados, 4 emulados, 2 imágenes, 4 apps, 298 pruebas web y ceros físicos históricos.",
+   "prueba": "T014",
+   "aceptacion": "Informe con inventario y diferencias, sin asumir cifras actuales."
+  },
+  "S015": {
+   "tipo": "NF/G",
+   "requisito": "Arquitectura: Diagramar componentes, dependencias, datos, instalación, arranque, distribución, seguridad y recuperación.",
+   "prueba": "T015",
+   "aceptacion": "Diagramas versionados y análisis de impacto."
+  },
+  "S016": {
+   "tipo": "F",
+   "requisito": "Compatibilidad: Registrar fabricante, modelo, variante, año, placa, SoC, ABI, RAM, almacenamiento, firmware, bootloader, USB, GPU, pantalla, audio, remoto, red, mecanismo, perfil y evidencia.",
+   "prueba": "T016",
+   "aceptacion": "Esquema validado; PC no cuenta como TV."
+  },
+  "S017": {
+   "tipo": "F",
+   "requisito": "Estados: Separar investigación, identificación, candidato, documentado, prototipo, emulación, ejecución física, kernel, Android, parcial, integral, incompatibilidad demostrada y autorización adicional.",
+   "prueba": "T017",
+   "aceptacion": "Transiciones respaldadas por evidencia; desconocido no equivale a incompatible."
+  },
+  "S018": {
+   "tipo": "F",
+   "requisito": "Arranque externo: Investigar ejecución autorizada, Linux embebido, RAM, chainload reversible, diagnóstico y recuperación oficial.",
+   "prueba": "T018",
+   "aceptacion": "Prototipos o evidencia; sin modificación persistente no autorizada."
+  },
+  "S019": {
+   "tipo": "F",
+   "requisito": "Tecnologías: Investigar U-Boot, MBoot, ATF, Device Tree, BSP, toolchains, ABI, USB, filesystem, gráficos y carga modular.",
+   "prueba": "T019",
+   "aceptacion": "Resultado nuevo verificable por ciclo."
+  },
+  "S020": {
+   "tipo": "F",
+   "requisito": "Fabricantes: Samsung, LG, Sony, Panasonic, Philips, TCL, Toshiba, Sharp, AOC, JVC, RCA, Haier, Sanyo, Hisense, OEM, MStar y MediaTek; sin corte arbitrario de año.",
+   "prueba": "T020",
+   "aceptacion": "Registros sustentados, prioridad no Smart."
+  },
+  "S021": {
+   "tipo": "F",
+   "requisito": "Piloto: Samsung UN28F4000AG 2013, 28 pulgadas; verificar variante, placa, SoC, RAM, firmware, USB, audio, video, remoto y recuperación.",
+   "prueba": "T021",
+   "aceptacion": "Perfil con fuentes y desconocidos explícitos; continuar otras familias."
+  },
+  "S022": {
+   "tipo": "F",
+   "requisito": "USB: Evaluar Low/Full Speed, USB 2/3, almacenamiento, latencia, alimentación, filesystem y firmware; Full Speed máximo teórico 12 Mbit/s.",
+   "prueba": "T022",
+   "aceptacion": "Benchmark por plataforma; no inferir ejecución por reconocimiento."
+  },
+  "S023": {
+   "tipo": "F",
+   "requisito": "Entry Launcher: Identificar dispositivo, arquitectura, memoria, perfil, integridad, autenticidad, mecanismo, errores y recuperación.",
+   "prueba": "T023",
+   "aceptacion": "Binario específico y prueba en entorno declarado; no APK universal."
+  },
+  "S024": {
+   "tipo": "F",
+   "requisito": "Boot Manager: Seleccionar perfil/kernel, validar, preparar memoria, almacenamiento, ramdisk, entorno y recuperación.",
+   "prueba": "T024",
+   "aceptacion": "Registro de arranque y fallo controlado."
+  },
+  "S025": {
+   "tipo": "F",
+   "requisito": "HAL: Adaptar CPU, RAM, pantalla, GPU, framebuffer, audio, USB, almacenamiento, remoto, Ethernet, Wi-Fi y energía.",
+   "prueba": "T025",
+   "aceptacion": "Prueba por controlador y licencia."
+  },
+  "S026": {
+   "tipo": "F",
+   "requisito": "OS: Android 12 AOSP como base inicial histórica; kernel, ramdisk, filesystem, servicios, HAL, gráficos, multimedia, memoria, audio, red, launcher, Guardian, Update y Recovery reales.",
+   "prueba": "T026",
+   "aceptacion": "Imagen arranca y servicios declarados pasan pruebas."
+  },
+  "S027": {
+   "tipo": "F",
+   "requisito": "Arquitecturas: Investigar x86_64, ARM64, ARM32, ARMv7, ARMv6 y MIPS; versiones AOSP alternativas con riesgos documentados.",
+   "prueba": "T027",
+   "aceptacion": "Matriz distingue binario nativo de Android completo."
+  },
+  "S028": {
+   "tipo": "F",
+   "requisito": "Optimización: Evaluar 64/128/256/512 MB y 1/2 GB; servicios mínimos, compresión, ZRAM, caché, carga modular, solo lectura, decodificación y resolución adaptativa.",
+   "prueba": "T028",
+   "aceptacion": "Medir RAM, CPU, arranque, tamaño, FPS, descartes, audio y estabilidad."
+  },
+  "S029": {
+   "tipo": "F",
+   "requisito": "Multimedia: Video, audio, fotos, subtítulos, explorador, listas, formatos y reproducción local.",
+   "prueba": "T029",
+   "aceptacion": "Prueba sostenida por formato; un cuadro no basta."
+  },
+  "S030": {
+   "tipo": "F",
+   "requisito": "Smart TV: IPTV M3U/M3U8/HLS, favoritos, búsqueda, categorías, EPG autorizado, APK compatibles, permisos, navegador, red, teclado, configuración y recuperación.",
+   "prueba": "T030",
+   "aceptacion": "Pruebas por función; no prometer DRM/Google Play sin certificación."
+  },
+  "S031": {
+   "tipo": "F",
+   "requisito": "Remoto: Flechas, selección, retroceso, volumen, canales, accesos, reproducción y teclado virtual.",
+   "prueba": "T031",
+   "aceptacion": "Prueba física de remoto separada de teclado."
+  },
+  "S032": {
+   "tipo": "F",
+   "requisito": "Catálogo: FEATURES.json con ID, nombre, descripción, categoría, versión, arquitectura, plataforma, dependencias, estado, nivel, evidencia, límites y fecha.",
+   "prueba": "T032",
+   "aceptacion": "Ambos sitios generados desde fuente central."
+  },
+  "S033": {
+   "tipo": "F",
+   "requisito": "Apps complementarias: Conservar Orsay, Tizen, NetCast, webOS y Android TV sin sustituir objetivo.",
+   "prueba": "T033",
+   "aceptacion": "Pruebas e indicadores separados."
+  },
+  "S034": {
+   "tipo": "F",
+   "requisito": "USB estructura: launcher, boot, android, kernel, drivers, profiles, apps, media, config, recovery, diagnostics, updates y manifest; adaptar particiones FAT32/exFAT u otras.",
+   "prueba": "T034",
+   "aceptacion": "Validación por perfil; distinguir copia de grabación."
+  },
+  "S035": {
+   "tipo": "F",
+   "requisito": "Builder: app.usbtv.win: fabricante, modelo, variante, año, capacidad, idioma, resolución, funciones, apps, multimedia y actualizaciones.",
+   "prueba": "T035",
+   "aceptacion": "Asistente consulta Core y usa imágenes precompiladas."
+  },
+  "S036": {
+   "tipo": "F",
+   "requisito": "Paquetes: Manifiesto con modelo, arquitectura, perfil, versión, launcher, kernel, drivers, apps, config, archivos, SHA, firma, nivel e instrucciones.",
+   "prueba": "T036",
+   "aceptacion": "Validación de esquema y rechazo de incompatibles."
+  },
+  "S037": {
+   "tipo": "F",
+   "requisito": "Installer: Windows/macOS/Linux: descargar, verificar, detectar USB, preparar, grabar/copiar, verificar escritura e informar.",
+   "prueba": "T037",
+   "aceptacion": "Pruebas por SO; no asumir WebUSB universal."
+  },
+  "S038": {
+   "tipo": "F",
+   "requisito": "Protección discos: Identificar unidad, capacidad, advertir pérdida, confirmar formateo, proteger internos, cancelar cuando seguro.",
+   "prueba": "T038",
+   "aceptacion": "Pruebas negativas con discos virtuales y consentimiento."
+  },
+  "S039": {
+   "tipo": "F",
+   "requisito": "Update: Manifiestos firmados, versiones compatibles, integridad, revocación, rollback y A/B si viable.",
+   "prueba": "T039",
+   "aceptacion": "Rechazo de firma inválida y recuperación comprobada."
+  },
+  "S040": {
+   "tipo": "F",
+   "requisito": "Recovery: Diagnóstico, restauración, procedimientos reversibles, logs e instrucciones por plataforma.",
+   "prueba": "T040",
+   "aceptacion": "Recuperación reproducible; no garantizar extracción USB sin prueba."
+  },
+  "S041": {
+   "tipo": "F",
+   "requisito": "Guardian: Fuentes públicas, educativas, culturales, gubernamentales, dominio público o autorizadas; verificar licencia, estabilidad, resolución, duplicados, geografía y DRM.",
+   "prueba": "T041",
+   "aceptacion": "Evidencia técnica y legal por canal."
+  },
+  "S042": {
+   "tipo": "F",
+   "requisito": "Listas: chile, latinoamerica, internacional, noticias, cultura, educacion .m3u e index.json; no depender directamente de m3u.cl.",
+   "prueba": "T042",
+   "aceptacion": "OS consume listas USBTV verificadas."
+  },
+  "S043": {
+   "tipo": "F",
+   "requisito": "Legal contenidos: Registrar fuente, URL, titular, licencia, restricciones, fecha, resultado y evidencia; usar medios propios/autorizados si no hay canales.",
+   "prueba": "T043",
+   "aceptacion": "Cero canales sin autorización publicada."
+  },
+  "S044": {
+   "tipo": "NF/G",
+   "requisito": "Infraestructura: Cloudflare Pages, GitHub, Releases, GHCR, Actions gratuitos, Podman/Docker, QEMU; INFRASTRUCTURE.md con cuotas y fecha.",
+   "prueba": "T044",
+   "aceptacion": "Verificar condiciones oficiales y costo cero."
+  },
+  "S045": {
+   "tipo": "NF/G",
+   "requisito": "Distribución: GitHub Releases para imágenes grandes; no Pages ni LFS como primera opción; compresión/fragmentación verificable.",
+   "prueba": "T045",
+   "aceptacion": "Descarga completa y hash coincidente."
+  },
+  "S046": {
+   "tipo": "NF/G",
+   "requisito": "Imágenes históricas: Auditar 0.4.0 y 0.4.1, recuperar o reconstruir sin sobrescribir; revisión nueva si hash cambia.",
+   "prueba": "T046",
+   "aceptacion": "Inventario, hashes recalculados y evidencia."
+  },
+  "S047": {
+   "tipo": "NF/G",
+   "requisito": "OCI: Contenedores builder, guardian, emulator, packager, security, compatibility en GHCR; Dockerfile, versión, pruebas, usuario no privilegiado, etiquetas, digest, SBOM y auditoría.",
+   "prueba": "T047",
+   "aceptacion": "Build y pull verificables, sin secretos ni solo latest."
+  },
+  "S048": {
+   "tipo": "NF/G",
+   "requisito": "Ejecución OCI: Ejecutar localmente o Actions gratuito; GHCR almacena, Pages no ejecuta Docker, Workers no ejecuta Android completo.",
+   "prueba": "T048",
+   "aceptacion": "Prueba real del entorno y cuotas."
+  },
+  "S049": {
+   "tipo": "NF/G",
+   "requisito": "CI/CD: Workflows de requisitos, launcher, kernel, Android, QEMU, OCI, seguridad, SBOM, release, descarga, Guardian, catálogo, portales, producción, benchmark, visual y quality gate.",
+   "prueba": "T049",
+   "aceptacion": "Ejecuciones con logs; sin runners pagados."
+  },
+  "S050": {
+   "tipo": "NF/G",
+   "requisito": "Cadena suministro: SHA-256, firmas, SBOM, vulnerabilidades, secretos, dependencias, OCI, claves, revocación y recuperación; evaluar Cosign/Sigstore/Trivy/Syft/Grype.",
+   "prueba": "T050",
+   "aceptacion": "Installer verifica autenticidad e integridad; secretos ausentes."
+  },
+  "S051": {
+   "tipo": "NF/G",
+   "requisito": "Privacidad: Sin rastreadores, publicidad invasiva, cookies no esenciales ni datos injustificados; licencias de Android, kernel, firmware, drivers y apps.",
+   "prueba": "T051",
+   "aceptacion": "Auditoría de red, inventario y permisos de redistribución."
+  },
+  "S052": {
+   "tipo": "NF/G",
+   "requisito": "Cuotas: Control preventivo; detener solo operación que genere cargos, buscar alternativa y continuar.",
+   "prueba": "T052",
+   "aceptacion": "Prueba de límite y registro de costo."
+  },
+  "S053": {
+   "tipo": "NF/G",
+   "requisito": "Alpha: Publicar USBTV 1.0 Alpha real, inicialmente laboratorio x86_64 si validado; tamaño, hash, firma, fecha, funciones, límites e instrucciones.",
+   "prueba": "T053",
+   "aceptacion": "Descarga real y arranque reproducible; no certificar TV."
+  },
+  "S054": {
+   "tipo": "NF/G",
+   "requisito": "Artefactos: img, img.zst, SHA, firma, manifiesto, SBOM, installer, fuente, notas, documentación, pruebas y recuperación según plataforma.",
+   "prueba": "T054",
+   "aceptacion": "Inventario de release y verificación externa."
+  },
+  "S055": {
+   "tipo": "NF/G",
+   "requisito": "Versiones: Conservar 0.x históricos; nueva serie 1.0 Alpha a 1.9 Beta y 2.0 Stable propuesta; separar canales.",
+   "prueba": "T055",
+   "aceptacion": "Versionado coherente y evidencia por release."
+  },
+  "S056": {
+   "tipo": "F",
+   "requisito": "Dominios: usbtv.win institucional; app.usbtv.win funcional; CTA Instalar apunta a app.",
+   "prueba": "T056",
+   "aceptacion": "HTTPS, navegación y E2E en ambos."
+  },
+  "S057": {
+   "tipo": "F",
+   "requisito": "Identidad: Tu televisor no está viejo. Solo necesita una segunda oportunidad. Un USB. Una segunda vida.",
+   "prueba": "T057",
+   "aceptacion": "Mensaje claro sin ocultar limitaciones."
+  },
+  "S058": {
+   "tipo": "F",
+   "requisito": "Portal: Inicio, misión, residuos, funcionamiento, demo, simulador, funciones, impacto, calculadora, compatibilidad, descargas, estado, comunidad, FAQ, investigación, documentación y privacidad.",
+   "prueba": "T058",
+   "aceptacion": "Rutas y contenido verificables."
+  },
+  "S059": {
+   "tipo": "F",
+   "requisito": "Multimedia web: HTML5/SVG/CSS/Canvas/Web Animations/JS; Three.js, GSAP o Lottie si aportan valor y licencia; no Flash, recursos locales.",
+   "prueba": "T059",
+   "aceptacion": "Animación funcional y ligera en Pages."
+  },
+  "S060": {
+   "tipo": "F",
+   "requisito": "Siete escenas: TV olvidado, residuos, USB, configuración, transformación conceptual, segunda vida y economía circular; CTA final.",
+   "prueba": "T060",
+   "aceptacion": "Siete escenas navegables, sin fingir prueba física."
+  },
+  "S061": {
+   "tipo": "F",
+   "requisito": "Controles: Reproducir, pausar, retroceder, avanzar, repetir, seleccionar escenas, explicaciones y CTA; audio no automático.",
+   "prueba": "T061",
+   "aceptacion": "Teclado, táctil, alternativa estática y movimiento reducido."
+  },
+  "S062": {
+   "tipo": "F",
+   "requisito": "Simulador: Seleccionar TV/USB, conectar virtualmente, elegir launcher, arranque conceptual, explorar Android y beneficio ambiental.",
+   "prueba": "T062",
+   "aceptacion": "Interacción real y etiqueta conceptual visible."
+  },
+  "S063": {
+   "tipo": "F",
+   "requisito": "Calculadora: Cantidad, peso, años, precio, costos; residuos aplazados, años acumulados, ahorro bruto/neto y sustituciones potenciales.",
+   "prueba": "T063",
+   "aceptacion": "Fórmulas verificadas y supuestos visibles."
+  },
+  "S064": {
+   "tipo": "F",
+   "requisito": "Fuentes ambientales: Global E-waste Monitor, ONU, UIT, UNITAR, MMA Chile, Ley REP, academia; environmental-impact.json.",
+   "prueba": "T064",
+   "aceptacion": "Fuente, año, método, unidad, país, enlace y fecha; separar potencial/estimado/verificado."
+  },
+  "S065": {
+   "tipo": "F",
+   "requisito": "Inclusión: Adultos mayores, familias, escuelas, bibliotecas, comunidad, fundaciones, ruralidad y cultura.",
+   "prueba": "T065",
+   "aceptacion": "Lenguaje sencillo y pruebas de comprensión."
+  },
+  "S066": {
+   "tipo": "F",
+   "requisito": "Guía: Identificación, compatibilidad, configuración, descarga, autenticidad, USB, launcher, Android, uso, recuperación y reporte.",
+   "prueba": "T066",
+   "aceptacion": "Distinguir procedimientos reales y objetivo; firmware no equivale a arranque externo."
+  },
+  "S067": {
+   "tipo": "NF/G",
+   "requisito": "Diseño herramientas: Integrar UI UX Pro Max y Avoid AI Design de repositorios oficiales; auditar código, licencias, permisos y hooks.",
+   "prueba": "T067",
+   "aceptacion": "Ejecución real demostrada de ambos."
+  },
+  "S068": {
+   "tipo": "NF/G",
+   "requisito": "Roles diseño: Pro Max: UX, accesibilidad, IA, navegación, sistema de diseño; Avoid: arte, originalidad, composición, tipografía y narrativa.",
+   "prueba": "T068",
+   "aceptacion": "Informes separados; accesibilidad y función prevalecen."
+  },
+  "S069": {
+   "tipo": "NF/G",
+   "requisito": "Método diseño: Referentes, usuarios, tres propuestas, selección, DESIGN.md por sitio, implementación, capturas, auditoría y corrección.",
+   "prueba": "T069",
+   "aceptacion": "Tres alternativas y evidencia antes/después."
+  },
+  "S070": {
+   "tipo": "NF/G",
+   "requisito": "Hooks: Ejecutar Avoid tras cambios frontend o adaptación local verificable; detectar patrones genéricos, contraste, densidad y responsive.",
+   "prueba": "T070",
+   "aceptacion": "Prueba controlada del hook."
+  },
+  "S071": {
+   "tipo": "NF/G",
+   "requisito": "Accesibilidad: Responsive, conexiones lentas, carga diferida, reduced motion, teclado, alternativas, contraste, WCAG 2.2 AA; Lighthouse/axe.",
+   "prueba": "T071",
+   "aceptacion": "Auditoría automática y manual; presupuesto de rendimiento."
+  },
+  "S072": {
+   "tipo": "NF/G",
+   "requisito": "Referentes: ChromeOS Flex/Back Market, LibreELEC, CoreELEC, LineageOS, Etcher, Kodi, Google TV, Roku, Xiaomi, Back Market, iFixit, Fairphone y ambos sitios propios.",
+   "prueba": "T072",
+   "aceptacion": "URLs verificadas e inventario de 14 sitios."
+  },
+  "S073": {
+   "tipo": "NF/G",
+   "requisito": "Competencia directa: Investigar OS USB, Android embebido, firmware alternativo, reutilización, repositorios, academia y productos.",
+   "prueba": "T073",
+   "aceptacion": "Matriz con fuentes; no declarar unicidad mundial sin evidencia."
+  },
+  "S074": {
+   "tipo": "NF/G",
+   "requisito": "Capturas: Playwright Chromium, 1920×1080, 1440×900, 768×1024, 390×844; viewport y página completa; 112 previstas.",
+   "prueba": "T074",
+   "aceptacion": "Archivos reales o bloqueo individual documentado; no eludir controles."
+  },
+  "S075": {
+   "tipo": "NF/G",
+   "requisito": "Inventario capturas: URL inicial/final, fecha, hora, resolución, navegador, HTTP, resultado, SHA y observaciones.",
+   "prueba": "T075",
+   "aceptacion": "Registro por captura."
+  },
+  "S076": {
+   "tipo": "NF/G",
+   "requisito": "Siluetas: Original, gris, desenfoque, contraste, bordes, bloques, silueta y densidad; analizar jerarquía, proporciones, ritmo, espacios, tipografía y narrativa.",
+   "prueba": "T076",
+   "aceptacion": "Derivados reproducibles por captura válida."
+  },
+  "S077": {
+   "tipo": "NF/G",
+   "requisito": "Panel: HTML local con comparación lado a lado, resolución, zoom, antes/después, observaciones y puntuaciones.",
+   "prueba": "T077",
+   "aceptacion": "Interacciones y enlaces a evidencias probados."
+  },
+  "S078": {
+   "tipo": "NF/G",
+   "requisito": "Rúbrica: Originalidad 15; identidad, jerarquía, claridad, UX, narrativa, ambiente y accesibilidad 10 cada uno; rendimiento, responsive e instalación 5 cada uno.",
+   "prueba": "T078",
+   "aceptacion": "100 puntos, justificación y distinción cualitativa/automática."
+  },
+  "S079": {
+   "tipo": "NF/G",
+   "requisito": "Diferenciación: Comparar hardware, OS, USB, procesamiento, accesorios, instalación, compatibilidad, funciones, costo, sostenibilidad, accesibilidad, UX y madurez.",
+   "prueba": "T079",
+   "aceptacion": "Matriz respaldada; no copiar diseños."
+  },
+  "S080": {
+   "tipo": "NF/G",
+   "requisito": "Iteraciones: Tres propuestas y hasta cinco ciclos de captura, comparación, auditoría, corrección y evaluación; críticos no se aprueban.",
+   "prueba": "T080",
+   "aceptacion": "Historial de iteraciones y regresión."
+  },
+  "S081": {
+   "tipo": "NF/G",
+   "requisito": "Persistencia benchmark: research/competitive-benchmark con sources, screenshots, silhouettes, contrast/edge maps, comparison, iterations, reports, dashboard, scripts y benchmark.json.",
+   "prueba": "T081",
+   "aceptacion": "Archivos internos; no redistribuir capturas sin revisar derechos."
+  },
+  "S082": {
+   "tipo": "NF/G",
+   "requisito": "Decisiones: ADR con problema, requisitos, fuentes, alternativas, costos, seguridad, compatibilidad, rendimiento, dependencias, reversibilidad, PoC y pruebas; tres alternativas si razonables.",
+   "prueba": "T082",
+   "aceptacion": "ADR completo antes de decisión importante."
+  },
+  "S083": {
+   "tipo": "NF/G",
+   "requisito": "Decisiones incompletas: No concluir por primera búsqueda, opinión, hipótesis o fallo aislado; distinguir hechos e hipótesis.",
+   "prueba": "T083",
+   "aceptacion": "Revisión de evidencia y alternativas."
+  },
+  "S084": {
+   "tipo": "NF/G",
+   "requisito": "Trazabilidad: REQUIREMENTS_TRACEABILITY_MATRIX.json con ID, componente, implementación, archivo, prueba, evidencia, resultado, dependencia, estado, versión, responsable y fecha.",
+   "prueba": "T084",
+   "aceptacion": "Sin requisitos huérfanos."
+  },
+  "S085": {
+   "tipo": "NF/G",
+   "requisito": "Terminado: Implementación real, integrada, compilada, pruebas, regresión, seguridad, documentación, evidencia, reproducibilidad y persistencia.",
+   "prueba": "T085",
+   "aceptacion": "Todas puertas aplicables aprobadas."
+  },
+  "S086": {
+   "tipo": "NF/G",
+   "requisito": "Parcial: Prohibir presentar mocks, archivos vacíos, botones inertes, APIs ficticias, instaladores incompletos y pruebas no ejecutadas como finales.",
+   "prueba": "T086",
+   "aceptacion": "Inspección funcional y estado honesto."
+  },
+  "S087": {
+   "tipo": "NF/G",
+   "requisito": "Quality Gates: G0 requisitos, G1 arquitectura, G2 implementación, G3 unitarias, G4 integración, G5 regresión, G6 seguridad, G7 UX, G8 distribución, G9 producción, G10 hardware, G11 entrega.",
+   "prueba": "T087",
+   "aceptacion": "Puerta crítica fallida bloquea cierre correspondiente."
+  },
+  "S088": {
+   "tipo": "NF/G",
+   "requisito": "Manipulación: No eliminar pruebas fallidas, reducir umbrales, ocultar errores, sustituir pruebas reales por mocks ni fabricar evidencia.",
+   "prueba": "T088",
+   "aceptacion": "Auditoría de diff y resultados inmutables."
+  },
+  "S089": {
+   "tipo": "NF/G",
+   "requisito": "Auditoría independiente: Separar implementador, investigador, auditor, seguridad, pruebas y diseño si entorno permite; si no, segunda revisión explícita.",
+   "prueba": "T089",
+   "aceptacion": "Registrar independencia real o limitación."
+  },
+  "S090": {
+   "tipo": "NF/G",
+   "requisito": "Bloqueos: Error, causa, requisitos, fuentes, alternativas seguras, prototipos, pruebas, evidencia y continuidad.",
+   "prueba": "T090",
+   "aceptacion": "Registro con próxima acción; no detener líneas independientes."
+  },
+  "S091": {
+   "tipo": "NF/G",
+   "requisito": "Niveles: 0 código, 1 unitarias, 2 emulación, 3 integración, 4 hardware, 5 Android TV, 6 Smart funcional, 7 integral.",
+   "prueba": "T091",
+   "aceptacion": "Evidencia específica por nivel y modelo."
+  },
+  "S092": {
+   "tipo": "NF/G",
+   "requisito": "Pruebas técnicas: Arranque, kernel, initramfs, particiones, Android, interfaz, CPU/RAM, multimedia, red, almacenamiento, remoto, apps, update, recovery, corrupción, firmas, incompatibles y corte de energía en laboratorio.",
+   "prueba": "T092",
+   "aceptacion": "Logs con plataforma, configuración, fecha, versión y resultado."
+  },
+  "S093": {
+   "tipo": "NF/G",
+   "requisito": "Pruebas web: Playwright Chromium/Firefox/WebKit si disponibles; rutas, CTA, modelos, manifiestos, descargas, catálogo, demo, calculadora, móvil, accesibilidad y consola.",
+   "prueba": "T093",
+   "aceptacion": "E2E y capturas; separar web de hardware."
+  },
+  "S094": {
+   "tipo": "NF/G",
+   "requisito": "Indicadores: Ingeniería, investigación, emulación, físico, integral, distribución, seguridad, diseño y ambiente; sincronizar JSON centrales.",
+   "prueba": "T094",
+   "aceptacion": "Cálculo desde evidencias; sin porcentajes inventados."
+  },
+  "S095": {
+   "tipo": "NF/G",
+   "requisito": "Persistencia: Ruta local del proyecto; conservar código, imágenes, OCI, scripts, pruebas, logs, docs, perfiles, releases, respaldos, capturas, auditorías y decisiones.",
+   "prueba": "T095",
+   "aceptacion": "Inventario y restauración; secretos protegidos."
+  },
+  "S096": {
+   "tipo": "NF/G",
+   "requisito": "Líneas: Distribución, infraestructura, no Smart, Android, app, portal, Guardian, diseño, ambiente, apps complementarias, competencia y seguridad/calidad.",
+   "prueba": "T096",
+   "aceptacion": "12 líneas con estado y siguiente acción; prioridad arranque USB."
+  },
+  "S097": {
+   "tipo": "NF/G",
+   "requisito": "Continuidad: PROJECT_STATE, NEXT_ACTIONS, EVIDENCE, DELIVERABLES, DECISION y RISK; última tarea, archivos, comandos, resultados, bloqueos y reanudación.",
+   "prueba": "T097",
+   "aceptacion": "Nueva sesión recupera estado sin reiniciar."
+  },
+  "S098": {
+   "tipo": "NF/G",
+   "requisito": "Informe ciclo: Requisitos, código, archivos, artefactos, comandos, pruebas, resultados, versiones, URLs, hashes, digests, evidencia, defectos, decisiones, alternativas, bloqueos, riesgos, costos y próxima tarea/script.",
+   "prueba": "T098",
+   "aceptacion": "Informe respaldado por archivos reales."
+  },
+  "S099": {
+   "tipo": "NF/G",
+   "requisito": "Entregables: 58 entregables de la directiva; Alpha real de laboratorio y producto físico integral son cierres distintos.",
+   "prueba": "T099",
+   "aceptacion": "Inventario completo y aceptación física por modelo."
+  },
+  "S100": {
+   "tipo": "NF/G",
+   "requisito": "Mandato: Ejecutar, investigar, construir, probar, corregir, publicar con permisos existentes, verificar y continuar sin confirmaciones ordinarias.",
+   "prueba": "T100",
+   "aceptacion": "No cerrar con trabajo ejecutable pendiente ni afirmar resultados inexistentes."
+  }
+ },
+ "requisitos": {
+  "R001": {
+   "requisito": "Pendrive convencional",
+   "trazabilidad": [
+    "S003",
+    "T003"
+   ]
+  },
+  "R002": {
+   "requisito": "Conexión directa",
+   "trazabilidad": [
+    "S003",
+    "T003"
+   ]
+  },
+  "R003": {
+   "requisito": "Android personalizado",
+   "trazabilidad": [
+    "S026",
+    "T026"
+   ]
+  },
+  "R004": {
+   "requisito": "CPU original",
+   "trazabilidad": [
+    "S003",
+    "T003"
+   ]
+  },
+  "R005": {
+   "requisito": "No Smart prioritario",
+   "trazabilidad": [
+    "S020",
+    "T020"
+   ]
+  },
+  "R006": {
+   "requisito": "USB 1.0+",
+   "trazabilidad": [
+    "S022",
+    "T022"
+   ]
+  },
+  "R007": {
+   "requisito": "Configuración web",
+   "trazabilidad": [
+    "S035",
+    "T035"
+   ]
+  },
+  "R008": {
+   "requisito": "Entry Launcher",
+   "trazabilidad": [
+    "S023",
+    "T023"
+   ]
+  },
+  "R009": {
+   "requisito": "Sin HDMI externo",
+   "trazabilidad": [
+    "S004",
+    "T004"
+   ]
+  },
+  "R010": {
+   "requisito": "Sin PC durante uso",
+   "trazabilidad": [
+    "S004",
+    "T004"
+   ]
+  },
+  "R011": {
+   "requisito": "USD 0",
+   "trazabilidad": [
+    "S006",
+    "T006"
+   ]
+  },
+  "R012": {
+   "requisito": "Conservación",
+   "trazabilidad": [
+    "S007",
+    "T007"
+   ]
+  },
+  "R013": {
+   "requisito": "Descargas reales",
+   "trazabilidad": [
+    "S053",
+    "T053"
+   ]
+  },
+  "R014": {
+   "requisito": "Emulación separada",
+   "trazabilidad": [
+    "S091",
+    "T091"
+   ]
+  },
+  "R015": {
+   "requisito": "Firmware protegido",
+   "trazabilidad": [
+    "S018",
+    "T018"
+   ]
+  },
+  "R016": {
+   "requisito": "Recuperación",
+   "trazabilidad": [
+    "S040",
+    "T040"
+   ]
+  },
+  "R017": {
+   "requisito": "Dos dominios",
+   "trazabilidad": [
+    "S056",
+    "T056"
+   ]
+  },
+  "R018": {
+   "requisito": "Catálogo verificable",
+   "trazabilidad": [
+    "S032",
+    "T032"
+   ]
+  },
+  "R019": {
+   "requisito": "Autenticidad",
+   "trazabilidad": [
+    "S050",
+    "T050"
+   ]
+  },
+  "R020": {
+   "requisito": "Sin cambios unilaterales",
+   "trazabilidad": [
+    "S010",
+    "T010"
+   ]
+  },
+  "R021": {
+   "requisito": "Sostenibilidad",
+   "trazabilidad": [
+    "S005",
+    "T005"
+   ]
+  },
+  "R022": {
+   "requisito": "Economía circular",
+   "trazabilidad": [
+    "S005",
+    "T005"
+   ]
+  },
+  "R023": {
+   "requisito": "Inclusión",
+   "trazabilidad": [
+    "S065",
+    "T065"
+   ]
+  },
+  "R024": {
+   "requisito": "Portal educativo",
+   "trazabilidad": [
+    "S059",
+    "T059"
+   ]
+  },
+  "R025": {
+   "requisito": "Diseño accesible",
+   "trazabilidad": [
+    "S071",
+    "T071"
+   ]
+  },
+  "R026": {
+   "requisito": "UI UX Pro Max",
+   "trazabilidad": [
+    "S067",
+    "T067"
+   ]
+  },
+  "R027": {
+   "requisito": "Avoid AI Design",
+   "trazabilidad": [
+    "S070",
+    "T070"
+   ]
+  },
+  "R028": {
+   "requisito": "Infraestructura gratuita",
+   "trazabilidad": [
+    "S044",
+    "T044"
+   ]
+  },
+  "R029": {
+   "requisito": "Evidencias",
+   "trazabilidad": [
+    "S094",
+    "T094"
+   ]
+  },
+  "R030": {
+   "requisito": "Líneas complementarias",
+   "trazabilidad": [
+    "S033",
+    "T033"
+   ]
+  },
+  "R031": {
+   "requisito": "Privacidad",
+   "trazabilidad": [
+    "S051",
+    "T051"
+   ]
+  },
+  "R032": {
+   "requisito": "Contenidos legales",
+   "trazabilidad": [
+    "S043",
+    "T043"
+   ]
+  },
+  "R033": {
+   "requisito": "Persistencia",
+   "trazabilidad": [
+    "S095",
+    "T095"
+   ]
+  },
+  "R034": {
+   "requisito": "Pruebas reproducibles",
+   "trazabilidad": [
+    "S092",
+    "T092"
+   ]
+  },
+  "R035": {
+   "requisito": "Sin ficción",
+   "trazabilidad": [
+    "S088",
+    "T088"
+   ]
+  },
+  "R036": {
+   "requisito": "Benchmark",
+   "trazabilidad": [
+    "S072",
+    "T072"
+   ]
+  },
+  "R037": {
+   "requisito": "Capturas reales",
+   "trazabilidad": [
+    "S074",
+    "T074"
+   ]
+  },
+  "R038": {
+   "requisito": "Siluetas",
+   "trazabilidad": [
+    "S076",
+    "T076"
+   ]
+  },
+  "R039": {
+   "requisito": "Simulador",
+   "trazabilidad": [
+    "S062",
+    "T062"
+   ]
+  },
+  "R040": {
+   "requisito": "Calculadora",
+   "trazabilidad": [
+    "S063",
+    "T063"
+   ]
+  },
+  "R041": {
+   "requisito": "ADR",
+   "trazabilidad": [
+    "S082",
+    "T082"
+   ]
+  },
+  "R042": {
+   "requisito": "Regresión",
+   "trazabilidad": [
+    "S085",
+    "T085"
+   ]
+  },
+  "R043": {
+   "requisito": "Control de parciales",
+   "trazabilidad": [
+    "S086",
+    "T086"
+   ]
+  },
+  "R044": {
+   "requisito": "Auditoría independiente",
+   "trazabilidad": [
+    "S089",
+    "T089"
+   ]
+  },
+  "R045": {
+   "requisito": "Trazabilidad",
+   "trazabilidad": [
+    "S084",
+    "T084"
+   ]
+  },
+  "R046": {
+   "requisito": "Control de cambios",
+   "trazabilidad": [
+    "S010",
+    "T010"
+   ]
+  },
+  "R047": {
+   "requisito": "Continuidad",
+   "trazabilidad": [
+    "S097",
+    "T097"
+   ]
+  },
+  "R048": {
+   "requisito": "Bloqueos",
+   "trazabilidad": [
+    "S090",
+    "T090"
+   ]
+  },
+  "R049": {
+   "requisito": "Verificación producción",
+   "trazabilidad": [
+    "S093",
+    "T093"
+   ]
+  },
+  "R050": {
+   "requisito": "Cierre objetivo",
+   "trazabilidad": [
+    "S099",
+    "T099"
+   ]
+  },
+  "R051": {
+   "requisito": "app.usbtv.win",
+   "trazabilidad": [
+    "S056",
+    "T056",
+    "E03"
+   ]
+  },
+  "R052": {
+   "requisito": "USBTV 1.0 Alpha",
+   "trazabilidad": [
+    "S053",
+    "T053",
+    "E04"
+   ]
+  },
+  "R053": {
+   "requisito": "Alcance inmutable",
+   "trazabilidad": [
+    "S001",
+    "T001",
+    "E06"
+   ]
+  },
+  "R054": {
+   "requisito": "Autonomía ordinaria",
+   "trazabilidad": [
+    "S100",
+    "T100",
+    "E07"
+   ]
+  },
+  "R055": {
+   "requisito": "Sin OK innecesario",
+   "trazabilidad": [
+    "S100",
+    "T100",
+    "E07"
+   ]
+  },
+  "R056": {
+   "requisito": "Decisión técnica autónoma",
+   "trazabilidad": [
+    "S082",
+    "T082",
+    "E08"
+   ]
+  },
+  "R057": {
+   "requisito": "No trasladar tareas",
+   "trazabilidad": [
+    "S098",
+    "T098",
+    "E09"
+   ]
+  },
+  "R058": {
+   "requisito": "Continuidad sesiones",
+   "trazabilidad": [
+    "S097",
+    "T097",
+    "E12"
+   ]
+  },
+  "R059": {
+   "requisito": "Migración sin interrupción",
+   "trazabilidad": [
+    "S056",
+    "T056",
+    "E03"
+   ]
+  },
+  "R060": {
+   "requisito": "Históricos",
+   "trazabilidad": [
+    "S046",
+    "T046",
+    "E04"
+   ]
+  },
+  "R061": {
+   "requisito": "Sin contradicciones",
+   "trazabilidad": [
+    "S084",
+    "T084",
+    "E14"
+   ]
+  },
+  "R062": {
+   "requisito": "Sin cierre incompleto",
+   "trazabilidad": [
+    "S099",
+    "T099",
+    "E19"
+   ]
+  }
+ },
+ "entregables": {
+  "D01": "Directiva maestra",
+  "D02": "Contrato de requisitos",
+  "D03": "Arquitectura",
+  "D04": "Auditoría inicial",
+  "D05": "USBTV 1.0 Alpha",
+  "D06": "Imagen descargable",
+  "D07": "Installer",
+  "D08": "Builder",
+  "D09": "Entry Launcher",
+  "D10": "Boot Manager",
+  "D11": "HAL",
+  "D12": "Perfiles",
+  "D13": "Core",
+  "D14": "Guardian",
+  "D15": "Update",
+  "D16": "Recovery",
+  "D17": "Contenedores",
+  "D18": "Dockerfiles/Containerfiles",
+  "D19": "Workflows",
+  "D20": "Releases",
+  "D21": "Manifiestos",
+  "D22": "Firmas",
+  "D23": "SBOM",
+  "D24": "Pruebas",
+  "D25": "Catálogo funcional",
+  "D26": "Portal",
+  "D27": "Plataforma app",
+  "D28": "Animaciones",
+  "D29": "Simulador",
+  "D30": "Calculadora",
+  "D31": "Investigación ambiental",
+  "D32": "Documentación",
+  "D33": "Capturas Playwright",
+  "D34": "Auditorías visuales",
+  "D35": "Auditoría seguridad",
+  "D36": "Informe costos",
+  "D37": "Registro cambios",
+  "D38": "Inventario artefactos",
+  "D39": "Protocolo físico",
+  "D40": "Evidencias reproducibles",
+  "D41": "Capturas competitivas",
+  "D42": "Inventario capturas",
+  "D43": "Siluetas",
+  "D44": "Mapas contraste",
+  "D45": "Panel comparativo",
+  "D46": "Matriz competitiva",
+  "D47": "Evaluaciones",
+  "D48": "Tres propuestas",
+  "D49": "Iteraciones",
+  "D50": "Antes/después",
+  "D51": "Matriz trazabilidad",
+  "D52": "Registro decisiones",
+  "D53": "Registro riesgos",
+  "D54": "Quality Gates",
+  "D55": "Registro bloqueos",
+  "D56": "Estado persistente",
+  "D57": "Continuidad",
+  "D58": "Verificación producción"
+ },
+ "enmienda_resumida": {
+  "E01": "Consolidar las 100 secciones sin contradicciones.",
+  "E02": "Identidad: usbtv.win, app.usbtv.win, USBTV 1.0 Alpha, Android AOSP, USD 0.",
+  "E03": "Migrar referencias activas, DNS/HTTPS, CTA, SEO, rutas, pruebas y configuraciones; preservar históricos y redirigir dominio anterior si viable.",
+  "E04": "Conservar 0.1–0.4.1 como investigación; construir release real 1.0.0-alpha.1, no solo renombrar.",
+  "E05": "Hoja de ruta 1.0–1.8 Alpha, 1.9 Beta, 2.0 Stable propuesta.",
+  "E06": "Alcance, objetivos, restricciones y aceptación inmutables hasta proyecto LISTO.",
+  "E07": "Autonomía para investigar, programar, compilar, instalar dependencias auditadas, probar, publicar con permisos y continuar.",
+  "E08": "Decidir implementación con ADR, alternativas y evidencia; no pedir selección técnica innecesaria.",
+  "E09": "No trasladar tareas ejecutables al propietario; comprobar herramientas, acceso, alternativas y automatización.",
+  "E10": "Resolver bloqueos con causa raíz, alternativas seguras y continuidad.",
+  "E11": "No costos, secretos expuestos, evasión, destrucción ni firmware persistente sin consentimiento específico.",
+  "E12": "Ciclo continuo de implementación, pruebas, auditoría, publicación y siguiente tarea; persistir al límite de sesión.",
+  "E13": "Estados reales: no iniciado, investigación, implementación, pruebas, corrección, integración, auditoría, bloqueado, aprobado, publicado, verificado.",
+  "E14": "Auditar conservación de 100 secciones, 50 requisitos previos, 58 entregables, 12 líneas, 12 gates y 112 capturas previstas.",
+  "E15": "Agregar R051–R062 y sus pruebas.",
+  "E16": "Alpha con Android real, kernel, ramdisk, servicios, interfaz, multimedia, configuración, diagnóstico, Guardian, Update, Recovery, installer, firma, hash y descarga.",
+  "E17": "Actualizar ambos portales con todas sus funciones; comprobar migración.",
+  "E18": "Ejecutar auditoría, migración, build, distribución, diseño, benchmark, investigación y gates sin esperar OK ordinario.",
+  "E19": "Cierre exige demostración física y totalidad de requisitos; Alpha no es cierre.",
+  "E20": "Mandato autónomo: construir, integrar, probar, corregir, publicar, verificar y continuar."
+ },
+ "historias": [
+  {
+   "id": "HU01",
+   "rol": "Visitante"
+  },
+  {
+   "id": "HU02",
+   "rol": "Propietario de TV"
+  },
+  {
+   "id": "HU03",
+   "rol": "Usuario"
+  },
+  {
+   "id": "HU04",
+   "rol": "Usuario"
+  },
+  {
+   "id": "HU05",
+   "rol": "Usuario de TV compatible"
+  },
+  {
+   "id": "HU06",
+   "rol": "Usuario"
+  },
+  {
+   "id": "HU07",
+   "rol": "Usuario multimedia"
+  },
+  {
+   "id": "HU08",
+   "rol": "Docente"
+  },
+  {
+   "id": "HU09",
+   "rol": "Investigador"
+  },
+  {
+   "id": "HU10",
+   "rol": "Desarrollador"
+  },
+  {
+   "id": "HU11",
+   "rol": "Diseñador"
+  },
+  {
+   "id": "HU12",
+   "rol": "Auditor"
+  },
+  {
+   "id": "HU13",
+   "rol": "Agente"
+  },
+  {
+   "id": "HU14",
+   "rol": "Administrador"
+  }
+ ],
+ "quality_gates": [
+  {
+   "id": "G0",
+   "nombre": "requisitos"
+  },
+  {
+   "id": "G1",
+   "nombre": "arquitectura"
+  },
+  {
+   "id": "G2",
+   "nombre": "implementación"
+  },
+  {
+   "id": "G3",
+   "nombre": "unitarias"
+  },
+  {
+   "id": "G4",
+   "nombre": "integración"
+  },
+  {
+   "id": "G5",
+   "nombre": "regresión"
+  },
+  {
+   "id": "G6",
+   "nombre": "seguridad"
+  },
+  {
+   "id": "G7",
+   "nombre": "UX"
+  },
+  {
+   "id": "G8",
+   "nombre": "distribución"
+  },
+  {
+   "id": "G9",
+   "nombre": "producción"
+  },
+  {
+   "id": "G10",
+   "nombre": "hardware"
+  },
+  {
+   "id": "G11",
+   "nombre": "entrega"
+  }
+ ],
+ "lineas": [
+  "Distribución",
+  "infraestructura",
+  "no Smart",
+  "Android",
+  "app",
+  "portal",
+  "Guardian",
+  "diseño",
+  "ambiente",
+  "apps complementarias",
+  "competencia",
+  "seguridad/calidad"
+ ],
+ "capturas_previstas": 112
+}

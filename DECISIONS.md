@@ -22,3 +22,10 @@
 - Decisión: R001-R050 quedan "Bloqueado con evidencia" hasta tener el original; no se reconstruyen de memoria.
 - Decisión: en la copia pública se reemplaza la ruta local del propietario por un marcador; la copia del Mac conserva el texto completo.
 - La auditoría `scripts/audit_governance.py` corre en CI (`.github/workflows/gobernanza.yml`). PENDIENTE y NO_VERIFICABLE no rompen el CI; FALLA sí.
+
+## 2026-12-05: línea base LB-2026-12-05 (especificación integral O01)
+- Hecho: el 05-dic el propietario subió `USBTV_Especificacion_Integral.docx` (SHA-256 61e31081…d2a4). Contiene S001–S100 con prueba T001–T100, R001–R062 con trazabilidad, entregables D01–D58, 12 Quality Gates (G0–G11), 12 líneas de desarrollo, 112 capturas previstas e historias HU01–HU14.
+- Hecho: el propio documento dice que consolida lo "presente en la conversación" y que no es una certificación. Resume las 100 secciones; no es su texto literal original.
+- Decisión: se incorpora como fuente O01 (texto literal en `governance/fuentes/O01.txt`, datos estructurados en `governance/especificacion.json`). Las secciones S001–S100 de O01 pasan a ser las canónicas; las cláusulas de las directivas textuales se renumeran C001…
+- Decisión: R001–R050 pasan de "Bloqueado con evidencia" a "En auditoría": el documento los declara "no auditado" y ninguno se da por cumplido.
+- Decisión: las comprobaciones de la auditoría se renombran A01–A17 para no confundirlas con las Quality Gates G0–G11. A14 verifica los conteos contra O01; A17 verifica que R001–R062 tracen a secciones existentes.

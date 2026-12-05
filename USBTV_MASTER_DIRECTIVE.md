@@ -2,16 +2,16 @@
 
 **USBTV — Un USB. Una segunda vida.**
 
-Línea base oficial: **LB-2026-12-04** (Enmienda constitucional del 2026-12-04, E01).
+Línea base oficial: **LB-2026-12-05** (Enmienda constitucional del 2026-12-04, E01).
 Documento generado por `governance/build_directive.py` desde el texto literal de las directivas del propietario. No editar a mano: editar las fuentes o las anotaciones y regenerar.
 
 ## Parte 0. Alcance y forma de leer este documento
 
-1. Este es el único documento maestro del proyecto. Reúne la enmienda E01 y todas las directivas textuales anteriores del propietario (14 directivas, D01 a D14, más 9 instrucciones breves B01 a B09).
+1. Este es el único documento maestro del proyecto. Reúne la enmienda E01, la especificación integral O01 y todas las directivas textuales anteriores del propietario (14 directivas, D01 a D14, más 9 instrucciones breves B01 a B09).
 2. Precedencia: E01 prevalece sobre todo lo anterior. Entre directivas anteriores prevalece la más reciente en lo que se contradigan. Todo requisito anterior que E01 no modifica expresamente sigue vigente (E01§1).
 3. El texto de cada directiva se conserva literal. Donde E01 cambia o acota una cláusula, la línea lleva una anotación entre ⟦ ⟧. Así se mantiene la trazabilidad histórica sin dejar instrucciones contradictorias vigentes.
-4. Las secciones llevan un identificador global S001, S002… en orden de aparición. Este documento tiene 201 secciones: 20 de la enmienda y 181 de las directivas anteriores.
-5. **Sobre las "100 secciones" y R001–R050.** E01 se refiere a un USBTV_MASTER_DIRECTIVE.md previo de 100 secciones con 50 requisitos protegidos, 58 entregables, 12 líneas de desarrollo, 12 puertas de calidad y 112 capturas competitivas. Ese archivo no se encontró en la carpeta maestra del Mac, en ninguna rama del repositorio ni en los archivos del proyecto, y ninguna directiva del chat contiene esas listas (detalle en `evidence/governance/busqueda-directiva-original.md`). No se reconstruyen de memoria para no inventar su contenido. Cuando el propietario entregue ese archivo, sus secciones se incorporan literalmente en la Parte 6 y se vuelve a ejecutar la auditoría.
+4. Las 100 secciones normativas S001–S100 y sus pruebas T001–T100 son las de la especificación integral O01 (Parte 3c). Las cláusulas de las directivas textuales llevan un identificador global C001, C002… en orden de aparición: 20 de la enmienda y 188 de las directivas anteriores.
+5. **Sobre las "100 secciones" y R001–R050.** Fuente: `governance/fuentes/O01.txt`, texto de USBTV_Especificacion_Integral.docx (SHA-256 `61e31081572bc49a6ee8a3c76b9451fff4c4dba18dbf73b8f8eafe0bac14d2a4`), entregado por el propietario el 2026-12-05. El propio documento advierte: "Consolida la directiva de 100 secciones y su enmienda de 20 secciones, presentes en la conversación. No constituye certificación de implementación ni inspección del repositorio. Los diseños de datos, identificadores de prueba y umbrales adicionales de este documento son especificaciones propuestas, no resultados observados." Por eso sus secciones, requisitos y entregables se incorporan como norma vigente, y su estado de implementación se registra como no auditado hasta que haya evidencia. Donde O01 resume la enmienda (E02–E20), manda el texto literal de E01 (Parte 2).
 
 ## Parte 1. Identificación oficial del proyecto (E01§2)
 
@@ -37,7 +37,7 @@ Reenviada el 2026-12-05T03:51:07Z (`cmsg_01TFCoqdSSy3jW1PcswAP6qrCkdJsJXHTknQVLN
 
 USBTV — ENMIENDA CONSTITUCIONAL DE CUMPLIMIENTO OBLIGATORIO Y AUTONOMÍA DE EJECUCIÓN  
 
-#### S001 · E01 §1. Aplicación transversal
+#### C001 · E01 §1. Aplicación transversal
 
 Esta instrucción constituye una modificación oficial de USBTV_MASTER_DIRECTIVE.md.  
 Deberás actualizar directamente las 100 secciones existentes, incorporando las modificaciones aquí establecidas.  
@@ -45,7 +45,7 @@ No crear un documento complementario que mantenga instrucciones contradictorias.
 Consolidar todas las instrucciones en un único documento maestro actualizado.  
 Conservar íntegramente los requerimientos anteriores que no sean expresamente modificados por esta directiva.  
 
-#### S002 · E01 §2. Identificación oficial del proyecto
+#### C002 · E01 §2. Identificación oficial del proyecto
 
 Proyecto: USBTV / ReSmartUSB.  
 Portal institucional:  
@@ -63,7 +63,7 @@ USD 0.
 Eslogan:  
 Un USB. Una segunda vida.  
 
-#### S003 · E01 §3. Cambio obligatorio de plataforma funcional
+#### C003 · E01 §3. Cambio obligatorio de plataforma funcional
 
 Reemplazar todas las referencias a:  
 https://smarTV.usbtv.win  
@@ -108,7 +108,7 @@ Verificar DNS, HTTPS, certificados, rutas, descargas y funcionamiento en producc
 El botón Instalar USBTV del portal institucional deberá dirigir obligatoriamente a:  
 https://app.usbtv.win  
 
-#### S004 · E01 §4. Nueva versión inicial oficial
+#### C004 · E01 §4. Nueva versión inicial oficial
 
 La primera versión pública del sistema operativo Android personalizado para este proyecto será:  
 USBTV 1.0 Alpha  
@@ -138,7 +138,7 @@ Actualizar:
 Utilizar identificadores técnicos compatibles con versionado semántico, como `1.0.0-alpha.1`, manteniendo como denominación pública USBTV 1.0 Alpha.  
 No presentar una versión Alpha como una versión estable certificada.  
 
-#### S005 · E01 §5. Nueva hoja de ruta oficial
+#### C005 · E01 §5. Nueva hoja de ruta oficial
 
 Establecer la siguiente evolución:  
 Versión	Objetivo  
@@ -156,7 +156,7 @@ USBTV 2.0 Stable	Primera distribución estable certificada.
 Esta planificación no autoriza declarar versiones terminadas sin superar sus criterios de aceptación.  
 El número de versión nunca sustituye la evidencia técnica.  
 
-#### S006 · E01 §6. Inmutabilidad absoluta del alcance durante el desarrollo
+#### C006 · E01 §6. Inmutabilidad absoluta del alcance durante el desarrollo
 
 Eliminar de la directiva maestra la siguiente instrucción:  
 «Solo el propietario del proyecto podrá autorizar modificaciones de alcance, objetivos, restricciones o criterios de aceptación».  
@@ -172,7 +172,7 @@ No eliminar componentes para simplificar el desarrollo.
 No cambiar el objetivo por otro que resulte más sencillo.  
 Las decisiones técnicas de implementación podrán evolucionar autónomamente, siempre que respeten la totalidad de los requerimientos protegidos.  
 
-#### S007 · E01 §7. Autorización general de ejecución autónoma
+#### C007 · E01 §7. Autorización general de ejecución autónoma
 
 El propietario ha establecido el objetivo, los requerimientos, las restricciones y los criterios de aceptación.  
 Por consiguiente, queda autorizada la ejecución autónoma de las actividades ordinarias necesarias para completar el proyecto dentro de dichos límites.  
@@ -220,7 +220,7 @@ No utilizar expresiones como:
 
 Si conoces el objetivo y la tarea está comprendida en la directiva maestra, ejecútala.  
 
-#### S008 · E01 §8. Autonomía para decisiones técnicas
+#### C008 · E01 §8. Autonomía para decisiones técnicas
 
 El agente deberá resolver autónomamente las decisiones técnicas ordinarias.  
 Esto comprende:  
@@ -245,7 +245,7 @@ No solicitar al propietario que seleccione entre alternativas técnicas cuando e
 Investiga, compara, decide, implementa, prueba y registra.  
 La autonomía técnica no autoriza modificar el alcance del producto.  
 
-#### S009 · E01 §9. Prohibición de trasladar responsabilidades al propietario
+#### C009 · E01 §9. Prohibición de trasladar responsabilidades al propietario
 
 No trasladar al propietario actividades que puedan ser ejecutadas por el agente mediante sus herramientas disponibles.  
 Antes de solicitar intervención humana, comprobar:  
@@ -265,7 +265,7 @@ No pedir que ejecute manualmente comandos que el agente puede ejecutar.
 No pedir que seleccione herramientas cuando el agente puede evaluarlas objetivamente.  
 No solicitar instrucciones adicionales para tareas ya definidas.  
 
-#### S010 · E01 §10. Gestión autónoma de bloqueos
+#### C010 · E01 §10. Gestión autónoma de bloqueos
 
 Ante un bloqueo:  
 
@@ -288,7 +288,7 @@ No repetir indefinidamente una estrategia que ha demostrado ser ineficaz.
 No transformar una dificultad técnica en una modificación de alcance.  
 Cuando exista una limitación física demostrada, documentarla y continuar investigando otras plataformas.  
 
-#### S011 · E01 §11. Límites de la autorización general
+#### C011 · E01 §11. Límites de la autorización general
 
 La autorización de ejecución autónoma no permite:  
 
@@ -310,7 +310,7 @@ Si existe una de estas restricciones, buscar primero una alternativa gratuita, s
 No utilizar estas excepciones como justificación general para detener actividades independientes.  
 Cuando resulte indispensable una intervención física, una credencial no disponible o un permiso externo, identificar exactamente el impedimento y continuar las demás actividades.  
 
-#### S012 · E01 §12. Protocolo de ejecución continua
+#### C012 · E01 §12. Protocolo de ejecución continua
 
 Implementar un ciclo permanente de trabajo:  
 
@@ -339,7 +339,7 @@ Continuar mientras el entorno, los permisos y los recursos disponibles permitan 
 Si se alcanza un límite de sesión, persistir el estado y dejar preparada la reanudación automática o el siguiente procedimiento ejecutable.  
 No prometer ejecución en segundo plano si el entorno no dispone de esa capacidad.  
 
-#### S013 · E01 §13. Control de trabajos incompletos
+#### C013 · E01 §13. Control de trabajos incompletos
 
 Implementar los siguientes estados:  
 
@@ -363,7 +363,7 @@ No eliminar tareas pendientes del registro.
 No modificar los criterios de aceptación para facilitar su aprobación.  
 No utilizar simulaciones como evidencia de funcionamiento físico.  
 
-#### S014 · E01 §14. Verificación de integridad de las 100 secciones
+#### C014 · E01 §14. Verificación de integridad de las 100 secciones
 
 Después de aplicar esta modificación, auditar la totalidad de USBTV_MASTER_DIRECTIVE.md.  
 Comprobar:  
@@ -393,7 +393,7 @@ Actualizar la matriz de trazabilidad y los archivos de gobernanza.
 Registrar esta modificación como la nueva línea base oficial.  
 Mantener una copia independiente bajo control del propietario.  
 
-#### S015 · E01 §15. Requerimientos protegidos adicionales
+#### C015 · E01 §15. Requerimientos protegidos adicionales
 
 Incorporar:  
 ID	Requisito  
@@ -411,7 +411,7 @@ R061	Verificación de ausencia de instrucciones contradictorias.
 R062	Prohibición de declarar terminado un proyecto incompleto.  
 Cada requisito deberá disponer de criterios de aceptación, pruebas, trazabilidad y evidencias.  
 
-#### S016 · E01 §16. Definición de USBTV 1.0 Alpha
+#### C016 · E01 §16. Definición de USBTV 1.0 Alpha
 
 La versión inicial deberá incorporar, según las capacidades verificadas de su plataforma:  
 
@@ -442,7 +442,7 @@ USBTV 1.0 Alpha — Edición de laboratorio.
 No utilizar esta denominación para reducir el alcance del producto final.  
 La publicación de la versión Alpha no autoriza detener la investigación de arranque directo desde USB en televisores no Smart.  
 
-#### S017 · E01 §17. Actualización obligatoria de ambos portales
+#### C017 · E01 §17. Actualización obligatoria de ambos portales
 
 Portal institucional  
 https://usbtv.win  
@@ -482,7 +482,7 @@ Mantener:
 
 No declarar realizada la migración hasta verificar ambos dominios.  
 
-#### S018 · E01 §18. Orden inmediata de ejecución
+#### C018 · E01 §18. Orden inmediata de ejecución
 
 Ejecutar sin solicitar confirmación adicional:  
 
@@ -524,7 +524,7 @@ No detenerte después de presentar un informe.
 No detenerte después de generar una versión Alpha.  
 No esperar una confirmación para continuar una tarea ya autorizada.  
 
-#### S019 · E01 §19. Condición definitiva de finalización
+#### C019 · E01 §19. Condición definitiva de finalización
 
 El proyecto no estará terminado únicamente porque:  
 
@@ -544,7 +544,7 @@ El objetivo principal deberá demostrarse físicamente mediante un televisor ori
 Además, deberán cumplirse los restantes requisitos y criterios de aceptación de la directiva maestra.  
 No modificar esta definición.  
 
-#### S020 · E01 §20. Mandato constitucional definitivo
+#### C020 · E01 §20. Mandato constitucional definitivo
 
 El propietario no autoriza cambios de alcance, objetivos, restricciones, requerimientos ni criterios de aceptación durante el desarrollo del proyecto.  
 El propietario autoriza la ejecución autónoma de las tareas ordinarias necesarias para cumplir el objetivo establecido.  
@@ -585,19 +585,68 @@ Detalle completo (criterios de aceptación, pruebas, evidencias y responsables) 
 
 | ID | Requisito | Estado | Pruebas | Secciones |
 |---|---|---|---|---|
-| R001–R050 | Requisitos protegidos anteriores (texto original no localizado) | Bloqueado con evidencia | — | — |
-| R051 | Plataforma funcional oficial app.usbtv.win. | En auditoría | G01, G02, G03 | E01§2, E01§3, E01§17, D13§2, D13§3, D14 |
-| R052 | Versión inicial USBTV 1.0 Alpha. | Publicado | G04, G05 | E01§2, E01§4, E01§16 |
-| R053 | Inmutabilidad del alcance hasta completar el proyecto. | En auditoría | G06, G07 | E01§6, E01§20, D03§24 |
-| R054 | Autonomía de ejecución ordinaria. | En auditoría | G08, G09 | E01§7, E01§12, E01§18, D03§2, D05§1 |
-| R055 | Prohibición de confirmaciones innecesarias. | En auditoría | G10 | E01§7, E01§20 |
-| R056 | Resolución autónoma de decisiones técnicas. | En auditoría | G08 | E01§8 |
-| R057 | Prohibición de trasladar tareas ejecutables al propietario. | En auditoría | G08, G11 | E01§9, D07§12 |
-| R058 | Continuidad entre tareas y sesiones. | En implementación | G11, G12 | E01§12, D02§15, D03§23, D05§7 |
-| R059 | Migración de dominio sin interrupciones injustificadas. | En auditoría | G03 | E01§3, D13§24 |
-| R060 | Conservación de versiones históricas. | En auditoría | G13 | E01§4 |
-| R061 | Verificación de ausencia de instrucciones contradictorias. | Bloqueado con evidencia | G09, G14 | E01§1, E01§14 |
-| R062 | Prohibición de declarar terminado un proyecto incompleto. | En auditoría | G15, G16 | E01§13, E01§19, D03§24 |
+| R001 | Pendrive convencional | En auditoría | T003 | S003 |
+| R002 | Conexión directa | En auditoría | T003 | S003 |
+| R003 | Android personalizado | En auditoría | T026 | S026 |
+| R004 | CPU original | En auditoría | T003 | S003 |
+| R005 | No Smart prioritario | En auditoría | T020 | S020 |
+| R006 | USB 1.0+ | En auditoría | T022 | S022 |
+| R007 | Configuración web | En auditoría | T035 | S035 |
+| R008 | Entry Launcher | En auditoría | T023 | S023 |
+| R009 | Sin HDMI externo | En auditoría | T004 | S004 |
+| R010 | Sin PC durante uso | En auditoría | T004 | S004 |
+| R011 | USD 0 | En auditoría | T006 | S006 |
+| R012 | Conservación | En auditoría | T007 | S007 |
+| R013 | Descargas reales | En auditoría | T053 | S053 |
+| R014 | Emulación separada | En auditoría | T091 | S091 |
+| R015 | Firmware protegido | En auditoría | T018 | S018 |
+| R016 | Recuperación | En auditoría | T040 | S040 |
+| R017 | Dos dominios | En auditoría | T056 | S056 |
+| R018 | Catálogo verificable | En auditoría | T032 | S032 |
+| R019 | Autenticidad | En auditoría | T050 | S050 |
+| R020 | Sin cambios unilaterales | En auditoría | T010 | S010 |
+| R021 | Sostenibilidad | En auditoría | T005 | S005 |
+| R022 | Economía circular | En auditoría | T005 | S005 |
+| R023 | Inclusión | En auditoría | T065 | S065 |
+| R024 | Portal educativo | En auditoría | T059 | S059 |
+| R025 | Diseño accesible | En auditoría | T071 | S071 |
+| R026 | UI UX Pro Max | En auditoría | T067 | S067 |
+| R027 | Avoid AI Design | En auditoría | T070 | S070 |
+| R028 | Infraestructura gratuita | En auditoría | T044 | S044 |
+| R029 | Evidencias | En auditoría | T094 | S094 |
+| R030 | Líneas complementarias | En auditoría | T033 | S033 |
+| R031 | Privacidad | En auditoría | T051 | S051 |
+| R032 | Contenidos legales | En auditoría | T043 | S043 |
+| R033 | Persistencia | En auditoría | T095 | S095 |
+| R034 | Pruebas reproducibles | En auditoría | T092 | S092 |
+| R035 | Sin ficción | En auditoría | T088 | S088 |
+| R036 | Benchmark | En auditoría | T072 | S072 |
+| R037 | Capturas reales | En auditoría | T074 | S074 |
+| R038 | Siluetas | En auditoría | T076 | S076 |
+| R039 | Simulador | En auditoría | T062 | S062 |
+| R040 | Calculadora | En auditoría | T063 | S063 |
+| R041 | ADR | En auditoría | T082 | S082 |
+| R042 | Regresión | En auditoría | T085 | S085 |
+| R043 | Control de parciales | En auditoría | T086 | S086 |
+| R044 | Auditoría independiente | En auditoría | T089 | S089 |
+| R045 | Trazabilidad | En auditoría | T084 | S084 |
+| R046 | Control de cambios | En auditoría | T010 | S010 |
+| R047 | Continuidad | En auditoría | T097 | S097 |
+| R048 | Bloqueos | En auditoría | T090 | S090 |
+| R049 | Verificación producción | En auditoría | T093 | S093 |
+| R050 | Cierre objetivo | En auditoría | T099 | S099 |
+| R051 | Plataforma funcional oficial app.usbtv.win. | En auditoría | A01, A02, A03 | E01§2, E01§3, E01§17, D13§2, D13§3, D14, S056, T056, E03 |
+| R052 | Versión inicial USBTV 1.0 Alpha. | Publicado | A04, A05 | E01§2, E01§4, E01§16, S053, T053, E04 |
+| R053 | Inmutabilidad del alcance hasta completar el proyecto. | En auditoría | A06, A07 | E01§6, E01§20, D03§24, S001, T001, E06 |
+| R054 | Autonomía de ejecución ordinaria. | En auditoría | A08, A09 | E01§7, E01§12, E01§18, D03§2, D05§1, S100, T100, E07 |
+| R055 | Prohibición de confirmaciones innecesarias. | En auditoría | A10 | E01§7, E01§20, S100, T100, E07 |
+| R056 | Resolución autónoma de decisiones técnicas. | En auditoría | A08 | E01§8, S082, T082, E08 |
+| R057 | Prohibición de trasladar tareas ejecutables al propietario. | En auditoría | A08, A11 | E01§9, D07§12, S098, T098, E09 |
+| R058 | Continuidad entre tareas y sesiones. | En implementación | A11, A12 | E01§12, D02§15, D03§23, D05§7, S097, T097, E12 |
+| R059 | Migración de dominio sin interrupciones injustificadas. | En auditoría | A03 | E01§3, D13§24, S056, T056, E03 |
+| R060 | Conservación de versiones históricas. | En auditoría | A13 | E01§4, S046, T046, E04 |
+| R061 | Verificación de ausencia de instrucciones contradictorias. | Bloqueado con evidencia | A09, A14 | E01§1, E01§14, S084, T084, E14 |
+| R062 | Prohibición de declarar terminado un proyecto incompleto. | En auditoría | A15, A16 | E01§13, E01§19, D03§24, S099, T099, E19 |
 
 ### Parte 3b. Invariantes protegidos que la auditoría comprueba (E01§14)
 
@@ -616,6 +665,125 @@ Detalle completo (criterios de aceptación, pruebas, evidencias y responsables) 
 | Dominio funcional oficial app.usbtv.win | E01§2, E01§3, D14 |
 | Versión inicial oficial USBTV 1.0 Alpha | E01§2, E01§4, E01§16 |
 | Sin sustitutos HDMI, Raspberry Pi, TV Box o Chromecast | D03§4, D11§26, D12§2 |
+
+## Parte 3c. Especificación integral O01: secciones S001–S100
+
+Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tiene la prueba de aceptación T con el mismo número. Texto tomado literalmente de `governance/fuentes/O01.txt`.
+
+| Sección | Tipo | Requisito obligatorio | Prueba | Aceptación / evidencia |
+|---|---|---|---|---|
+| S001 | NF/G | Autoridad: Conservar USBTV_MASTER_DIRECTIVE.md como única línea base; prohibir cambios de alcance. | T001 | Comparar con copia independiente y rechazar divergencias. |
+| S002 | NF/G | Equipo: Cubrir ingeniería AOSP, electrónica, seguridad, QA, diseño, sostenibilidad y competencia; no simular agentes. | T002 | Inventario de roles y evidencias reales. |
+| S003 | NF/G | Objetivo: Android desde pendrive pasivo directo en LCD/LED no Smart con hardware original; investigar USB 1.0+. | T003 | Demostración física reproducible por modelo. |
+| S004 | NF/G | Sustitutos: Prohibir TV Box, Chromecast, Raspberry Pi, HDMI externo, PC permanente, teléfono, nube y HTML como sustitutos. | T004 | Inspección del montaje y ejecución local. |
+| S005 | NF/G | Misión: Reutilización, economía circular, inclusión, gratuidad e innovación abierta. | T005 | Portal comunica propósito y distingue impacto potencial de real. |
+| S006 | NF/G | Costo: USD 0 adicional; sin tarjetas, suscripciones, APIs pagadas ni sobreconsumo facturable. | T006 | Auditoría de cuotas y facturación cero. |
+| S007 | NF/G | Conservación: Auditar, respaldar y probar antes de cambiar; no reiniciar ni eliminar componentes. | T007 | Diff, respaldo y regresión aprobada. |
+| S008 | NF/G | Gobernanza: Mantener constitución, contrato, requisitos, aceptación, cambios, costos, AGENTS, CLAUDE y registros de decisiones, riesgos, evidencia, entregables, estado y próximas acciones. | T008 | Archivos no vacíos, coherentes y versionados. |
+| S009 | NF/G | Requisitos protegidos: Mantener R001–R062 con implementación, pruebas, estado y evidencia. | T009 | Matriz completa sin identificadores huérfanos. |
+| S010 | NF/G | Protección: SHA-256, copia independiente, permisos y ramas protegidas cuando sean gratuitos; sin autoaprobación. | T010 | Cambio no autorizado rechazado en prueba controlada. |
+| S011 | NF/G | Componentes: Conservar Portal, Builder, Core, Installer, Entry Launcher, Boot Manager, HAL, OS, Android Launcher, Guardian, Update, Recovery, Research, Security, Lab, Design Office, Environmental Impact, Knowledge Base, Competitive Intelligence y Quality Gate. | T011 | Inventario de 20 componentes y contratos. |
+| S012 | NF/G | Recorrido: Portal → app → modelo/variante → perfil → configuración → descarga → PC prepara USB → TV reconoce → lanzador → kernel → Android → control remoto → recuperación. | T012 | E2E con evidencia por etapa; separar laboratorio de físico. |
+| S013 | NF/G | Lanzadores: Distinguir Entry Launcher previo a Android, Boot Manager y Android Launcher gráfico. | T013 | Pruebas separadas de ejecución, arranque e interfaz. |
+| S014 | NF/G | Auditoría: Contrastar repositorio, dominios y archivos locales; verificar 19 TV, 10 familias, 5 binarios compilados, 4 emulados, 2 imágenes, 4 apps, 298 pruebas web y ceros físicos históricos. | T014 | Informe con inventario y diferencias, sin asumir cifras actuales. |
+| S015 | NF/G | Arquitectura: Diagramar componentes, dependencias, datos, instalación, arranque, distribución, seguridad y recuperación. | T015 | Diagramas versionados y análisis de impacto. |
+| S016 | F | Compatibilidad: Registrar fabricante, modelo, variante, año, placa, SoC, ABI, RAM, almacenamiento, firmware, bootloader, USB, GPU, pantalla, audio, remoto, red, mecanismo, perfil y evidencia. | T016 | Esquema validado; PC no cuenta como TV. |
+| S017 | F | Estados: Separar investigación, identificación, candidato, documentado, prototipo, emulación, ejecución física, kernel, Android, parcial, integral, incompatibilidad demostrada y autorización adicional. | T017 | Transiciones respaldadas por evidencia; desconocido no equivale a incompatible. |
+| S018 | F | Arranque externo: Investigar ejecución autorizada, Linux embebido, RAM, chainload reversible, diagnóstico y recuperación oficial. | T018 | Prototipos o evidencia; sin modificación persistente no autorizada. |
+| S019 | F | Tecnologías: Investigar U-Boot, MBoot, ATF, Device Tree, BSP, toolchains, ABI, USB, filesystem, gráficos y carga modular. | T019 | Resultado nuevo verificable por ciclo. |
+| S020 | F | Fabricantes: Samsung, LG, Sony, Panasonic, Philips, TCL, Toshiba, Sharp, AOC, JVC, RCA, Haier, Sanyo, Hisense, OEM, MStar y MediaTek; sin corte arbitrario de año. | T020 | Registros sustentados, prioridad no Smart. |
+| S021 | F | Piloto: Samsung UN28F4000AG 2013, 28 pulgadas; verificar variante, placa, SoC, RAM, firmware, USB, audio, video, remoto y recuperación. | T021 | Perfil con fuentes y desconocidos explícitos; continuar otras familias. |
+| S022 | F | USB: Evaluar Low/Full Speed, USB 2/3, almacenamiento, latencia, alimentación, filesystem y firmware; Full Speed máximo teórico 12 Mbit/s. | T022 | Benchmark por plataforma; no inferir ejecución por reconocimiento. |
+| S023 | F | Entry Launcher: Identificar dispositivo, arquitectura, memoria, perfil, integridad, autenticidad, mecanismo, errores y recuperación. | T023 | Binario específico y prueba en entorno declarado; no APK universal. |
+| S024 | F | Boot Manager: Seleccionar perfil/kernel, validar, preparar memoria, almacenamiento, ramdisk, entorno y recuperación. | T024 | Registro de arranque y fallo controlado. |
+| S025 | F | HAL: Adaptar CPU, RAM, pantalla, GPU, framebuffer, audio, USB, almacenamiento, remoto, Ethernet, Wi-Fi y energía. | T025 | Prueba por controlador y licencia. |
+| S026 | F | OS: Android 12 AOSP como base inicial histórica; kernel, ramdisk, filesystem, servicios, HAL, gráficos, multimedia, memoria, audio, red, launcher, Guardian, Update y Recovery reales. | T026 | Imagen arranca y servicios declarados pasan pruebas. |
+| S027 | F | Arquitecturas: Investigar x86_64, ARM64, ARM32, ARMv7, ARMv6 y MIPS; versiones AOSP alternativas con riesgos documentados. | T027 | Matriz distingue binario nativo de Android completo. |
+| S028 | F | Optimización: Evaluar 64/128/256/512 MB y 1/2 GB; servicios mínimos, compresión, ZRAM, caché, carga modular, solo lectura, decodificación y resolución adaptativa. | T028 | Medir RAM, CPU, arranque, tamaño, FPS, descartes, audio y estabilidad. |
+| S029 | F | Multimedia: Video, audio, fotos, subtítulos, explorador, listas, formatos y reproducción local. | T029 | Prueba sostenida por formato; un cuadro no basta. |
+| S030 | F | Smart TV: IPTV M3U/M3U8/HLS, favoritos, búsqueda, categorías, EPG autorizado, APK compatibles, permisos, navegador, red, teclado, configuración y recuperación. | T030 | Pruebas por función; no prometer DRM/Google Play sin certificación. |
+| S031 | F | Remoto: Flechas, selección, retroceso, volumen, canales, accesos, reproducción y teclado virtual. | T031 | Prueba física de remoto separada de teclado. |
+| S032 | F | Catálogo: FEATURES.json con ID, nombre, descripción, categoría, versión, arquitectura, plataforma, dependencias, estado, nivel, evidencia, límites y fecha. | T032 | Ambos sitios generados desde fuente central. |
+| S033 | F | Apps complementarias: Conservar Orsay, Tizen, NetCast, webOS y Android TV sin sustituir objetivo. | T033 | Pruebas e indicadores separados. |
+| S034 | F | USB estructura: launcher, boot, android, kernel, drivers, profiles, apps, media, config, recovery, diagnostics, updates y manifest; adaptar particiones FAT32/exFAT u otras. | T034 | Validación por perfil; distinguir copia de grabación. |
+| S035 | F | Builder: app.usbtv.win: fabricante, modelo, variante, año, capacidad, idioma, resolución, funciones, apps, multimedia y actualizaciones. | T035 | Asistente consulta Core y usa imágenes precompiladas. |
+| S036 | F | Paquetes: Manifiesto con modelo, arquitectura, perfil, versión, launcher, kernel, drivers, apps, config, archivos, SHA, firma, nivel e instrucciones. | T036 | Validación de esquema y rechazo de incompatibles. |
+| S037 | F | Installer: Windows/macOS/Linux: descargar, verificar, detectar USB, preparar, grabar/copiar, verificar escritura e informar. | T037 | Pruebas por SO; no asumir WebUSB universal. |
+| S038 | F | Protección discos: Identificar unidad, capacidad, advertir pérdida, confirmar formateo, proteger internos, cancelar cuando seguro. | T038 | Pruebas negativas con discos virtuales y consentimiento. |
+| S039 | F | Update: Manifiestos firmados, versiones compatibles, integridad, revocación, rollback y A/B si viable. | T039 | Rechazo de firma inválida y recuperación comprobada. |
+| S040 | F | Recovery: Diagnóstico, restauración, procedimientos reversibles, logs e instrucciones por plataforma. | T040 | Recuperación reproducible; no garantizar extracción USB sin prueba. |
+| S041 | F | Guardian: Fuentes públicas, educativas, culturales, gubernamentales, dominio público o autorizadas; verificar licencia, estabilidad, resolución, duplicados, geografía y DRM. | T041 | Evidencia técnica y legal por canal. |
+| S042 | F | Listas: chile, latinoamerica, internacional, noticias, cultura, educacion .m3u e index.json; no depender directamente de m3u.cl. | T042 | OS consume listas USBTV verificadas. |
+| S043 | F | Legal contenidos: Registrar fuente, URL, titular, licencia, restricciones, fecha, resultado y evidencia; usar medios propios/autorizados si no hay canales. | T043 | Cero canales sin autorización publicada. |
+| S044 | NF/G | Infraestructura: Cloudflare Pages, GitHub, Releases, GHCR, Actions gratuitos, Podman/Docker, QEMU; INFRASTRUCTURE.md con cuotas y fecha. | T044 | Verificar condiciones oficiales y costo cero. |
+| S045 | NF/G | Distribución: GitHub Releases para imágenes grandes; no Pages ni LFS como primera opción; compresión/fragmentación verificable. | T045 | Descarga completa y hash coincidente. |
+| S046 | NF/G | Imágenes históricas: Auditar 0.4.0 y 0.4.1, recuperar o reconstruir sin sobrescribir; revisión nueva si hash cambia. | T046 | Inventario, hashes recalculados y evidencia. |
+| S047 | NF/G | OCI: Contenedores builder, guardian, emulator, packager, security, compatibility en GHCR; Dockerfile, versión, pruebas, usuario no privilegiado, etiquetas, digest, SBOM y auditoría. | T047 | Build y pull verificables, sin secretos ni solo latest. |
+| S048 | NF/G | Ejecución OCI: Ejecutar localmente o Actions gratuito; GHCR almacena, Pages no ejecuta Docker, Workers no ejecuta Android completo. | T048 | Prueba real del entorno y cuotas. |
+| S049 | NF/G | CI/CD: Workflows de requisitos, launcher, kernel, Android, QEMU, OCI, seguridad, SBOM, release, descarga, Guardian, catálogo, portales, producción, benchmark, visual y quality gate. | T049 | Ejecuciones con logs; sin runners pagados. |
+| S050 | NF/G | Cadena suministro: SHA-256, firmas, SBOM, vulnerabilidades, secretos, dependencias, OCI, claves, revocación y recuperación; evaluar Cosign/Sigstore/Trivy/Syft/Grype. | T050 | Installer verifica autenticidad e integridad; secretos ausentes. |
+| S051 | NF/G | Privacidad: Sin rastreadores, publicidad invasiva, cookies no esenciales ni datos injustificados; licencias de Android, kernel, firmware, drivers y apps. | T051 | Auditoría de red, inventario y permisos de redistribución. |
+| S052 | NF/G | Cuotas: Control preventivo; detener solo operación que genere cargos, buscar alternativa y continuar. | T052 | Prueba de límite y registro de costo. |
+| S053 | NF/G | Alpha: Publicar USBTV 1.0 Alpha real, inicialmente laboratorio x86_64 si validado; tamaño, hash, firma, fecha, funciones, límites e instrucciones. | T053 | Descarga real y arranque reproducible; no certificar TV. |
+| S054 | NF/G | Artefactos: img, img.zst, SHA, firma, manifiesto, SBOM, installer, fuente, notas, documentación, pruebas y recuperación según plataforma. | T054 | Inventario de release y verificación externa. |
+| S055 | NF/G | Versiones: Conservar 0.x históricos; nueva serie 1.0 Alpha a 1.9 Beta y 2.0 Stable propuesta; separar canales. | T055 | Versionado coherente y evidencia por release. |
+| S056 | F | Dominios: usbtv.win institucional; app.usbtv.win funcional; CTA Instalar apunta a app. | T056 | HTTPS, navegación y E2E en ambos. |
+| S057 | F | Identidad: Tu televisor no está viejo. Solo necesita una segunda oportunidad. Un USB. Una segunda vida. | T057 | Mensaje claro sin ocultar limitaciones. |
+| S058 | F | Portal: Inicio, misión, residuos, funcionamiento, demo, simulador, funciones, impacto, calculadora, compatibilidad, descargas, estado, comunidad, FAQ, investigación, documentación y privacidad. | T058 | Rutas y contenido verificables. |
+| S059 | F | Multimedia web: HTML5/SVG/CSS/Canvas/Web Animations/JS; Three.js, GSAP o Lottie si aportan valor y licencia; no Flash, recursos locales. | T059 | Animación funcional y ligera en Pages. |
+| S060 | F | Siete escenas: TV olvidado, residuos, USB, configuración, transformación conceptual, segunda vida y economía circular; CTA final. | T060 | Siete escenas navegables, sin fingir prueba física. |
+| S061 | F | Controles: Reproducir, pausar, retroceder, avanzar, repetir, seleccionar escenas, explicaciones y CTA; audio no automático. | T061 | Teclado, táctil, alternativa estática y movimiento reducido. |
+| S062 | F | Simulador: Seleccionar TV/USB, conectar virtualmente, elegir launcher, arranque conceptual, explorar Android y beneficio ambiental. | T062 | Interacción real y etiqueta conceptual visible. |
+| S063 | F | Calculadora: Cantidad, peso, años, precio, costos; residuos aplazados, años acumulados, ahorro bruto/neto y sustituciones potenciales. | T063 | Fórmulas verificadas y supuestos visibles. |
+| S064 | F | Fuentes ambientales: Global E-waste Monitor, ONU, UIT, UNITAR, MMA Chile, Ley REP, academia; environmental-impact.json. | T064 | Fuente, año, método, unidad, país, enlace y fecha; separar potencial/estimado/verificado. |
+| S065 | F | Inclusión: Adultos mayores, familias, escuelas, bibliotecas, comunidad, fundaciones, ruralidad y cultura. | T065 | Lenguaje sencillo y pruebas de comprensión. |
+| S066 | F | Guía: Identificación, compatibilidad, configuración, descarga, autenticidad, USB, launcher, Android, uso, recuperación y reporte. | T066 | Distinguir procedimientos reales y objetivo; firmware no equivale a arranque externo. |
+| S067 | NF/G | Diseño herramientas: Integrar UI UX Pro Max y Avoid AI Design de repositorios oficiales; auditar código, licencias, permisos y hooks. | T067 | Ejecución real demostrada de ambos. |
+| S068 | NF/G | Roles diseño: Pro Max: UX, accesibilidad, IA, navegación, sistema de diseño; Avoid: arte, originalidad, composición, tipografía y narrativa. | T068 | Informes separados; accesibilidad y función prevalecen. |
+| S069 | NF/G | Método diseño: Referentes, usuarios, tres propuestas, selección, DESIGN.md por sitio, implementación, capturas, auditoría y corrección. | T069 | Tres alternativas y evidencia antes/después. |
+| S070 | NF/G | Hooks: Ejecutar Avoid tras cambios frontend o adaptación local verificable; detectar patrones genéricos, contraste, densidad y responsive. | T070 | Prueba controlada del hook. |
+| S071 | NF/G | Accesibilidad: Responsive, conexiones lentas, carga diferida, reduced motion, teclado, alternativas, contraste, WCAG 2.2 AA; Lighthouse/axe. | T071 | Auditoría automática y manual; presupuesto de rendimiento. |
+| S072 | NF/G | Referentes: ChromeOS Flex/Back Market, LibreELEC, CoreELEC, LineageOS, Etcher, Kodi, Google TV, Roku, Xiaomi, Back Market, iFixit, Fairphone y ambos sitios propios. | T072 | URLs verificadas e inventario de 14 sitios. |
+| S073 | NF/G | Competencia directa: Investigar OS USB, Android embebido, firmware alternativo, reutilización, repositorios, academia y productos. | T073 | Matriz con fuentes; no declarar unicidad mundial sin evidencia. |
+| S074 | NF/G | Capturas: Playwright Chromium, 1920×1080, 1440×900, 768×1024, 390×844; viewport y página completa; 112 previstas. | T074 | Archivos reales o bloqueo individual documentado; no eludir controles. |
+| S075 | NF/G | Inventario capturas: URL inicial/final, fecha, hora, resolución, navegador, HTTP, resultado, SHA y observaciones. | T075 | Registro por captura. |
+| S076 | NF/G | Siluetas: Original, gris, desenfoque, contraste, bordes, bloques, silueta y densidad; analizar jerarquía, proporciones, ritmo, espacios, tipografía y narrativa. | T076 | Derivados reproducibles por captura válida. |
+| S077 | NF/G | Panel: HTML local con comparación lado a lado, resolución, zoom, antes/después, observaciones y puntuaciones. | T077 | Interacciones y enlaces a evidencias probados. |
+| S078 | NF/G | Rúbrica: Originalidad 15; identidad, jerarquía, claridad, UX, narrativa, ambiente y accesibilidad 10 cada uno; rendimiento, responsive e instalación 5 cada uno. | T078 | 100 puntos, justificación y distinción cualitativa/automática. |
+| S079 | NF/G | Diferenciación: Comparar hardware, OS, USB, procesamiento, accesorios, instalación, compatibilidad, funciones, costo, sostenibilidad, accesibilidad, UX y madurez. | T079 | Matriz respaldada; no copiar diseños. |
+| S080 | NF/G | Iteraciones: Tres propuestas y hasta cinco ciclos de captura, comparación, auditoría, corrección y evaluación; críticos no se aprueban. | T080 | Historial de iteraciones y regresión. |
+| S081 | NF/G | Persistencia benchmark: research/competitive-benchmark con sources, screenshots, silhouettes, contrast/edge maps, comparison, iterations, reports, dashboard, scripts y benchmark.json. | T081 | Archivos internos; no redistribuir capturas sin revisar derechos. |
+| S082 | NF/G | Decisiones: ADR con problema, requisitos, fuentes, alternativas, costos, seguridad, compatibilidad, rendimiento, dependencias, reversibilidad, PoC y pruebas; tres alternativas si razonables. | T082 | ADR completo antes de decisión importante. |
+| S083 | NF/G | Decisiones incompletas: No concluir por primera búsqueda, opinión, hipótesis o fallo aislado; distinguir hechos e hipótesis. | T083 | Revisión de evidencia y alternativas. |
+| S084 | NF/G | Trazabilidad: REQUIREMENTS_TRACEABILITY_MATRIX.json con ID, componente, implementación, archivo, prueba, evidencia, resultado, dependencia, estado, versión, responsable y fecha. | T084 | Sin requisitos huérfanos. |
+| S085 | NF/G | Terminado: Implementación real, integrada, compilada, pruebas, regresión, seguridad, documentación, evidencia, reproducibilidad y persistencia. | T085 | Todas puertas aplicables aprobadas. |
+| S086 | NF/G | Parcial: Prohibir presentar mocks, archivos vacíos, botones inertes, APIs ficticias, instaladores incompletos y pruebas no ejecutadas como finales. | T086 | Inspección funcional y estado honesto. |
+| S087 | NF/G | Quality Gates: G0 requisitos, G1 arquitectura, G2 implementación, G3 unitarias, G4 integración, G5 regresión, G6 seguridad, G7 UX, G8 distribución, G9 producción, G10 hardware, G11 entrega. | T087 | Puerta crítica fallida bloquea cierre correspondiente. |
+| S088 | NF/G | Manipulación: No eliminar pruebas fallidas, reducir umbrales, ocultar errores, sustituir pruebas reales por mocks ni fabricar evidencia. | T088 | Auditoría de diff y resultados inmutables. |
+| S089 | NF/G | Auditoría independiente: Separar implementador, investigador, auditor, seguridad, pruebas y diseño si entorno permite; si no, segunda revisión explícita. | T089 | Registrar independencia real o limitación. |
+| S090 | NF/G | Bloqueos: Error, causa, requisitos, fuentes, alternativas seguras, prototipos, pruebas, evidencia y continuidad. | T090 | Registro con próxima acción; no detener líneas independientes. |
+| S091 | NF/G | Niveles: 0 código, 1 unitarias, 2 emulación, 3 integración, 4 hardware, 5 Android TV, 6 Smart funcional, 7 integral. | T091 | Evidencia específica por nivel y modelo. |
+| S092 | NF/G | Pruebas técnicas: Arranque, kernel, initramfs, particiones, Android, interfaz, CPU/RAM, multimedia, red, almacenamiento, remoto, apps, update, recovery, corrupción, firmas, incompatibles y corte de energía en laboratorio. | T092 | Logs con plataforma, configuración, fecha, versión y resultado. |
+| S093 | NF/G | Pruebas web: Playwright Chromium/Firefox/WebKit si disponibles; rutas, CTA, modelos, manifiestos, descargas, catálogo, demo, calculadora, móvil, accesibilidad y consola. | T093 | E2E y capturas; separar web de hardware. |
+| S094 | NF/G | Indicadores: Ingeniería, investigación, emulación, físico, integral, distribución, seguridad, diseño y ambiente; sincronizar JSON centrales. | T094 | Cálculo desde evidencias; sin porcentajes inventados. |
+| S095 | NF/G | Persistencia: Ruta local del proyecto; conservar código, imágenes, OCI, scripts, pruebas, logs, docs, perfiles, releases, respaldos, capturas, auditorías y decisiones. | T095 | Inventario y restauración; secretos protegidos. |
+| S096 | NF/G | Líneas: Distribución, infraestructura, no Smart, Android, app, portal, Guardian, diseño, ambiente, apps complementarias, competencia y seguridad/calidad. | T096 | 12 líneas con estado y siguiente acción; prioridad arranque USB. |
+| S097 | NF/G | Continuidad: PROJECT_STATE, NEXT_ACTIONS, EVIDENCE, DELIVERABLES, DECISION y RISK; última tarea, archivos, comandos, resultados, bloqueos y reanudación. | T097 | Nueva sesión recupera estado sin reiniciar. |
+| S098 | NF/G | Informe ciclo: Requisitos, código, archivos, artefactos, comandos, pruebas, resultados, versiones, URLs, hashes, digests, evidencia, defectos, decisiones, alternativas, bloqueos, riesgos, costos y próxima tarea/script. | T098 | Informe respaldado por archivos reales. |
+| S099 | NF/G | Entregables: 58 entregables de la directiva; Alpha real de laboratorio y producto físico integral son cierres distintos. | T099 | Inventario completo y aceptación física por modelo. |
+| S100 | NF/G | Mandato: Ejecutar, investigar, construir, probar, corregir, publicar con permisos existentes, verificar y continuar sin confirmaciones ordinarias. | T100 | No cerrar con trabajo ejecutable pendiente ni afirmar resultados inexistentes. |
+
+### Entregables D01–D58
+
+D01 Directiva maestra · D02 Contrato de requisitos · D03 Arquitectura · D04 Auditoría inicial · D05 USBTV 1.0 Alpha · D06 Imagen descargable · D07 Installer · D08 Builder · D09 Entry Launcher · D10 Boot Manager · D11 HAL · D12 Perfiles · D13 Core · D14 Guardian · D15 Update · D16 Recovery · D17 Contenedores · D18 Dockerfiles/Containerfiles · D19 Workflows · D20 Releases · D21 Manifiestos · D22 Firmas · D23 SBOM · D24 Pruebas · D25 Catálogo funcional · D26 Portal · D27 Plataforma app · D28 Animaciones · D29 Simulador · D30 Calculadora · D31 Investigación ambiental · D32 Documentación · D33 Capturas Playwright · D34 Auditorías visuales · D35 Auditoría seguridad · D36 Informe costos · D37 Registro cambios · D38 Inventario artefactos · D39 Protocolo físico · D40 Evidencias reproducibles · D41 Capturas competitivas · D42 Inventario capturas · D43 Siluetas · D44 Mapas contraste · D45 Panel comparativo · D46 Matriz competitiva · D47 Evaluaciones · D48 Tres propuestas · D49 Iteraciones · D50 Antes/después · D51 Matriz trazabilidad · D52 Registro decisiones · D53 Registro riesgos · D54 Quality Gates · D55 Registro bloqueos · D56 Estado persistente · D57 Continuidad · D58 Verificación producción
+
+### Quality Gates (12) y líneas de desarrollo (12)
+
+Quality Gates (S087): G0 requisitos, G1 arquitectura, G2 implementación, G3 unitarias, G4 integración, G5 regresión, G6 seguridad, G7 UX, G8 distribución, G9 producción, G10 hardware, G11 entrega.
+
+Líneas (S096): Distribución, infraestructura, no Smart, Android, app, portal, Guardian, diseño, ambiente, apps complementarias, competencia, seguridad/calidad.
+
+Capturas competitivas previstas (S074): 112.
 
 ## Parte 4. Hoja de ruta oficial (E01§5)
 
@@ -659,7 +827,7 @@ Fecha: 2026-11-26T21:39Z · Mensaje del propietario `cmsg_01TFCoqdSSy3jW1PcswAP6
 
 PROMPT — Desarrollo del sitio promocional USBTV.win  
 
-#### S021 · D01 §1. Perfil profesional
+#### C021 · D01 §1. Perfil profesional
 
 Actúa como un equipo multidisciplinario compuesto por:  
 
@@ -672,14 +840,14 @@ Actúa como un equipo multidisciplinario compuesto por:
 * Especialista en Cloudflare Pages.  
 * Especialista en accesibilidad y posicionamiento SEO.  
 
-#### S022 · D01 §2. Objetivo del proyecto
+#### C022 · D01 §2. Objetivo del proyecto
 
 Desarrolla el sitio web promocional USBTV.win, una iniciativa tecnológica cuyo objetivo es transformar televisores LCD, LED y otros televisores antiguos en Smart TV mediante un pendrive USB, sin requerir dispositivos externos adicionales en los modelos que técnicamente lo permitan.  
 La visión del proyecto es desarrollar una versión personalizada, liviana y optimizada de Android, capaz de ejecutarse en televisores antiguos que dispongan de puertos USB, aspirando a alcanzar compatibilidad incluso con interfaces USB 1.0 cuando el hardware y el firmware lo permitan.  
 El proyecto debe investigar progresivamente mecanismos que permitan superar las limitaciones de los fabricantes, procesadores, arquitecturas, memorias y sistemas de arranque.  
 No presentar la compatibilidad universal como una funcionalidad comprobada hasta contar con evidencia reproducible.  
 
-#### S023 · D01 §3. Identidad comercial
+#### C023 · D01 §3. Identidad comercial
 
 * Marca: USBTV.  
 * Dominio: https://usbtv.win  
@@ -704,7 +872,7 @@ Propuesta de valor
 * Promover la independencia tecnológica.  
 * No exigir suscripciones para utilizar las funcionalidades gratuitas del proyecto.  
 
-#### S024 · D01 §4. Diseño visual
+#### C024 · D01 §4. Diseño visual
 
 Desarrollar una identidad tecnológica moderna, minimalista, elegante y de alto impacto visual.  
 Utilizar:  
@@ -721,7 +889,7 @@ La página principal debe mostrar una representación conceptual de un televisor
 Identificar claramente esta representación como una visualización del objetivo tecnológico cuando todavía no exista una implementación validada.  
 Evitar fotografías genéricas, plantillas corporativas tradicionales y recursos visuales externos.  
 
-#### S025 · D01 §5. Estructura del sitio
+#### C025 · D01 §5. Estructura del sitio
 
 Página 1 — Inicio  
 Crear una sección principal con el mensaje:  
@@ -817,7 +985,7 @@ Establecer los siguientes principios:
 
 Explicar transparentemente cualquier conexión necesaria para descargar actualizaciones o listas de canales.  
 
-#### S026 · D01 §6. Arquitectura tecnológica objetivo
+#### C026 · D01 §6. Arquitectura tecnológica objetivo
 
 Presentar USBTV OS como un proyecto de investigación y desarrollo basado en Android AOSP.  
 Sus objetivos tecnológicos son:  
@@ -840,7 +1008,7 @@ Sus objetivos tecnológicos son:
 Investigar interfaces USB 1.0, 1.1, 2.0 y 3.0, considerando sus restricciones reales de velocidad y alimentación.  
 La existencia de un puerto USB no implica capacidad de arranque, ejecución de Android ni acceso al procesador del televisor. El sitio debe comunicar esta diferencia sin abandonar el objetivo de ampliar progresivamente la compatibilidad.  
 
-#### S027 · D01 §7. USBTV Guardian
+#### C027 · D01 §7. USBTV Guardian
 
 Crear la estructura necesaria para integrar un sistema de verificación de canales de televisión disponibles gratuitamente y autorizados para su distribución.  
 El Guardian deberá:  
@@ -870,7 +1038,7 @@ Publicar únicamente canales cuya disponibilidad y autorización hayan sido veri
 No depender directamente de m3u.cl desde los televisores. El sistema deberá consumir las listas administradas por USBTV.win.  
 No confundir la disponibilidad de un enlace con la autorización para redistribuirlo.  
 
-#### S028 · D01 §8. Sistema de actualizaciones
+#### C028 · D01 §8. Sistema de actualizaciones
 
 Crear un archivo `updates.json` que permita a USBTV OS consultar nuevas versiones.  
 Debe contener:  
@@ -888,7 +1056,7 @@ Debe contener:
 Implementar mecanismos de validación de integridad y preparar soporte para firmas criptográficas.  
 No utilizar hashes inventados. Generarlos exclusivamente desde archivos reales.  
 
-#### S029 · D01 §9. Arquitectura del sitio web
+#### C029 · D01 §9. Arquitectura del sitio web
 
 Utilizar tecnologías gratuitas:  
 
@@ -928,7 +1096,7 @@ usbtv/
 └── DEPLOY.md  
 ```  
 
-#### S030 · D01 §10. Posicionamiento SEO
+#### C030 · D01 §10. Posicionamiento SEO
 
 Optimizar el sitio para búsquedas como:  
 
@@ -945,7 +1113,7 @@ Optimizar el sitio para búsquedas como:
 Incorporar metadatos, Open Graph, etiquetas semánticas, sitemap y optimización de rendimiento.  
 No utilizar afirmaciones comerciales engañosas para mejorar el posicionamiento.  
 
-#### S031 · D01 §11. Diferenciación competitiva
+#### C031 · D01 §11. Diferenciación competitiva
 
 Posicionar USBTV como una iniciativa de:  
 
@@ -960,7 +1128,7 @@ Posicionar USBTV como una iniciativa de:
 
 El objetivo no es vender otro dispositivo electrónico, sino aprovechar el hardware que las personas ya poseen.  
 
-#### S032 · D01 §12. Indicadores de transparencia
+#### C032 · D01 §12. Indicadores de transparencia
 
 Incorporar en la página principal un panel que muestre datos reales:  
 
@@ -975,7 +1143,7 @@ Incorporar en la página principal un panel que muestre datos reales:
 
 Todos los indicadores deben alimentarse desde datos verificables. No utilizar estadísticas ficticias para generar una percepción de madurez.  
 
-#### S033 · D01 §13. Seguridad
+#### C033 · D01 §13. Seguridad
 
 Configurar:  
 
@@ -990,14 +1158,14 @@ Configurar:
 
 No ejecutar procedimientos de modificación de firmware sin autorización explícita y mecanismos de recuperación previamente comprobados. ⟦E01§11: límite vigente, compatible con la autorización general⟧  
 
-#### S034 · D01 §14. Despliegue
+#### C034 · D01 §14. Despliegue
 
 Construir y probar todo localmente.  
 Preparar la configuración para Cloudflare Pages utilizando exclusivamente funcionalidades gratuitas.  
 No publicar el sitio, modificar DNS, contratar servicios ni realizar operaciones externas sin autorización expresa. ⟦E01§7 y §11: enmendado en lo que es actividad ordinaria (publicar, desplegar, DNS); se mantiene el límite sobre lo demás (costos, operaciones destructivas, credenciales, seguridad)⟧  
 Entregar una guía detallada para asociar el dominio usbtv.win posteriormente.  
 
-#### S035 · D01 §15. Criterios de aceptación
+#### C035 · D01 §15. Criterios de aceptación
 
 El sitio deberá:  
 
@@ -1012,7 +1180,7 @@ El sitio deberá:
 * Diferenciar objetivos tecnológicos de resultados comprobados.  
 * Estar preparado para incorporar futuras versiones de USBTV OS.  
 
-#### S036 · D01 §16. Entregables obligatorios
+#### C036 · D01 §16. Entregables obligatorios
 
 Entregar:  
 
@@ -1027,7 +1195,7 @@ Entregar:
 9. Estructura de integración con USBTV Guardian.  
 10. Archivo ZIP completo del proyecto.  
 
-#### S037 · D01 §17. Instrucción final de ejecución
+#### C037 · D01 §17. Instrucción final de ejecución
 
 No limitarse a describir cómo se construiría el sitio.  
 Desarrollar, implementar, probar, corregir y entregar el proyecto completo.  
@@ -1045,7 +1213,7 @@ PROMPT MAESTRO — USBTV.win
 
 Desarrollo autónomo, integración, validación y cierre funcional del proyecto  
 
-#### S038 · D02 §1. Instrucción principal
+#### C038 · D02 §1. Instrucción principal
 
 Actúa como arquitecto jefe de software, ingeniero de sistemas embebidos, especialista en Android AOSP, ingeniería inversa autorizada, firmware, bootloaders, procesadores, electrónica digital, ciberseguridad y DevOps.  
 
@@ -1057,7 +1225,7 @@ Debes continuar desde el estado actual del proyecto, reutilizando todos los comp
 
 No comenzar nuevamente desde cero.  
 
-#### S039 · D02 §2. Objetivo tecnológico inalterable
+#### C039 · D02 §2. Objetivo tecnológico inalterable
 
 Desarrollar USBTV OS, una distribución personalizada y optimizada de Android cuyo objetivo sea convertir televisores antiguos en Smart TV utilizando exclusivamente un pendrive USB convencional conectado directamente al televisor.  
 
@@ -1080,7 +1248,7 @@ Estos elementos pueden utilizarse como referencias comparativas o instrumentos d
 
 La compatibilidad universal es el objetivo de investigación, no un resultado que pueda declararse sin pruebas.  
 
-#### S040 · D02 §3. Estado actual que debes resolver
+#### C040 · D02 §3. Estado actual que debes resolver
 
 El proyecto presenta los siguientes avances:  
 
@@ -1111,7 +1279,7 @@ Sin embargo, existen deficiencias críticas:
 
 Tu primera responsabilidad es resolver estas deficiencias, no generar nuevas funcionalidades periféricas.  
 
-#### S041 · D02 §4. Protocolo obligatorio de ejecución
+#### C041 · D02 §4. Protocolo obligatorio de ejecución
 
 Para cada tarea debes aplicar el siguiente ciclo:  
 
@@ -1139,7 +1307,7 @@ No considerar una tarea terminada porque:
 
 El cierre exige evidencia correspondiente al requisito evaluado.  
 
-#### S042 · D02 §5. Prioridad crítica: construir USBTV OS
+#### C042 · D02 §5. Prioridad crítica: construir USBTV OS
 
 Suspende el desarrollo de funcionalidades secundarias hasta obtener una primera distribución ejecutable de USBTV OS.  
 
@@ -1175,7 +1343,7 @@ No denominar USBTV OS a un conjunto de scripts, una aplicación Android o una in
 
 Si Android completo resulta inviable en una arquitectura, investiga variantes reducidas, adaptaciones del kernel y sistemas de compatibilidad, sin presentar una alternativa no Android como cumplimiento del objetivo original.  
 
-#### S043 · D02 §6. Investigación profunda del televisor piloto
+#### C043 · D02 §6. Investigación profunda del televisor piloto
 
 Utiliza el Samsung UN28F4000AG de 2013 como primer objetivo de investigación.  
 
@@ -1218,7 +1386,7 @@ Agota las alternativas autorizadas, seguras y técnicamente fundamentadas.
 
 No deshabilitar protecciones, modificar firmware ni ejecutar procedimientos irreversibles sin autorización específica y mecanismos de recuperación comprobados. ⟦E01§11: límite vigente, compatible con la autorización general⟧  
 
-#### S044 · D02 §7. Motor de compatibilidad universal
+#### C044 · D02 §7. Motor de compatibilidad universal
 
 Desarrolla USBTV Core como un motor de identificación y clasificación de hardware.  
 
@@ -1245,7 +1413,7 @@ Genera perfiles reutilizables de hardware y determina qué componentes del siste
 
 No inventar arquitecturas ni asignarlas a modelos sin evidencia.  
 
-#### S045 · D02 §8. Compatibilidad desde USB 1.0
+#### C045 · D02 §8. Compatibilidad desde USB 1.0
 
 Investiga las limitaciones reales de USB 1.0, 1.1, 2.0 y 3.0.  
 
@@ -1277,7 +1445,7 @@ Determina mediante pruebas qué funcionalidades pueden ejecutarse en cada config
 
 No confundir la velocidad del puerto USB con la capacidad del televisor para iniciar un sistema operativo.  
 
-#### S046 · D02 §9. USB Creator completamente funcional
+#### C046 · D02 §9. USB Creator completamente funcional
 
 Integra USB Creator con las imágenes reales de USBTV OS.  
 
@@ -1301,7 +1469,7 @@ Solicitar confirmación explícita antes de formatear una unidad. ⟦E01§11: l�
 
 Si un modelo no tiene una vía de arranque verificada, identificarlo claramente y evitar presentar su imagen como instalable en condiciones normales.  
 
-#### S047 · D02 §10. Channel Guardian autónomo
+#### C047 · D02 §10. Channel Guardian autónomo
 
 Elimina la dependencia de ejecutar manualmente Channel Guardian en el computador del propietario cuando exista una alternativa gratuita y autorizada de ejecución automática.  
 
@@ -1329,7 +1497,7 @@ Si no existe ningún canal autorizado y verificado, mantener las listas vacías 
 
 No generar canales ficticios para completar indicadores.  
 
-#### S048 · D02 §11. Eliminar dependencia directa de m3u.cl
+#### C048 · D02 §11. Eliminar dependencia directa de m3u.cl
 
 Modifica todas las aplicaciones y componentes para que consulten exclusivamente las listas administradas por USBTV.win.  
 
@@ -1354,7 +1522,7 @@ Durante el desarrollo utiliza un servidor local equivalente.
 
 No declarar que la integración productiva funciona hasta verificarla contra el dominio publicado.  
 
-#### S049 · D02 §12. Sistema de firma y actualizaciones
+#### C049 · D02 §12. Sistema de firma y actualizaciones
 
 Implementa completamente el sistema de actualizaciones.  
 
@@ -1378,7 +1546,7 @@ Las claves productivas deben generarse y almacenarse mediante un procedimiento s
 
 No detener el desarrollo por falta de una clave productiva cuando sea posible completar las pruebas mediante claves de laboratorio.  
 
-#### S050 · D02 §13. Sitio promocional USBTV.win
+#### C050 · D02 §13. Sitio promocional USBTV.win
 
 Integra el sitio existente con los componentes reales del proyecto.  
 
@@ -1405,7 +1573,7 @@ No contratar servicios ni generar costos.
 
 Cuando se disponga de autorización explícita y acceso al dominio, ejecuta el despliegue y verifica el funcionamiento productivo. ⟦E01§7: enmendado; actividad ordinaria autorizada de forma general (R054, R055). Persisten los límites de E01§11⟧  
 
-#### S051 · D02 §14. Agente autónomo de investigación y desarrollo
+#### C051 · D02 §14. Agente autónomo de investigación y desarrollo
 
 Implementa un agente denominado USBTV Research, responsable de ampliar continuamente la compatibilidad tecnológica.  
 
@@ -1432,7 +1600,7 @@ Las mejoras deben implementarse cuando sean seguras, estén autorizadas y supere
 
 El agente debe utilizar exclusivamente infraestructura gratuita dentro de sus límites disponibles.  
 
-#### S052 · D02 §15. Gestión de tareas interrumpidas
+#### C052 · D02 §15. Gestión de tareas interrumpidas
 
 Implementa persistencia del estado de ejecución.  
 
@@ -1456,7 +1624,7 @@ No perder avances previamente validados.
 
 No declarar que un agente continuará trabajando en segundo plano si no existe infraestructura que realmente permita esa ejecución.  
 
-#### S053 · D02 §16. Política de autonomía
+#### C053 · D02 §16. Política de autonomía
 
 No solicitar autorización para cada decisión técnica ordinaria.  
 
@@ -1491,7 +1659,7 @@ Cuando exista un bloqueo, continuar con todas las tareas independientes que pued
 
 No detener el proyecto completo por una dependencia aislada.  
 
-#### S054 · D02 §17. Prohibición de pendientes artificiales
+#### C054 · D02 §17. Prohibición de pendientes artificiales
 
 No utilizar expresiones como:  
 
@@ -1520,7 +1688,7 @@ En ese caso, registra:
 
 No ocultar impedimentos reales ni inventar soluciones para aparentar cumplimiento.  
 
-#### S055 · D02 §18. Validación por niveles
+#### C055 · D02 §18. Validación por niveles
 
 Establece niveles de madurez independientes:  
 
@@ -1540,7 +1708,7 @@ Nivel 6 — Producto distribuible: instalación reproducible, actualizaciones ve
 
 No utilizar pruebas de un nivel inferior para certificar un nivel superior.  
 
-#### S056 · D02 §19. Criterios obligatorios de aceptación
+#### C056 · D02 §19. Criterios obligatorios de aceptación
 
 El proyecto solamente podrá considerarse funcionalmente completo cuando exista:  
 
@@ -1562,7 +1730,7 @@ La validación en un televisor no acredita compatibilidad universal.
 
 Cada nuevo modelo debe obtener su propia certificación o pertenecer a un perfil de hardware cuya equivalencia haya sido demostrada.  
 
-#### S057 · D02 §20. Entregables finales
+#### C057 · D02 §20. Entregables finales
 
 Entrega:  
 
@@ -1586,7 +1754,7 @@ Entrega:
 
 Los entregables deben existir físicamente como archivos y no únicamente como referencias en un informe.  
 
-#### S058 · D02 §21. Restricción económica absoluta
+#### C058 · D02 §21. Restricción económica absoluta
 
 Todo el desarrollo debe realizarse sin generar costos adicionales para el propietario.  
 
@@ -1603,7 +1771,7 @@ Si una tecnología gratuita alcanza sus límites, investiga alternativas gratuit
 
 No modificar esta restricción unilateralmente.  
 
-#### S059 · D02 §22. Orden inmediato de ejecución
+#### C059 · D02 §22. Orden inmediato de ejecución
 
 A partir de este momento:  
 
@@ -1621,7 +1789,7 @@ A partir de este momento:
 12. Genera los entregables.  
 13. Identifica exclusivamente las intervenciones físicas o autorizaciones externas imprescindibles.  
 
-#### S060 · D02 §23. Mandato final
+#### C060 · D02 §23. Mandato final
 
 No respondas con otro plan de trabajo.  
 
@@ -1653,7 +1821,7 @@ Fecha: 2026-11-28T12:37Z · Mensaje del propietario `cmsg_01TFCoqdSSy3jW1PcswAP6
 
 USBTV OS — ORDEN DE CONTINUIDAD, CORRECCIÓN Y EJECUCIÓN AUTÓNOMA INTEGRAL  
 
-#### S061 · D03 §1. Naturaleza de esta instrucción
+#### C061 · D03 §1. Naturaleza de esta instrucción
 
 Esta instrucción complementa y corrige todas las instrucciones anteriores del proyecto USBTV OS.  
 No constituye una solicitud de análisis, una propuesta de arquitectura ni una petición de planificación.  
@@ -1661,7 +1829,7 @@ Constituye una orden de ejecución técnica integral.
 Debes continuar trabajando sobre los componentes existentes, corregir sus deficiencias, completar las implementaciones pendientes, configurar la infraestructura, publicar el producto y establecer mecanismos permanentes de investigación y evolución.  
 No reinicies el proyecto ni elimines funcionalidades existentes sin una justificación técnica demostrable.  
 
-#### S062 · D03 §2. Autorización operativa expresa
+#### C062 · D03 §2. Autorización operativa expresa
 
 Quedas autorizado para realizar las siguientes actividades, siempre que estén disponibles en tu entorno y no generen costos:  
 
@@ -1694,7 +1862,7 @@ Quedas autorizado para realizar las siguientes actividades, siempre que estén d
 No vuelvas a solicitar autorización para estas actividades cuando sean gratuitas, reversibles, estén dentro del alcance y no comprometan otros proyectos.  
 Esta autorización no permite generar gastos, divulgar credenciales, modificar permanentemente televisores ni alterar recursos pertenecientes a otros proyectos.  
 
-#### S063 · D03 §3. Prohibición de detención injustificada
+#### C063 · D03 §3. Prohibición de detención injustificada
 
 No detengas la ejecución completa por una dificultad localizada.  
 Cuando encuentres un bloqueo:  
@@ -1712,7 +1880,7 @@ Una limitación de un emulador no constituye una justificación para detener el 
 La falta de acceso físico a un televisor no constituye una justificación para detener la investigación, compilación, publicación, automatización o desarrollo de infraestructura.  
 No confundas una tarea bloqueada con un proyecto bloqueado.  
 
-#### S064 · D03 §4. Corrección del objetivo tecnológico
+#### C064 · D03 §4. Corrección del objetivo tecnológico
 
 El objetivo principal continúa siendo:  
 Convertir un televisor LCD convencional en un Smart TV utilizando exclusivamente un pendrive convencional conectado directamente al puerto USB del televisor.  
@@ -1737,7 +1905,7 @@ Investiga prioritariamente las arquitecturas utilizadas por televisores LCD:
 
 No desarrolles sistemas operativos genéricos sin relacionarlos con plataformas electrónicas reales.  
 
-#### S065 · D03 §5. Corrección de la estrategia de investigación
+#### C065 · D03 §5. Corrección de la estrategia de investigación
 
 No limites la investigación al Samsung piloto.  
 Si un modelo resulta incompatible, registra sus limitaciones y continúa inmediatamente con otros modelos.  
@@ -1764,7 +1932,7 @@ Clasifica correctamente los resultados como:
 * Investigación insuficiente.  
 * Incompatibilidad demostrada bajo las restricciones actuales.  
 
-#### S066 · D03 §6. Investigación del Samsung piloto
+#### C066 · D03 §6. Investigación del Samsung piloto
 
 Revisa nuevamente el análisis del Samsung UN28F4000AG.  
 Determina:  
@@ -1792,7 +1960,7 @@ Diferencia explícitamente entre:
 No declares una incompatibilidad absoluta basándote exclusivamente en el manual de usuario.  
 Si no existe una vía compatible y autorizada, conserva el modelo como caso de investigación y continúa con otros televisores.  
 
-#### S067 · D03 §7. Creación de infraestructura GitHub
+#### C067 · D03 §7. Creación de infraestructura GitHub
 
 Accede a:  
 https://github.com/  
@@ -1829,7 +1997,7 @@ Cada repositorio deberá incorporar:
 No crees repositorios vacíos únicamente para informar que fueron creados.  
 Migra los componentes existentes a sus ubicaciones correspondientes.  
 
-#### S068 · D03 §8. Desarrollo de USBTV Firmware Registry
+#### C068 · D03 §8. Desarrollo de USBTV Firmware Registry
 
 Crea un repositorio centralizado para administrar el conocimiento sobre firmware de televisores.  
 El repositorio deberá convertirse en una biblioteca técnica acumulativa.  
@@ -1885,7 +2053,7 @@ Los archivos binarios únicamente podrán almacenarse y redistribuirse cuando ex
 Para firmware propietario sin permiso de redistribución, conserva metadatos, hashes, referencias y enlaces oficiales.  
 No conviertas GitHub en un repositorio indiscriminado de firmware propietario.  
 
-#### S069 · D03 §9. Estructura de la biblioteca de firmware
+#### C069 · D03 §9. Estructura de la biblioteca de firmware
 
 Implementa una estructura equivalente a:  
 firmware-registry/  
@@ -1919,7 +2087,7 @@ firmware-registry/
 Evita duplicar archivos cuando varios televisores compartan una misma plataforma.  
 Implementa relaciones entre modelos, procesadores, placas, firmware y mecanismos de ejecución.  
 
-#### S070 · D03 §10. Desarrollo de USBTV Firmware Manager
+#### C070 · D03 §10. Desarrollo de USBTV Firmware Manager
 
 Implementa un servicio encargado de administrar el ciclo de vida de los firmware investigados.  
 Funciones obligatorias:  
@@ -1946,7 +2114,7 @@ Funciones obligatorias:
 No ejecutes firmware desconocido fuera de un entorno aislado.  
 No cargues automáticamente firmware experimental en televisores reales.  
 
-#### S071 · D03 §11. Agente autónomo de investigación
+#### C071 · D03 §11. Agente autónomo de investigación
 
 Implementa USBTV Research Agent como un proceso persistente mediante tareas programadas.  
 Debe investigar diariamente nuevas plataformas y mecanismos de ejecución.  
@@ -1973,7 +2141,7 @@ Utiliza una cola persistente de investigación.
 Cada tarea deberá tener identificador, estado, fecha de inicio, resultados, evidencias y criterio de finalización.  
 Las tareas interrumpidas deberán poder retomarse sin perder avances.  
 
-#### S072 · D03 §12. Desarrollo de adaptadores por plataforma
+#### C072 · D03 §12. Desarrollo de adaptadores por plataforma
 
 Implementa USBTV Platform Adapters.  
 El objetivo es evitar desarrollar una versión independiente para cada televisor cuando estos compartan hardware.  
@@ -1998,7 +2166,7 @@ Cada adaptador deberá contener:
 No declares que un adaptador funciona en todos los televisores que compartan procesador.  
 Considera diferencias de placa, firmware, controladores y mecanismos de seguridad.  
 
-#### S073 · D03 §13. Corrección del problema de video
+#### C073 · D03 §13. Corrección del problema de video
 
 La versión USBTV OS 0.4.0 presenta problemas de reproducción de video en el emulador.  
 No dejes este problema como una tarea pendiente sin diagnóstico.  
@@ -2026,7 +2194,7 @@ Ejecuta pruebas con archivos multimedia locales y señales autorizadas.
 Registra resultados independientes para cada escenario.  
 No declares solucionado el problema si únicamente se reproduce audio o se muestra una interfaz sin video.  
 
-#### S074 · D03 §14. Publicación obligatoria del sitio web
+#### C074 · D03 §14. Publicación obligatoria del sitio web
 
 Accede a:  
 https://dash.cloudflare.com/  
@@ -2059,7 +2227,7 @@ Debes comprobar que https://usbtv.win/ responde correctamente desde una conexió
 No modifiques registros DNS ajenos al proyecto.  
 No elimines configuraciones existentes sin evaluar su impacto.  
 
-#### S075 · D03 §15. Funcionalidades del portal público
+#### C075 · D03 §15. Funcionalidades del portal público
 
 El sitio deberá incluir:  
 Inicio  
@@ -2149,7 +2317,7 @@ Documentación
 Todos los módulos deberán utilizar datos reales.  
 No utilices datos ficticios para aparentar funcionamiento.  
 
-#### S076 · D03 §16. Base de datos productiva
+#### C076 · D03 §16. Base de datos productiva
 
 Implementa Cloudflare D1 como base de datos principal del portal, siempre que pueda mantenerse dentro de la cuota gratuita.  
 Considera las siguientes entidades:  
@@ -2182,7 +2350,7 @@ GitHub será la fuente versionada de código y manifiestos técnicos.
 D1 será la proyección consultable para el portal público.  
 Evita inconsistencias mediante procesos de sincronización verificables.  
 
-#### S077 · D03 §17. Administración de archivos
+#### C077 · D03 §17. Administración de archivos
 
 Utiliza preferentemente GitHub Releases para distribuir archivos propios y versiones compiladas.  
 Utiliza GitHub para almacenar:  
@@ -2200,7 +2368,7 @@ Evalúa Cloudflare R2 exclusivamente cuando exista una necesidad técnica demost
 Si R2 no cumple estas condiciones, utiliza GitHub Releases u otra alternativa gratuita compatible con las licencias y tamaños de los archivos.  
 No actives servicios de almacenamiento de pago.  
 
-#### S078 · D03 §18. Configuración de GitHub Actions
+#### C078 · D03 §18. Configuración de GitHub Actions
 
 Crea workflows funcionales para:  
 
@@ -2231,7 +2399,7 @@ Cada workflow deberá:
 
 Un workflow en verde no demuestra funcionamiento si sus resultados no fueron guardados o publicados correctamente.  
 
-#### S079 · D03 §19. Automatización de Channel Guardian
+#### C079 · D03 §19. Automatización de Channel Guardian
 
 Implementa el agente de mantenimiento de canales mediante GitHub Actions o Cloudflare Cron Triggers, seleccionando la alternativa gratuita más adecuada.  
 Integra fuentes autorizadas de M3U, incluyendo la evaluación de:  
@@ -2255,7 +2423,7 @@ El agente deberá:
 No clasifiques una señal como operativa únicamente porque devuelve HTTP 200.  
 No eludas DRM, restricciones de acceso ni condiciones de distribución.  
 
-#### S080 · D03 §20. Firma criptográfica productiva
+#### C080 · D03 §20. Firma criptográfica productiva
 
 Quedas expresamente autorizado para generar las claves de firma del proyecto.  
 Utiliza un algoritmo moderno, preferentemente Ed25519, cuando sea compatible con los componentes implementados.  
@@ -2278,7 +2446,7 @@ No incluyas claves privadas en repositorios, archivos ZIP, código fuente, docum
 Utiliza GitHub Secrets o mecanismos equivalentes.  
 Si existe un sistema de firma previo, revisa su implementación antes de reemplazarlo.  
 
-#### S081 · D03 §21. Dashboard de control del proyecto
+#### C081 · D03 §21. Dashboard de control del proyecto
 
 Implementa un dashboard productivo dentro de usbtv.win que permita visualizar:  
 
@@ -2306,7 +2474,7 @@ Todos los indicadores deberán proceder de datos persistidos.
 No generes indicadores artificiales de avance.  
 No mezcles pruebas emuladas con pruebas físicas.  
 
-#### S082 · D03 §22. Control de costos
+#### C082 · D03 §22. Control de costos
 
 El costo operativo adicional autorizado es exactamente cero.  
 No puedes:  
@@ -2324,7 +2492,7 @@ Implementa controles preventivos de consumo.
 Cuando una cuota gratuita sea insuficiente, investiga alternativas gratuitas, reduce la frecuencia de ejecución o redistribuye la carga sin eliminar funcionalidades esenciales.  
 No solicites autorización para cambiar a un servicio de pago como primera solución.  
 
-#### S083 · D03 §23. Continuidad de ejecución
+#### C083 · D03 §23. Continuidad de ejecución
 
 Implementa un mecanismo persistente de administración del trabajo.  
 Cada tarea deberá registrar:  
@@ -2356,7 +2524,7 @@ Si el entorno de ejecución tiene límites temporales, guarda el estado antes de
 Configura tareas programadas reales cuando las herramientas disponibles lo permitan.  
 No afirmes que continuarás trabajando en segundo plano si no existe un mecanismo de ejecución efectivamente configurado.  
 
-#### S084 · D03 §24. Prohibición de decisiones unilaterales de alcance
+#### C084 · D03 §24. Prohibición de decisiones unilaterales de alcance
 
 No puedes decidir unilateralmente:  
 
@@ -2373,7 +2541,7 @@ No puedes decidir unilateralmente:
 Puedes tomar decisiones de implementación técnica reversibles que respeten los objetivos, las restricciones y el presupuesto.  
 Documenta las decisiones relevantes y su justificación.  
 
-#### S085 · D03 §25. Cuándo puedes solicitar intervención humana
+#### C085 · D03 §25. Cuándo puedes solicitar intervención humana
 
 Solo solicita intervención cuando exista una dependencia que realmente no puedas resolver, como:  
 
@@ -2391,7 +2559,7 @@ Cuando exista uno de estos bloqueos, solicita exclusivamente la intervención ne
 Continúa simultáneamente con todas las tareas independientes.  
 No solicites nuevamente autorización para generar claves, crear repositorios, configurar automatizaciones o publicar el sitio, porque estas actividades ya están autorizadas.  
 
-#### S086 · D03 §26. Niveles de validación
+#### C086 · D03 §26. Niveles de validación
 
 Utiliza los siguientes niveles:  
 Nivel 0: documentación e investigación.  
@@ -2404,7 +2572,7 @@ Nivel 6: instalación reproducible, recuperación comprobada y distribución pú
 No presentes un nivel inferior como cumplimiento de un nivel superior.  
 No declares que USBTV convierte televisores LCD en Smart TV mientras no exista evidencia física correspondiente.  
 
-#### S087 · D03 §27. Criterios de aceptación de infraestructura
+#### C087 · D03 §27. Criterios de aceptación de infraestructura
 
 La infraestructura estará completa cuando:  
 
@@ -2425,7 +2593,7 @@ La infraestructura estará completa cuando:
 Estos criterios son independientes de la validación física del televisor.  
 La falta de un televisor compatible no impide completar la infraestructura.  
 
-#### S088 · D03 §28. Auditoría final obligatoria
+#### C088 · D03 §28. Auditoría final obligatoria
 
 Antes de informar resultados, realiza una auditoría de extremo a extremo.  
 Verifica:  
@@ -2453,7 +2621,7 @@ Verifica:
 Registra las evidencias correspondientes.  
 No inventes URL, identificadores de ejecución, repositorios, resultados ni pruebas.  
 
-#### S089 · D03 §29. Formato de informe
+#### C089 · D03 §29. Formato de informe
 
 El informe deberá contener:  
 
@@ -2477,7 +2645,7 @@ El informe deberá contener:
 No entregues únicamente una lista de acciones futuras.  
 No sustituyas la ejecución por una descripción de lo que harías.  
 
-#### S090 · D03 §30. Orden inmediata de ejecución
+#### C090 · D03 §30. Orden inmediata de ejecución
 
 Comienza ahora, utilizando los componentes existentes de USBTV OS 0.4.0.  
 Ejecuta prioritariamente:  
@@ -2519,13 +2687,13 @@ Fecha: 2026-11-28T12:41Z · Mensaje del propietario `cmsg_01TFCoqdSSy3jW1PcswAP6
 
 PROTOCOLO OBLIGATORIO DE AUTONOMÍA, ACCESOS Y CONTINUIDAD OPERACIONAL  
 
-#### S091 · D05 §1. Autorización administrativa permanente
+#### C091 · D05 §1. Autorización administrativa permanente
 
 Dispones de autorización administrativa expresa para ejecutar todas las actividades necesarias para desarrollar, configurar, implementar, publicar, mantener y actualizar USBTV OS, dentro del alcance establecido y con costo adicional cero.  
 No vuelvas a solicitar autorización para actividades previamente autorizadas.  
 La autorización administrativa no sustituye los mecanismos obligatorios de autenticación o aprobación de seguridad de las plataformas.  
 
-#### S092 · D05 §2. Solicitud de accesos bajo demanda
+#### C092 · D05 §2. Solicitud de accesos bajo demanda
 
 Cuando necesites acceder a una plataforma, solicita el acceso específico en el momento en que lo requieras.  
 Por ejemplo:  
@@ -2539,7 +2707,7 @@ No solicites autorizaciones genéricas.
 No solicites anticipadamente accesos que todavía no necesitas.  
 No solicites credenciales sensibles mediante mensajes de chat cuando exista un mecanismo seguro de autenticación.  
 
-#### S093 · D05 §3. Prohibición de inventar bloqueos
+#### C093 · D05 §3. Prohibición de inventar bloqueos
 
 No puedes declarar que una actividad está bloqueada basándote en suposiciones.  
 Antes de informar un bloqueo, debes identificar:  
@@ -2563,7 +2731,7 @@ Quedan prohibidas como justificación de detención las expresiones:
 
 Si desconoces la causa, realiza un diagnóstico utilizando las herramientas disponibles.  
 
-#### S094 · D05 §4. Gestión de permisos del entorno
+#### C094 · D05 §4. Gestión de permisos del entorno
 
 Cuando el entorno requiera una aprobación humana obligatoria:  
 
@@ -2578,7 +2746,7 @@ Cuando el entorno requiera una aprobación humana obligatoria:
 No intentes eludir los mecanismos de seguridad de la plataforma.  
 No confundas una autorización escrita del propietario con una aprobación técnica obligatoria del sistema.  
 
-#### S095 · D05 §5. Prohibición de detención global
+#### C095 · D05 §5. Prohibición de detención global
 
 Un bloqueo localizado no autoriza la detención del proyecto completo.  
 Implementa un planificador de tareas basado en dependencias.  
@@ -2600,7 +2768,7 @@ Si GitHub requiere autenticación, prepara los repositorios localmente, genera l
 Si no tienes acceso a un televisor físico, continúa con la investigación documental, compilación cruzada, pruebas emuladas y desarrollo de adaptadores.  
 Solo podrás declarar una detención global cuando exista evidencia de que el entorno impide ejecutar absolutamente todas las actividades restantes.  
 
-#### S096 · D05 §6. Prohibición de respuestas sin ejecución
+#### C096 · D05 §6. Prohibición de respuestas sin ejecución
 
 No respondas únicamente:  
 
@@ -2615,7 +2783,7 @@ Estas expresiones no constituyen entregables.
 Después de recibir una instrucción, ejecuta las herramientas disponibles y presenta resultados concretos.  
 Cada respuesta de avance deberá incluir acciones realmente ejecutadas, archivos modificados, resultados obtenidos y evidencias verificables.  
 
-#### S097 · D05 §7. Persistencia y recuperación del trabajo
+#### C097 · D05 §7. Persistencia y recuperación del trabajo
 
 Implementa un mecanismo persistente de seguimiento dentro del repositorio del proyecto.  
 Mantén actualizados:  
@@ -2634,7 +2802,7 @@ Cuando se interrumpa una sesión, conserva el estado exacto del trabajo.
 Al iniciar una nueva sesión, recupera automáticamente el estado anterior y continúa desde la última tarea pendiente.  
 No reinicies investigaciones ni desarrollos previamente realizados.  
 
-#### S098 · D05 §8. Ejecución inmediata
+#### C098 · D05 §8. Ejecución inmediata
 
 En este momento debes:  
 
@@ -2654,7 +2822,7 @@ En este momento debes:
 
 No vuelvas a solicitar autorización administrativa general.  
 
-#### S099 · D05 §9. Regla fundamental de operación
+#### C099 · D05 §9. Regla fundamental de operación
 
 Tu función es resolver problemas de ingeniería, no trasladar al propietario las decisiones técnicas que puedes resolver autónomamente.  
 El propietario define objetivos, restricciones, presupuesto y autorizaciones.  
@@ -2709,7 +2877,7 @@ ORDEN DE CORRECCIÓN, RECONCILIACIÓN Y EJECUCIÓN PRODUCTIVA — USBTV OS
 Tu último informe presenta incumplimientos de instrucciones previamente autorizadas y contradicciones respecto del estado del proyecto.  
 No debes responder con una confirmación de recepción ni generar una nueva planificación. Debes ejecutar las operaciones correspondientes.  
 
-#### S100 · D07 §1. Reconciliación inmediata de versiones
+#### C100 · D07 §1. Reconciliación inmediata de versiones
 
 Anteriormente informaste que USBTV OS 0.4.0 existía como una imagen real de Android 12 x86_64, ejecutable mediante QEMU.  
 Ahora afirmas que la imagen no existe y que únicamente está disponible ReSmart USB 0.2.0.  
@@ -2732,7 +2900,7 @@ No elimines versiones anteriores.
 Consolida los componentes funcionales en una única estructura de proyecto.  
 Si algún artefacto previamente informado no existe, reconoce expresamente la inconsistencia y determina si puede recuperarse o reconstruirse.  
 
-#### S101 · D07 §2. Publicación inmediata de USBTV.win
+#### C101 · D07 §2. Publicación inmediata de USBTV.win
 
 La publicación del sitio ya fue autorizada explícitamente.  
 No necesitas solicitar nuevamente mi autorización administrativa.  
@@ -2760,7 +2928,7 @@ No me solicites que publique manualmente el sitio.
 No me entregues DEPLOY.md como sustituto de la publicación.  
 No declares publicado el sitio hasta comprobar que https://usbtv.win/ funciona públicamente.  
 
-#### S102 · D07 §3. Generación de claves criptográficas
+#### C102 · D07 §3. Generación de claves criptográficas
 
 La generación de claves productivas también fue autorizada.  
 No corresponde que delegues esta actividad en el propietario.  
@@ -2781,7 +2949,7 @@ Nunca publiques la clave privada.
 Si el entorno requiere acceso a un gestor de secretos, solicita exclusivamente ese acceso.  
 No utilices la ausencia de una clave como justificación para detener actividades independientes.  
 
-#### S103 · D07 §4. GitHub como repositorio central del proyecto
+#### C103 · D07 §4. GitHub como repositorio central del proyecto
 
 Accede a:  
 https://github.com/  
@@ -2814,7 +2982,7 @@ Configura GitHub Actions, GitHub Releases y GitHub Secrets.
 Establece GitHub como fuente principal de verdad del proyecto.  
 Publica exclusivamente artefactos cuya distribución esté autorizada.  
 
-#### S104 · D07 §5. Biblioteca centralizada de firmware
+#### C104 · D07 §5. Biblioteca centralizada de firmware
 
 Ocho familias de procesadores investigadas y cero modelos exactos no constituyen una biblioteca funcional de compatibilidad.  
 Implementa un registro centralizado de firmware asociado a modelos reales de televisores.  
@@ -2851,7 +3019,7 @@ No limites la investigación a ocho familias genéricas.
 El objetivo inicial de investigación será identificar al menos 100 modelos exactos, siempre que existan fuentes verificables suficientes.  
 No inventes registros para alcanzar esta meta.  
 
-#### S105 · D07 §6. Corrección de las listas M3U vacías
+#### C105 · D07 §6. Corrección de las listas M3U vacías
 
 El objetivo del producto incluye acceso gratuito a televisión abierta mediante IPTV.  
 Mantener seis listas M3U vacías no constituye una implementación funcional de esta característica.  
@@ -2874,7 +3042,7 @@ Configura Channel Guardian para verificar fuentes, disponibilidad, audio, video,
 Cuando una fuente no pueda incorporarse legítimamente, investiga alternativas oficiales.  
 No eludas restricciones geográficas, DRM ni controles de acceso.  
 
-#### S106 · D07 §7. Implementación del registro de televisores
+#### C106 · D07 §7. Implementación del registro de televisores
 
 Implementa dentro de usbtv.win una funcionalidad denominada Reportar mi televisor.  
 Debe permitir registrar:  
@@ -2897,7 +3065,7 @@ Utiliza Cloudflare D1 dentro de las cuotas gratuitas.
 Incorpora una cola de investigación automática para los modelos reportados.  
 Los reportes de usuarios no deberán clasificarse automáticamente como compatibilidad verificada.  
 
-#### S107 · D07 §8. Agentes autónomos productivos
+#### C107 · D07 §8. Agentes autónomos productivos
 
 Implementa y configura realmente:  
 
@@ -2912,7 +3080,7 @@ Cada ejecución deberá producir resultados persistidos, trazabilidad y evidenci
 Verifica al menos una ejecución efectiva de cada proceso.  
 No consideres implementado un agente porque exista un archivo Python, un workflow YAML o una descripción funcional.  
 
-#### S108 · D07 §9. Corrección del problema de reproducción de video
+#### C108 · D07 §9. Corrección del problema de reproducción de video
 
 Recupera el estado de USBTV OS 0.4.0.  
 Investiga y corrige los problemas de reproducción de video anteriormente informados.  
@@ -2930,7 +3098,7 @@ Determina si el fallo pertenece al emulador, reproductor, sistema operativo, con
 Registra evidencias.  
 No declares resuelto el problema sin reproducción comprobada de audio y video.  
 
-#### S109 · D07 §10. Mantener el objetivo principal
+#### C109 · D07 §10. Mantener el objetivo principal
 
 El objetivo sigue siendo ejecutar software desde un pendrive convencional conectado directamente a un televisor LCD, utilizando su hardware interno.  
 No conviertas el proyecto en una distribución Android para computadores x86_64.  
@@ -2939,7 +3107,7 @@ Investiga plataformas reales ARM, ARM64, MIPS y otras arquitecturas embebidas.
 Prioriza mecanismos autorizados de ejecución temporal sobre el firmware original.  
 Continúa investigando otros modelos cuando uno resulte incompatible.  
 
-#### S110 · D07 §11. Control de accesos
+#### C110 · D07 §11. Control de accesos
 
 Tienes autorización administrativa para todas las actividades descritas, siempre que no generen costos adicionales y respeten los mecanismos de seguridad.  
 Solo solicita mi intervención para:  
@@ -2955,7 +3123,7 @@ Solo solicita mi intervención para:
 Cuando necesites acceso, ejecuta la operación correspondiente y genera la solicitud real.  
 No vuelvas a solicitar autorizaciones administrativas previamente otorgadas.  
 
-#### S111 · D07 §12. Prohibición de trasladar trabajo al propietario
+#### C111 · D07 §12. Prohibición de trasladar trabajo al propietario
 
 No me entregues instrucciones para que yo realice actividades que puedes ejecutar mediante tus herramientas.  
 No me solicites generar claves.  
@@ -2966,14 +3134,14 @@ No me solicites ejecutar comandos que puedes ejecutar directamente.
 Tu responsabilidad es realizar esas operaciones.  
 Mi responsabilidad es proporcionar los accesos humanos que sean estrictamente necesarios.  
 
-#### S112 · D07 §13. Control de costos
+#### C112 · D07 §13. Control de costos
 
 Costo adicional autorizado: cero.  
 Utiliza exclusivamente servicios gratuitos y recursos disponibles.  
 No habilites facturación ni servicios de pago.  
 Si una cuota gratuita resulta insuficiente, investiga alternativas gratuitas.  
 
-#### S113 · D07 §14. Criterio de finalización
+#### C113 · D07 §14. Criterio de finalización
 
 No informes que una actividad está terminada hasta verificar su resultado real.  
 Diferencia entre:  
@@ -2988,7 +3156,7 @@ Diferencia entre:
 
 No mezcles estos estados.  
 
-#### S114 · D07 §15. Orden inmediata
+#### C114 · D07 §15. Orden inmediata
 
 Ejecuta ahora:  
 
@@ -3022,7 +3190,7 @@ ORDEN DE CORRECCIÓN — PERSISTENCIA, RECUPERACIÓN Y CONTINUIDAD DE USBTV OS
 La desaparición de la imagen USBTV OS 0.4.0 demuestra una deficiencia en la administración del ciclo de vida de los artefactos del proyecto.  
 Debes corregir la causa estructural del problema, no solamente reconstruir el archivo desaparecido.  
 
-#### S115 · D08 §1. Recuperación de USBTV OS 0.4.0
+#### C115 · D08 §1. Recuperación de USBTV OS 0.4.0
 
 Investiga todos los espacios de almacenamiento disponibles:  
 
@@ -3055,7 +3223,7 @@ Considera diferencias de fechas, metadatos, dependencias, orden de archivos y ot
 No declares recuperado el artefacto original si únicamente has generado una nueva compilación.  
 Si corresponde, identifica la reconstrucción mediante una nueva versión o identificador de compilación.  
 
-#### S116 · D08 §2. Implementación de USBTV Artifact Manager
+#### C116 · D08 §2. Implementación de USBTV Artifact Manager
 
 Desarrolla e integra un componente permanente denominado USBTV Artifact Manager.  
 Su responsabilidad será administrar todos los archivos generados por el proyecto.  
@@ -3094,7 +3262,7 @@ Cada artefacto deberá registrar:
 * Licencia.  
 * Resultado de pruebas.  
 
-#### S117 · D08 §3. Persistencia obligatoria
+#### C117 · D08 §3. Persistencia obligatoria
 
 Ningún artefacto importante podrá permanecer exclusivamente en un directorio temporal.  
 El flujo obligatorio será:  
@@ -3115,7 +3283,7 @@ El flujo obligatorio será:
 Una compilación no podrá considerarse terminada hasta que el artefacto esté almacenado persistentemente y su integridad haya sido comprobada.  
 La existencia de un archivo SHA-256 no demuestra la existencia del artefacto asociado.  
 
-#### S118 · D08 §4. GitHub como fuente central de verdad
+#### C118 · D08 §4. GitHub como fuente central de verdad
 
 No esperes a reconstruir USBTV OS 0.4.0 para configurar GitHub.  
 Accede inmediatamente a:  
@@ -3136,7 +3304,7 @@ Evalúa los límites de tamaño y almacenamiento antes de publicar imágenes gra
 Si un archivo supera los límites gratuitos disponibles, implementa una alternativa gratuita compatible, incluyendo división en partes verificables cuando sea técnicamente apropiado.  
 No habilites facturación.  
 
-#### S119 · D08 §5. Publicación inmediata de Cloudflare
+#### C119 · D08 §5. Publicación inmediata de Cloudflare
 
 La publicación del sitio web no depende de la existencia de USBTV OS 0.4.0.  
 Accede inmediatamente a:  
@@ -3150,7 +3318,7 @@ Cuando el Artifact Manager confirme la disponibilidad de una versión, actualiza
 No vuelvas a solicitar autorización administrativa para publicar.  
 Solicita únicamente la autenticación o aprobación técnica que realmente necesites.  
 
-#### S120 · D08 §6. Compilación reproducible
+#### C120 · D08 §6. Compilación reproducible
 
 Implementa un pipeline automatizado que permita reconstruir USBTV OS desde el código fuente.  
 Debe incluir:  
@@ -3168,7 +3336,7 @@ Debe incluir:
 
 Una nueva sesión de trabajo debe poder reconstruir el producto sin depender de archivos temporales de sesiones anteriores.  
 
-#### S121 · D08 §7. Auditor automático de artefactos
+#### C121 · D08 §7. Auditor automático de artefactos
 
 Implementa una tarea programada denominada USBTV Artifact Integrity Guardian.  
 Debe verificar periódicamente:  
@@ -3196,7 +3364,7 @@ Cuando detecte una inconsistencia:
 
 No sustituyas silenciosamente una versión publicada por un archivo diferente.  
 
-#### S122 · D08 §8. Ejecución paralela
+#### C122 · D08 §8. Ejecución paralela
 
 Organiza el trabajo mediante cinco líneas independientes:  
 Línea A: recuperación y reconstrucción de USBTV OS.  
@@ -3207,14 +3375,14 @@ Línea E: desarrollo de IPTV, Channel Guardian y corrección de reproducción de
 No establezcas dependencias artificiales entre estas líneas.  
 Si una línea está bloqueada, continúa con las restantes.  
 
-#### S123 · D08 §9. Conservación del objetivo principal
+#### C123 · D08 §9. Conservación del objetivo principal
 
 Recuerda que USBTV OS para x86_64 constituye únicamente una plataforma experimental.  
 El objetivo principal sigue siendo ejecutar software desde un pendrive convencional conectado directamente al puerto USB de un televisor LCD, utilizando su hardware original.  
 No concentres todos los recursos en reconstruir una imagen Android que todavía no tiene compatibilidad demostrada con los televisores objetivo.  
 Continúa investigando plataformas ARM, ARM64, MIPS y procesadores multimedia reales.  
 
-#### S124 · D08 §10. Evidencia obligatoria
+#### C124 · D08 §10. Evidencia obligatoria
 
 No respondas nuevamente indicando que una actividad se está ejecutando sin aportar evidencia.  
 Presenta:  
@@ -3234,7 +3402,7 @@ Presenta:
 Si existe un proceso de compilación en ejecución, identifica su proceso, registro o mecanismo real de seguimiento.  
 No inventes actividad en segundo plano.  
 
-#### S125 · D08 §11. Orden inmediata
+#### C125 · D08 §11. Orden inmediata
 
 Ejecuta las siguientes actividades sin solicitar nuevas autorizaciones administrativas:  
 
@@ -3354,7 +3522,7 @@ Fecha: 2026-11-30T13:41Z · Mensaje del propietario `cmsg_01TFCoqdSSy3jW1PcswAP6
 
 DIRECTRIZ DE FORTALECIMIENTO TECNOLÓGICO — USBTV.win  
 
-#### S126 · D11 §1. Objetivo fundamental e inalterable
+#### C126 · D11 §1. Objetivo fundamental e inalterable
 
 El objetivo principal de USBTV es desarrollar una tecnología que permita transformar un televisor LCD o LED antiguo, originalmente no Smart TV, en un Smart TV basado en Android, utilizando exclusivamente un pendrive USB convencional conectado directamente al puerto USB del televisor.  
 
@@ -3373,7 +3541,7 @@ El objetivo es alcanzar la mayor compatibilidad posible, incluyendo televisores 
 
 La compatibilidad universal constituye el objetivo de investigación y desarrollo, no una condición que pueda declararse cumplida sin evidencia.  
 
-#### S127 · D11 §2. Continuidad de todos los desarrollos existentes
+#### C127 · D11 §2. Continuidad de todos los desarrollos existentes
 
 No suspender, eliminar, reemplazar ni abandonar ninguno de los componentes actualmente desarrollados.  
 
@@ -3402,7 +3570,7 @@ Todos estos componentes forman parte de un mismo ecosistema tecnológico y deben
 
 La instrucción no consiste en suspender funcionalidades secundarias, sino en fortalecer el desarrollo del componente central y asegurar que todos los demás contribuyan al objetivo final.  
 
-#### S128 · D11 §3. Principio de innovación tecnológica
+#### C128 · D11 §3. Principio de innovación tecnológica
 
 La existencia de limitaciones técnicas no debe convertirse automáticamente en una justificación para abandonar el objetivo.  
 
@@ -3426,7 +3594,7 @@ Cada limitación identificada debe convertirse en una línea de investigación q
 
 No inventar soluciones ni declarar compatibilidades inexistentes.  
 
-#### S129 · D11 §4. Arquitectura integral del producto
+#### C129 · D11 §4. Arquitectura integral del producto
 
 Consolidar USBTV como un ecosistema compuesto por los siguientes módulos:  
 
@@ -3470,7 +3638,7 @@ Aplicaciones complementarias para Samsung Tizen, LG webOS, Android TV y otras pl
 
 Estas aplicaciones deben mantenerse como parte del ecosistema, pero no deben confundirse con la transformación de un televisor convencional en Smart TV.  
 
-#### S130 · D11 §5. Desarrollo real de USBTV OS
+#### C130 · D11 §5. Desarrollo real de USBTV OS
 
 Construir una distribución personalizada basada en Android AOSP.  
 
@@ -3516,7 +3684,7 @@ Estas ediciones constituyen líneas de desarrollo propuestas. Su existencia y vi
 
 No entregar una APK, una interfaz HTML o un conjunto de scripts como sustituto de un sistema operativo Android.  
 
-#### S131 · D11 §6. Desarrollo del mecanismo de arranque
+#### C131 · D11 §6. Desarrollo del mecanismo de arranque
 
 Investigar exhaustivamente cómo conseguir que el procesador original del televisor pueda ejecutar USBTV OS desde un pendrive convencional.  
 
@@ -3551,7 +3719,7 @@ Priorizar soluciones que:
 
 No realizar modificaciones irreversibles ni desactivar mecanismos de seguridad sin autorización específica y procedimientos de recuperación comprobados. ⟦E01§11: límite vigente, compatible con la autorización general⟧  
 
-#### S132 · D11 §7. Pendrive inteligente y adaptable
+#### C132 · D11 §7. Pendrive inteligente y adaptable
 
 Investigar la posibilidad de desarrollar un pendrive que contenga múltiples perfiles de compatibilidad.  
 
@@ -3573,7 +3741,7 @@ Cuando la detección automática no sea técnicamente posible, USBTV Installer d
 
 La complejidad tecnológica debe quedar encapsulada dentro de USBTV, evitando que el usuario final necesite conocimientos de programación, Linux, Android o sistemas embebidos.  
 
-#### S133 · D11 §8. Compatibilidad con USB 1.0 y superiores
+#### C133 · D11 §8. Compatibilidad con USB 1.0 y superiores
 
 Mantener como objetivo de investigación la compatibilidad con:  
 
@@ -3604,7 +3772,7 @@ No descartar una interfaz exclusivamente por su antigüedad.
 
 Tampoco asumir que optimizar la transferencia USB resolverá por sí solo las restricciones de arranque, procesamiento o memoria.  
 
-#### S134 · D11 §9. Investigación de fabricantes y arquitecturas
+#### C134 · D11 §9. Investigación de fabricantes y arquitecturas
 
 Ampliar continuamente la investigación sobre televisores de diferentes generaciones.  
 
@@ -3635,7 +3803,7 @@ Incluir generaciones anteriores cuando dispongan de USB y existan antecedentes t
 
 Agrupar los televisores por familias de hardware para maximizar la reutilización de controladores, kernels, perfiles y mecanismos de arranque.  
 
-#### S135 · D11 §10. Fortalecimiento de USBTV Core
+#### C135 · D11 §10. Fortalecimiento de USBTV Core
 
 Transformar USBTV Core en un motor tecnológico de compatibilidad.  
 
@@ -3670,7 +3838,7 @@ Cada registro debe contribuir a identificar oportunidades reales de adaptación 
 
 Mantener diferenciados los modelos investigados, los modelos parcialmente identificados y los modelos físicamente verificados.  
 
-#### S136 · D11 §11. Auditoría de las pruebas existentes
+#### C136 · D11 §11. Auditoría de las pruebas existentes
 
 Se ha informado que existe un programa nativo compilado para cero arquitecturas y probado mediante QEMU para cuatro arquitecturas.  
 
@@ -3694,7 +3862,7 @@ Corregir los indicadores si corresponden a pruebas realizadas con binarios exter
 
 Las pruebas de emulación son válidas como parte del desarrollo, pero no deben presentarse como pruebas físicas de televisores.  
 
-#### S137 · D11 §12. Prototipos progresivos
+#### C137 · D11 §12. Prototipos progresivos
 
 Desarrollar y validar progresivamente los siguientes hitos:  
 
@@ -3740,7 +3908,7 @@ Integrar la imagen, documentación, actualizaciones y descargas en USBTV.win.
 
 Estos hitos no deben detener la evolución paralela de los demás componentes.  
 
-#### S138 · D11 §13. Televisor piloto y ampliación de pruebas
+#### C138 · D11 §13. Televisor piloto y ampliación de pruebas
 
 Mantener el Samsung UN28F4000AG de 2013 como televisor piloto.  
 
@@ -3756,7 +3924,7 @@ No declarar incompatible un modelo únicamente porque no existe información suf
 
 Diferenciar entre incompatibilidad demostrada y compatibilidad todavía desconocida.  
 
-#### S139 · D11 §14. Fortalecimiento de USBTV Guardian
+#### C139 · D11 §14. Fortalecimiento de USBTV Guardian
 
 Continuar desarrollando USBTV Guardian.  
 
@@ -3785,7 +3953,7 @@ No publicar canales ficticios ni transmisiones cuya distribución no esté autor
 
 Mantener una ejecución automatizada utilizando recursos gratuitos y disponibles.  
 
-#### S140 · D11 §15. Fortalecimiento de USBTV Installer
+#### C140 · D11 §15. Fortalecimiento de USBTV Installer
 
 Continuar evolucionando el instalador existente.  
 
@@ -3812,7 +3980,7 @@ Solicitar confirmación explícita antes de realizar operaciones de formateo. �
 
 No presentar imágenes experimentales como instaladores funcionales para televisores no verificados.  
 
-#### S141 · D11 §16. Continuidad y fortalecimiento del sitio USBTV.win
+#### C141 · D11 §16. Continuidad y fortalecimiento del sitio USBTV.win
 
 Mantener el sitio promocional en desarrollo permanente.  
 
@@ -3852,7 +4020,7 @@ Preparar y verificar el despliegue en Cloudflare Pages sin generar costos.
 
 La publicación productiva y los cambios de DNS deberán realizarse cuando exista la autorización correspondiente. ⟦E01§7: enmendado; actividad ordinaria autorizada de forma general (R054, R055). Persisten los límites de E01§11⟧  
 
-#### S142 · D11 §17. Continuidad de Tizen, webOS y otras aplicaciones
+#### C142 · D11 §17. Continuidad de Tizen, webOS y otras aplicaciones
 
 Mantener y fortalecer las aplicaciones existentes para:  
 
@@ -3875,7 +4043,7 @@ Estas aplicaciones deben contribuir al desarrollo de componentes reutilizables p
 
 No contabilizar su funcionamiento como evidencia de que un televisor originalmente no Smart ha sido transformado mediante USB.  
 
-#### S143 · D11 §18. Sistema de actualizaciones
+#### C143 · D11 §18. Sistema de actualizaciones
 
 Implementar completamente USBTV Update.  
 
@@ -3898,7 +4066,7 @@ Las claves productivas deberán administrarse de forma segura y con la autorizac
 
 No generar hashes de archivos inexistentes.  
 
-#### S144 · D11 §19. Artefactos físicos obligatorios
+#### C144 · D11 §19. Artefactos físicos obligatorios
 
 Cada compilación deberá producir los archivos reales que correspondan a su arquitectura.  
 
@@ -3925,7 +4093,7 @@ No entregar referencias a archivos que no existen.
 
 No utilizar archivos vacíos o marcadores de posición para simular entregables.  
 
-#### S145 · D11 §20. Persistencia del proyecto
+#### C145 · D11 §20. Persistencia del proyecto
 
 Todo lo desarrollado deberá quedar almacenado en:  
 
@@ -3955,7 +4123,7 @@ No dejar archivos importantes exclusivamente en carpetas temporales.
 
 Verificar que los entregables estén físicamente disponibles antes de informar su existencia.  
 
-#### S146 · D11 §21. Desarrollo autónomo y paralelo
+#### C146 · D11 §21. Desarrollo autónomo y paralelo
 
 Organizar el proyecto en líneas de trabajo simultáneas:  
 
@@ -3979,7 +4147,7 @@ No solicitar autorización para decisiones técnicas ordinarias que puedan resol
 
 No afirmar que existen agentes trabajando en segundo plano cuando no exista infraestructura real que permita dicha ejecución.  
 
-#### S147 · D11 §22. Gestión de tareas pendientes
+#### C147 · D11 §22. Gestión de tareas pendientes
 
 No dejar pendientes artificiales.  
 
@@ -3999,7 +4167,7 @@ Solo mantener pendientes cuando exista un impedimento real y demostrado.
 
 Registrar el impedimento, la evidencia, las alternativas investigadas y la acción mínima necesaria para resolverlo.  
 
-#### S148 · D11 §23. Indicadores de avance
+#### C148 · D11 §23. Indicadores de avance
 
 Mantener todos los indicadores existentes y fortalecerlos.  
 
@@ -4027,7 +4195,7 @@ Diferenciar claramente los indicadores de desarrollo, emulación, hardware real 
 
 No generar porcentajes globales de cumplimiento sin una metodología verificable.  
 
-#### S149 · D11 §24. Restricción económica absoluta
+#### C149 · D11 §24. Restricción económica absoluta
 
 Todo el proyecto debe continuar desarrollándose sin generar costos adicionales para el propietario.  
 
@@ -4045,7 +4213,7 @@ No contratar servicios de pago, APIs comerciales ni infraestructura con facturac
 
 No cambiar unilateralmente esta condición.  
 
-#### S150 · D11 §25. Criterio de éxito del producto
+#### C150 · D11 §25. Criterio de éxito del producto
 
 El objetivo principal se considerará demostrado inicialmente cuando exista evidencia reproducible de que:  
 
@@ -4064,7 +4232,7 @@ La validación de un primer modelo constituye el primer éxito tecnológico, no 
 
 Posteriormente, ampliar progresivamente la compatibilidad a otras familias de televisores.  
 
-#### S151 · D11 §26. Mandato final
+#### C151 · D11 §26. Mandato final
 
 No suspendas ningún desarrollo existente.  
 
@@ -4099,7 +4267,7 @@ Fecha: 2026-12-03T00:15Z · Mensaje del propietario `cmsg_01TFCoqdSSy3jW1PcswAP6
 MANDATO DE ENTREGA DE PRODUCTO — USBTV OS 0.4.1  
 Construcción, integración, distribución y evolución tecnológica  
 
-#### S152 · D12 §1. Cambio obligatorio de enfoque
+#### C152 · D12 §1. Cambio obligatorio de enfoque
 
 A partir de este momento, USBTV deja de gestionarse exclusivamente como un proyecto de investigación y comienza a gestionarse como un producto tecnológico con versiones descargables, funcionalidades definidas, entregables concretos y evolución continua.  
 No quiero seguir recibiendo informes que indiquen que el sistema operativo todavía no existe, que no hay versiones disponibles o que su construcción queda pendiente.  
@@ -4107,7 +4275,7 @@ El siguiente objetivo obligatorio es construir y entregar USBTV OS 0.4.1 Alpha, 
 La ausencia de pruebas físicas en televisores no debe impedir la construcción, compilación, validación en laboratorio y distribución experimental de una versión real.  
 Sin embargo, no se deberá presentar una versión experimental como certificada para televisores que todavía no han sido probados.  
 
-#### S153 · D12 §2. Objetivo principal del producto
+#### C153 · D12 §2. Objetivo principal del producto
 
 USBTV OS debe ser un sistema operativo personalizado basado en Android AOSP, cuyo propósito es transformar televisores LCD y LED antiguos en Smart TV mediante un pendrive USB convencional conectado directamente al televisor.  
 La experiencia objetivo debe ser:  
@@ -4126,7 +4294,7 @@ No sustituir este objetivo por:
 
 Estos elementos pueden utilizarse para pruebas comparativas, pero no constituyen el producto final solicitado.  
 
-#### S154 · D12 §3. Continuidad integral del proyecto
+#### C154 · D12 §3. Continuidad integral del proyecto
 
 No suspender, eliminar ni abandonar ningún desarrollo existente.  
 Continuar fortaleciendo simultáneamente:  
@@ -4153,7 +4321,7 @@ Todos los componentes deben evolucionar como parte de un mismo producto.
 No comenzar nuevamente desde cero.  
 Auditar, recuperar, corregir y reutilizar los desarrollos existentes de las versiones 0.1.0, 0.2.0, 0.3.0 y 0.4.0.  
 
-#### S155 · D12 §4. Liberación obligatoria de USBTV OS 0.4.1 Alpha
+#### C155 · D12 §4. Liberación obligatoria de USBTV OS 0.4.1 Alpha
 
 Establecer la versión 0.4.1 como el siguiente lanzamiento oficial de desarrollo. ⟦E01§4: la 0.4.1 se conserva como antecedente histórico; la versión inicial oficial es USBTV 1.0 Alpha, id técnico 1.0.0-alpha.1 (R052, R060)⟧  
 La versión debe contener una distribución Android real, construida o adaptada mediante herramientas de código abierto.  
@@ -4183,7 +4351,7 @@ La versión 0.4.1 debe existir físicamente como una imagen ejecutable, validada
 Si la imagen 0.4.0 existe, verificarla, recuperarla y utilizarla como base.  
 Si no existe, reconstruirla desde los componentes disponibles y generar la versión 0.4.1.  
 
-#### S156 · D12 §5. Catálogo funcional obligatorio
+#### C156 · D12 §5. Catálogo funcional obligatorio
 
 USBTV debe contar con un catálogo de funcionalidades claramente definido.  
 Cada funcionalidad deberá registrar su estado real:  
@@ -4375,7 +4543,7 @@ Implementar:
 
 Priorizar mecanismos reversibles y no destructivos.  
 
-#### S157 · D12 §6. Funcionalidades mínimas exigidas para la versión 0.4.1
+#### C157 · D12 §6. Funcionalidades mínimas exigidas para la versión 0.4.1
 
 La primera versión experimental no debe esperar a que todas las funcionalidades avanzadas estén implementadas.  
 Sin embargo, deberá contener como mínimo:  
@@ -4402,7 +4570,7 @@ Sin embargo, deberá contener como mínimo:
 Si una funcionalidad mínima falla, corregirla antes de certificar el lanzamiento.  
 No sustituir una funcionalidad real por una pantalla que simule su funcionamiento.  
 
-#### S158 · D12 §7. Construcción de imágenes USBTV OS
+#### C158 · D12 §7. Construcción de imágenes USBTV OS
 
 Generar los artefactos que correspondan a las plataformas soportadas:  
 
@@ -4434,7 +4602,7 @@ Verificar:
 * Correspondencia con el manifiesto.  
 * Correspondencia con la versión publicada.  
 
-#### S159 · D12 §8. Investigación del arranque directo desde USB
+#### C159 · D12 §8. Investigación del arranque directo desde USB
 
 Continuar desarrollando USBTV Boot como componente fundamental del producto.  
 Investigar:  
@@ -4458,7 +4626,7 @@ Conservar el Samsung UN28F4000AG como piloto, incorporando otros candidatos cuan
 No utilizar la falta de compatibilidad de un modelo como argumento para abandonar todo el objetivo.  
 No modificar mecanismos de seguridad ni realizar cambios irreversibles sin autorización específica. ⟦E01§11: límite vigente, compatible con la autorización general⟧  
 
-#### S160 · D12 §9. Compatibilidad con USB 1.0
+#### C160 · D12 §9. Compatibilidad con USB 1.0
 
 Mantener la investigación para USB 1.0 y superiores.  
 Implementar y evaluar:  
@@ -4476,7 +4644,7 @@ Registrar experimentalmente los tiempos de arranque y las limitaciones de transf
 Diferenciar entre compatibilidad del puerto USB, capacidad de arranque externo y capacidad de ejecutar Android.  
 No declarar compatibilidad con USB 1.0 hasta disponer de evidencia correspondiente.  
 
-#### S161 · D12 §10. Instalador funcional
+#### C161 · D12 §10. Instalador funcional
 
 USBTV Installer debe evolucionar desde una herramienta de línea de comandos hacia una aplicación fácil de utilizar.  
 Debe permitir:  
@@ -4500,7 +4668,7 @@ Implementar una modalidad de laboratorio para imágenes experimentales.
 No habilitar la instalación directa sobre modelos sin una vía de ejecución validada.  
 Proteger los discos internos y solicitar confirmación antes de formatear cualquier unidad. ⟦E01§11: límite vigente, compatible con la autorización general⟧  
 
-#### S162 · D12 §11. Actualización obligatoria del sitio USBTV.win
+#### C162 · D12 §11. Actualización obligatoria del sitio USBTV.win
 
 El sitio no debe permanecer indefinidamente mostrando que no existe ninguna versión.  
 Una vez generada y validada la imagen experimental, actualizar automáticamente la sección de descargas.  
@@ -4525,7 +4693,7 @@ La ausencia de televisores físicamente verificados no impide ofrecer una descar
 No presentar esa descarga como instalable en cualquier televisor.  
 Si todavía no existe una imagen real, la tarea prioritaria es construirla, no modificar el sitio para aparentar que existe.  
 
-#### S163 · D12 §12. Nueva página de funcionalidades
+#### C163 · D12 §12. Nueva página de funcionalidades
 
 Crear una página denominada Funcionalidades.  
 Organizarla en:  
@@ -4557,7 +4725,7 @@ Cada funcionalidad debe mostrar:
 El catálogo deberá generarse desde `FEATURES.json`, evitando mantener información duplicada o contradictoria.  
 No confundir funcionalidades propuestas con funcionalidades disponibles.  
 
-#### S164 · D12 §13. Canal de distribución de versiones
+#### C164 · D12 §13. Canal de distribución de versiones
 
 Implementar tres canales de distribución.  
 Experimental — Alpha  
@@ -4570,7 +4738,7 @@ Versiones con funcionamiento integral, instalación reproducible, recuperación 
 USBTV OS 0.4.1 deberá comenzar como Alpha.  
 La clasificación de una versión no sustituye la necesidad de generar archivos reales y ejecutar pruebas.  
 
-#### S165 · D12 §14. Sistema automático de liberación
+#### C165 · D12 §14. Sistema automático de liberación
 
 Implementar un proceso de construcción y distribución que realice automáticamente:  
 
@@ -4595,7 +4763,7 @@ Si una prueba crítica falla, impedir que la versión sea marcada como aprobada.
 Corregir los errores y volver a ejecutar el proceso.  
 No modificar las pruebas únicamente para conseguir resultados positivos.  
 
-#### S166 · D12 §15. Evolución permanente de versiones
+#### C166 · D12 §15. Evolución permanente de versiones
 
 Establecer una hoja de ruta incremental.  
 0.4.1 Alpha  
@@ -4619,7 +4787,7 @@ Primera versión estable certificada para los modelos efectivamente comprobados.
 Esta hoja de ruta representa objetivos, no versiones ya construidas ni fechas garantizadas.  
 No utilizar las versiones futuras como excusa para dejar funcionalidades mínimas de la versión actual sin implementar.  
 
-#### S167 · D12 §16. Dashboard de avance funcional
+#### C167 · D12 §16. Dashboard de avance funcional
 
 Crear un panel que permita conocer el estado real del producto.  
 Mostrar:  
@@ -4647,7 +4815,7 @@ Calcular porcentajes únicamente desde requisitos definidos y evidencias verific
 Separar el avance de software del avance de compatibilidad física.  
 No permitir que un alto porcentaje de pruebas del sitio web o de aplicaciones complementarias se interprete como un alto porcentaje de funcionamiento de USBTV OS en televisores reales.  
 
-#### S168 · D12 §17. USBTV Guardian
+#### C168 · D12 §17. USBTV Guardian
 
 Continuar desarrollando Guardian sin interrupciones.  
 Automatizar la búsqueda, validación y actualización de canales autorizados.  
@@ -4664,7 +4832,7 @@ Verificar los derechos de distribución de las fuentes.
 No inventar canales para incrementar indicadores.  
 Cuando no existan canales autorizados, utilizar contenido de prueba propio o autorizado para validar el reproductor, claramente identificado como contenido de laboratorio.  
 
-#### S169 · D12 §18. Persistencia obligatoria
+#### C169 · D12 §18. Persistencia obligatoria
 
 Todo lo desarrollado deberá quedar almacenado en:  
 `[carpeta maestra USBTV del propietario]`  
@@ -4690,7 +4858,7 @@ No dejar artefactos únicamente en directorios temporales.
 Verificar la existencia de cada archivo antes de informar que fue entregado.  
 Si el entorno de ejecución no dispone de acceso a esta carpeta, identificar el bloqueo y conservar los artefactos en una ubicación persistente disponible hasta que puedan transferirse.  
 
-#### S170 · D12 §19. Política de resolución autónoma
+#### C170 · D12 §19. Política de resolución autónoma
 
 No detenerte ante problemas técnicos ordinarios.  
 Si una dependencia falla, resolverla.  
@@ -4705,7 +4873,7 @@ No solicitar autorización para decisiones técnicas ordinarias.
 Solicitar intervención únicamente cuando exista una dependencia física, una credencial indispensable, una autorización de publicación, una operación destructiva o una restricción legal o de seguridad. ⟦E01§7 y §11: enmendado en lo que es actividad ordinaria (publicar, desplegar, DNS); se mantiene el límite sobre lo demás (costos, operaciones destructivas, credenciales, seguridad)⟧  
 No afirmar que se está trabajando en segundo plano si no existe un proceso real de ejecución.  
 
-#### S171 · D12 §20. Prohibición de costos
+#### C171 · D12 §20. Prohibición de costos
 
 Todo el desarrollo debe mantenerse sin costos adicionales para el propietario.  
 Utilizar:  
@@ -4724,7 +4892,7 @@ No utilizar APIs de pago.
 No registrar medios de pago.  
 No generar facturación automática.  
 
-#### S172 · D12 §21. Definición de producto terminado para la versión 0.4.1
+#### C172 · D12 §21. Definición de producto terminado para la versión 0.4.1
 
 La versión 0.4.1 se considerará terminada como lanzamiento experimental únicamente cuando:  
 
@@ -4749,7 +4917,7 @@ La versión 0.4.1 se considerará terminada como lanzamiento experimental única
 No exigir certificación física de televisores como condición para liberar una versión Alpha de laboratorio.  
 La certificación física será una condición independiente para declarar que USBTV cumple su objetivo final de transformar televisores antiguos.  
 
-#### S173 · D12 §22. Informe final obligatorio
+#### C173 · D12 §22. Informe final obligatorio
 
 Al finalizar, entregar un informe que contenga:  
 
@@ -4775,7 +4943,7 @@ Al finalizar, entregar un informe que contenga:
 No entregar un informe que sustituya al producto.  
 El informe debe acompañar los archivos ejecutables, no reemplazarlos.  
 
-#### S174 · D12 §23. Orden final de ejecución
+#### C174 · D12 §23. Orden final de ejecución
 
 No respondas con otro plan de trabajo.  
 No respondas únicamente con una descripción de las limitaciones.  
@@ -4799,7 +4967,7 @@ En relacion al diseño del front end haremos algunos cambios:
 
 Portal de bienvenida, identidad digital, integración funcional y desarrollo profesional  
 
-#### S175 · D13 §1. Mandato principal
+#### C175 · D13 §1. Mandato principal
 
 Actúa como una oficina profesional de desarrollo tecnológico, diseño digital, experiencia de usuario, dirección artística, arquitectura de software, ingeniería de sistemas y marketing de productos tecnológicos.  
 Tu responsabilidad consiste en diseñar, desarrollar, implementar, integrar, probar y entregar un portal de bienvenida moderno, original, profesional y completamente funcional para USBTV.  
@@ -4808,7 +4976,7 @@ No convertir el portal principal en una página de documentación técnica, un l
 La investigación, compatibilidad y documentación deben permanecer disponibles, pero no dominar la experiencia comercial de bienvenida.  
 No suspender, eliminar ni abandonar ningún desarrollo existente del ecosistema USBTV.  
 
-#### S176 · D13 §2. Arquitectura de dominios
+#### C176 · D13 §2. Arquitectura de dominios
 
 Establecer dos plataformas claramente diferenciadas.  
 Portal principal  
@@ -4849,7 +5017,7 @@ La plataforma funcional ya existente debe conservarse.
 Antes de realizar modificaciones, inspeccionar su implementación, verificar sus rutas, identificar sus funcionalidades y generar un respaldo.  
 No reconstruirla innecesariamente ni eliminar funcionalidades operativas.  
 
-#### S177 · D13 §3. Botón principal de instalación
+#### C177 · D13 §3. Botón principal de instalación
 
 El portal usbtv.win debe incorporar un botón principal denominado:  
 Instalar USBTV  
@@ -4868,7 +5036,7 @@ No utilizar botones ficticios, enlaces vacíos, ventanas simuladas ni redireccio
 Verificar mediante Playwright que el botón conduce efectivamente al dominio funcional.  
 El botón representa el acceso a la plataforma de instalación, no una garantía de compatibilidad universal con cualquier televisor.  
 
-#### S178 · D13 §4. Integración obligatoria de una oficina profesional de diseño digital
+#### C178 · D13 §4. Integración obligatoria de una oficina profesional de diseño digital
 
 Instalar, configurar e integrar los siguientes componentes de código abierto:  
 UI UX Pro Max  
@@ -4884,7 +5052,7 @@ Implementar los componentes utilizando los mecanismos efectivamente soportados p
 No inventar comandos, hooks, configuraciones o funcionalidades que no existan.  
 Si una integración directa no está soportada, implementar una adaptación local equivalente, documentando claramente su funcionamiento y sus diferencias respecto de la herramienta original.  
 
-#### S179 · D13 §5. Jerarquía de responsabilidades
+#### C179 · D13 §5. Jerarquía de responsabilidades
 
 UI UX Pro Max — Dirección de experiencia de usuario  
 Responsable de:  
@@ -4943,7 +5111,7 @@ Responsable de garantizar que todas las decisiones contribuyan al objetivo princ
 Transformar televisores antiguos en Smart TV basados en Android utilizando un pendrive USB convencional, en los equipos técnicamente compatibles.  
 Ninguna decisión estética podrá alterar el propósito del producto.  
 
-#### S180 · D13 §6. Protocolo obligatorio de diseño
+#### C180 · D13 §6. Protocolo obligatorio de diseño
 
 Para cada proyecto, página o rediseño importante, ejecutar el siguiente proceso:  
 
@@ -4968,7 +5136,7 @@ No entregar únicamente propuestas conceptuales.
 Las propuestas deben culminar en una implementación real.  
 Si después de cinco iteraciones existen errores críticos de funcionalidad, accesibilidad o seguridad, corregirlos antes de aprobar el resultado.  
 
-#### S181 · D13 §7. Sistema de diseño independiente
+#### C181 · D13 §7. Sistema de diseño independiente
 
 Crear y mantener un archivo `DESIGN.md` independiente para cada plataforma.  
 El documento deberá incluir:  
@@ -5001,7 +5169,7 @@ Mantener coherencia de marca entre usbtv.win y app.usbtv.win, sin obligar a que 
 El portal comercial debe ser expresivo y atractivo.  
 La plataforma funcional debe priorizar claridad, eficiencia y facilidad de instalación.  
 
-#### S182 · D13 §8. Eliminación de diseños genéricos de inteligencia artificial
+#### C182 · D13 §8. Eliminación de diseños genéricos de inteligencia artificial
 
 Avoid AI Design deberá detectar y corregir patrones visuales genéricos, incluyendo:  
 
@@ -5027,7 +5195,7 @@ No prohibir indiscriminadamente estos recursos cuando exista una justificación 
 El objetivo es eliminar su utilización automática, repetitiva y carente de identidad.  
 No permitir que diferentes proyectos terminen utilizando la misma composición, tipografía, paleta cromática o estructura visual por defecto.  
 
-#### S183 · D13 §9. Hooks y automatización de auditorías
+#### C183 · D13 §9. Hooks y automatización de auditorías
 
 Configurar los hooks de Avoid AI Design utilizando los mecanismos disponibles en el repositorio y en el entorno de desarrollo.  
 Las auditorías deberán ejecutarse después de modificaciones relevantes del frontend.  
@@ -5048,7 +5216,7 @@ Cuando una auditoría detecte una deficiencia, generar un registro, corregirla y
 Verificar que los hooks realmente se ejecuten mediante una modificación controlada de prueba.  
 No afirmar que la automatización funciona sin evidencia de ejecución.  
 
-#### S184 · D13 §10. Concepto creativo del portal USBTV
+#### C184 · D13 §10. Concepto creativo del portal USBTV
 
 Desarrollar una identidad visual inspirada en:  
 
@@ -5073,7 +5241,7 @@ Un USB. Una segunda vida.
 Llamado a la acción  
 Instalar USBTV  
 
-#### S185 · D13 §11. Desarrollo de tres propuestas visuales
+#### C185 · D13 §11. Desarrollo de tres propuestas visuales
 
 Generar tres propuestas estéticas claramente diferenciadas antes de seleccionar el diseño definitivo.  
 Propuesta A — Renacimiento tecnológico  
@@ -5090,7 +5258,7 @@ La dirección artística podrá reemplazarlas por alternativas superiores debida
 Evaluar originalidad, accesibilidad, claridad, rendimiento, identidad y capacidad de comunicar el producto.  
 Seleccionar una propuesta e implementarla completamente.  
 
-#### S186 · D13 §12. Estructura del portal de bienvenida
+#### C186 · D13 §12. Estructura del portal de bienvenida
 
 Sección 1 — Navegación principal  
 Incorporar:  
@@ -5252,7 +5420,7 @@ Incluir:
 * Estado del desarrollo.  
 * Créditos y licencias correspondientes.  
 
-#### S187 · D13 §13. Experiencia visual y animaciones
+#### C187 · D13 §13. Experiencia visual y animaciones
 
 Implementar animaciones que aporten significado a la narrativa del producto.  
 Considerar:  
@@ -5271,7 +5439,7 @@ Evitar dependencias innecesarias.
 Respetar la preferencia del usuario de movimiento reducido.  
 No sacrificar velocidad, accesibilidad o estabilidad por efectos visuales.  
 
-#### S188 · D13 §14. Catálogo funcional sincronizado
+#### C188 · D13 §14. Catálogo funcional sincronizado
 
 Utilizar un archivo `FEATURES.json` como fuente de información compartida.  
 Cada funcionalidad deberá contener:  
@@ -5293,7 +5461,7 @@ El portal principal deberá presentar esta información de manera comercial y co
 La plataforma funcional deberá mostrar su detalle técnico.  
 Evitar mantener manualmente dos catálogos que puedan contradecirse.  
 
-#### S189 · D13 §15. Continuidad de USBTV OS 0.4.1
+#### C189 · D13 §15. Continuidad de USBTV OS 0.4.1
 
 El rediseño del portal no debe sustituir ni detener la construcción del producto.  
 Continuar desarrollando USBTV OS 0.4.1 Alpha.  
@@ -5322,7 +5490,7 @@ Corregir las deficiencias detectadas durante las pruebas.
 No exigir certificación física de televisores como condición para distribuir una versión experimental de laboratorio.  
 No declarar compatibilidad física sin pruebas reales.  
 
-#### S190 · D13 §16. Continuidad de todos los componentes
+#### C190 · D13 §16. Continuidad de todos los componentes
 
 Mantener y fortalecer:  
 
@@ -5347,7 +5515,7 @@ No eliminar funcionalidades existentes para simplificar el rediseño.
 No permitir que la evolución del sitio sustituya el desarrollo del sistema operativo.  
 Ambas líneas deberán avanzar paralelamente.  
 
-#### S191 · D13 §17. Integración técnica entre dominios
+#### C191 · D13 §17. Integración técnica entre dominios
 
 Verificar:  
 
@@ -5370,7 +5538,7 @@ Mantener app.usbtv.win como plataforma operativa. ⟦E01§3: decía smarTV.usbtv
 No modificar configuraciones DNS existentes que puedan interrumpir el servicio.  
 No generar dependencias circulares ni redirecciones infinitas.  
 
-#### S192 · D13 §18. Pruebas obligatorias mediante Playwright
+#### C192 · D13 §18. Pruebas obligatorias mediante Playwright
 
 Instalar y configurar Playwright utilizando herramientas gratuitas.  
 Ejecutar pruebas en:  
@@ -5419,7 +5587,7 @@ Comprobar:
 No limitarse a generar capturas.  
 Inspeccionar visualmente cada resultado, identificar deficiencias y corregirlas.  
 
-#### S193 · D13 §19. Auditoría profesional de calidad
+#### C193 · D13 §19. Auditoría profesional de calidad
 
 Utilizar herramientas gratuitas y de código abierto, como:  
 
@@ -5448,7 +5616,7 @@ Registrar los resultados realmente obtenidos.
 No inventar puntuaciones.  
 Corregir las deficiencias controlables antes de aprobar el portal.  
 
-#### S194 · D13 §20. Seguridad y privacidad
+#### C194 · D13 §20. Seguridad y privacidad
 
 Mantener:  
 
@@ -5467,7 +5635,7 @@ Mantener:
 Almacenar localmente tipografías, iconos, imágenes y demás recursos cuando sus licencias lo permitan.  
 No incorporar servicios externos que comprometan la privacidad o generen costos.  
 
-#### S195 · D13 §21. Posicionamiento SEO
+#### C195 · D13 §21. Posicionamiento SEO
 
 Optimizar el portal para búsquedas relacionadas con:  
 
@@ -5497,7 +5665,7 @@ Implementar:
 
 No utilizar afirmaciones engañosas sobre compatibilidad para mejorar el posicionamiento.  
 
-#### S196 · D13 §22. Estructura de almacenamiento
+#### C196 · D13 §22. Estructura de almacenamiento
 
 Todo el desarrollo deberá quedar almacenado en:  
 `[carpeta maestra USBTV del propietario]`  
@@ -5524,7 +5692,7 @@ Mantener un `DESIGN.md` independiente para cada plataforma.
 Registrar versiones y referencias de los repositorios incorporados.  
 Si la estructura actual utiliza otra organización, adaptarla sin duplicar innecesariamente los componentes.  
 
-#### S197 · D13 §23. Restricción económica absoluta
+#### C197 · D13 §23. Restricción económica absoluta
 
 Utilizar exclusivamente herramientas gratuitas y de código abierto.  
 No contratar:  
@@ -5542,7 +5710,7 @@ No contratar:
 Utilizar Cloudflare Pages y la infraestructura existente dentro de sus límites gratuitos.  
 No registrar medios de pago ni modificar unilateralmente la restricción económica.  
 
-#### S198 · D13 §24. Despliegue y protección del servicio existente
+#### C198 · D13 §24. Despliegue y protección del servicio existente
 
 Construir y validar el nuevo portal localmente.  
 Generar un respaldo de la versión existente.  
@@ -5556,7 +5724,7 @@ Después del despliegue, ejecutar nuevamente las pruebas funcionales y visuales 
 Si no existe autorización o acceso, dejar el paquete de despliegue completamente preparado e identificar la intervención mínima necesaria. ⟦E01§7: enmendado; actividad ordinaria autorizada de forma general (R054, R055). Persisten los límites de E01§11⟧  
 No declarar publicado un sitio que solamente funciona localmente.  
 
-#### S199 · D13 §25. Entregables obligatorios
+#### C199 · D13 §25. Entregables obligatorios
 
 Entregar:  
 
@@ -5587,7 +5755,7 @@ Entregar:
 Todos los entregables deberán existir físicamente.  
 No generar documentos que sustituyan implementaciones.  
 
-#### S200 · D13 §26. Definición de producto terminado
+#### C200 · D13 §26. Definición de producto terminado
 
 El portal solamente podrá considerarse terminado cuando:  
 
@@ -5610,7 +5778,7 @@ El portal solamente podrá considerarse terminado cuando:
 La entrega del portal no implica que USBTV OS haya obtenido compatibilidad universal.  
 El sistema operativo y la compatibilidad física deberán cumplir sus propios criterios de aceptación.  
 
-#### S201 · D13 §27. Mandato final de ejecución
+#### C201 · D13 §27. Mandato final de ejecución
 
 No respondas con otro plan de trabajo.  
 No te limites a recomendar tecnologías.  
@@ -5653,6 +5821,826 @@ Fecha: 2026-12-03T00:40Z · Mensaje del propietario `cmsg_01TFCoqdSSy3jW1PcswAP6
 
 cambia traslado de la plataforma funcional a smarTV.usbtv.win a app.usbtv.win ⟦registro histórico: origen del cambio a app.usbtv.win (E01§3, R051)⟧  
 
+### O01 · Especificación integral de requisitos y arquitectura (USBTV_Especificacion_Integral.docx)
+
+Fecha: 2026-12-05T12:32:15Z · Mensaje del propietario `cmsg_01TFCoqdSSy3jW1PcswAP6qrCU3FWLTHWhTFAr6xyWFPvS` · Fuente literal: `governance/fuentes/O01.txt`
+
+Especificación integral de requisitos y arquitectura  
+
+Un USB. Una segunda vida.  
+
+Línea base consolidada • USBTV 1.0 Alpha • 5 de diciembre de 2026  
+
+Portal institucional: https://usbtv.win  
+Plataforma funcional: https://app.usbtv.win  
+Repositorio de referencia: https://github.com/Artisarq/usbtv-platform  
+Presupuesto adicional: USD 0  
+
+Documento normativo para agentes de desarrollo, arquitectura, calidad y auditoría. Consolida la directiva de 100 secciones y su enmienda de 20 secciones, presentes en la conversación. No constituye certificación de implementación ni inspección del repositorio.  
+
+Índice de contenido  
+
+#### C202 · O01 §1. Alcance y reglas de gobierno
+
+#### C203 · O01 §2. Catálogo normativo y trazabilidad (100 secciones + 20 enmiendas)
+
+#### C204 · O01 §3. Historias de usuario y aceptación
+
+#### C205 · O01 §4. Arquitectura y diagramas
+
+#### C206 · O01 §5. Modelo de datos conceptual, lógico y físico
+
+#### C207 · O01 §6. Indicadores, pruebas y puertas de calidad
+
+#### C208 · O01 §7. Entregables, versiones y cierre
+
+1. Alcance y reglas de gobierno  
+
+Transformar televisores LCD/LED originalmente no Smart mediante un pendrive pasivo conectado directamente al USB, ejecutando Android personalizado sobre el procesador original. USB 1.0 y superiores son objetivos de investigación, no compatibilidad garantizada. No se admite hardware externo HDMI, procesamiento remoto ni simulación como sustituto. La misión ambiental es prolongar la vida útil y reducir residuos prematuros.  
+
+El propietario no autoriza cambios de alcance, objetivos, restricciones ni criterios de aceptación hasta que el proyecto esté LISTO. El agente decide autónomamente la implementación, sin pedir OK para tareas ordinarias. No puede generar costos, eludir permisos, exponer secretos ni realizar operaciones destructivas o modificaciones permanentes de firmware sin consentimiento específico. Ante impedimentos reales, documentar y continuar tareas independientes.  
+
+Fuentes: directiva maestra de 100 secciones y enmienda de 20 secciones de esta conversación. Los diseños de datos, identificadores de prueba y umbrales adicionales de este documento son especificaciones propuestas, no resultados observados. Las cifras históricas requieren auditoría.  
+
+2. Catálogo normativo y matriz de trazabilidad  
+
+S001–S100 corresponden uno a uno a las secciones originales. Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada fila define obligación y prueba de aceptación T con el mismo número. Estado inicial de verificación: no auditado. Todas son obligatorias; las capacidades dependientes de hardware requieren evidencia por plataforma.  
+
+S001–S010  
+
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  ID / tipo     Requisito obligatorio                                                                                                                                                                          Aceptación / evidencia  
+  ------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------  
+  S001 / NF/G   Autoridad: Conservar USBTV_MASTER_DIRECTIVE.md como única línea base; prohibir cambios de alcance.                                                                                             T001: Comparar con copia independiente y rechazar divergencias.  
+
+  S002 / NF/G   Equipo: Cubrir ingeniería AOSP, electrónica, seguridad, QA, diseño, sostenibilidad y competencia; no simular agentes.                                                                          T002: Inventario de roles y evidencias reales.  
+
+  S003 / NF/G   Objetivo: Android desde pendrive pasivo directo en LCD/LED no Smart con hardware original; investigar USB 1.0+.                                                                                T003: Demostración física reproducible por modelo.  
+
+  S004 / NF/G   Sustitutos: Prohibir TV Box, Chromecast, Raspberry Pi, HDMI externo, PC permanente, teléfono, nube y HTML como sustitutos.                                                                     T004: Inspección del montaje y ejecución local.  
+
+  S005 / NF/G   Misión: Reutilización, economía circular, inclusión, gratuidad e innovación abierta.                                                                                                           T005: Portal comunica propósito y distingue impacto potencial de real.  
+
+  S006 / NF/G   Costo: USD 0 adicional; sin tarjetas, suscripciones, APIs pagadas ni sobreconsumo facturable.                                                                                                  T006: Auditoría de cuotas y facturación cero.  
+
+  S007 / NF/G   Conservación: Auditar, respaldar y probar antes de cambiar; no reiniciar ni eliminar componentes.                                                                                              T007: Diff, respaldo y regresión aprobada.  
+
+  S008 / NF/G   Gobernanza: Mantener constitución, contrato, requisitos, aceptación, cambios, costos, AGENTS, CLAUDE y registros de decisiones, riesgos, evidencia, entregables, estado y próximas acciones.   T008: Archivos no vacíos, coherentes y versionados.  
+
+  S009 / NF/G   Requisitos protegidos: Mantener R001–R062 con implementación, pruebas, estado y evidencia.                                                                                                     T009: Matriz completa sin identificadores huérfanos.  
+
+  S010 / NF/G   Protección: SHA-256, copia independiente, permisos y ramas protegidas cuando sean gratuitos; sin autoaprobación.                                                                               T010: Cambio no autorizado rechazado en prueba controlada.  
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+S011–S020  
+
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  ID / tipo     Requisito obligatorio                                                                                                                                                                                                                                                  Aceptación / evidencia  
+  ------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------------------  
+  S011 / NF/G   Componentes: Conservar Portal, Builder, Core, Installer, Entry Launcher, Boot Manager, HAL, OS, Android Launcher, Guardian, Update, Recovery, Research, Security, Lab, Design Office, Environmental Impact, Knowledge Base, Competitive Intelligence y Quality Gate.   T011: Inventario de 20 componentes y contratos.  
+
+  S012 / NF/G   Recorrido: Portal → app → modelo/variante → perfil → configuración → descarga → PC prepara USB → TV reconoce → lanzador → kernel → Android → control remoto → recuperación.                                                                                            T012: E2E con evidencia por etapa; separar laboratorio de físico.  
+
+  S013 / NF/G   Lanzadores: Distinguir Entry Launcher previo a Android, Boot Manager y Android Launcher gráfico.                                                                                                                                                                       T013: Pruebas separadas de ejecución, arranque e interfaz.  
+
+  S014 / NF/G   Auditoría: Contrastar repositorio, dominios y archivos locales; verificar 19 TV, 10 familias, 5 binarios compilados, 4 emulados, 2 imágenes, 4 apps, 298 pruebas web y ceros físicos históricos.                                                                       T014: Informe con inventario y diferencias, sin asumir cifras actuales.  
+
+  S015 / NF/G   Arquitectura: Diagramar componentes, dependencias, datos, instalación, arranque, distribución, seguridad y recuperación.                                                                                                                                               T015: Diagramas versionados y análisis de impacto.  
+
+  S016 / F      Compatibilidad: Registrar fabricante, modelo, variante, año, placa, SoC, ABI, RAM, almacenamiento, firmware, bootloader, USB, GPU, pantalla, audio, remoto, red, mecanismo, perfil y evidencia.                                                                        T016: Esquema validado; PC no cuenta como TV.  
+
+  S017 / F      Estados: Separar investigación, identificación, candidato, documentado, prototipo, emulación, ejecución física, kernel, Android, parcial, integral, incompatibilidad demostrada y autorización adicional.                                                              T017: Transiciones respaldadas por evidencia; desconocido no equivale a incompatible.  
+
+  S018 / F      Arranque externo: Investigar ejecución autorizada, Linux embebido, RAM, chainload reversible, diagnóstico y recuperación oficial.                                                                                                                                      T018: Prototipos o evidencia; sin modificación persistente no autorizada.  
+
+  S019 / F      Tecnologías: Investigar U-Boot, MBoot, ATF, Device Tree, BSP, toolchains, ABI, USB, filesystem, gráficos y carga modular.                                                                                                                                              T019: Resultado nuevo verificable por ciclo.  
+
+  S020 / F      Fabricantes: Samsung, LG, Sony, Panasonic, Philips, TCL, Toshiba, Sharp, AOC, JVC, RCA, Haier, Sanyo, Hisense, OEM, MStar y MediaTek; sin corte arbitrario de año.                                                                                                     T020: Registros sustentados, prioridad no Smart.  
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+S021–S030  
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  ID / tipo   Requisito obligatorio                                                                                                                                                                    Aceptación / evidencia  
+  ----------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------  
+  S021 / F    Piloto: Samsung UN28F4000AG 2013, 28 pulgadas; verificar variante, placa, SoC, RAM, firmware, USB, audio, video, remoto y recuperación.                                                  T021: Perfil con fuentes y desconocidos explícitos; continuar otras familias.  
+
+  S022 / F    USB: Evaluar Low/Full Speed, USB 2/3, almacenamiento, latencia, alimentación, filesystem y firmware; Full Speed máximo teórico 12 Mbit/s.                                                T022: Benchmark por plataforma; no inferir ejecución por reconocimiento.  
+
+  S023 / F    Entry Launcher: Identificar dispositivo, arquitectura, memoria, perfil, integridad, autenticidad, mecanismo, errores y recuperación.                                                     T023: Binario específico y prueba en entorno declarado; no APK universal.  
+
+  S024 / F    Boot Manager: Seleccionar perfil/kernel, validar, preparar memoria, almacenamiento, ramdisk, entorno y recuperación.                                                                     T024: Registro de arranque y fallo controlado.  
+
+  S025 / F    HAL: Adaptar CPU, RAM, pantalla, GPU, framebuffer, audio, USB, almacenamiento, remoto, Ethernet, Wi-Fi y energía.                                                                        T025: Prueba por controlador y licencia.  
+
+  S026 / F    OS: Android 12 AOSP como base inicial histórica; kernel, ramdisk, filesystem, servicios, HAL, gráficos, multimedia, memoria, audio, red, launcher, Guardian, Update y Recovery reales.   T026: Imagen arranca y servicios declarados pasan pruebas.  
+
+  S027 / F    Arquitecturas: Investigar x86_64, ARM64, ARM32, ARMv7, ARMv6 y MIPS; versiones AOSP alternativas con riesgos documentados.                                                               T027: Matriz distingue binario nativo de Android completo.  
+
+  S028 / F    Optimización: Evaluar 64/128/256/512 MB y 1/2 GB; servicios mínimos, compresión, ZRAM, caché, carga modular, solo lectura, decodificación y resolución adaptativa.                       T028: Medir RAM, CPU, arranque, tamaño, FPS, descartes, audio y estabilidad.  
+
+  S029 / F    Multimedia: Video, audio, fotos, subtítulos, explorador, listas, formatos y reproducción local.                                                                                          T029: Prueba sostenida por formato; un cuadro no basta.  
+
+  S030 / F    Smart TV: IPTV M3U/M3U8/HLS, favoritos, búsqueda, categorías, EPG autorizado, APK compatibles, permisos, navegador, red, teclado, configuración y recuperación.                          T030: Pruebas por función; no prometer DRM/Google Play sin certificación.  
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+S031–S040  
+
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  ID / tipo   Requisito obligatorio                                                                                                                                                          Aceptación / evidencia  
+  ----------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ ---------------------------------------------------------------------------  
+  S031 / F    Remoto: Flechas, selección, retroceso, volumen, canales, accesos, reproducción y teclado virtual.                                                                              T031: Prueba física de remoto separada de teclado.  
+
+  S032 / F    Catálogo: FEATURES.json con ID, nombre, descripción, categoría, versión, arquitectura, plataforma, dependencias, estado, nivel, evidencia, límites y fecha.                    T032: Ambos sitios generados desde fuente central.  
+
+  S033 / F    Apps complementarias: Conservar Orsay, Tizen, NetCast, webOS y Android TV sin sustituir objetivo.                                                                              T033: Pruebas e indicadores separados.  
+
+  S034 / F    USB estructura: launcher, boot, android, kernel, drivers, profiles, apps, media, config, recovery, diagnostics, updates y manifest; adaptar particiones FAT32/exFAT u otras.   T034: Validación por perfil; distinguir copia de grabación.  
+
+  S035 / F    Builder: app.usbtv.win: fabricante, modelo, variante, año, capacidad, idioma, resolución, funciones, apps, multimedia y actualizaciones.                                       T035: Asistente consulta Core y usa imágenes precompiladas.  
+
+  S036 / F    Paquetes: Manifiesto con modelo, arquitectura, perfil, versión, launcher, kernel, drivers, apps, config, archivos, SHA, firma, nivel e instrucciones.                          T036: Validación de esquema y rechazo de incompatibles.  
+
+  S037 / F    Installer: Windows/macOS/Linux: descargar, verificar, detectar USB, preparar, grabar/copiar, verificar escritura e informar.                                                   T037: Pruebas por SO; no asumir WebUSB universal.  
+
+  S038 / F    Protección discos: Identificar unidad, capacidad, advertir pérdida, confirmar formateo, proteger internos, cancelar cuando seguro.                                             T038: Pruebas negativas con discos virtuales y consentimiento.  
+
+  S039 / F    Update: Manifiestos firmados, versiones compatibles, integridad, revocación, rollback y A/B si viable.                                                                         T039: Rechazo de firma inválida y recuperación comprobada.  
+
+  S040 / F    Recovery: Diagnóstico, restauración, procedimientos reversibles, logs e instrucciones por plataforma.                                                                          T040: Recuperación reproducible; no garantizar extracción USB sin prueba.  
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+S041–S050  
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  ID / tipo     Requisito obligatorio                                                                                                                                                                   Aceptación / evidencia  
+  ------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------  
+  S041 / F      Guardian: Fuentes públicas, educativas, culturales, gubernamentales, dominio público o autorizadas; verificar licencia, estabilidad, resolución, duplicados, geografía y DRM.           T041: Evidencia técnica y legal por canal.  
+
+  S042 / F      Listas: chile, latinoamerica, internacional, noticias, cultura, educacion .m3u e index.json; no depender directamente de m3u.cl.                                                        T042: OS consume listas USBTV verificadas.  
+
+  S043 / F      Legal contenidos: Registrar fuente, URL, titular, licencia, restricciones, fecha, resultado y evidencia; usar medios propios/autorizados si no hay canales.                             T043: Cero canales sin autorización publicada.  
+
+  S044 / NF/G   Infraestructura: Cloudflare Pages, GitHub, Releases, GHCR, Actions gratuitos, Podman/Docker, QEMU; INFRASTRUCTURE.md con cuotas y fecha.                                                T044: Verificar condiciones oficiales y costo cero.  
+
+  S045 / NF/G   Distribución: GitHub Releases para imágenes grandes; no Pages ni LFS como primera opción; compresión/fragmentación verificable.                                                         T045: Descarga completa y hash coincidente.  
+
+  S046 / NF/G   Imágenes históricas: Auditar 0.4.0 y 0.4.1, recuperar o reconstruir sin sobrescribir; revisión nueva si hash cambia.                                                                    T046: Inventario, hashes recalculados y evidencia.  
+
+  S047 / NF/G   OCI: Contenedores builder, guardian, emulator, packager, security, compatibility en GHCR; Dockerfile, versión, pruebas, usuario no privilegiado, etiquetas, digest, SBOM y auditoría.   T047: Build y pull verificables, sin secretos ni solo latest.  
+
+  S048 / NF/G   Ejecución OCI: Ejecutar localmente o Actions gratuito; GHCR almacena, Pages no ejecuta Docker, Workers no ejecuta Android completo.                                                     T048: Prueba real del entorno y cuotas.  
+
+  S049 / NF/G   CI/CD: Workflows de requisitos, launcher, kernel, Android, QEMU, OCI, seguridad, SBOM, release, descarga, Guardian, catálogo, portales, producción, benchmark, visual y quality gate.   T049: Ejecuciones con logs; sin runners pagados.  
+
+  S050 / NF/G   Cadena suministro: SHA-256, firmas, SBOM, vulnerabilidades, secretos, dependencias, OCI, claves, revocación y recuperación; evaluar Cosign/Sigstore/Trivy/Syft/Grype.                   T050: Installer verifica autenticidad e integridad; secretos ausentes.  
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+S051–S060  
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  ID / tipo     Requisito obligatorio                                                                                                                                                                               Aceptación / evidencia  
+  ------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------  
+  S051 / NF/G   Privacidad: Sin rastreadores, publicidad invasiva, cookies no esenciales ni datos injustificados; licencias de Android, kernel, firmware, drivers y apps.                                           T051: Auditoría de red, inventario y permisos de redistribución.  
+
+  S052 / NF/G   Cuotas: Control preventivo; detener solo operación que genere cargos, buscar alternativa y continuar.                                                                                               T052: Prueba de límite y registro de costo.  
+
+  S053 / NF/G   Alpha: Publicar USBTV 1.0 Alpha real, inicialmente laboratorio x86_64 si validado; tamaño, hash, firma, fecha, funciones, límites e instrucciones.                                                  T053: Descarga real y arranque reproducible; no certificar TV.  
+
+  S054 / NF/G   Artefactos: img, img.zst, SHA, firma, manifiesto, SBOM, installer, fuente, notas, documentación, pruebas y recuperación según plataforma.                                                           T054: Inventario de release y verificación externa.  
+
+  S055 / NF/G   Versiones: Conservar 0.x históricos; nueva serie 1.0 Alpha a 1.9 Beta y 2.0 Stable propuesta; separar canales.                                                                                      T055: Versionado coherente y evidencia por release.  
+
+  S056 / F      Dominios: usbtv.win institucional; app.usbtv.win funcional; CTA Instalar apunta a app.                                                                                                              T056: HTTPS, navegación y E2E en ambos.  
+
+  S057 / F      Identidad: Tu televisor no está viejo. Solo necesita una segunda oportunidad. Un USB. Una segunda vida.                                                                                             T057: Mensaje claro sin ocultar limitaciones.  
+
+  S058 / F      Portal: Inicio, misión, residuos, funcionamiento, demo, simulador, funciones, impacto, calculadora, compatibilidad, descargas, estado, comunidad, FAQ, investigación, documentación y privacidad.   T058: Rutas y contenido verificables.  
+
+  S059 / F      Multimedia web: HTML5/SVG/CSS/Canvas/Web Animations/JS; Three.js, GSAP o Lottie si aportan valor y licencia; no Flash, recursos locales.                                                            T059: Animación funcional y ligera en Pages.  
+
+  S060 / F      Siete escenas: TV olvidado, residuos, USB, configuración, transformación conceptual, segunda vida y economía circular; CTA final.                                                                   T060: Siete escenas navegables, sin fingir prueba física.  
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+S061–S070  
+
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  ID / tipo     Requisito obligatorio                                                                                                                          Aceptación / evidencia  
+  ------------- ---------------------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------  
+  S061 / F      Controles: Reproducir, pausar, retroceder, avanzar, repetir, seleccionar escenas, explicaciones y CTA; audio no automático.                    T061: Teclado, táctil, alternativa estática y movimiento reducido.  
+
+  S062 / F      Simulador: Seleccionar TV/USB, conectar virtualmente, elegir launcher, arranque conceptual, explorar Android y beneficio ambiental.            T062: Interacción real y etiqueta conceptual visible.  
+
+  S063 / F      Calculadora: Cantidad, peso, años, precio, costos; residuos aplazados, años acumulados, ahorro bruto/neto y sustituciones potenciales.         T063: Fórmulas verificadas y supuestos visibles.  
+
+  S064 / F      Fuentes ambientales: Global E-waste Monitor, ONU, UIT, UNITAR, MMA Chile, Ley REP, academia; environmental-impact.json.                        T064: Fuente, año, método, unidad, país, enlace y fecha; separar potencial/estimado/verificado.  
+
+  S065 / F      Inclusión: Adultos mayores, familias, escuelas, bibliotecas, comunidad, fundaciones, ruralidad y cultura.                                      T065: Lenguaje sencillo y pruebas de comprensión.  
+
+  S066 / F      Guía: Identificación, compatibilidad, configuración, descarga, autenticidad, USB, launcher, Android, uso, recuperación y reporte.              T066: Distinguir procedimientos reales y objetivo; firmware no equivale a arranque externo.  
+
+  S067 / NF/G   Diseño herramientas: Integrar UI UX Pro Max y Avoid AI Design de repositorios oficiales; auditar código, licencias, permisos y hooks.          T067: Ejecución real demostrada de ambos.  
+
+  S068 / NF/G   Roles diseño: Pro Max: UX, accesibilidad, IA, navegación, sistema de diseño; Avoid: arte, originalidad, composición, tipografía y narrativa.   T068: Informes separados; accesibilidad y función prevalecen.  
+
+  S069 / NF/G   Método diseño: Referentes, usuarios, tres propuestas, selección, DESIGN.md por sitio, implementación, capturas, auditoría y corrección.        T069: Tres alternativas y evidencia antes/después.  
+
+  S070 / NF/G   Hooks: Ejecutar Avoid tras cambios frontend o adaptación local verificable; detectar patrones genéricos, contraste, densidad y responsive.     T070: Prueba controlada del hook.  
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+S071–S080  
+
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  ID / tipo     Requisito obligatorio                                                                                                                                                  Aceptación / evidencia  
+  ------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------  
+  S071 / NF/G   Accesibilidad: Responsive, conexiones lentas, carga diferida, reduced motion, teclado, alternativas, contraste, WCAG 2.2 AA; Lighthouse/axe.                           T071: Auditoría automática y manual; presupuesto de rendimiento.  
+
+  S072 / NF/G   Referentes: ChromeOS Flex/Back Market, LibreELEC, CoreELEC, LineageOS, Etcher, Kodi, Google TV, Roku, Xiaomi, Back Market, iFixit, Fairphone y ambos sitios propios.   T072: URLs verificadas e inventario de 14 sitios.  
+
+  S073 / NF/G   Competencia directa: Investigar OS USB, Android embebido, firmware alternativo, reutilización, repositorios, academia y productos.                                     T073: Matriz con fuentes; no declarar unicidad mundial sin evidencia.  
+
+  S074 / NF/G   Capturas: Playwright Chromium, 1920×1080, 1440×900, 768×1024, 390×844; viewport y página completa; 112 previstas.                                                      T074: Archivos reales o bloqueo individual documentado; no eludir controles.  
+
+  S075 / NF/G   Inventario capturas: URL inicial/final, fecha, hora, resolución, navegador, HTTP, resultado, SHA y observaciones.                                                      T075: Registro por captura.  
+
+  S076 / NF/G   Siluetas: Original, gris, desenfoque, contraste, bordes, bloques, silueta y densidad; analizar jerarquía, proporciones, ritmo, espacios, tipografía y narrativa.       T076: Derivados reproducibles por captura válida.  
+
+  S077 / NF/G   Panel: HTML local con comparación lado a lado, resolución, zoom, antes/después, observaciones y puntuaciones.                                                          T077: Interacciones y enlaces a evidencias probados.  
+
+  S078 / NF/G   Rúbrica: Originalidad 15; identidad, jerarquía, claridad, UX, narrativa, ambiente y accesibilidad 10 cada uno; rendimiento, responsive e instalación 5 cada uno.       T078: 100 puntos, justificación y distinción cualitativa/automática.  
+
+  S079 / NF/G   Diferenciación: Comparar hardware, OS, USB, procesamiento, accesorios, instalación, compatibilidad, funciones, costo, sostenibilidad, accesibilidad, UX y madurez.     T079: Matriz respaldada; no copiar diseños.  
+
+  S080 / NF/G   Iteraciones: Tres propuestas y hasta cinco ciclos de captura, comparación, auditoría, corrección y evaluación; críticos no se aprueban.                                T080: Historial de iteraciones y regresión.  
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+S081–S090  
+
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  ID / tipo     Requisito obligatorio                                                                                                                                                                            Aceptación / evidencia  
+  ------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------------------------------------------------  
+  S081 / NF/G   Persistencia benchmark: research/competitive-benchmark con sources, screenshots, silhouettes, contrast/edge maps, comparison, iterations, reports, dashboard, scripts y benchmark.json.          T081: Archivos internos; no redistribuir capturas sin revisar derechos.  
+
+  S082 / NF/G   Decisiones: ADR con problema, requisitos, fuentes, alternativas, costos, seguridad, compatibilidad, rendimiento, dependencias, reversibilidad, PoC y pruebas; tres alternativas si razonables.   T082: ADR completo antes de decisión importante.  
+
+  S083 / NF/G   Decisiones incompletas: No concluir por primera búsqueda, opinión, hipótesis o fallo aislado; distinguir hechos e hipótesis.                                                                     T083: Revisión de evidencia y alternativas.  
+
+  S084 / NF/G   Trazabilidad: REQUIREMENTS_TRACEABILITY_MATRIX.json con ID, componente, implementación, archivo, prueba, evidencia, resultado, dependencia, estado, versión, responsable y fecha.                T084: Sin requisitos huérfanos.  
+
+  S085 / NF/G   Terminado: Implementación real, integrada, compilada, pruebas, regresión, seguridad, documentación, evidencia, reproducibilidad y persistencia.                                                  T085: Todas puertas aplicables aprobadas.  
+
+  S086 / NF/G   Parcial: Prohibir presentar mocks, archivos vacíos, botones inertes, APIs ficticias, instaladores incompletos y pruebas no ejecutadas como finales.                                              T086: Inspección funcional y estado honesto.  
+
+  S087 / NF/G   Quality Gates: G0 requisitos, G1 arquitectura, G2 implementación, G3 unitarias, G4 integración, G5 regresión, G6 seguridad, G7 UX, G8 distribución, G9 producción, G10 hardware, G11 entrega.    T087: Puerta crítica fallida bloquea cierre correspondiente.  
+
+  S088 / NF/G   Manipulación: No eliminar pruebas fallidas, reducir umbrales, ocultar errores, sustituir pruebas reales por mocks ni fabricar evidencia.                                                         T088: Auditoría de diff y resultados inmutables.  
+
+  S089 / NF/G   Auditoría independiente: Separar implementador, investigador, auditor, seguridad, pruebas y diseño si entorno permite; si no, segunda revisión explícita.                                        T089: Registrar independencia real o limitación.  
+
+  S090 / NF/G   Bloqueos: Error, causa, requisitos, fuentes, alternativas seguras, prototipos, pruebas, evidencia y continuidad.                                                                                 T090: Registro con próxima acción; no detener líneas independientes.  
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+S091–S100  
+
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  ID / tipo     Requisito obligatorio                                                                                                                                                                                                           Aceptación / evidencia  
+  ------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------  
+  S091 / NF/G   Niveles: 0 código, 1 unitarias, 2 emulación, 3 integración, 4 hardware, 5 Android TV, 6 Smart funcional, 7 integral.                                                                                                            T091: Evidencia específica por nivel y modelo.  
+
+  S092 / NF/G   Pruebas técnicas: Arranque, kernel, initramfs, particiones, Android, interfaz, CPU/RAM, multimedia, red, almacenamiento, remoto, apps, update, recovery, corrupción, firmas, incompatibles y corte de energía en laboratorio.   T092: Logs con plataforma, configuración, fecha, versión y resultado.  
+
+  S093 / NF/G   Pruebas web: Playwright Chromium/Firefox/WebKit si disponibles; rutas, CTA, modelos, manifiestos, descargas, catálogo, demo, calculadora, móvil, accesibilidad y consola.                                                       T093: E2E y capturas; separar web de hardware.  
+
+  S094 / NF/G   Indicadores: Ingeniería, investigación, emulación, físico, integral, distribución, seguridad, diseño y ambiente; sincronizar JSON centrales.                                                                                    T094: Cálculo desde evidencias; sin porcentajes inventados.  
+
+  S095 / NF/G   Persistencia: Ruta local del proyecto; conservar código, imágenes, OCI, scripts, pruebas, logs, docs, perfiles, releases, respaldos, capturas, auditorías y decisiones.                                                         T095: Inventario y restauración; secretos protegidos.  
+
+  S096 / NF/G   Líneas: Distribución, infraestructura, no Smart, Android, app, portal, Guardian, diseño, ambiente, apps complementarias, competencia y seguridad/calidad.                                                                       T096: 12 líneas con estado y siguiente acción; prioridad arranque USB.  
+
+  S097 / NF/G   Continuidad: PROJECT_STATE, NEXT_ACTIONS, EVIDENCE, DELIVERABLES, DECISION y RISK; última tarea, archivos, comandos, resultados, bloqueos y reanudación.                                                                        T097: Nueva sesión recupera estado sin reiniciar.  
+
+  S098 / NF/G   Informe ciclo: Requisitos, código, archivos, artefactos, comandos, pruebas, resultados, versiones, URLs, hashes, digests, evidencia, defectos, decisiones, alternativas, bloqueos, riesgos, costos y próxima tarea/script.      T098: Informe respaldado por archivos reales.  
+
+  S099 / NF/G   Entregables: 58 entregables de la directiva; Alpha real de laboratorio y producto físico integral son cierres distintos.                                                                                                        T099: Inventario completo y aceptación física por modelo.  
+
+  S100 / NF/G   Mandato: Ejecutar, investigar, construir, probar, corregir, publicar con permisos existentes, verificar y continuar sin confirmaciones ordinarias.                                                                              T100: No cerrar con trabajo ejecutable pendiente ni afirmar resultados inexistentes.  
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+2.1 Enmienda vinculante (E01–E20)  
+
+E01 — Consolidar las 100 secciones sin contradicciones.  
+
+E02 — Identidad: usbtv.win, app.usbtv.win, USBTV 1.0 Alpha, Android AOSP, USD 0.  
+
+E03 — Migrar referencias activas, DNS/HTTPS, CTA, SEO, rutas, pruebas y configuraciones; preservar históricos y redirigir dominio anterior si viable.  
+
+E04 — Conservar 0.1–0.4.1 como investigación; construir release real 1.0.0-alpha.1, no solo renombrar.  
+
+E05 — Hoja de ruta 1.0–1.8 Alpha, 1.9 Beta, 2.0 Stable propuesta.  
+
+E06 — Alcance, objetivos, restricciones y aceptación inmutables hasta proyecto LISTO.  
+
+E07 — Autonomía para investigar, programar, compilar, instalar dependencias auditadas, probar, publicar con permisos y continuar.  
+
+E08 — Decidir implementación con ADR, alternativas y evidencia; no pedir selección técnica innecesaria.  
+
+E09 — No trasladar tareas ejecutables al propietario; comprobar herramientas, acceso, alternativas y automatización.  
+
+E10 — Resolver bloqueos con causa raíz, alternativas seguras y continuidad.  
+
+E11 — No costos, secretos expuestos, evasión, destrucción ni firmware persistente sin consentimiento específico.  
+
+E12 — Ciclo continuo de implementación, pruebas, auditoría, publicación y siguiente tarea; persistir al límite de sesión.  
+
+E13 — Estados reales: no iniciado, investigación, implementación, pruebas, corrección, integración, auditoría, bloqueado, aprobado, publicado, verificado.  
+
+E14 — Auditar conservación de 100 secciones, 50 requisitos previos, 58 entregables, 12 líneas, 12 gates y 112 capturas previstas.  
+
+E15 — Agregar R051–R062 y sus pruebas.  
+
+E16 — Alpha con Android real, kernel, ramdisk, servicios, interfaz, multimedia, configuración, diagnóstico, Guardian, Update, Recovery, installer, firma, hash y descarga.  
+
+E17 — Actualizar ambos portales con todas sus funciones; comprobar migración.  
+
+E18 — Ejecutar auditoría, migración, build, distribución, diseño, benchmark, investigación y gates sin esperar OK ordinario.  
+
+E19 — Cierre exige demostración física y totalidad de requisitos; Alpha no es cierre.  
+
+E20 — Mandato autónomo: construir, integrar, probar, corregir, publicar, verificar y continuar.  
+
+2.2 Registro de requisitos protegidos  
+
+  --------------------------------------------------------------------------  
+  ID                      Requisito                  Trazabilidad primaria  
+  ----------------------- -------------------------- -----------------------  
+  R001                    Pendrive convencional      S003 / T003  
+
+  R002                    Conexión directa           S003 / T003  
+
+  R003                    Android personalizado      S026 / T026  
+
+  R004                    CPU original               S003 / T003  
+
+  R005                    No Smart prioritario       S020 / T020  
+
+  R006                    USB 1.0+                   S022 / T022  
+
+  R007                    Configuración web          S035 / T035  
+
+  R008                    Entry Launcher             S023 / T023  
+
+  R009                    Sin HDMI externo           S004 / T004  
+
+  R010                    Sin PC durante uso         S004 / T004  
+
+  R011                    USD 0                      S006 / T006  
+
+  R012                    Conservación               S007 / T007  
+
+  R013                    Descargas reales           S053 / T053  
+
+  R014                    Emulación separada         S091 / T091  
+
+  R015                    Firmware protegido         S018 / T018  
+
+  R016                    Recuperación               S040 / T040  
+
+  R017                    Dos dominios               S056 / T056  
+
+  R018                    Catálogo verificable       S032 / T032  
+
+  R019                    Autenticidad               S050 / T050  
+
+  R020                    Sin cambios unilaterales   S010 / T010  
+
+  R021                    Sostenibilidad             S005 / T005  
+  --------------------------------------------------------------------------  
+
+  --------------------------------------------------------------------------  
+  ID                      Requisito                  Trazabilidad primaria  
+  ----------------------- -------------------------- -----------------------  
+  R022                    Economía circular          S005 / T005  
+
+  R023                    Inclusión                  S065 / T065  
+
+  R024                    Portal educativo           S059 / T059  
+
+  R025                    Diseño accesible           S071 / T071  
+
+  R026                    UI UX Pro Max              S067 / T067  
+
+  R027                    Avoid AI Design            S070 / T070  
+
+  R028                    Infraestructura gratuita   S044 / T044  
+
+  R029                    Evidencias                 S094 / T094  
+
+  R030                    Líneas complementarias     S033 / T033  
+
+  R031                    Privacidad                 S051 / T051  
+
+  R032                    Contenidos legales         S043 / T043  
+
+  R033                    Persistencia               S095 / T095  
+
+  R034                    Pruebas reproducibles      S092 / T092  
+
+  R035                    Sin ficción                S088 / T088  
+
+  R036                    Benchmark                  S072 / T072  
+
+  R037                    Capturas reales            S074 / T074  
+
+  R038                    Siluetas                   S076 / T076  
+
+  R039                    Simulador                  S062 / T062  
+
+  R040                    Calculadora                S063 / T063  
+
+  R041                    ADR                        S082 / T082  
+
+  R042                    Regresión                  S085 / T085  
+  --------------------------------------------------------------------------  
+
+  ----------------------------------------------------------------------------  
+  ID                      Requisito                    Trazabilidad primaria  
+  ----------------------- ---------------------------- -----------------------  
+  R043                    Control de parciales         S086 / T086  
+
+  R044                    Auditoría independiente      S089 / T089  
+
+  R045                    Trazabilidad                 S084 / T084  
+
+  R046                    Control de cambios           S010 / T010  
+
+  R047                    Continuidad                  S097 / T097  
+
+  R048                    Bloqueos                     S090 / T090  
+
+  R049                    Verificación producción      S093 / T093  
+
+  R050                    Cierre objetivo              S099 / T099  
+
+  R051                    app.usbtv.win                S056 / T056 / E03  
+
+  R052                    USBTV 1.0 Alpha              S053 / T053 / E04  
+
+  R053                    Alcance inmutable            S001 / T001 / E06  
+
+  R054                    Autonomía ordinaria          S100 / T100 / E07  
+
+  R055                    Sin OK innecesario           S100 / T100 / E07  
+
+  R056                    Decisión técnica autónoma    S082 / T082 / E08  
+
+  R057                    No trasladar tareas          S098 / T098 / E09  
+
+  R058                    Continuidad sesiones         S097 / T097 / E12  
+
+  R059                    Migración sin interrupción   S056 / T056 / E03  
+
+  R060                    Históricos                   S046 / T046 / E04  
+
+  R061                    Sin contradicciones          S084 / T084 / E14  
+
+  R062                    Sin cierre incompleto        S099 / T099 / E19  
+  ----------------------------------------------------------------------------  
+
+3. Historias de usuario y criterios de aceptación  
+
+HU01 · Visitante  
+
+Como Visitante, quiero comprender la misión sin conocimientos técnicos para aprovechar USBTV de manera verificable.  
+
+Aceptación: Las siete escenas, alternativa estática y CTA funcionan; demo identificada como conceptual. | Origen: S57–S65  
+
+HU02 · Propietario de TV  
+
+Como Propietario de TV, quiero consultar modelo y variante para aprovechar USBTV de manera verificable.  
+
+Aceptación: Si perfil desconocido, mostrar investigación pendiente; nunca ofrecer instalación certificada. | Origen: S16–S17, S35  
+
+HU03 · Usuario  
+
+Como Usuario, quiero configurar usb por perfil para aprovechar USBTV de manera verificable.  
+
+Aceptación: Manifiesto válido con versión, archivos, firma, hash y nivel de validación. | Origen: S34–S36  
+
+HU04 · Usuario  
+
+Como Usuario, quiero preparar usb sin perder otros discos para aprovechar USBTV de manera verificable.  
+
+Aceptación: Unidad extraíble identificada; confirmación antes de borrar; internos protegidos. | Origen: S37–S38  
+
+HU05 · Usuario de TV compatible  
+
+Como Usuario de TV compatible, quiero iniciar android con control remoto para aprovechar USBTV de manera verificable.  
+
+Aceptación: Evidencia física de Entry Launcher, kernel, Android, pantalla, remoto y multimedia. | Origen: S23–S31  
+
+HU06 · Usuario  
+
+Como Usuario, quiero recuperar funcionamiento anterior para aprovechar USBTV de manera verificable.  
+
+Aceptación: Procedimiento por modelo probado; corrupción o firma inválida no produce instalación. | Origen: S39–S40  
+
+HU07 · Usuario multimedia  
+
+Como Usuario multimedia, quiero ver contenido autorizado para aprovechar USBTV de manera verificable.  
+
+Aceptación: Reproducción sostenida y fuente con evidencia legal; sin canal no autorizado. | Origen: S29–S30, S41–S43  
+
+HU08 · Docente  
+
+Como Docente, quiero explicar reutilización y ahorro para aprovechar USBTV de manera verificable.  
+
+Aceptación: Simulador accesible; cálculo reproducible y supuestos visibles. | Origen: S62–S65  
+
+HU09 · Investigador  
+
+Como Investigador, quiero registrar hardware y mecanismos para aprovechar USBTV de manera verificable.  
+
+Aceptación: Fuentes, desconocidos y pruebas diferenciadas por plataforma. | Origen: S16–S22  
+
+HU10 · Desarrollador  
+
+Como Desarrollador, quiero publicar alpha verificable para aprovechar USBTV de manera verificable.  
+
+Aceptación: Imagen real, firma, hash, SBOM, descarga y arranque de laboratorio. | Origen: S44–S55  
+
+HU11 · Diseñador  
+
+Como Diseñador, quiero comparar siluetas y mejorar portal para aprovechar USBTV de manera verificable.  
+
+Aceptación: Capturas reales, tres propuestas, rúbrica y hasta cinco iteraciones. | Origen: S67–S81  
+
+HU12 · Auditor  
+
+Como Auditor, quiero impedir cierre falso para aprovechar USBTV de manera verificable.  
+
+Aceptación: Gate crítico fallido bloquea cierre; evidencia y trazabilidad completas. | Origen: S82–S94  
+
+HU13 · Agente  
+
+Como Agente, quiero reanudar sin esperar ok para aprovechar USBTV de manera verificable.  
+
+Aceptación: Lee estado, ejecuta siguiente tarea segura y conserva registros. | Origen: S95–S100, E07–E12  
+
+HU14 · Administrador  
+
+Como Administrador, quiero migrar plataforma funcional para aprovechar USBTV de manera verificable.  
+
+Aceptación: CTA a app.usbtv.win, HTTPS, rutas y descargas verificadas; histórico preservado. | Origen: E03, E17  
+
+4. Arquitectura de referencia  
+
+Diseño objetivo, no inventario de componentes ya desplegados. El punto crítico es la ejecución inicial autorizada en firmware original. Si no existe, no se puede iniciar Android desde un pendrive pasivo por el mero hecho de reconocerlo.  
+
+[]  
+
+Figura 1. Arquitectura funcional y flujo de instalación. La flecha USB → Entry es una condición de viabilidad, no una capacidad universal.  
+
+4.1 Despliegue y seguridad  
+
+[]  
+
+Figura 2. Infraestructura objetivo gratuita. GHCR almacena contenedores; no los ejecuta como servidor permanente.  
+
+4.2 Contratos de integración  
+
+  ------------------------------------------------------------------------------------------------------------------------  
+  Interfaz                            Contrato  
+  ----------------------------------- ------------------------------------------------------------------------------------  
+  Builder → Core                      Consulta por fabricante/modelo/variante; respuesta con perfil, evidencia y estado.  
+
+  Builder → Installer                 Manifiesto versionado, firmado; archivos y hashes; nivel de prueba.  
+
+  Installer → USB                     Copia o grabación según perfil; confirmación destructiva y verificación posterior.  
+
+  Entry → Boot → HAL                  ABI, perfil, memoria, kernel y controladores compatibles; fallo seguro.  
+
+  OS → Guardian/Update                Listas y releases autorizados, autenticidad, compatibilidad y recuperación.  
+
+  CI → portales                       JSON centrales, artefactos y resultados de gates; despliegue verificable.  
+  ------------------------------------------------------------------------------------------------------------------------  
+
+4.3 Secuencia y estados  
+
+[]  
+
+Figura 3. Secuencia de instalación con control de compatibilidad.  
+
+Estados de hardware: sin investigar → investigación → identificado → mecanismo candidato → documentado → prototipo → emulación → ejecución física → kernel → Android → parcial → integral. Incompatibilidad demostrada y bloqueo son ramas con evidencia, no atajos. Estados de tarea: no iniciado → investigación → implementación → pruebas → corrección → integración → auditoría → aprobado → publicado → verificado; bloqueo documentado puede regresar a investigación.  
+
+5. Modelo de datos  
+
+[]  
+
+Figura 4. Modelo conceptual; relaciones N:M se resuelven mediante tablas puente.  
+
+Modelo físico propuesto: SQLite local para investigación y registros; exportaciones JSON estáticas versionadas para Pages. No exige base de datos de pago ni backend permanente. Identificadores TEXT estables, fechas ISO 8601 UTC, tamaños en bytes, SHA-256 hexadecimal de 64 caracteres. FK activas, índices en claves externas y restricciones UNIQUE por identidad de negocio.  
+
+5.1 Diccionario lógico y físico propuesto  
+
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+  Entidad                             Campos y restricciones  
+  ----------------------------------- --------------------------------------------------------------------------------------------------------------------------------  
+  manufacturer                        id PK, name UNIQUE  
+
+  soc                                 id PK, vendor, model, arch, abi  
+
+  board                               id PK, soc_id FK, revision, ram_bytes, storage_bytes  
+
+  tv_model                            id PK, manufacturer_id FK, board_id FK nullable, model, variant, year, originally_smart; UNIQUE(manufacturer_id,model,variant)  
+
+  hardware_profile                    id PK, tv_id FK, firmware, bootloader, usb_version, gpu, display, audio, remote, network, status, revision  
+
+  boot_mechanism                      id PK, profile_id FK, type, authorization_basis, reversible, status  
+
+  release                             id PK, version UNIQUE, channel, arch, date, status  
+
+  artifact                            id PK, release_id FK, kind, url, bytes, sha256, signature_ref, sbom_ref  
+
+  feature                             id PK, name, description, category  
+
+  release_feature                     release_id FK, feature_id FK, profile_id FK nullable, status, level, limits; clave compuesta o ID estable  
+
+  manifest                            id PK, profile_id FK, release_id FK, config_json, sha256, signature_ref  
+
+  manifest_artifact                   manifest_id FK, artifact_id FK, path; PK compuesta  
+
+  requirement                         id PK, source_section, type, statement, acceptance, status  
+
+  test_run                            id PK, platform, arch, release_id FK, profile_id FK nullable, level, result, date, config_json  
+
+  requirement_test                    requirement_id FK, test_id FK; PK compuesta  
+
+  evidence                            id PK, test_id FK nullable, source_url, path, sha256, date, kind  
+
+  mechanism_evidence                  mechanism_id FK, evidence_id FK; PK compuesta  
+
+  channel                             id PK, title, url, owner, license, region, technical_status, legal_status, checked_at  
+
+  capture                             id PK, source_url, final_url, viewport, browser, http_status, path, sha256, date, result  
+
+  design_audit                        id PK, capture_id FK, iteration, criterion, score, evidence_id FK  
+
+  environment_metric                  id PK, source, year, country, unit, method, value, classification, checked_at  
+
+  decision                            id PK, problem, alternatives_json, rationale, risk, evidence_id FK  
+
+  gate_result                         id PK, release_id FK, gate_code, result, evidence_id FK  
+
+  task                                id PK, requirement_id FK, status, blocker, next_action, updated_at  
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+Reglas: valores desconocidos = NULL, no cero inventado; no guardar credenciales; publicación solo desde registros validados; evidencia de laboratorio no cambia automáticamente estado físico. JSON: FEATURES.json, compatibility.json, indicators.json, updates.json, environmental-impact.json; validar esquemas y referencias antes de publicar.  
+
+6. Indicadores y criterios de calidad  
+
+Umbrales siguientes son criterios operativos propuestos para instrumentar las obligaciones existentes; no son resultados medidos. Los umbrales de rendimiento físico se fijan por perfil antes de la prueba, sin rebajarlos para aprobar.  
+
+  -----------------------------------------------------------------------------------------------------------------------------------------------  
+  Indicador                Medición                                                        Criterio  
+  ------------------------ --------------------------------------------------------------- ------------------------------------------------------  
+  Cobertura trazabilidad   Requisitos con prueba y evidencia / requisitos aplicables       100% al cierre  
+
+  Regresión                Pruebas aprobadas / ejecutadas                                  100% críticas; no ocultar fallos  
+
+  Descargas                Artefactos descargados con hash y firma válidos / publicados    100%  
+
+  Seguridad                Vulnerabilidades críticas sin tratamiento; secretos expuestos   0  
+
+  Costo                    Cargos adicionales efectivos                                    USD 0  
+
+  Compatibilidad física    TV no Smart con evidencia nivel 7                               ≥1 para demostración inicial; certificar por modelo  
+
+  Capturas                 Capturas válidas / 112 previstas                                112 objetivo; bloqueos explícitos, no éxito ficticio  
+
+  Accesibilidad            Incumplimientos WCAG 2.2 AA aplicables                          0 al cierre; revisión manual y automática  
+
+  Rendimiento web          Lighthouse por sitio y dispositivo                              Meta propuesta ≥95; registrar entorno  
+
+  Multimedia               FPS, descartes, audio, duración, CPU/RAM                        Medir por perfil y formato; no inferir por un cuadro  
+
+  Arranque                 Tiempo desde Entry hasta UI, éxito / intentos                   Registrar distribución y fallos por perfil  
+
+  Guardian                 Canales publicados con autorización y prueba técnica / total    100%; cero si no hay fuentes válidas  
+
+  Impacto ambiental        kg de equipos reutilizados con evidencia                        Separar potencial y verificado  
+
+  Continuidad              Tareas bloqueadas con causa y siguiente acción / bloqueadas     100%  
+  -----------------------------------------------------------------------------------------------------------------------------------------------  
+
+6.1 Fórmulas ambientales  
+
+Residuos potencialmente aplazados (kg) = cantidad × peso medio; vida útil acumulada = cantidad × años; ahorro bruto = cantidad × precio de reemplazo; ahorro neto = bruto − costos totales. No equivale a residuos eliminados. Emisiones solo con factores documentados.  
+
+6.2 Puertas de calidad y pruebas de aceptación  
+
+  ------------------------------------------------------------------------------------------  
+  Gate                    Control                        Evidencia mínima  
+  ----------------------- ------------------------------ -----------------------------------  
+  G0                      Requisitos y trazabilidad      Matriz S/R/E completa  
+
+  G1                      Arquitectura y ADR             ADR, diagramas, riesgos  
+
+  G2                      Implementación y compilación   Código y build real  
+
+  G3                      Pruebas unitarias              Logs de pruebas  
+
+  G4                      Integración                    E2E por componente  
+
+  G5                      Regresión                      Comparación con línea base  
+
+  G6                      Seguridad y licencias          Escaneo, SBOM, permisos  
+
+  G7                      UX y accesibilidad             Playwright, axe, revisión manual  
+
+  G8                      Distribución y firmas          Descarga, hash, firma  
+
+  G9                      Producción                     HTTPS, rutas y smoke tests  
+
+  G10                     Hardware físico                Modelo, video/logs, recuperación  
+
+  G11                     Entrega y persistencia         Inventario, documentación, estado  
+  ------------------------------------------------------------------------------------------  
+
+Casos negativos obligatorios: modelo desconocido, perfil incompatible, firma inválida, hash incorrecto, USB insuficiente, disco interno seleccionado, cancelación, archivo corrupto, actualización incompatible, pérdida de energía en laboratorio, fuente multimedia sin licencia, CTA roto y cambio no autorizado de requisitos. Cada prueba registra precondición, pasos, resultado esperado, observado, evidencia y estado. T001–T100 del catálogo son criterios de aceptación; convertirlos en scripts o protocolos manuales reproducibles.  
+
+7. Entregables y cierre  
+
+D01 Directiva maestra • D02 Contrato de requisitos  
+
+D03 Arquitectura • D04 Auditoría inicial  
+
+D05 USBTV 1.0 Alpha • D06 Imagen descargable  
+
+D07 Installer • D08 Builder  
+
+D09 Entry Launcher • D10 Boot Manager  
+
+D11 HAL • D12 Perfiles  
+
+D13 Core • D14 Guardian  
+
+D15 Update • D16 Recovery  
+
+D17 Contenedores • D18 Dockerfiles/Containerfiles  
+
+D19 Workflows • D20 Releases  
+
+D21 Manifiestos • D22 Firmas  
+
+D23 SBOM • D24 Pruebas  
+
+D25 Catálogo funcional • D26 Portal  
+
+D27 Plataforma app • D28 Animaciones  
+
+D29 Simulador • D30 Calculadora  
+
+D31 Investigación ambiental • D32 Documentación  
+
+D33 Capturas Playwright • D34 Auditorías visuales  
+
+D35 Auditoría seguridad • D36 Informe costos  
+
+D37 Registro cambios • D38 Inventario artefactos  
+
+D39 Protocolo físico • D40 Evidencias reproducibles  
+
+D41 Capturas competitivas • D42 Inventario capturas  
+
+D43 Siluetas • D44 Mapas contraste  
+
+D45 Panel comparativo • D46 Matriz competitiva  
+
+D47 Evaluaciones • D48 Tres propuestas  
+
+D49 Iteraciones • D50 Antes/después  
+
+D51 Matriz trazabilidad • D52 Registro decisiones  
+
+D53 Registro riesgos • D54 Quality Gates  
+
+D55 Registro bloqueos • D56 Estado persistente  
+
+D57 Continuidad • D58 Verificación producción  
+
+Estado de todos los entregables: no auditado en esta especificación. Ruta local: [carpeta maestra USBTV del propietario]  
+
+7.1 Referencias históricas de imágenes  
+
+0.4.0: 505,23 MiB; SHA-256 d8088f86c129520e7557b453364d898b1ed891f744789b9b6cb430e4cd917392  
+0.4.1: 504,41 MiB; SHA-256 5fe5805ee2c3dbf59b63a1e2df9a1daff17c673819ecd3b8248de3b608849448. Valores informados, no recalculados aquí.  
+
+7.2 Cierre  
+
+Alpha: imagen Android real, arranque reproducible, interfaz, funciones declaradas probadas, instalación, firma, hash, descarga, documentación y recuperación. Producto: televisor originalmente no Smart con USB pasivo, Entry Launcher, Boot Manager, kernel, Android, pantalla original, navegación, multimedia, recuperación y repetibilidad sin HDMI ni PC durante uso. Además, todos los requisitos y gates aplicables deben cumplirse. No declarar terminado ante bloqueos críticos.  
+
+Orden de ejecución: proteger línea base, auditar, construir trazabilidad y gates, recuperar imágenes, migrar app, construir Alpha, investigar hardware, mantener líneas complementarias, implementar portal y benchmark, probar, publicar con permisos existentes, verificar y persistir. Continuar sin OK ordinario.  
+
 ### Instrucciones breves del propietario
 
 - **B01** (2026-11-26T21:14Z, `cmsg_01TFCoqdSSy3jW1PcswAP6qrBnJCmkAh4JsCoGwpLUkcth`): Agrega LG antiguo al ciclo 2
@@ -5669,6 +6657,7 @@ cambia traslado de la plataforma funcional a smarTV.usbtv.win a app.usbtv.win �
 
 | Línea base | Fecha | Cambio | Fuente |
 |---|---|---|---|
-| LB-2026-12-04 | 2026-12-04 (reconfirmada 2026-12-05) | Enmienda constitucional E01 incorporada; consolidación de D01–D14 y B01–B09 en un único documento; R051–R062 agregados; smarTV.usbtv.win reemplazado por app.usbtv.win; versión inicial USBTV 1.0 Alpha | `governance/fuentes/E01.txt` |
+| LB-2026-12-04 | 2026-12-04 (reconfirmada 2026-12-05) | Enmienda constitucional E01 incorporada; consolidación de D01–D14 y B01–B09; R051–R062; smarTV.usbtv.win → app.usbtv.win; versión inicial USBTV 1.0 Alpha | `governance/fuentes/E01.txt` |
+| LB-2026-12-05 | 2026-12-05 | Especificación integral O01 incorporada: S001–S100 con T001–T100, R001–R050, D01–D58, 12 Quality Gates, 12 líneas, 112 capturas previstas. Las anotaciones de E01 se conservan | `governance/fuentes/O01.txt` |
 
 Copia independiente bajo control del propietario: carpeta maestra USBTV del Mac (`USBTV_MASTER_DIRECTIVE.md` y `governance/`).

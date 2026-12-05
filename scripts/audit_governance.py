@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Auditoría de gobernanza USBTV (enmienda E01, puntos 3, 14 y 15).
 
-Ejecuta las comprobaciones G01-G16 sobre el repositorio y escribe:
+Ejecuta las comprobaciones A01-A16 sobre el repositorio y escribe:
   evidence/governance/auditoria-ultima.json
   evidence/governance/auditoria-ultima.md
 
@@ -97,7 +97,7 @@ def g01():
         for i, ln in lineas:
             if SMARTV.search(ln) and "⟦" not in ln and not ln.startswith("### D14 "):
                 malos.append(f"{DIRECTIVA.name}:{i}")
-    return r("G01", "Sin smarTV.usbtv.win fuera de contexto histórico (R051)",
+    return r("A01", "Sin smarTV.usbtv.win fuera de contexto histórico (R051)",
              "FALLA" if malos else "PASA",
              f"{len(malos)} apariciones no permitidas" if malos else "0 apariciones fuera de contexto histórico",
              apariciones=malos[:50])
@@ -131,9 +131,9 @@ def g02():
             if not href or not re.match(r"^https://app\.usbtv\.win(/|$|\?)", href.group(1)):
                 malos.append(f"{p.relative_to(ROOT).as_posix()}: {href.group(1) if href else 'sin href'}")
     if not botones:
-        return r("G02", "Botón Instalar USBTV apunta a https://app.usbtv.win (R051)", "PENDIENTE",
+        return r("A02", "Botón Instalar USBTV apunta a https://app.usbtv.win (R051)", "PENDIENTE",
                  "No hay botón 'Instalar USBTV' en website/portal")
-    return r("G02", "Botón Instalar USBTV apunta a https://app.usbtv.win (R051)",
+    return r("A02", "Botón Instalar USBTV apunta a https://app.usbtv.win (R051)",
              "FALLA" if malos else "PASA", f"{len(botones)} botones, {len(malos)} con destino incorrecto", errores=malos)
 
 
@@ -150,39 +150,39 @@ def http(url):
 
 def g03(sin_red):
     if sin_red:
-        return r("G03", "usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059)", "NO_VERIFICABLE", "ejecutado con --sin-red")
+        return r("A03", "usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059)", "NO_VERIFICABLE", "ejecutado con --sin-red")
     res = {u: http(u) for u in ("https://usbtv.win/", "https://app.usbtv.win/")}
     det = {u: {"estado": s, "final": f} for u, (s, f) in res.items()}
     if any(s is None for s, _ in res.values()):
-        return r("G03", "usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059)", "NO_VERIFICABLE",
+        return r("A03", "usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059)", "NO_VERIFICABLE",
                  "sin acceso de red a alguno de los dominios desde este entorno", respuestas=det)
     ok = all(s == 200 for s, _ in res.values())
-    return r("G03", "usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059)", "PASA" if ok else "FALLA",
+    return r("A03", "usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059)", "PASA" if ok else "FALLA",
              "ambos 200" if ok else "algún dominio no responde 200", respuestas=det)
 
 
 def g04():
     p1 = "\n".join(t for _, t in partes_directiva().get("Parte 1", []))
     ok = "USBTV 1.0 Alpha" in p1 and "1.0.0-alpha.1" in p1 and "https://app.usbtv.win" in p1
-    return r("G04", "La directiva declara USBTV 1.0 Alpha (1.0.0-alpha.1) y app.usbtv.win (R051, R052)",
+    return r("A04", "La directiva declara USBTV 1.0 Alpha (1.0.0-alpha.1) y app.usbtv.win (R051, R052)",
              "PASA" if ok else "FALLA", "Parte 1 de la directiva")
 
 
 def g05():
     m = ROOT / "releases" / "usbtv-os" / "1.0.0-alpha.1" / "manifest.json"
     if not m.exists():
-        return r("G05", "Existe la distribución 1.0.0-alpha.1 con manifiesto (R052)", "PENDIENTE",
+        return r("A05", "Existe la distribución 1.0.0-alpha.1 con manifiesto (R052)", "PENDIENTE",
                  "releases/usbtv-os/1.0.0-alpha.1/manifest.json no está en esta rama (lo produce el hilo de la imagen)")
     try:
         json.loads(m.read_text())
     except Exception as e:
-        return r("G05", "Existe la distribución 1.0.0-alpha.1 con manifiesto (R052)", "FALLA", f"manifiesto inválido: {e}")
-    return r("G05", "Existe la distribución 1.0.0-alpha.1 con manifiesto (R052)", "PASA", m.relative_to(ROOT).as_posix())
+        return r("A05", "Existe la distribución 1.0.0-alpha.1 con manifiesto (R052)", "FALLA", f"manifiesto inválido: {e}")
+    return r("A05", "Existe la distribución 1.0.0-alpha.1 con manifiesto (R052)", "PASA", m.relative_to(ROOT).as_posix())
 
 
 def g06():
     txt = DIRECTIVA.read_text()
-    return r("G06", "El texto de reemplazo de E01§6 está en la directiva (R053)",
+    return r("A06", "El texto de reemplazo de E01§6 está en la directiva (R053)",
              "PASA" if REEMPLAZO_P6 in txt else "FALLA", "búsqueda literal")
 
 
@@ -195,7 +195,7 @@ def g07():
     for f in ("AGENTS.md", "CLAUDE.md"):
         if FRASE_ELIMINADA in (ROOT / f).read_text():
             malos.append(f)
-    return r("G07", "La frase eliminada por E01§6 no rige en ningún documento (R053)",
+    return r("A07", "La frase eliminada por E01§6 no rige en ningún documento (R053)",
              "FALLA" if malos else "PASA",
              "solo aparece citada dentro de la enmienda" if not malos else "aparece fuera de la enmienda", lugares=malos)
 
@@ -209,7 +209,7 @@ def g08():
     falta = [x for x in req if x not in a]
     if "AGENTS.md" not in c:
         falta.append("CLAUDE.md no remite a AGENTS.md")
-    return r("G08", "AGENTS.md y CLAUDE.md contienen las reglas de E01 (R054, R056, R057)",
+    return r("A08", "AGENTS.md y CLAUDE.md contienen las reglas de E01 (R054, R056, R057)",
              "FALLA" if falta else "PASA", "completo" if not falta else f"faltan: {falta}")
 
 
@@ -220,7 +220,7 @@ def g09():
             if re.search(pat, ln, re.I) and "⟦E01" not in ln:
                 sin.append(f"{DIRECTIVA.name}:{i}")
                 break
-    return r("G09", "Toda cláusula anterior que pide autorización lleva anotación de E01 (R054, R061)",
+    return r("A09", "Toda cláusula anterior que pide autorización lleva anotación de E01 (R054, R061)",
              "FALLA" if sin else "PASA", f"{len(sin)} cláusulas sin anotar" if sin else "todas anotadas", lugares=sin)
 
 
@@ -242,7 +242,7 @@ def g10():
             for e in PROHIBIDAS:
                 if e in ln:
                     malos.append(f"{DIRECTIVA.name}:{i}: {e}")
-    return r("G10", "Las expresiones prohibidas solo aparecen en su lista (R055)",
+    return r("A10", "Las expresiones prohibidas solo aparecen en su lista (R055)",
              "FALLA" if malos else "PASA", "ninguna fuera de la lista" if not malos else f"{len(malos)} apariciones", lugares=malos)
 
 
@@ -256,16 +256,16 @@ def cargar(f):
 def g11():
     d, err = cargar("BLOCKERS.json")
     if err:
-        return r("G11", "BLOCKERS.json válido y completo (R057, R058)", "FALLA", err)
+        return r("A11", "BLOCKERS.json válido y completo (R057, R058)", "FALLA", err)
     faltan = [b.get("id", "?") for b in d.get("bloqueos", [])
               if not all(b.get(k) for k in ("herramienta", "operacion", "mensaje", "accion", "estado"))]
-    return r("G11", "BLOCKERS.json válido y completo (R057, R058)", "FALLA" if faltan else "PASA",
+    return r("A11", "BLOCKERS.json válido y completo (R057, R058)", "FALLA" if faltan else "PASA",
              f"{len(d.get('bloqueos', []))} bloqueos registrados" + (f"; incompletos: {faltan}" if faltan else ""))
 
 
 def g12():
     errs = [e for _, e in (cargar("PROJECT_STATE.json"), cargar("TASK_QUEUE.json")) if e]
-    return r("G12", "PROJECT_STATE.json y TASK_QUEUE.json válidos (R058)", "FALLA" if errs else "PASA",
+    return r("A12", "PROJECT_STATE.json y TASK_QUEUE.json válidos (R058)", "FALLA" if errs else "PASA",
              "; ".join(errs) if errs else "JSON válidos")
 
 
@@ -285,17 +285,43 @@ def g13():
         errs.append("releases/artifacts.json no registra la 0.4.1")
     else:
         ok.append("artifacts.json registra 0.4.1")
-    return r("G13", "Versiones históricas 0.1.0-0.4.1 conservadas (R060)", "FALLA" if errs else "PASA",
+    return r("A13", "Versiones históricas 0.1.0-0.4.1 conservadas (R060)", "FALLA" if errs else "PASA",
              "; ".join(errs or ok))
 
 
+ESPEC = ROOT / "governance" / "especificacion.json"
+
+
+def _espec():
+    return json.loads(ESPEC.read_text()) if ESPEC.exists() else None
+
+
+def _conteo(nombre, real, esperado, en_directiva):
+    if real is None:
+        return {"punto": nombre, "resultado": "NO_VERIFICABLE", "detalle": "falta governance/especificacion.json"}
+    ok = real == esperado and en_directiva
+    return {"punto": nombre, "resultado": "PASA" if ok else "FALLA",
+            "detalle": f"{real} de {esperado}" + ("" if en_directiva else "; no aparecen en la directiva")}
+
+
+def integridad_cuantitativa(txt):
+    e = _espec()
+    g = lambda f: None if e is None else f(e)
+    secs = g(lambda e: sum(1 for k, v in e["secciones"].items() if v.get("prueba") == "T" + k[1:]))
+    return [
+        _conteo("Las 100 secciones originales se mantienen (S001–S100 con T001–T100)", secs, 100,
+                all(f"| S{i:03d} |" in txt for i in range(1, 101))),
+        _conteo("Los 50 requisitos protegidos se conservan (R001–R050)", g(lambda e: sum(1 for k in e["requisitos"] if k <= "R050")), 50,
+                all(f"| R{i:03d} |" in txt for i in range(1, 51))),
+        _conteo("Los 58 entregables anteriores permanecen vigentes (D01–D58)", g(lambda e: len(e["entregables"])), 58,
+                all(f"D{i:02d} " in txt for i in range(1, 59))),
+        _conteo("Las 12 líneas de desarrollo permanecen activas (S096)", g(lambda e: len(e["lineas"])), 12, "Líneas (S096):" in txt),
+        _conteo("Las 12 puertas de control de calidad (S087, G0–G11)", g(lambda e: len(e["quality_gates"])), 12, "Quality Gates (S087):" in txt),
+        _conteo("Las 112 capturas competitivas previstas (S074)", g(lambda e: e["capturas_previstas"]), 112, "previstas (S074): 112" in txt),
+    ]
+
+
 INTEGRIDAD_14 = [
-    ("Las 100 secciones originales se mantienen", None),
-    ("Los 50 requisitos protegidos se conservan", None),
-    ("Los 58 entregables anteriores permanecen vigentes", None),
-    ("Las 12 líneas de desarrollo permanecen activas", None),
-    ("Las 12 puertas de control de calidad", None),
-    ("Las 112 capturas competitivas previstas", None),
     ("USB 1.0 como objetivo de investigación", r"USB 1\.0"),
     ("Android personalizado", r"Android AOSP personalizado"),
     ("Pendrive convencional", r"pendrive (USB )?convencional"),
@@ -315,29 +341,25 @@ def g14():
     check = subprocess.run([sys.executable, str(ROOT / "governance" / "build_directive.py"), "--check"],
                            capture_output=True, text=True)
     txt = DIRECTIVA.read_text()
-    items = []
+    items = integridad_cuantitativa(txt)
     for nombre, pat in INTEGRIDAD_14:
-        if pat is None:
-            items.append({"punto": nombre, "resultado": "NO_VERIFICABLE",
-                          "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"})
-        else:
-            items.append({"punto": nombre, "resultado": "PASA" if re.search(pat, txt) else "FALLA"})
+        items.append({"punto": nombre, "resultado": "PASA" if re.search(pat, txt) else "FALLA"})
     fallan = [i["punto"] for i in items if i["resultado"] == "FALLA"]
     secs = len(json.loads((ROOT / "governance" / "secciones.json").read_text()))
     estado = "FALLA" if (check.returncode or fallan) else "PASA"
-    return r("G14", "Directiva regenerada al día e invariantes de E01§14 presentes (R061)", estado,
+    return r("A14", "Directiva regenerada al día e invariantes de E01§14 presentes (R061)", estado,
              f"{check.stdout.strip()}; {secs} secciones; invariantes ausentes: {fallan or 'ninguno'}; "
-             f"{sum(i['resultado'] == 'NO_VERIFICABLE' for i in items)} puntos no verificables por falta del original",
+             f"{sum(i['resultado'] == 'NO_VERIFICABLE' for i in items)} puntos no verificables",
              integridad=items, secciones=secs)
 
 
 def g16():
     d, err = cargar("PROJECT_STATE.json")
     if err:
-        return r("G16", "PROJECT_STATE no declara alcanzado el objetivo sin evidencia física (R062)", "FALLA", err)
+        return r("A16", "PROJECT_STATE no declara alcanzado el objetivo sin evidencia física (R062)", "FALLA", err)
     estado = str(d.get("estado_objetivo_principal", ""))
     malo = re.match(r"\s*(alcanzado|cumplido|terminado|completado)", estado, re.I)
-    return r("G16", "PROJECT_STATE no declara alcanzado el objetivo sin evidencia física (R062)",
+    return r("A16", "PROJECT_STATE no declara alcanzado el objetivo sin evidencia física (R062)",
              "FALLA" if malo else "PASA", estado[:160])
 
 
@@ -354,14 +376,35 @@ def g15(resultados):
     ids = [q["id"] for q in req["requisitos"]]
     if ids != [f"R{n:03d}" for n in range(51, 63)]:
         malos.append(f"R051-R062 incompletos: {ids}")
-    return r("G15", "Ningún requisito aprobado con pruebas en rojo y R051-R062 completos (R062)",
+    return r("A15", "Ningún requisito aprobado con pruebas en rojo y R051-R062 completos (R062)",
              "FALLA" if malos else "PASA", "; ".join(malos) or "coherente")
+
+
+def a17():
+    e = _espec()
+    if e is None:
+        return r("A17", "R001–R062 trazados a secciones S existentes, sin huérfanos (S009, S084)", "NO_VERIFICABLE", "falta especificacion.json")
+    req = json.loads(REQ.read_text())
+    malos = []
+    ids = sorted(e["requisitos"])
+    if ids != [f"R{n:03d}" for n in range(1, 63)]:
+        malos.append(f"la especificación no tiene exactamente R001–R062: {len(ids)}")
+    for rid, x in e["requisitos"].items():
+        for sref in [y for y in x["trazabilidad"] if re.match(r"^[ST]\d{3}$", y)]:
+            if "S" + sref[1:] not in e["secciones"]:
+                malos.append(f"{rid} -> {sref} no existe")
+    for q in req["requisitos"]:
+        esp = [y for y in e["requisitos"][q["id"]]["trazabilidad"] if y.startswith("S")]
+        if not all(y in q["secciones"] for y in esp):
+            malos.append(f"{q['id']} no incluye la trazabilidad de O01 {esp}")
+    return r("A17", "R001–R062 trazados a secciones S existentes, sin huérfanos (S009, S084)",
+             "FALLA" if malos else "PASA", "; ".join(malos) or "62 requisitos trazados")
 
 
 def main():
     sin_red = "--sin-red" in sys.argv
     res = [g01(), g02(), g03(sin_red), g04(), g05(), g06(), g07(), g08(), g09(), g10(),
-           g11(), g12(), g13(), g14(), g16()]
+           g11(), g12(), g13(), g14(), g16(), a17()]
     res.insert(14, g15(res))
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     informe = {
@@ -377,7 +420,7 @@ def main():
           f"Commit: `{informe['commit']}` · Línea base: {informe['linea_base']} · Resumen: {informe['resumen']}", "",
           "| Id | Comprobación | Resultado | Detalle |", "|---|---|---|---|"]
     md += [f"| {x['id']} | {x['nombre']} | {x['resultado']} | {x['detalle']} |" for x in res]
-    g14r = next(x for x in res if x["id"] == "G14")
+    g14r = next(x for x in res if x["id"] == "A14")
     md += ["", "## Verificación de integridad (E01§14)", "", "| Punto | Resultado |", "|---|---|"]
     md += [f"| {i['punto']} | {i['resultado']} |" for i in g14r["integridad"]]
     (OUT / "auditoria-ultima.md").write_text("\n".join(md) + "\n")

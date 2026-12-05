@@ -1,142 +1,132 @@
 {
- "fecha_utc": "2026-12-05T03:53:15Z",
- "commit": "7bd841f",
- "linea_base": "LB-2026-12-04",
+ "fecha_utc": "2026-12-05T12:35:47Z",
+ "commit": "a673be4",
+ "linea_base": "LB-2026-12-05",
  "resumen": {
-  "PASA": 15,
+  "PASA": 16,
   "FALLA": 0,
   "PENDIENTE": 0,
   "NO_VERIFICABLE": 1
  },
  "comprobaciones": [
   {
-   "id": "G01",
+   "id": "A01",
    "nombre": "Sin smarTV.usbtv.win fuera de contexto histórico (R051)",
    "resultado": "PASA",
    "detalle": "0 apariciones fuera de contexto histórico",
    "apariciones": []
   },
   {
-   "id": "G02",
+   "id": "A02",
    "nombre": "Botón Instalar USBTV apunta a https://app.usbtv.win (R051)",
    "resultado": "PASA",
    "detalle": "5 botones, 0 con destino incorrecto",
    "errores": []
   },
   {
-   "id": "G03",
+   "id": "A03",
    "nombre": "usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059)",
    "resultado": "NO_VERIFICABLE",
-   "detalle": "sin acceso de red a alguno de los dominios desde este entorno",
-   "respuestas": {
-    "https://usbtv.win/": {
-     "estado": 200,
-     "final": "https://usbtv.win/"
-    },
-    "https://app.usbtv.win/": {
-     "estado": null,
-     "final": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
-    }
-   }
+   "detalle": "ejecutado con --sin-red"
   },
   {
-   "id": "G04",
+   "id": "A04",
    "nombre": "La directiva declara USBTV 1.0 Alpha (1.0.0-alpha.1) y app.usbtv.win (R051, R052)",
    "resultado": "PASA",
    "detalle": "Parte 1 de la directiva"
   },
   {
-   "id": "G05",
+   "id": "A05",
    "nombre": "Existe la distribución 1.0.0-alpha.1 con manifiesto (R052)",
    "resultado": "PASA",
    "detalle": "releases/usbtv-os/1.0.0-alpha.1/manifest.json"
   },
   {
-   "id": "G06",
+   "id": "A06",
    "nombre": "El texto de reemplazo de E01§6 está en la directiva (R053)",
    "resultado": "PASA",
    "detalle": "búsqueda literal"
   },
   {
-   "id": "G07",
+   "id": "A07",
    "nombre": "La frase eliminada por E01§6 no rige en ningún documento (R053)",
    "resultado": "PASA",
    "detalle": "solo aparece citada dentro de la enmienda",
    "lugares": []
   },
   {
-   "id": "G08",
+   "id": "A08",
    "nombre": "AGENTS.md y CLAUDE.md contienen las reglas de E01 (R054, R056, R057)",
    "resultado": "PASA",
    "detalle": "completo"
   },
   {
-   "id": "G09",
+   "id": "A09",
    "nombre": "Toda cláusula anterior que pide autorización lleva anotación de E01 (R054, R061)",
    "resultado": "PASA",
    "detalle": "todas anotadas",
    "lugares": []
   },
   {
-   "id": "G10",
+   "id": "A10",
    "nombre": "Las expresiones prohibidas solo aparecen en su lista (R055)",
    "resultado": "PASA",
    "detalle": "ninguna fuera de la lista",
    "lugares": []
   },
   {
-   "id": "G11",
+   "id": "A11",
    "nombre": "BLOCKERS.json válido y completo (R057, R058)",
    "resultado": "PASA",
    "detalle": "3 bloqueos registrados"
   },
   {
-   "id": "G12",
+   "id": "A12",
    "nombre": "PROJECT_STATE.json y TASK_QUEUE.json válidos (R058)",
    "resultado": "PASA",
    "detalle": "JSON válidos"
   },
   {
-   "id": "G13",
+   "id": "A13",
    "nombre": "Versiones históricas 0.1.0-0.4.1 conservadas (R060)",
    "resultado": "PASA",
    "detalle": "ReSmartUSB-0.1.0.zip ok; ReSmartUSB-0.2.0.zip ok; ReSmartUSB-0.3.0.zip ok; ReSmartUSB-0.4.0.zip ok; artifacts.json registra 0.4.1"
   },
   {
-   "id": "G14",
+   "id": "A14",
    "nombre": "Directiva regenerada al día e invariantes de E01§14 presentes (R061)",
    "resultado": "PASA",
-   "detalle": "directiva al día; 201 secciones; invariantes ausentes: ninguno; 6 puntos no verificables por falta del original",
+   "detalle": "directiva al día; 208 secciones; invariantes ausentes: ninguno; 0 puntos no verificables",
    "integridad": [
     {
-     "punto": "Las 100 secciones originales se mantienen",
-     "resultado": "NO_VERIFICABLE",
-     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+     "punto": "Las 100 secciones originales se mantienen (S001–S100 con T001–T100)",
+     "resultado": "PASA",
+     "detalle": "100 de 100"
     },
     {
-     "punto": "Los 50 requisitos protegidos se conservan",
-     "resultado": "NO_VERIFICABLE",
-     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+     "punto": "Los 50 requisitos protegidos se conservan (R001–R050)",
+     "resultado": "PASA",
+     "detalle": "50 de 50"
     },
     {
-     "punto": "Los 58 entregables anteriores permanecen vigentes",
-     "resultado": "NO_VERIFICABLE",
-     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+     "punto": "Los 58 entregables anteriores permanecen vigentes (D01–D58)",
+     "resultado": "PASA",
+     "detalle": "58 de 58"
     },
     {
-     "punto": "Las 12 líneas de desarrollo permanecen activas",
-     "resultado": "NO_VERIFICABLE",
-     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+     "punto": "Las 12 líneas de desarrollo permanecen activas (S096)",
+     "resultado": "PASA",
+     "detalle": "12 de 12"
     },
     {
-     "punto": "Las 12 puertas de control de calidad",
-     "resultado": "NO_VERIFICABLE",
-     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+     "punto": "Las 12 puertas de control de calidad (S087, G0–G11)",
+     "resultado": "PASA",
+     "detalle": "12 de 12"
     },
     {
-     "punto": "Las 112 capturas competitivas previstas",
-     "resultado": "NO_VERIFICABLE",
-     "detalle": "el documento original de 100 secciones no se localizó; ver evidence/governance/busqueda-directiva-original.md"
+     "punto": "Las 112 capturas competitivas previstas (S074)",
+     "resultado": "PASA",
+     "detalle": "112 de 112"
     },
     {
      "punto": "USB 1.0 como objetivo de investigación",
@@ -187,19 +177,25 @@
      "resultado": "PASA"
     }
    ],
-   "secciones": 201
+   "secciones": 208
   },
   {
-   "id": "G15",
+   "id": "A15",
    "nombre": "Ningún requisito aprobado con pruebas en rojo y R051-R062 completos (R062)",
    "resultado": "PASA",
    "detalle": "coherente"
   },
   {
-   "id": "G16",
+   "id": "A16",
    "nombre": "PROJECT_STATE no declara alcanzado el objetivo sin evidencia física (R062)",
    "resultado": "PASA",
    "detalle": "No alcanzado: ningun TV con mecanismo de ejecucion por USB verificado fisicamente"
+  },
+  {
+   "id": "A17",
+   "nombre": "R001–R062 trazados a secciones S existentes, sin huérfanos (S009, S084)",
+   "resultado": "PASA",
+   "detalle": "62 requisitos trazados"
   }
  ]
 }

@@ -14,7 +14,7 @@ jobs:
         with: { python-version: "3.12" }
       - name: Pruebas de gobernanza (R051-R062)
         run: python -m unittest -v tests/governance/test_governance.py
-      - name: Auditoría G01-G16 con verificación de producción
+      - name: Auditoría A01-A16 con verificación de producción
         run: |
           python scripts/audit_governance.py
           cat evidence/governance/auditoria-ultima.md >> "$GITHUB_STEP_SUMMARY"
