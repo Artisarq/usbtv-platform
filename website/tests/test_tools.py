@@ -115,6 +115,27 @@ class TestVerifySite(unittest.TestCase):
             shutil.rmtree(d)
 
 
+class TestVersionesOS(unittest.TestCase):
+    """/versiones y updates.json muestran la version vigente de USBTV OS, y los enlaces a releases de GitHub apuntan
+    a una etiqueta que sale de una URL de descarga real (antes se armaba usbtv-os-1.0.0, que no existe)."""
+    def test_vigente_y_etiquetas(self):
+        import glob
+        import re
+        site = os.path.join(HERE, "..", "usbtv")
+        u = json.load(open(os.path.join(site, "updates.json"), encoding="utf-8"))
+        vig = u["usbtv_os"]["latest"]["alpha"]
+        self.assertTrue(vig)
+        self.assertEqual(u["latest"]["usbtv_os_alpha"], vig)
+        self.assertIn(vig, u["message"])
+        self.assertIn(vig, open(os.path.join(site, "versiones.html"), encoding="utf-8").read())
+        etiquetas = {r["url"].split("/download/")[1].split("/")[0] for r in u["usbtv_os"]["releases"]}
+        enlaces = set()
+        for f in glob.glob(os.path.join(site, "*.html")):
+            enlaces |= set(re.findall(r'github\.com/Artisarq/usbtv-platform/releases/tag/([^"#?]+)', open(f, encoding="utf-8").read()))
+        self.assertTrue(enlaces)
+        self.assertLessEqual(enlaces, etiquetas, enlaces - etiquetas)
+
+
 class TestFirma(unittest.TestCase):
     def test_firma_y_alteracion(self):
         try:

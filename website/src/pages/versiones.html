@@ -6,13 +6,21 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Versiones y actualizaciones</h1>
-    <p class="lead">Cada versión publicada, con su fecha, tamaño y huella SHA-256. Última: <strong>{{ultima_version}}</strong> del {{ultima_fecha}}.</p>
+    <p class="lead">Cada versión publicada, con su fecha, tamaño y huella SHA-256. Versión vigente de USBTV OS: <strong>{{os_vigente_texto}}</strong>, solo laboratorio (emulación). Último paquete de investigación: {{ultima_version}} del {{ultima_fecha}}.</p>
+  </div>
+</section>
+
+<section class="section" id="usbtv-os" aria-labelledby="h-os">
+  <div class="wrap">
+    <h2 id="h-os">USBTV OS</h2>
+    <p>Imágenes del sistema publicadas en GitHub Releases. Ninguna se ha probado en un televisor.</p>
+    <div class="release-list">{{historial_os}}</div>
   </div>
 </section>
 
 <section class="section" id="historial" aria-labelledby="h-hist">
   <div class="wrap">
-    <h2 id="h-hist">Historial de versiones</h2>
+    <h2 id="h-hist">Paquetes de investigación</h2>
     <div class="release-list">{{historial}}</div>
   </div>
 </section>

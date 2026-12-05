@@ -390,10 +390,55 @@ def bloque_indicadores(ind: dict) -> str:
     return "".join(filas)
 
 
+def versiones_os(rs: str) -> list[dict]:
+    """Versiones de USBTV OS publicadas o vigentes segun releases/channels.json (la vigente de cada canal y el historial).
+    Las imagenes viven en GitHub Releases, no en downloads/: por eso van aparte de los paquetes de investigacion."""
+    chans = _leer_json(os.path.join(rs, "releases", "channels.json")) or {}
+    out = []
+    for c in chans.get("canales", []):
+        v = c.get("vigente")
+        if v:
+            out.append(dict(v, canal=c["id"], canal_nombre=c["nombre"], vigente=True))
+    for h in chans.get("historial", []):
+        out.append(dict(h, canal=None, canal_nombre=None, vigente=False))
+    return out
+
+
+def bloque_versiones_os(vos: list[dict]) -> str:
+    if not vos:
+        return '<p class="muted">Todavía no hay versiones de USBTV OS registradas.</p>'
+    out = []
+    for v in vos:
+        nombre = v.get("nombre_publico") or f'USBTV OS {v.get("release")}'
+        estado = (f'{v["canal_nombre"]} · vigente' if v["vigente"] else "Antecedente experimental · reemplazada")
+        tv = v.get("televisores_verificados", 0)
+        filas = [f'<div><dt>Identificador</dt><dd>{E(v.get("release", ""))}</dd></div>',
+                 f'<div><dt>Validación</dt><dd>{E({"emulacion": "emulación", "hardware": "hardware real"}.get(v.get("validacion"), v.get("validacion") or "sin dato"))}; televisores verificados: {E(str(tv))}</dd></div>']
+        if v.get("tam_comprimida"):
+            filas.append(f'<div><dt>Tamaño</dt><dd>{E(v["tam_comprimida"])} (imagen descomprimida {E(v.get("tam_img", "sin dato"))})</dd></div>')
+        if v.get("arquitecturas"):
+            filas.append(f'<div><dt>Arquitecturas</dt><dd>{E(", ".join(v["arquitecturas"]))}</dd></div>')
+        filas.append(f'<div class="wide"><dt>SHA-256 (.img.zst)</dt><dd><code class="hash">{E(v.get("sha256_comprimida", ""))}</code></dd></div>')
+        enlaces = f'<a href="{E(v["url_descarga"])}">Descargar imagen</a>'
+        if v.get("url_sha256"):
+            enlaces += f' · <a href="{E(v["url_sha256"])}">archivo .sha256</a>'
+        tag = v["url_descarga"].rsplit("/download/", 1)
+        if len(tag) == 2:
+            enlaces += f' · <a href="{E(tag[0] + "/tag/" + tag[1].split("/")[0])}">release en GitHub</a>'
+        notas = "".join(f"<li>{E(x)}</li>" for x in v.get("limitaciones", [])) or (f'<li>{E(v["nota"])}</li>' if v.get("nota") else "")
+        out.append(
+            f'<article class="card release" id="os-{E(v.get("release", ""))}">'
+            f'<header><h3>{E(nombre)}</h3><span class="tag tag-{"inv" if v["vigente"] else "none"}">{E(estado)}</span></header>'
+            f'<p class="small muted">{E(fecha_es(v["fecha"]))} · {enlaces}</p>'
+            f'<dl class="specs specs-2">{"".join(filas)}</dl>'
+            + (f'<details><summary>Limitaciones</summary><ul>{notas}</ul></details>' if notas else "") + '</article>')
+    return "".join(out)
+
+
 def bloque_historial(rels: list[dict]) -> str:
     out = []
     for i, r in enumerate(rels):
-        estado = "Experimental · última" if i == 0 else "Experimental · reemplazada"
+        estado = "Paquete de investigación · último" if i == 0 else "Paquete de investigación · reemplazado"
         cambios = "".join(f"<li>{E(c)}</li>" for c in r["cambios"])
         out.append(
             f'<article class="card release" id="v{E(r["version"])}">'
@@ -689,7 +734,7 @@ def construir(rs: str, out: str, informe_guardian: str | None, features: str | N
                "os_bytes": f"{img['bytes_comprimida']:,}".replace(",", "."), "os_tam": tam(img["bytes_comprimida"]),
                "os_sha256": img["sha256_comprimida"], "os_plataforma": reg.get("plataforma", ""),
                "os_arquitectura": reg.get("arquitectura", ""), "os_validacion": reg.get("validacion", ""),
-               "os_url_sha256": img["url"] + ".sha256", "os_release": img["url"].rsplit("/download/", 1)[0] + "/tag/"
+               "os_url_sha256": img["url"] + ".sha256", "os_release_url": img["url"].rsplit("/download/", 1)[0] + "/tag/"
                + img["url"].rsplit("/download/", 1)[1].split("/")[0]}
     # nombre publico (p. ej. "USBTV 1.0 Alpha"): del canal vigente de releases/channels.json con la misma version
     canal = next((c.get("vigente") or {} for c in (_leer_json(os.path.join(rs, "releases", "channels.json")) or {}).get("canales", [])
@@ -770,14 +815,42 @@ def construir(rs: str, out: str, informe_guardian: str | None, features: str | N
         json.dump(ind, f, ensure_ascii=False, indent=1)
 
     # updates.json
+    vos = versiones_os(rs)
+    os_vig = next((v for v in vos if v["vigente"] and v["canal"] == "alpha"), None)
     updates = {
         "schema_version": 1,
         "product": "USBTV OS",
         "generated": ahora.isoformat(),
         "status": "en_desarrollo",
-        "message": "USBTV OS todavía no tiene una versión para televisores. Los paquetes listados son prototipos "
-                   "de investigación (nombre anterior: ReSmart USB) y no se han probado en ningún televisor.",
-        "latest": {"stable": None, "experimental": rels[0]["version"]},
+        "message": ((f"Versión vigente de USBTV OS: {os_vig.get('nombre_publico')} ({os_vig['release']}), solo laboratorio: "
+                     "arranca en un PC x86_64 emulado y no en televisores. " if os_vig else
+                     "USBTV OS todavía no tiene una versión publicada. ")
+                    + "Ninguna versión se ha probado en un televisor. 'usbtv_os' lista las imágenes de USBTV OS; "
+                    "'releases' lista los paquetes de investigación (nombre anterior: ReSmart USB)."),
+        "latest": {"stable": None, "experimental": rels[0]["version"],
+                   "usbtv_os_alpha": os_vig["release"] if os_vig else None},
+        "usbtv_os": {
+            "latest": {c: next((v["release"] for v in vos if v["vigente"] and v["canal"] == c), None)
+                       for c in ("alpha", "beta", "stable")},
+            "releases": [{
+                "version": v.get("version") or v.get("release"),
+                "release": v.get("release"),
+                "name": v.get("nombre_publico") or f"USBTV OS {v.get('release')}",
+                "channel": v["canal"],
+                "release_date": (v.get("fecha") or "")[:10],
+                "url": v.get("url_descarga"),
+                "sha256_url": v.get("url_sha256"),
+                "sha256": v.get("sha256_comprimida"),
+                "size_bytes": v.get("bytes"),
+                "architectures": v.get("arquitecturas"),
+                "validation": v.get("validacion"),
+                "tv_tested": False,
+                "tv_verified": v.get("televisores_verificados", 0),
+                "publication_status": (v.get("estado_publicacion") if v["vigente"] else "reemplazada"),
+                "notes_url": v.get("url_notas"),
+                "limitations": v.get("limitaciones") or ([v["nota"]] if v.get("nota") else []),
+            } for v in vos],
+        },
         "releases": [{
             "version": r["version"],
             "name": "ReSmart USB (paquete de investigación de USBTV)",
@@ -841,6 +914,9 @@ def construir(rs: str, out: str, informe_guardian: str | None, features: str | N
                         "ninguna": "No hay resultados de QEMU."}[auditar_binario(rs)["fuente_qemu"]],
         "zig": E(auditar_binario(rs)["zig"] or "sin dato"),
         "historial": bloque_historial(rels),
+        "historial_os": bloque_versiones_os(vos),
+        "os_vigente_texto": (E(f"{os_vig.get('nombre_publico')} ({os_vig['release']})") + " del " + fecha_es(os_vig["fecha"])
+                             if os_vig else "ninguna"),
         "n_modelos": len(modelos), "n_verificados": verificados,
         "modelos_html": "".join(tarjeta_modelo(m, cats) for m in modelos),
         "opciones_fabricante": "".join(f'<option value="{E(x)}">{E(x)}</option>' for x in fabricantes),
