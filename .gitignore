@@ -19,3 +19,4 @@ releases/*.part*
 .dev.vars
 w-ci/
 tests/results/portal/*/
+releases/instalador/

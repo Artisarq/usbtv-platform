@@ -1,5 +1,10 @@
 # Changelog
 
+## USBTV Instalador 1.1.0 (2026-12-05), app de un clic
+- macOS: USBTV-Instalador-1.1.0.dmg con una app. Windows: USBTV-Instalador-1.1.0.exe. Reemplazan a los ZIP con scripts como descarga principal (los ZIP siguen como versión avanzada; Linux sigue con ZIP).
+- Detecta sola los pendrives USB (los discos internos y el del sistema nunca aparecen), pide confirmar el disco, descarga USBTV OS, comprueba firma Ed25519 y SHA-256, graba (tabla de particiones al final), relee todo y, en macOS, expulsa el pendrive.
+- Construida y probada en GitHub Actions: autoprueba del ejecutable, ventana con discos simulados y grabación sobre un disco virtual. Sin prueba con un pendrive físico. Sin firma de Apple ni de Windows.
+
 ## USBTV 1.0 Alpha — Edición de laboratorio (1.0.0-alpha.1, 2026-12-04), primera version oficial de USBTV
 - Primera version oficial del sistema Android personalizado de USBTV (enmienda del 4-12-2026). Las versiones 0.1.0 a 0.4.1 quedan como antecedentes experimentales y de investigacion; se conservan sus archivos, pruebas y evidencias.
 - Canal Alpha, edicion de laboratorio. Compilacion derivada de la imagen experimental 0.4.1 publicada (mismo kernel, initramfs y Android 12), con launcher nuevo. Validada solo en emulacion (QEMU x86_64); ningun televisor ni PC fisico verificado.

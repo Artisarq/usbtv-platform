@@ -1,6 +1,7 @@
 // Prueba del bloque "Preparar un pendrive" en Chromium (Playwright). SIMULADO: el sistema operativo se imita
 // cambiando el user agent; no se descarga ni se ejecuta nada.
-// Uso: node tests/html/test_preparar_usb.js <carpeta website/src> <preparar-usb.vars.json> [carpeta capturas]
+// Uso: node tests/html/test_preparar_usb.js <carpeta website/src> <vars.json> [carpeta capturas]
+//   vars.json: python3 usb-creator/app/sitio_instalador.py --zip-vars preparar-usb.vars.json [--publicada DIR] --salida vars.json
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path"), http = require("http");
 
@@ -60,7 +61,7 @@ function check(cond, msg) { if (cond) { ok++; console.log("OK   " + msg); } else
         check(r.actual.length === 0, `${tag}: ninguna opción marcada como actual`);
       } else {
         check(r.visible && !r.botonOculto, `${tag}: muestra el botón principal`);
-        check(r.href === "downloads/" + vars["preparar_zip_" + so], `${tag}: el botón apunta a ${r.href}`);
+        check(r.href === vars["preparar_href_" + so], `${tag}: el botón apunta a ${r.href}`);
         check(r.etiqueta.includes(so === "macos" ? "macOS" : so === "windows" ? "Windows" : "Linux"), `${tag}: la etiqueta nombra el sistema ("${r.etiqueta}")`);
         check(r.actual.length === 1 && r.actual[0] === so, `${tag}: solo la opción ${so} queda marcada`);
         check(r.fondoBoton === "rgb(191, 191, 0)", `${tag}: botón primario en amarillo de foco`);
@@ -76,7 +77,7 @@ function check(cond, msg) { if (cond) { ok++; console.log("OK   " + msg); } else
   // Sin JavaScript: las tres opciones visibles, bloque detectado oculto
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1366, height: 900 } });
   const p = await ctx.newPage(); await p.goto(url);
-  const n = await p.locator(".pu-opcion a[download]").count();
+  const n = await p.locator(".pu-opcion > a.pu-boton[download]").count();
   const oculto = await p.locator("#pu-detectado").isHidden();
   check(n === 3 && oculto, "sin JavaScript: tres descargas visibles y sin bloque detectado");
   await browser.close(); srv.close();
