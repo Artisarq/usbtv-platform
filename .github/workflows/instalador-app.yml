@@ -42,7 +42,7 @@ jobs:
             --target-arch "${{ steps.v.outputs.target }}" --icon website/src/static/assets/icons/icon-512.png \
             --paths usb-creator --hidden-import compression.zstd --hidden-import aviso_uso --collect-data certifi \
             --add-data "usb-creator/preparar.json:." --add-data "usb-creator/preparar.json.sig:." \
-            --add-data "usb-creator/installer_gui/claves-publicas.json:installer_gui" \
+            --add-data "usb-creator/installer_gui/claves-publicas.json:installer_gui" --add-data "website/src/static/assets/icons/icon-192.png:." \
             usb-creator/app/usbtv_app.py
           APP="dist/USBTV Instalador.app"
           lipo -archs "$APP/Contents/MacOS/USBTV Instalador" | tee arquitecturas.txt
@@ -122,7 +122,7 @@ jobs:
             --icon website/src/static/assets/icons/icon-512.png \
             --paths usb-creator --hidden-import compression.zstd --hidden-import aviso_uso --collect-data certifi \
             --add-data "usb-creator/preparar.json:." --add-data "usb-creator/preparar.json.sig:." \
-            --add-data "usb-creator/installer_gui/claves-publicas.json:installer_gui" \
+            --add-data "usb-creator/installer_gui/claves-publicas.json:installer_gui" --add-data "website/src/static/assets/icons/icon-192.png:." \
             usb-creator/app/usbtv_app.py
           cp dist/*.exe . && ls -l *.exe
       - name: "[CI] Autoprueba y ventana con discos simulados"

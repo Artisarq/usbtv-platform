@@ -139,6 +139,13 @@ class App:
         except Exception as e:  # sin manifiesto valido no se ofrece grabar
             self.man, self.error_inicio = None, str(e)
         raiz.title(G.APP_NOMBRE)
+        icono = G.recurso("icon-192.png")
+        if os.path.exists(icono):  # sin esto Windows muestra la pluma de Tk en la ventana y la barra de tareas
+            try:
+                self._icono = tk.PhotoImage(file=icono)
+                raiz.iconphoto(True, self._icono)
+            except tk.TclError:
+                pass
         raiz.configure(bg=C["muro"])
         raiz.minsize(560, 520)
         self._construir()
