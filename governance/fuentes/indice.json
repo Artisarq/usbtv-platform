@@ -137,6 +137,17 @@
    "sha256_docx": "61e31081572bc49a6ee8a3c76b9451fff4c4dba18dbf73b8f8eafe0bac14d2a4",
    "extraccion": "pandoc -t plain --wrap=none; las figuras del documento no se conservan",
    "redaccion": "ruta local del propietario reemplazada por un marcador"
+  },
+  {
+   "id": "O02",
+   "fecha_utc": "2026-12-05T14:41:07Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrCQGoXYwFtvPH1Y5eXnqHb4",
+   "titulo": "USBTV — Directiva maestra de ingeniería y ejecución autónoma (documento oficial de 100 secciones)",
+   "archivo": "governance/fuentes/O02.md",
+   "sha256_original": "4cebc18b16ca15f32e0a2d9e51a9791ed7df83c7aeafda3f4c4fdfd648ba72f0",
+   "oficial": true,
+   "declaracion_del_propietario": "Considera este documento como el oficial de 100 secciones",
+   "redaccion": "ruta local del propietario reemplazada por un marcador (2 apariciones)"
   }
  ]
 }

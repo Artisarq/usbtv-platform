@@ -65,10 +65,20 @@ class TestEspecificacion(unittest.TestCase):
     def test_fuente_o01_sin_ruta_local(self):
         self.assertNotIn("/Users/", (ROOT / "governance" / "fuentes" / "O01.txt").read_text())
 
+    def test_directiva_oficial_o02(self):
+        o = json.loads((ROOT / "governance" / "directiva_oficial.json").read_text())
+        self.assertEqual(sorted(o["secciones"]), [f"S{i:03d}" for i in range(1, 101)])
+        self.assertTrue(all(v["procedimiento"] for v in o["secciones"].values()))
+        self.assertEqual(sorted(o["parte3"]), [str(n) for n in range(121, 136)])
+        self.assertEqual(sorted(o["requisitos_adicionales"]), [f"R{n:03d}" for n in range(63, 76)])
+        self.assertEqual(sorted(o["entregables_adicionales"]), [f"D{n}" for n in range(59, 66)])
+        self.assertEqual(o["comparacion_con_O01"]["diferencias_de_contenido"], [])
+        self.assertNotIn("/Users/", (ROOT / "governance" / "fuentes" / "O02.md").read_text())
+
     def test_matriz_r001_r050(self):
         m = json.loads((ROOT / "governance" / "REQUIREMENTS_TRACEABILITY_MATRIX.json").read_text())
         ids = [r["id"] for r in m["requisitos"]]
-        self.assertEqual(ids, [f"R{i:03d}" for i in range(1, 51)])
+        self.assertEqual(ids, [f"R{i:03d}" for i in range(1, 76) if not 51 <= i <= 62])
         for r in m["requisitos"]:
             self.assertIn(r["resultado"], {"Cumplido", "Parcial", "Pendiente"})
             self.assertTrue(r["evidencia"])

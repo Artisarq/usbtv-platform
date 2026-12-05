@@ -350,5 +350,30 @@
    "responsable": "todos los hilos",
    "estado": "En auditoría"
   }
- ]
+ ],
+ "r063_r075": {
+  "estado": "En auditoría",
+  "fuente": "governance/directiva_oficial.json (O02, sección 121)",
+  "requisitos": {
+   "R063": "verificación de fuentes técnicas",
+   "R064": "evaluación de alternativas",
+   "R065": "causa raíz",
+   "R066": "dependencias",
+   "R067": "control preventivo de costos",
+   "R068": "compilaciones reproducibles",
+   "R069": "integración extremo a extremo",
+   "R070": "indicadores no manipulados",
+   "R071": "ausencia de funcionalidades ficticias",
+   "R072": "protección de datos y credenciales",
+   "R073": "artefactos publicados verificados",
+   "R074": "protección de funcionalidades existentes",
+   "R075": "evidencia física"
+  },
+  "trazabilidad_declarada": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+  "detalle": "Requisitos protegidos agregados por la directiva oficial O02 (2026-12-05). El documento no asigna una sección a cada uno: pide 'crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda'. Quedan en auditoría; la verificación por requisito está en la matriz.",
+  "verificacion": {
+   "fecha": "2026-12-05",
+   "matriz": "governance/REQUIREMENTS_TRACEABILITY_MATRIX.json"
+  }
+ }
 }

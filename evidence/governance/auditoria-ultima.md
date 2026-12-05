@@ -1,6 +1,6 @@
-# Auditoría de gobernanza — 2026-12-05T12:39:24Z
+# Auditoría de gobernanza — 2026-12-05T14:44:40Z
 
-Commit: `e37e70c` · Línea base: LB-2026-12-05 · Resumen: {'PASA': 16, 'FALLA': 0, 'PENDIENTE': 0, 'NO_VERIFICABLE': 1}
+Commit: `6e0b664` · Línea base: LB-2026-12-05b · Resumen: {'PASA': 17, 'FALLA': 0, 'PENDIENTE': 0, 'NO_VERIFICABLE': 1}
 
 | Id | Comprobación | Resultado | Detalle |
 |---|---|---|---|
@@ -21,6 +21,7 @@ Commit: `e37e70c` · Línea base: LB-2026-12-05 · Resumen: {'PASA': 16, 'FALLA'
 | A15 | Ningún requisito aprobado con pruebas en rojo y R051-R062 completos (R062) | PASA | coherente |
 | A16 | PROJECT_STATE no declara alcanzado el objetivo sin evidencia física (R062) | PASA | No alcanzado: ningun TV con mecanismo de ejecucion por USB verificado fisicamente |
 | A17 | R001–R062 trazados a secciones S existentes, sin huérfanos (S009, S084) | PASA | 62 requisitos trazados |
+| A18 | Directiva oficial O02 completa, incorporada y coherente con O01 (S001, S009, S084) | PASA | 100 secciones con procedimiento, 121–135, R063–R075, D59–D65; 0 diferencias con O01 |
 
 ## Verificación de integridad (E01§14)
 

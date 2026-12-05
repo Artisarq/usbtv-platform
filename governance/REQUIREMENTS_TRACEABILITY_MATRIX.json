@@ -1,12 +1,13 @@
 {
  "formato": "usbtv-rtm/1",
  "fecha": "2026-12-05",
- "linea_base": "LB-2026-12-05",
- "metodo": "Revisión del repositorio (rama main al 05-dic + PR 21), resultados de pruebas versionados, corridas de GitHub Actions y la release publicada. Cumplido = criterio de aceptación de la especificación satisfecho con evidencia; Parcial = hay implementación pero falta parte del criterio; Pendiente = no hay implementación o falta la prueba física. Emulación no cuenta como hardware real.",
+ "linea_base": "LB-2026-12-05b",
+ "alcance": "R001–R050 y R063–R075 (R051–R062 se siguen en governance/requisitos_protegidos.json)",
+ "metodo": "Criterios de aceptación de la directiva oficial O02 (idénticos a O01 para R001–R050). Revisión del repositorio (rama main al 05-dic + PR 21), resultados de pruebas versionados, corridas de GitHub Actions y la release publicada. Cumplido = criterio de aceptación de la especificación satisfecho con evidencia; Parcial = hay implementación pero falta parte del criterio; Pendiente = no hay implementación o falta la prueba física. Emulación no cuenta como hardware real.",
  "resumen": {
-  "Pendiente": 10,
-  "Parcial": 31,
-  "Cumplido": 9
+  "Pendiente": 11,
+  "Parcial": 41,
+  "Cumplido": 11
  },
  "resumen_hardware_real": "0 requisitos verificados en un TV físico",
  "requisitos": [
@@ -17,6 +18,7 @@
     "S003",
     "T003"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Demostración física reproducible por modelo.",
    "resultado": "Pendiente",
    "nivel": "hardware_real",
@@ -30,6 +32,7 @@
     "S003",
     "T003"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Demostración física reproducible por modelo.",
    "resultado": "Pendiente",
    "nivel": "hardware_real",
@@ -43,6 +46,7 @@
     "S026",
     "T026"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Imagen arranca y servicios declarados pasan pruebas.",
    "resultado": "Parcial",
    "nivel": "emulacion",
@@ -56,6 +60,7 @@
     "S003",
     "T003"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Demostración física reproducible por modelo.",
    "resultado": "Pendiente",
    "nivel": "hardware_real",
@@ -69,6 +74,7 @@
     "S020",
     "T020"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Registros sustentados, prioridad no Smart.",
    "resultado": "Parcial",
    "nivel": "investigacion",
@@ -82,6 +88,7 @@
     "S022",
     "T022"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Benchmark por plataforma; no inferir ejecución por reconocimiento.",
    "resultado": "Pendiente",
    "nivel": "investigacion",
@@ -95,6 +102,7 @@
     "S035",
     "T035"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Asistente consulta Core y usa imágenes precompiladas.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -108,6 +116,7 @@
     "S023",
     "T023"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Binario específico y prueba en entorno declarado; no APK universal.",
    "resultado": "Parcial",
    "nivel": "desarrollo",
@@ -121,6 +130,7 @@
     "S004",
     "T004"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Inspección del montaje y ejecución local.",
    "resultado": "Pendiente",
    "nivel": "hardware_real",
@@ -134,6 +144,7 @@
     "S004",
     "T004"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Inspección del montaje y ejecución local.",
    "resultado": "Pendiente",
    "nivel": "hardware_real",
@@ -147,6 +158,7 @@
     "S006",
     "T006"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Auditoría de cuotas y facturación cero.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -160,6 +172,7 @@
     "S007",
     "T007"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Diff, respaldo y regresión aprobada.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -173,6 +186,7 @@
     "S053",
     "T053"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Descarga real y arranque reproducible; no certificar TV.",
    "resultado": "Cumplido",
    "nivel": "laboratorio",
@@ -186,6 +200,7 @@
     "S091",
     "T091"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Evidencia específica por nivel y modelo.",
    "resultado": "Cumplido",
    "nivel": "proceso",
@@ -199,6 +214,7 @@
     "S018",
     "T018"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Prototipos o evidencia; sin modificación persistente no autorizada.",
    "resultado": "Parcial",
    "nivel": "investigacion",
@@ -212,6 +228,7 @@
     "S040",
     "T040"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Recuperación reproducible; no garantizar extracción USB sin prueba.",
    "resultado": "Parcial",
    "nivel": "emulacion",
@@ -225,6 +242,7 @@
     "S056",
     "T056"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "HTTPS, navegación y E2E en ambos.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -238,6 +256,7 @@
     "S032",
     "T032"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Ambos sitios generados desde fuente central.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -251,6 +270,7 @@
     "S050",
     "T050"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Installer verifica autenticidad e integridad; secretos ausentes.",
    "resultado": "Parcial",
    "nivel": "desarrollo",
@@ -264,6 +284,7 @@
     "S010",
     "T010"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Cambio no autorizado rechazado en prueba controlada.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -277,6 +298,7 @@
     "S005",
     "T005"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Portal comunica propósito y distingue impacto potencial de real.",
    "resultado": "Cumplido",
    "nivel": "web",
@@ -290,6 +312,7 @@
     "S005",
     "T005"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Portal comunica propósito y distingue impacto potencial de real.",
    "resultado": "Cumplido",
    "nivel": "web",
@@ -303,6 +326,7 @@
     "S065",
     "T065"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Lenguaje sencillo y pruebas de comprensión.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -316,6 +340,7 @@
     "S059",
     "T059"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Animación funcional y ligera en Pages.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -329,6 +354,7 @@
     "S071",
     "T071"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Auditoría automática y manual; presupuesto de rendimiento.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -342,6 +368,7 @@
     "S067",
     "T067"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Ejecución real demostrada de ambos.",
    "resultado": "Cumplido",
    "nivel": "diseno",
@@ -355,6 +382,7 @@
     "S070",
     "T070"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Prueba controlada del hook.",
    "resultado": "Cumplido",
    "nivel": "diseno",
@@ -368,6 +396,7 @@
     "S044",
     "T044"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Verificar condiciones oficiales y costo cero.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -381,6 +410,7 @@
     "S094",
     "T094"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Cálculo desde evidencias; sin porcentajes inventados.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -394,6 +424,7 @@
     "S033",
     "T033"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Pruebas e indicadores separados.",
    "resultado": "Parcial",
    "nivel": "desarrollo",
@@ -407,6 +438,7 @@
     "S051",
     "T051"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Auditoría de red, inventario y permisos de redistribución.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -420,6 +452,7 @@
     "S043",
     "T043"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Cero canales sin autorización publicada.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -433,6 +466,7 @@
     "S095",
     "T095"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Inventario y restauración; secretos protegidos.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -446,11 +480,12 @@
     "S092",
     "T092"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Logs con plataforma, configuración, fecha, versión y resultado.",
    "resultado": "Cumplido",
    "nivel": "emulacion",
    "evidencia": "Registros con plataforma, configuración, fecha, versión y resultado en TEST-REPORT y tests/results.",
-   "falta": "Cubre emulación; no hay registros de hardware real."
+   "falta": "Cubre emulación; no hay registros de hardware real. El procedimiento de O02 (S092) además enumera pruebas de corrupción y corte de energía que la Alpha no incluye."
   },
   {
    "id": "R035",
@@ -459,6 +494,7 @@
     "S088",
     "T088"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Auditoría de diff y resultados inmutables.",
    "resultado": "Cumplido",
    "nivel": "proceso",
@@ -472,6 +508,7 @@
     "S072",
     "T072"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "URLs verificadas e inventario de 14 sitios.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -485,6 +522,7 @@
     "S074",
     "T074"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Archivos reales o bloqueo individual documentado; no eludir controles.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -498,6 +536,7 @@
     "S076",
     "T076"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Derivados reproducibles por captura válida.",
    "resultado": "Pendiente",
    "nivel": "web",
@@ -511,6 +550,7 @@
     "S062",
     "T062"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Interacción real y etiqueta conceptual visible.",
    "resultado": "Pendiente",
    "nivel": "web",
@@ -524,6 +564,7 @@
     "S063",
     "T063"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Fórmulas verificadas y supuestos visibles.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -537,6 +578,7 @@
     "S082",
     "T082"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "ADR completo antes de decisión importante.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -550,6 +592,7 @@
     "S085",
     "T085"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Todas puertas aplicables aprobadas.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -563,6 +606,7 @@
     "S086",
     "T086"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Inspección funcional y estado honesto.",
    "resultado": "Cumplido",
    "nivel": "proceso",
@@ -576,6 +620,7 @@
     "S089",
     "T089"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Registrar independencia real o limitación.",
    "resultado": "Pendiente",
    "nivel": "proceso",
@@ -589,6 +634,7 @@
     "S084",
     "T084"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Sin requisitos huérfanos.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -602,6 +648,7 @@
     "S010",
     "T010"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Cambio no autorizado rechazado en prueba controlada.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -615,6 +662,7 @@
     "S097",
     "T097"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Nueva sesión recupera estado sin reiniciar.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -628,6 +676,7 @@
     "S090",
     "T090"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Registro con próxima acción; no detener líneas independientes.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -641,6 +690,7 @@
     "S093",
     "T093"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "E2E y capturas; separar web de hardware.",
    "resultado": "Parcial",
    "nivel": "web",
@@ -654,11 +704,181 @@
     "S099",
     "T099"
    ],
+   "fuente": "O02 Parte II (idéntico a O01)",
    "aceptacion": "Inventario completo y aceptación física por modelo.",
    "resultado": "Pendiente",
    "nivel": "integral",
    "evidencia": "Alpha de laboratorio publicada.",
    "falta": "Cierre real: TV no Smart físico arrancando Android desde pendrive, con aceptación por modelo, y los 58 entregables."
+  },
+  {
+   "id": "R063",
+   "nombre": "Verificación de fuentes técnicas",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "compatibility/seed.json registra URL, fecha y cita de cada fuente; design-office/references/REFERENTES.md.",
+   "falta": "No hay un procedimiento uniforme de verificación de fuentes para todo el proyecto (S083)."
+  },
+  {
+   "id": "R064",
+   "nombre": "Evaluación de alternativas",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "DECISIONS.md registra decisiones con su motivo.",
+   "falta": "Falta evaluación de alternativas en formato ADR (S082)."
+  },
+  {
+   "id": "R065",
+   "nombre": "Causa raíz",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Cumplido",
+   "nivel": "emulacion",
+   "evidencia": "operating-system/docs/diagnostico-reinicio-system-server.md: causa raíz del fallo T13 (freezer de Android 12 con kernel 6.8) confirmada y corregida antes de publicar.",
+   "falta": "Cubre los defectos de emulación investigados; no hay defectos de hardware real aún."
+  },
+  {
+   "id": "R066",
+   "nombre": "Dependencias",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "package-lock.json en infrastructure/ y website/tests/portal; licencias en licenses/.",
+   "falta": "Sin SBOM ni auditoría automática de dependencias (S050)."
+  },
+  {
+   "id": "R067",
+   "nombre": "Control preventivo de costos",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "No se registran cobros.",
+   "falta": "Falta el control preventivo documentado (S052) y el informe de costos D36/D61."
+  },
+  {
+   "id": "R068",
+   "nombre": "Compilaciones reproducibles",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "documentation/auditoria-binario-nativo.md: el binario del launcher se compiló dos veces con SHA-256 iguales.",
+   "falta": "La imagen del sistema se deriva de una base precompilada; no hay segunda compilación comparada (O02 §123)."
+  },
+  {
+   "id": "R069",
+   "nombre": "Integración extremo a extremo",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Parcial",
+   "nivel": "emulacion",
+   "evidencia": "TEST-REPORT 1.0.0-alpha.1: imagen grabada por USBTV Installer en un pendrive virtual y arrancada en QEMU (T01–T20).",
+   "falta": "Integración extremo a extremo en un TV real; recorrido completo portal → app → Builder → Installer (S012)."
+  },
+  {
+   "id": "R070",
+   "nombre": "Indicadores no manipulados",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "La web separa desarrollo, emulación, hardware e integral sin porcentajes globales.",
+   "falta": "PROJECT_STATE.json y los indicadores centrales no están al día (S094)."
+  },
+  {
+   "id": "R071",
+   "nombre": "Ausencia de funcionalidades ficticias",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Cumplido",
+   "nivel": "proceso",
+   "evidencia": "Igual que R043: la release se publica como 'Edición de laboratorio' y la web marca la simulación.",
+   "falta": ""
+  },
+  {
+   "id": "R072",
+   "nombre": "Protección de datos y credenciales",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "Claves fuera del repositorio; secretos en GitHub Actions; las rutas locales se redactan en copias públicas.",
+   "falta": "Sin escaneo automático de secretos en CI (S050)."
+  },
+  {
+   "id": "R073",
+   "nombre": "Artefactos publicados verificados",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Parcial",
+   "nivel": "laboratorio",
+   "evidencia": "Release 1.0.0-alpha.1: SHA-256 verificado descargando desde GitHub; manifiesto firmado.",
+   "falta": "O02 §128 pide además verificar la firma con clave independiente y ejecutar la instalación de laboratorio desde la descarga pública; no está registrado."
+  },
+  {
+   "id": "R074",
+   "nombre": "Protección de funcionalidades existentes",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "Regresión en CI; las versiones 0.x se conservan.",
+   "falta": "Los PR 5, 6 y 9 con trabajo existente siguen sin integrar."
+  },
+  {
+   "id": "R075",
+   "nombre": "Evidencia física",
+   "trazabilidad": [
+    "O02 §121"
+   ],
+   "fuente": "O02 §121",
+   "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+   "resultado": "Pendiente",
+   "nivel": "hardware_real",
+   "evidencia": "Ninguna evidencia física.",
+   "falta": "Demostración física por modelo (S003, G10)."
   }
  ]
 }

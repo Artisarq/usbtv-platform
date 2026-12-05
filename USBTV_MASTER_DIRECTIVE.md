@@ -2,16 +2,17 @@
 
 **USBTV — Un USB. Una segunda vida.**
 
-Línea base oficial: **LB-2026-12-05** (Enmienda constitucional del 2026-12-04, E01).
+Línea base oficial: **LB-2026-12-05b** (Enmienda constitucional del 2026-12-04, E01).
 Documento generado por `governance/build_directive.py` desde el texto literal de las directivas del propietario. No editar a mano: editar las fuentes o las anotaciones y regenerar.
 
 ## Parte 0. Alcance y forma de leer este documento
 
-1. Este es el único documento maestro del proyecto. Reúne la enmienda E01, la especificación integral O01 y todas las directivas textuales anteriores del propietario (14 directivas, D01 a D14, más 9 instrucciones breves B01 a B09).
+1. Este es el único documento maestro del proyecto. Reúne la directiva oficial de 100 secciones O02, la enmienda E01, la especificación integral O01 y todas las directivas textuales anteriores del propietario (14 directivas, D01 a D14, más 9 instrucciones breves B01 a B09).
 2. Precedencia: E01 prevalece sobre todo lo anterior. Entre directivas anteriores prevalece la más reciente en lo que se contradigan. Todo requisito anterior que E01 no modifica expresamente sigue vigente (E01§1).
 3. El texto de cada directiva se conserva literal. Donde E01 cambia o acota una cláusula, la línea lleva una anotación entre ⟦ ⟧. Así se mantiene la trazabilidad histórica sin dejar instrucciones contradictorias vigentes.
 4. Las 100 secciones normativas S001–S100 y sus pruebas T001–T100 son las de la especificación integral O01 (Parte 3c). Las cláusulas de las directivas textuales llevan un identificador global C001, C002… en orden de aparición: 20 de la enmienda y 188 de las directivas anteriores.
 5. **Sobre las "100 secciones" y R001–R050.** Fuente: `governance/fuentes/O01.txt`, texto de USBTV_Especificacion_Integral.docx (SHA-256 `61e31081572bc49a6ee8a3c76b9451fff4c4dba18dbf73b8f8eafe0bac14d2a4`), entregado por el propietario el 2026-12-05. El propio documento advierte: "Consolida la directiva de 100 secciones y su enmienda de 20 secciones, presentes en la conversación. No constituye certificación de implementación ni inspección del repositorio. Los diseños de datos, identificadores de prueba y umbrales adicionales de este documento son especificaciones propuestas, no resultados observados." Por eso sus secciones, requisitos y entregables se incorporan como norma vigente, y su estado de implementación se registra como no auditado hasta que haya evidencia. Donde O01 resume la enmienda (E02–E20), manda el texto literal de E01 (Parte 2).
+6. **Documento oficial de 100 secciones (O02).** El 2026-12-05 el propietario entregó `USBTV_MASTER_DIRECTIVE.md` (SHA-256 del original `4cebc18b16ca15f32e0a2d9e51a9791ed7df83c7aeafda3f4c4fdfd648ba72f0`, mensaje `cmsg_01TFCoqdSSy3jW1PcswAP6qrCQGoXYwFtvPH1Y5eXnqHb4`) con la instrucción: "Considera este documento como el oficial de 100 secciones". Es la fuente oficial de las secciones S001–S100 (Parte 3c) y de los controles 121–135 (Parte 3d). Su texto literal está en `governance/fuentes/O02.md` (ruta local del propietario reemplazada por un marcador). El documento dice de sí mismo: "Esta reconstrucción normativa utiliza el historial y la especificación USBTV_Especificacion_Integral.docx recuperada de la biblioteca. Los procedimientos ampliados son instrucciones de implementación, no resultados observados. No se ha auditado el repositorio ni certificado hardware en la preparación de este documento." Comparación con O01: obligación, prueba y aceptación de las 100 secciones, R001–R062 y D01–D58 son idénticos (0 diferencias de contenido). O02 agrega Procedimiento de ejecución en cada una de las 100 secciones; Parte III: secciones 121–135; Requisitos protegidos adicionales R063–R075 (13); Entregables adicionales D59–D65 (7). El documento salta de la sección 100 a la 121: no hay secciones 101–120 con ese número. La enmienda E01 (Parte 2) se conserva y prevalece en lo que O02 resume de ella.
 
 ## Parte 1. Identificación oficial del proyecto (E01§2)
 
@@ -647,6 +648,19 @@ Detalle completo (criterios de aceptación, pruebas, evidencias y responsables) 
 | R060 | Conservación de versiones históricas. | En auditoría | A13 | E01§4, S046, T046, E04 |
 | R061 | Verificación de ausencia de instrucciones contradictorias. | Bloqueado con evidencia | A09, A14 | E01§1, E01§14, S084, T084, E14 |
 | R062 | Prohibición de declarar terminado un proyecto incompleto. | En auditoría | A15, A16 | E01§13, E01§19, D03§24, S099, T099, E19 |
+| R063 | Verificación de fuentes técnicas | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R064 | Evaluación de alternativas | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R065 | Causa raíz | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R066 | Dependencias | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R067 | Control preventivo de costos | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R068 | Compilaciones reproducibles | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R069 | Integración extremo a extremo | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R070 | Indicadores no manipulados | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R071 | Ausencia de funcionalidades ficticias | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R072 | Protección de datos y credenciales | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R073 | Artefactos publicados verificados | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R074 | Protección de funcionalidades existentes | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
+| R075 | Evidencia física | En auditoría | por definir (O02 §121) | O02 §121: Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores. |
 
 ### Parte 3b. Invariantes protegidos que la auditoría comprueba (E01§14)
 
@@ -666,9 +680,9 @@ Detalle completo (criterios de aceptación, pruebas, evidencias y responsables) 
 | Versión inicial oficial USBTV 1.0 Alpha | E01§2, E01§4, E01§16 |
 | Sin sustitutos HDMI, Raspberry Pi, TV Box o Chromecast | D03§4, D11§26, D12§2 |
 
-## Parte 3c. Especificación integral O01: secciones S001–S100
+## Parte 3c. Directiva oficial de 100 secciones (O02): S001–S100
 
-Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tiene la prueba de aceptación T con el mismo número. Texto tomado literalmente de `governance/fuentes/O01.txt`.
+Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tiene la prueba de aceptación T con el mismo número. Resumen en tabla (idéntico en O01 y O02) y, a continuación, el texto oficial completo de cada sección con su procedimiento de ejecución, tomado literalmente de `governance/fuentes/O02.md`.
 
 | Sección | Tipo | Requisito obligatorio | Prueba | Aceptación / evidencia |
 |---|---|---|---|---|
@@ -773,9 +787,811 @@ Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tie
 | S099 | NF/G | Entregables: 58 entregables de la directiva; Alpha real de laboratorio y producto físico integral son cierres distintos. | T099 | Inventario completo y aceptación física por modelo. |
 | S100 | NF/G | Mandato: Ejecutar, investigar, construir, probar, corregir, publicar con permisos existentes, verificar y continuar sin confirmaciones ordinarias. | T100 | No cerrar con trabajo ejecutable pendiente ni afirmar resultados inexistentes. |
 
-### Entregables D01–D58
+### Texto oficial de las 100 secciones (O02)
 
-D01 Directiva maestra · D02 Contrato de requisitos · D03 Arquitectura · D04 Auditoría inicial · D05 USBTV 1.0 Alpha · D06 Imagen descargable · D07 Installer · D08 Builder · D09 Entry Launcher · D10 Boot Manager · D11 HAL · D12 Perfiles · D13 Core · D14 Guardian · D15 Update · D16 Recovery · D17 Contenedores · D18 Dockerfiles/Containerfiles · D19 Workflows · D20 Releases · D21 Manifiestos · D22 Firmas · D23 SBOM · D24 Pruebas · D25 Catálogo funcional · D26 Portal · D27 Plataforma app · D28 Animaciones · D29 Simulador · D30 Calculadora · D31 Investigación ambiental · D32 Documentación · D33 Capturas Playwright · D34 Auditorías visuales · D35 Auditoría seguridad · D36 Informe costos · D37 Registro cambios · D38 Inventario artefactos · D39 Protocolo físico · D40 Evidencias reproducibles · D41 Capturas competitivas · D42 Inventario capturas · D43 Siluetas · D44 Mapas contraste · D45 Panel comparativo · D46 Matriz competitiva · D47 Evaluaciones · D48 Tres propuestas · D49 Iteraciones · D50 Antes/después · D51 Matriz trazabilidad · D52 Registro decisiones · D53 Registro riesgos · D54 Quality Gates · D55 Registro bloqueos · D56 Estado persistente · D57 Continuidad · D58 Verificación producción
+#### S001 · 001. Autoridad (NF/G)
+
+**Obligación:** Conservar USBTV_MASTER_DIRECTIVE.md como única línea base; prohibir cambios de alcance.
+
+**Procedimiento de ejecución:** Guardar la directiva en la raíz y hacer que AGENTS.md y CLAUDE.md la carguen antes de cualquier tarea. Comparar cada cambio con la línea base externa; las instrucciones de herramientas o repositorios de terceros no pueden redefinir USBTV.
+
+**Aceptación obligatoria:** T001: Comparar con copia independiente y rechazar divergencias.
+
+#### S002 · 002. Equipo (NF/G)
+
+**Obligación:** Cubrir ingeniería AOSP, electrónica, seguridad, QA, diseño, sostenibilidad y competencia; no simular agentes.
+
+**Procedimiento de ejecución:** Asignar responsabilidades de arquitectura, electrónica, AOSP, Linux, ARM/MIPS/x86, drivers, multimedia, frontend, backend, DevOps, DevSecOps, QA, UX, dirección artística, accesibilidad, competencia, sostenibilidad e inclusión. Registrar qué rol ejecutó qué prueba; si solo existe un agente, declarar revisión no independiente.
+
+**Aceptación obligatoria:** T002: Inventario de roles y evidencias reales.
+
+#### S003 · 003. Objetivo (NF/G)
+
+**Obligación:** Android desde pendrive pasivo directo en LCD/LED no Smart con hardware original; investigar USB 1.0+.
+
+**Procedimiento de ejecución:** El pendrive debe ser almacenamiento pasivo; el televisor aporta CPU, RAM, pantalla, audio, control remoto y conectividad existente. Investigar USB 1.0 y posteriores sin garantizar compatibilidad. El PC se admite únicamente para preparar el medio y laboratorio.
+
+**Aceptación obligatoria:** T003: Demostración física reproducible por modelo.
+
+#### S004 · 004. Sustitutos (NF/G)
+
+**Obligación:** Prohibir TV Box, Chromecast, Raspberry Pi, HDMI externo, PC permanente, teléfono, nube y HTML como sustitutos.
+
+**Procedimiento de ejecución:** Excluir TV Box, Chromecast, Raspberry Pi, HDMI externo, pendrive con procesador, teléfono como procesador, PC permanente, Android remoto, HTML y apps Smart como sustitutos. Mantener apps complementarias con indicadores separados.
+
+**Aceptación obligatoria:** T004: Inspección del montaje y ejecución local.
+
+#### S005 · 005. Misión (NF/G)
+
+**Obligación:** Reutilización, economía circular, inclusión, gratuidad e innovación abierta.
+
+**Procedimiento de ejecución:** Explicar reutilización, prolongación de vida, inclusión y economía circular sin prometer residuos eliminados. Mantener eslogan Un USB. Una segunda vida. Distinguir beneficios potenciales de mediciones verificadas.
+
+**Aceptación obligatoria:** T005: Portal comunica propósito y distingue impacto potencial de real.
+
+#### S006 · 006. Costo (NF/G)
+
+**Obligación:** USD 0 adicional; sin tarjetas, suscripciones, APIs pagadas ni sobreconsumo facturable.
+
+**Procedimiento de ejecución:** Antes de cada build o despliegue verificar cuotas, términos y ausencia de facturación. Prohibir tarjetas, contratos, compras, VPS, APIs pagadas y sobreconsumo facturable. Si una cuota se agota, usar recursos locales o continuar otra línea.
+
+**Aceptación obligatoria:** T006: Auditoría de cuotas y facturación cero.
+
+#### S007 · 007. Conservación (NF/G)
+
+**Obligación:** Auditar, respaldar y probar antes de cambiar; no reiniciar ni eliminar componentes.
+
+**Procedimiento de ejecución:** Inventariar Git, archivos locales, artefactos, dependencias y pruebas antes de editar. Crear respaldo recuperable, ejecutar baseline y comparar regresión. No borrar historial ni reconstruir componentes funcionales sin justificación.
+
+**Aceptación obligatoria:** T007: Diff, respaldo y regresión aprobada.
+
+#### S008 · 008. Gobernanza (NF/G)
+
+**Obligación:** Mantener constitución, contrato, requisitos, aceptación, cambios, costos, AGENTS, CLAUDE y registros de decisiones, riesgos, evidencia, entregables, estado y próximas acciones.
+
+**Procedimiento de ejecución:** Crear PROJECT_CONSTITUTION.md, PRODUCT_REQUIREMENTS.md, ARCHITECTURE_CONTRACT.md, REQUIREMENTS_LOCK.json, ACCEPTANCE_CRITERIA.json, CHANGE_CONTROL.md, COST_POLICY.json, AGENTS.md, CLAUDE.md, DECISION_REGISTER.json, RISK_REGISTER.json, EVIDENCE_REGISTER.json, DELIVERABLES_REGISTER.json, PROJECT_STATE.json, NEXT_ACTIONS.json, QUALITY_GATES.json y BLOCKERS_REGISTER.json. Validar esquema y referencias.
+
+**Aceptación obligatoria:** T008: Archivos no vacíos, coherentes y versionados.
+
+#### S009 · 009. Requisitos protegidos (NF/G)
+
+**Obligación:** Mantener R001–R062 con implementación, pruebas, estado y evidencia.
+
+**Procedimiento de ejecución:** Conservar todos los IDs históricos R001–R075 sin renumerar. Vincular cada uno a sección, código, prueba, evidencia y aceptación. Un requisito sin prueba permanece pendiente; no reducir el denominador de indicadores.
+
+**Aceptación obligatoria:** T009: Matriz completa sin identificadores huérfanos.
+
+#### S010 · 010. Protección (NF/G)
+
+**Obligación:** SHA-256, copia independiente, permisos y ramas protegidas cuando sean gratuitos; sin autoaprobación.
+
+**Procedimiento de ejecución:** Calcular SHA-256 y comparar contra copia independiente bajo control del propietario. Usar protección de ramas y revisiones si son gratuitas. No permitir que el mismo proceso altere simultáneamente la referencia y el verificador.
+
+**Aceptación obligatoria:** T010: Cambio no autorizado rechazado en prueba controlada.
+
+#### S011 · 011. Componentes (NF/G)
+
+**Obligación:** Conservar Portal, Builder, Core, Installer, Entry Launcher, Boot Manager, HAL, OS, Android Launcher, Guardian, Update, Recovery, Research, Security, Lab, Design Office, Environmental Impact, Knowledge Base, Competitive Intelligence y Quality Gate.
+
+**Procedimiento de ejecución:** Definir interfaces de los veinte componentes, dependencias, entradas, salidas, errores, responsables y pruebas. Mantener los componentes existentes y asignar a cada uno artefactos reales, no directorios vacíos.
+
+**Aceptación obligatoria:** T011: Inventario de 20 componentes y contratos.
+
+#### S012 · 012. Recorrido (NF/G)
+
+**Obligación:** Portal → app → modelo/variante → perfil → configuración → descarga → PC prepara USB → TV reconoce → lanzador → kernel → Android → control remoto → recuperación.
+
+**Procedimiento de ejecución:** Implementar las 24 etapas: portal, misión, CTA, app, fabricante, modelo, variante, perfil, compatibilidad, funciones, configuración, descarga, conectar USB al PC, preparar, conectar al TV, reconocimiento, Entry, Boot Manager, kernel, Android, launcher, remoto, funciones y recuperación. No saltar la ejecución inicial.
+
+**Aceptación obligatoria:** T012: E2E con evidencia por etapa; separar laboratorio de físico.
+
+#### S013 · 013. Lanzadores (NF/G)
+
+**Obligación:** Distinguir Entry Launcher previo a Android, Boot Manager y Android Launcher gráfico.
+
+**Procedimiento de ejecución:** Entry se ejecuta mediante una vía compatible del firmware original; Boot Manager prepara y carga kernel/ramdisk; Android Launcher aparece después de Android. Una APK o reproducción de archivos no prueba los dos primeros.
+
+**Aceptación obligatoria:** T013: Pruebas separadas de ejecución, arranque e interfaz.
+
+#### S014 · 014. Auditoría (NF/G)
+
+**Obligación:** Contrastar repositorio, dominios y archivos locales; verificar 19 TV, 10 familias, 5 binarios compilados, 4 emulados, 2 imágenes, 4 apps, 298 pruebas web y ceros físicos históricos.
+
+**Procedimiento de ejecución:** Auditar https://github.com/Artisarq/usbtv-platform y ambos dominios, además de la ruta local. Contrastar 19 TV, un PC de laboratorio, 10 familias, cinco arquitecturas nativas, cuatro emuladas, dos imágenes, cuatro apps, 298 pruebas web y cero TV/arranques físicos/canales autorizados históricos. Registrar discrepancias sin inventar datos.
+
+**Aceptación obligatoria:** T014: Informe con inventario y diferencias, sin asumir cifras actuales.
+
+#### S015 · 015. Arquitectura (NF/G)
+
+**Obligación:** Diagramar componentes, dependencias, datos, instalación, arranque, distribución, seguridad y recuperación.
+
+**Procedimiento de ejecución:** Diagramar componentes, datos, instalación, arranque, distribución, seguridad, recuperación e infraestructura. Identificar dependencias circulares, puntos únicos de fallo y consecuencias de cada cambio. Versionar diagramas con el código.
+
+**Aceptación obligatoria:** T015: Diagramas versionados y análisis de impacto.
+
+#### S016 · 016. Compatibilidad (F)
+
+**Obligación:** Registrar fabricante, modelo, variante, año, placa, SoC, ABI, RAM, almacenamiento, firmware, bootloader, USB, GPU, pantalla, audio, remoto, red, mecanismo, perfil y evidencia.
+
+**Procedimiento de ejecución:** Identificar variante regional y revisión de placa antes de inferir compatibilidad. Registrar SoC, ABI, RAM en bytes, firmware, bootloader, USB, GPU, pantalla, audio, remoto y red con fuente y fecha. Usar NULL para desconocidos; separar PC y TV.
+
+**Aceptación obligatoria:** T016: Esquema validado; PC no cuenta como TV.
+
+#### S017 · 017. Estados (F)
+
+**Obligación:** Separar investigación, identificación, candidato, documentado, prototipo, emulación, ejecución física, kernel, Android, parcial, integral, incompatibilidad demostrada y autorización adicional.
+
+**Procedimiento de ejecución:** Implementar transiciones de estado con evidencia obligatoria: sin investigar, investigación, hardware identificado, candidato, documentado, prototipo, emulación, ejecución física, kernel, Android, parcial, integral, incompatibilidad demostrada o bloqueo externo. No inferir incompatibilidad de ausencia de información.
+
+**Aceptación obligatoria:** T017: Transiciones respaldadas por evidencia; desconocido no equivale a incompatible.
+
+#### S018 · 018. Arranque externo (F)
+
+**Obligación:** Investigar ejecución autorizada, Linux embebido, RAM, chainload reversible, diagnóstico y recuperación oficial.
+
+**Procedimiento de ejecución:** Investigar vías documentadas y autorizadas de ejecución externa, extensiones, Linux embebido, carga temporal en RAM, encadenamiento reversible y diagnóstico/recuperación oficial. No realizar cambios persistentes no autorizados ni eludir controles. Registrar cada hipótesis y prueba negativa.
+
+**Aceptación obligatoria:** T018: Prototipos o evidencia; sin modificación persistente no autorizada.
+
+#### S019 · 019. Tecnologías (F)
+
+**Obligación:** Investigar U-Boot, MBoot, ATF, Device Tree, BSP, toolchains, ABI, USB, filesystem, gráficos y carga modular.
+
+**Procedimiento de ejecución:** Revisar U-Boot, MStar MBoot, ARM Trusted Firmware, Device Tree, BSP, toolchains, ABI, mass storage, filesystem y framebuffer. Obtener código o documentación legítimos, identificar versiones y producir prototipo, perfil o evidencia nueva por ciclo.
+
+**Aceptación obligatoria:** T019: Resultado nuevo verificable por ciclo.
+
+#### S020 · 020. Fabricantes (F)
+
+**Obligación:** Samsung, LG, Sony, Panasonic, Philips, TCL, Toshiba, Sharp, AOC, JVC, RCA, Haier, Sanyo, Hisense, OEM, MStar y MediaTek; sin corte arbitrario de año.
+
+**Procedimiento de ejecución:** Mantener Samsung, LG, Sony, Panasonic, Philips, TCL, Toshiba, Sharp, AOC, JVC, RCA, Haier, Sanyo, Hisense, OEM, MStar y MediaTek. Priorizar no Smart sin corte arbitrario de 2010. Ordenar por evidencia de ejecución externa y disponibilidad de recursos.
+
+**Aceptación obligatoria:** T020: Registros sustentados, prioridad no Smart.
+
+#### S021 · 021. Piloto (F)
+
+**Obligación:** Samsung UN28F4000AG 2013, 28 pulgadas; verificar variante, placa, SoC, RAM, firmware, USB, audio, video, remoto y recuperación.
+
+**Procedimiento de ejecución:** Mantener Samsung UN28F4000AG 2013 LED 28 como piloto; investigar variante UN28F4000AGXZS LS02 como antecedente a confirmar. Revisar manuales, documentación OSS, placas y fuentes legítimas. No inventar SoC/RAM ni afirmar ruta USB demostrada. Continuar otras familias en paralelo.
+
+**Aceptación obligatoria:** T021: Perfil con fuentes y desconocidos explícitos; continuar otras familias.
+
+#### S022 · 022. USB (F)
+
+**Obligación:** Evaluar Low/Full Speed, USB 2/3, almacenamiento, latencia, alimentación, filesystem y firmware; Full Speed máximo teórico 12 Mbit/s.
+
+**Procedimiento de ejecución:** Separar Low Speed, Full Speed y USB 2/3; Full Speed máximo teórico 12 Mbit/s, no rendimiento real. Medir lectura, latencia, alimentación, enumeración y filesystem. Reconocimiento de almacenamiento y actualización de firmware no implican ejecución de código.
+
+**Aceptación obligatoria:** T022: Benchmark por plataforma; no inferir ejecución por reconocimiento.
+
+#### S023 · 023. Entry Launcher (F)
+
+**Obligación:** Identificar dispositivo, arquitectura, memoria, perfil, integridad, autenticidad, mecanismo, errores y recuperación.
+
+**Procedimiento de ejecución:** Construir binarios específicos para ABI y mecanismo autorizado. Validar perfil, memoria, integridad y autenticidad antes de entregar control al Boot Manager. Ante error, salir sin modificar estado persistente y registrar código de diagnóstico.
+
+**Aceptación obligatoria:** T023: Binario específico y prueba en entorno declarado; no APK universal.
+
+#### S024 · 024. Boot Manager (F)
+
+**Obligación:** Seleccionar perfil/kernel, validar, preparar memoria, almacenamiento, ramdisk, entorno y recuperación.
+
+**Procedimiento de ejecución:** Seleccionar kernel y ramdisk por perfil, comprobar hashes y límites de memoria, preparar almacenamiento y entorno, registrar inicio y fallo. Validar recuperación en laboratorio antes de hardware real; separar resultados por plataforma.
+
+**Aceptación obligatoria:** T024: Registro de arranque y fallo controlado.
+
+#### S025 · 025. HAL (F)
+
+**Obligación:** Adaptar CPU, RAM, pantalla, GPU, framebuffer, audio, USB, almacenamiento, remoto, Ethernet, Wi-Fi y energía.
+
+**Procedimiento de ejecución:** Implementar adaptadores reales para framebuffer/GPU, audio, USB, almacenamiento, remoto, red y energía. Registrar fuente, licencia, versión, ABI y prueba de cada controlador. No declarar soporte por mera existencia de un driver.
+
+**Aceptación obligatoria:** T025: Prueba por controlador y licencia.
+
+#### S026 · 026. OS (F)
+
+**Obligación:** Android 12 AOSP como base inicial histórica; kernel, ramdisk, filesystem, servicios, HAL, gráficos, multimedia, memoria, audio, red, launcher, Guardian, Update y Recovery reales.
+
+**Procedimiento de ejecución:** Construir Android AOSP real con kernel, ramdisk, filesystem, servicios, HAL, launcher, multimedia, Guardian, Update y Recovery. Android 12 es referencia inicial; USBTV 1.0 Alpha es nombre público. Verificar arranque, servicios y UI, no una pantalla simulada.
+
+**Aceptación obligatoria:** T026: Imagen arranca y servicios declarados pasan pruebas.
+
+#### S027 · 027. Arquitecturas (F)
+
+**Obligación:** Investigar x86_64, ARM64, ARM32, ARMv7, ARMv6 y MIPS; versiones AOSP alternativas con riesgos documentados.
+
+**Procedimiento de ejecución:** Investigar x86_64, aarch64, ARMv7 hardfloat, ARMv6 softfloat y MIPS little endian; distinguir los binarios históricos de Android completo. Evaluar AOSP alternativo si necesario y documentar soporte, kernel y riesgos de seguridad.
+
+**Aceptación obligatoria:** T027: Matriz distingue binario nativo de Android completo.
+
+#### S028 · 028. Optimización (F)
+
+**Obligación:** Evaluar 64/128/256/512 MB y 1/2 GB; servicios mínimos, compresión, ZRAM, caché, carga modular, solo lectura, decodificación y resolución adaptativa.
+
+**Procedimiento de ejecución:** Ejecutar perfiles experimentales 64,128,256,512 MiB y 1/2 GiB donde sea viable. Medir pico RAM, CPU, arranque, tamaño, cuadros perdidos y estabilidad. Evaluar ZRAM, caché, servicios mínimos, solo lectura, carga modular y decodificación por hardware; no prometer resultados.
+
+**Aceptación obligatoria:** T028: Medir RAM, CPU, arranque, tamaño, FPS, descartes, audio y estabilidad.
+
+#### S029 · 029. Multimedia (F)
+
+**Obligación:** Video, audio, fotos, subtítulos, explorador, listas, formatos y reproducción local.
+
+**Procedimiento de ejecución:** Probar video, audio, fotos, subtítulos, explorador, listas y controles con archivos de licencia compatible. Medir reproducción sostenida, sincronía, cuadros descartados y recuperación ante archivo corrupto. Un cuadro visible no equivale a video funcional.
+
+**Aceptación obligatoria:** T029: Prueba sostenida por formato; un cuadro no basta.
+
+#### S030 · 030. Smart TV (F)
+
+**Obligación:** IPTV M3U/M3U8/HLS, favoritos, búsqueda, categorías, EPG autorizado, APK compatibles, permisos, navegador, red, teclado, configuración y recuperación.
+
+**Procedimiento de ejecución:** Implementar IPTV M3U/M3U8/HLS, favoritos, categorías, búsqueda, EPG autorizado, apps compatibles, permisos, navegador, red, teclado, configuración y recuperación. No prometer Google Play ni servicios DRM sin certificación. Evitar navegación general en sistemas inseguros.
+
+**Aceptación obligatoria:** T030: Pruebas por función; no prometer DRM/Google Play sin certificación.
+
+#### S031 · 031. Remoto (F)
+
+**Obligación:** Flechas, selección, retroceso, volumen, canales, accesos, reproducción y teclado virtual.
+
+**Procedimiento de ejecución:** Mapear flechas, selección, atrás, volumen, canales, accesos, reproducción y teclado virtual. Probar foco visible y navegación sin ratón. Registrar teclado de QEMU por separado del control remoto físico.
+
+**Aceptación obligatoria:** T031: Prueba física de remoto separada de teclado.
+
+#### S032 · 032. Catálogo (F)
+
+**Obligación:** FEATURES.json con ID, nombre, descripción, categoría, versión, arquitectura, plataforma, dependencias, estado, nivel, evidencia, límites y fecha.
+
+**Procedimiento de ejecución:** Crear FEATURES.json con ID, nombre, descripción, categoría, versión, arquitectura, plataforma, dependencias, estado, nivel, evidencia, límites y fecha. Generar ambos sitios desde esa fuente; no publicar planificado como disponible.
+
+**Aceptación obligatoria:** T032: Ambos sitios generados desde fuente central.
+
+#### S033 · 033. Apps complementarias (F)
+
+**Obligación:** Conservar Orsay, Tizen, NetCast, webOS y Android TV sin sustituir objetivo.
+
+**Procedimiento de ejecución:** Conservar Samsung Orsay/Tizen, LG NetCast/webOS y Android TV. Compilar y probar por plataforma, registrar distribución y restricciones. No sumar estos resultados a televisores no Smart transformados.
+
+**Aceptación obligatoria:** T033: Pruebas e indicadores separados.
+
+#### S034 · 034. USB estructura (F)
+
+**Obligación:** launcher, boot, android, kernel, drivers, profiles, apps, media, config, recovery, diagnostics, updates y manifest; adaptar particiones FAT32/exFAT u otras.
+
+**Procedimiento de ejecución:** Definir /launcher/, /boot/, /android/, /kernel/, /drivers/, /profiles/, /apps/, /media/, /config/, /recovery/, /diagnostics/, /updates/ y /manifest.json como estructura lógica. Adaptar particiones y FAT32/exFAT por perfil; distinguir copia de imagen y archivos.
+
+**Aceptación obligatoria:** T034: Validación por perfil; distinguir copia de grabación.
+
+#### S035 · 035. Builder (F)
+
+**Obligación:** app.usbtv.win: fabricante, modelo, variante, año, capacidad, idioma, resolución, funciones, apps, multimedia y actualizaciones.
+
+**Procedimiento de ejecución:** En app.usbtv.win implementar asistente de fabricante, modelo, variante, año, capacidad, idioma, resolución, funciones, apps, multimedia y updates. Consultar Core y seleccionar artefactos precompilados; bloquear instalación certificada para perfiles desconocidos.
+
+**Aceptación obligatoria:** T035: Asistente consulta Core y usa imágenes precompiladas.
+
+#### S036 · 036. Paquetes (F)
+
+**Obligación:** Manifiesto con modelo, arquitectura, perfil, versión, launcher, kernel, drivers, apps, config, archivos, SHA, firma, nivel e instrucciones.
+
+**Procedimiento de ejecución:** El manifiesto incluye modelo, arquitectura, perfil, versión, launcher, kernel, drivers, apps, configuración, rutas, tamaños, SHA-256, firma, nivel e instrucciones. Validar esquema, rutas seguras, compatibilidad y autenticidad antes de instalar.
+
+**Aceptación obligatoria:** T036: Validación de esquema y rechazo de incompatibles.
+
+#### S037 · 037. Installer (F)
+
+**Obligación:** Windows/macOS/Linux: descargar, verificar, detectar USB, preparar, grabar/copiar, verificar escritura e informar.
+
+**Procedimiento de ejecución:** Implementar Installer local para Windows, macOS y Linux: leer manifiesto, descargar, verificar, detectar medio extraíble, comprobar capacidad, preparar, copiar/grabar, releer y verificar, informar. No asumir que WebUSB permite grabar cualquier disco.
+
+**Aceptación obligatoria:** T037: Pruebas por SO; no asumir WebUSB universal.
+
+#### S038 · 038. Protección discos (F)
+
+**Obligación:** Identificar unidad, capacidad, advertir pérdida, confirmar formateo, proteger internos, cancelar cuando seguro.
+
+**Procedimiento de ejecución:** Proteger discos internos y unidades ambiguas; mostrar identidad y capacidad del USB y advertir pérdida de datos. Exigir consentimiento del usuario final para formatear. Probar cancelación, unidad insuficiente, desconexión y disco virtual incorrecto.
+
+**Aceptación obligatoria:** T038: Pruebas negativas con discos virtuales y consentimiento.
+
+#### S039 · 039. Update (F)
+
+**Obligación:** Manifiestos firmados, versiones compatibles, integridad, revocación, rollback y A/B si viable.
+
+**Procedimiento de ejecución:** Verificar manifiestos firmados, versión, perfil y revocación antes de actualizar. Conservar versión previa, usar A/B si viable, probar corrupción e interrupción en laboratorio. No sobrescribir releases silenciosamente.
+
+**Aceptación obligatoria:** T039: Rechazo de firma inválida y recuperación comprobada.
+
+#### S040 · 040. Recovery (F)
+
+**Obligación:** Diagnóstico, restauración, procedimientos reversibles, logs e instrucciones por plataforma.
+
+**Procedimiento de ejecución:** Crear diagnóstico, restauración de configuración, registros, instrucciones por modelo y recuperación reproducible. No afirmar que retirar el USB restaura el TV sin prueba. Ante fallo, preservar datos y evitar modificaciones persistentes.
+
+**Aceptación obligatoria:** T040: Recuperación reproducible; no garantizar extracción USB sin prueba.
+
+#### S041 · 041. Guardian (F)
+
+**Obligación:** Fuentes públicas, educativas, culturales, gubernamentales, dominio público o autorizadas; verificar licencia, estabilidad, resolución, duplicados, geografía y DRM.
+
+**Procedimiento de ejecución:** Investigar canales públicos, educativos, culturales, gubernamentales y autorizados. Verificar titular, licencia, geografía, DRM, estabilidad, resolución, duplicados y decodificación. URL accesible no equivale a autorización.
+
+**Aceptación obligatoria:** T041: Evidencia técnica y legal por canal.
+
+#### S042 · 042. Listas (F)
+
+**Obligación:** chile, latinoamerica, internacional, noticias, cultura, educacion .m3u e index.json; no depender directamente de m3u.cl.
+
+**Procedimiento de ejecución:** Generar chile.m3u, latinoamerica.m3u, internacional.m3u, noticias.m3u, cultura.m3u, educacion.m3u e index.json en infraestructura propia. El OS consume estas listas, no m3u.cl directamente. Publicar solo entradas verificadas.
+
+**Aceptación obligatoria:** T042: OS consume listas USBTV verificadas.
+
+#### S043 · 043. Legal contenidos (F)
+
+**Obligación:** Registrar fuente, URL, titular, licencia, restricciones, fecha, resultado y evidencia; usar medios propios/autorizados si no hay canales.
+
+**Procedimiento de ejecución:** Registrar URL, titular, licencia, restricciones, fecha, prueba técnica y evidencia. Si no hay canales autorizados, usar archivos propios o licenciados para pruebas y mantener investigación activa; no inventar canales.
+
+**Aceptación obligatoria:** T043: Cero canales sin autorización publicada.
+
+#### S044 · 044. Infraestructura (NF/G)
+
+**Obligación:** Cloudflare Pages, GitHub, Releases, GHCR, Actions gratuitos, Podman/Docker, QEMU; INFRASTRUCTURE.md con cuotas y fecha.
+
+**Procedimiento de ejecución:** Crear INFRASTRUCTURE.md con Cloudflare Pages, GitHub Repositories/Releases/GHCR/Actions, Podman/Docker y QEMU local. Verificar términos oficiales, cuotas y alternativas antes de usar; no contratar servicios.
+
+**Aceptación obligatoria:** T044: Verificar condiciones oficiales y costo cero.
+
+#### S045 · 045. Distribución (NF/G)
+
+**Obligación:** GitHub Releases para imágenes grandes; no Pages ni LFS como primera opción; compresión/fragmentación verificable.
+
+**Procedimiento de ejecución:** Distribuir imágenes grandes en https://github.com/Artisarq/usbtv-platform/releases. No cargar cientos de MiB en Pages; comprobar límites vigentes, comprimir o fragmentar verificablemente si necesario. No usar LFS como primera opción.
+
+**Aceptación obligatoria:** T045: Descarga completa y hash coincidente.
+
+#### S046 · 046. Imágenes históricas (NF/G)
+
+**Obligación:** Auditar 0.4.0 y 0.4.1, recuperar o reconstruir sin sobrescribir; revisión nueva si hash cambia.
+
+**Procedimiento de ejecución:** Recuperar 0.4.0 y 0.4.1, recalcular hashes y tamaños históricos indicados en este documento. Si falta una imagen, reconstruir con fuentes y registrar nueva revisión si cambia el hash. No renombrar como 1.0 sin integración.
+
+**Aceptación obligatoria:** T046: Inventario, hashes recalculados y evidencia.
+
+#### S047 · 047. OCI (NF/G)
+
+**Obligación:** Contenedores builder, guardian, emulator, packager, security, compatibility en GHCR; Dockerfile, versión, pruebas, usuario no privilegiado, etiquetas, digest, SBOM y auditoría.
+
+**Procedimiento de ejecución:** Construir ghcr.io/artisarq/usbtv-builder, guardian, emulator, packager, security y compatibility (todos con prefijo usbtv-). Adaptar namespace real. Incluir toolchains, FFmpeg, QEMU, empaquetado, auditoría y perfiles respectivamente.
+
+**Aceptación obligatoria:** T047: Build y pull verificables, sin secretos ni solo latest.
+
+#### S048 · 048. Ejecución OCI (NF/G)
+
+**Obligación:** Ejecutar localmente o Actions gratuito; GHCR almacena, Pages no ejecuta Docker, Workers no ejecuta Android completo.
+
+**Procedimiento de ejecución:** GHCR almacena imágenes, no ejecuta servicios. Ejecutar localmente o en Actions gratuitos; builds AOSP grandes en recursos locales. No usar Pages para Docker, Workers para Android ni Actions como servidor permanente.
+
+**Aceptación obligatoria:** T048: Prueba real del entorno y cuotas.
+
+#### S049 · 049. CI/CD (NF/G)
+
+**Obligación:** Workflows de requisitos, launcher, kernel, Android, QEMU, OCI, seguridad, SBOM, release, descarga, Guardian, catálogo, portales, producción, benchmark, visual y quality gate.
+
+**Procedimiento de ejecución:** Crear workflows validate-requirements, build-launcher, build-kernel, build-android, test-qemu, build-containers, security-audit, generate-sbom, publish-release, verify-downloads, guardian, sync-catalog, deploy-portal, deploy-platform, validate-production, competitive-benchmark, visual-audit y quality-gate. Adaptar existentes sin duplicarlos.
+
+**Aceptación obligatoria:** T049: Ejecuciones con logs; sin runners pagados.
+
+#### S050 · 050. Cadena suministro (NF/G)
+
+**Obligación:** SHA-256, firmas, SBOM, vulnerabilidades, secretos, dependencias, OCI, claves, revocación y recuperación; evaluar Cosign/Sigstore/Trivy/Syft/Grype.
+
+**Procedimiento de ejecución:** Generar SHA-256, firmas, SBOM, análisis de vulnerabilidades, escaneo de secretos y digests OCI. Evaluar Cosign/Sigstore, Trivy, Syft y Grype. Usar versiones fijadas, usuario no privilegiado cuando viable y claves protegidas; probar revocación.
+
+**Aceptación obligatoria:** T050: Installer verifica autenticidad e integridad; secretos ausentes.
+
+#### S051 · 051. Privacidad (NF/G)
+
+**Obligación:** Sin rastreadores, publicidad invasiva, cookies no esenciales ni datos injustificados; licencias de Android, kernel, firmware, drivers y apps.
+
+**Procedimiento de ejecución:** No incorporar rastreadores, publicidad, cookies no esenciales ni analítica innecesaria. Procesar configuración localmente. Inventariar licencias de AOSP, kernel, drivers, firmware, apps y medios; excluir redistribución no autorizada.
+
+**Aceptación obligatoria:** T051: Auditoría de red, inventario y permisos de redistribución.
+
+#### S052 · 052. Cuotas (NF/G)
+
+**Obligación:** Control preventivo; detener solo operación que genere cargos, buscar alternativa y continuar.
+
+**Procedimiento de ejecución:** Comprobar cuotas antes de tareas intensivas; detener solo operación afectada si hay riesgo de costo. Registrar alternativa gratuita y continuar otras líneas. No habilitar facturación ni usar tarjetas.
+
+**Aceptación obligatoria:** T052: Prueba de límite y registro de costo.
+
+#### S053 · 053. Alpha (NF/G)
+
+**Obligación:** Publicar USBTV 1.0 Alpha real, inicialmente laboratorio x86_64 si validado; tamaño, hash, firma, fecha, funciones, límites e instrucciones.
+
+**Procedimiento de ejecución:** Publicar USBTV 1.0 Alpha — Edición de laboratorio si solo está validada allí. Incluir arquitectura, tamaño, SHA, firma, fecha, funciones, instrucciones, limitaciones y recuperación. No afirmar compatibilidad física.
+
+**Aceptación obligatoria:** T053: Descarga real y arranque reproducible; no certificar TV.
+
+#### S054 · 054. Artefactos (NF/G)
+
+**Obligación:** img, img.zst, SHA, firma, manifiesto, SBOM, installer, fuente, notas, documentación, pruebas y recuperación según plataforma.
+
+**Procedimiento de ejecución:** Entregar IMG/IMG.ZST, SHA, firma, manifiesto, SBOM, installer, fuentes correspondientes, notas, documentación, pruebas y recuperación. No usar artefactos temporales de CI como distribución permanente.
+
+**Aceptación obligatoria:** T054: Inventario de release y verificación externa.
+
+#### S055 · 055. Versiones (NF/G)
+
+**Obligación:** Conservar 0.x históricos; nueva serie 1.0 Alpha a 1.9 Beta y 2.0 Stable propuesta; separar canales.
+
+**Procedimiento de ejecución:** Conservar 0.1.0–0.4.1 históricos. Usar 1.0.0-alpha.1 como identificador técnico inicial; 1.1–1.8 Alpha, 1.9 Beta y 2.0 Stable son planificación propuesta, no razón para postergar funciones ejecutables.
+
+**Aceptación obligatoria:** T055: Versionado coherente y evidencia por release.
+
+#### S056 · 056. Dominios (F)
+
+**Obligación:** usbtv.win institucional; app.usbtv.win funcional; CTA Instalar apunta a app.
+
+**Procedimiento de ejecución:** Portal institucional https://usbtv.win; plataforma https://app.usbtv.win. Migrar referencias activas, CTA, DNS, HTTPS, SEO, rutas, manifiestos, pruebas y configuraciones; preservar histórico y redirigir dominio anterior si viable.
+
+**Aceptación obligatoria:** T056: HTTPS, navegación y E2E en ambos.
+
+#### S057 · 057. Identidad (F)
+
+**Obligación:** Tu televisor no está viejo. Solo necesita una segunda oportunidad. Un USB. Una segunda vida.
+
+**Procedimiento de ejecución:** Usar mensaje Tu televisor no está viejo. Solo necesita una segunda oportunidad. Comunicar vida útil, ahorro potencial, accesibilidad y reutilización. No convertir portada en informe técnico ni ocultar limitaciones de instalación.
+
+**Aceptación obligatoria:** T057: Mensaje claro sin ocultar limitaciones.
+
+#### S058 · 058. Portal (F)
+
+**Obligación:** Inicio, misión, residuos, funcionamiento, demo, simulador, funciones, impacto, calculadora, compatibilidad, descargas, estado, comunidad, FAQ, investigación, documentación y privacidad.
+
+**Procedimiento de ejecución:** Mantener Inicio, misión, residuos, funcionamiento, demo, simulador, funciones, impacto, calculadora, compatibilidad, descargas, estado, comunidad, FAQ, investigación, documentación y privacidad. Preservar secciones útiles existentes.
+
+**Aceptación obligatoria:** T058: Rutas y contenido verificables.
+
+#### S059 · 059. Multimedia web (F)
+
+**Obligación:** HTML5/SVG/CSS/Canvas/Web Animations/JS; Three.js, GSAP o Lottie si aportan valor y licencia; no Flash, recursos locales.
+
+**Procedimiento de ejecución:** Implementar narrativa moderna con HTML5, SVG, CSS, Canvas, Web Animations y JS; evaluar Three.js, GSAP gratuito y Lottie autorizado solo si aportan valor. No Flash ni dependencias innecesarias; recursos locales.
+
+**Aceptación obligatoria:** T059: Animación funcional y ligera en Pages.
+
+#### S060 · 060. Siete escenas (F)
+
+**Obligación:** TV olvidado, residuos, USB, configuración, transformación conceptual, segunda vida y economía circular; CTA final.
+
+**Procedimiento de ejecución:** Escena 1 TV olvidado: Todavía funciona. ¿Por qué desecharlo? Escena 2 residuos: La tecnología no debería convertirse en basura antes de terminar su vida útil. Escena 3 USB; 4 configuración en app; 5 arranque conceptual con hardware original; 6 segunda vida multimedia/educación; 7 hogares, escuelas y bibliotecas, reutilizar-transformar-aprovechar-prolongar y CTA.
+
+**Aceptación obligatoria:** T060: Siete escenas navegables, sin fingir prueba física.
+
+#### S061 · 061. Controles (F)
+
+**Obligación:** Reproducir, pausar, retroceder, avanzar, repetir, seleccionar escenas, explicaciones y CTA; audio no automático.
+
+**Procedimiento de ejecución:** Incluir play, pausa, anterior, siguiente, repetir, selección de escenas, explicación y CTA. Audio desactivado inicialmente, alternativa estática, reduced motion, teclado y táctil. No depender de sonido.
+
+**Aceptación obligatoria:** T061: Teclado, táctil, alternativa estática y movimiento reducido.
+
+#### S062 · 062. Simulador (F)
+
+**Obligación:** Seleccionar TV/USB, conectar virtualmente, elegir launcher, arranque conceptual, explorar Android y beneficio ambiental.
+
+**Procedimiento de ejecución:** Simulador: elegir TV y USB, conectar virtualmente, seleccionar launcher, ver arranque conceptual, explorar interfaz y beneficio. Etiqueta conceptual visible durante todo el flujo; no usarlo como evidencia física.
+
+**Aceptación obligatoria:** T062: Interacción real y etiqueta conceptual visible.
+
+#### S063 · 063. Calculadora (F)
+
+**Obligación:** Cantidad, peso, años, precio, costos; residuos aplazados, años acumulados, ahorro bruto/neto y sustituciones potenciales.
+
+**Procedimiento de ejecución:** Entradas N televisores, peso kg, años adicionales, precio reemplazo y costo implementación. Residuos aplazados=N×peso; años acumulados=N×años; ahorro bruto=N×precio bajo supuesto de reemplazo evitado; neto=bruto−costo total. Mostrar supuestos, unidades y validación de entradas; no inventar CO2.
+
+**Aceptación obligatoria:** T063: Fórmulas verificadas y supuestos visibles.
+
+#### S064 · 064. Fuentes ambientales (F)
+
+**Obligación:** Global E-waste Monitor, ONU, UIT, UNITAR, MMA Chile, Ley REP, academia; environmental-impact.json.
+
+**Procedimiento de ejecución:** Investigar Global E-waste Monitor, ONU, UIT, UNITAR, MMA Chile, Ley REP y academia. environmental-impact.json registra fuente, año, metodología, unidad, país, URL y fecha. Separar potencial, estimado y verificado.
+
+**Aceptación obligatoria:** T064: Fuente, año, método, unidad, país, enlace y fecha; separar potencial/estimado/verificado.
+
+#### S065 · 065. Inclusión (F)
+
+**Obligación:** Adultos mayores, familias, escuelas, bibliotecas, comunidad, fundaciones, ruralidad y cultura.
+
+**Procedimiento de ejecución:** Diseñar para adultos mayores, familias, escuelas, bibliotecas, comunidad, fundaciones, ruralidad y cultura. Lenguaje sencillo, instrucciones paso a paso y pruebas de comprensión; no exigir conocimientos técnicos.
+
+**Aceptación obligatoria:** T065: Lenguaje sencillo y pruebas de comprensión.
+
+#### S066 · 066. Guía (F)
+
+**Obligación:** Identificación, compatibilidad, configuración, descarga, autenticidad, USB, launcher, Android, uso, recuperación y reporte.
+
+**Procedimiento de ejecución:** Guía: identificar modelo, compatibilidad, configurar, descargar, verificar autenticidad, preparar USB, conectar, iniciar Entry si compatible, Android, uso, recuperación y reporte. Diferenciar pasos disponibles y en investigación.
+
+**Aceptación obligatoria:** T066: Distinguir procedimientos reales y objetivo; firmware no equivale a arranque externo.
+
+#### S067 · 067. Diseño herramientas (NF/G)
+
+**Obligación:** Integrar UI UX Pro Max y Avoid AI Design de repositorios oficiales; auditar código, licencias, permisos y hooks.
+
+**Procedimiento de ejecución:** Integrar https://github.com/nextlevelbuilder/ui-ux-pro-max-skill y https://github.com/funboy322/avoid-ai-design. Auditar código, licencias, dependencias, permisos y hooks antes de instalar. Demostrar ejecución real; no solo documentación.
+
+**Aceptación obligatoria:** T067: Ejecución real demostrada de ambos.
+
+#### S068 · 068. Roles diseño (NF/G)
+
+**Obligación:** Pro Max: UX, accesibilidad, IA, navegación, sistema de diseño; Avoid: arte, originalidad, composición, tipografía y narrativa.
+
+**Procedimiento de ejecución:** UI UX Pro Max dirige usabilidad, accesibilidad, arquitectura de información, navegación, legibilidad y diseño móvil. Avoid dirige originalidad, composición, tipografía, paleta y narrativa; puede vetar estética genérica sin perjudicar función o accesibilidad.
+
+**Aceptación obligatoria:** T068: Informes separados; accesibilidad y función prevalecen.
+
+#### S069 · 069. Método diseño (NF/G)
+
+**Obligación:** Referentes, usuarios, tres propuestas, selección, DESIGN.md por sitio, implementación, capturas, auditoría y corrección.
+
+**Procedimiento de ejecución:** Investigar usuarios y referentes, generar tres propuestas sustancialmente diferentes, evaluar rúbrica, seleccionar, crear DESIGN.md por sitio, implementar, capturar con Playwright, auditar código y visual, corregir y recapturar. Coherencia de marca sin duplicar composición.
+
+**Aceptación obligatoria:** T069: Tres alternativas y evidencia antes/después.
+
+#### S070 · 070. Hooks (NF/G)
+
+**Obligación:** Ejecutar Avoid tras cambios frontend o adaptación local verificable; detectar patrones genéricos, contraste, densidad y responsive.
+
+**Procedimiento de ejecución:** Ejecutar hook Avoid después de cambios frontend o adaptación local comprobada. Detectar exceso de tarjetas, gradientes, repetición, tipografía, contraste, espacios, animación sin propósito y responsive. No reducir identidad ambiental a verde y reciclaje.
+
+**Aceptación obligatoria:** T070: Prueba controlada del hook.
+
+#### S071 · 071. Accesibilidad (NF/G)
+
+**Obligación:** Responsive, conexiones lentas, carga diferida, reduced motion, teclado, alternativas, contraste, WCAG 2.2 AA; Lighthouse/axe.
+
+**Procedimiento de ejecución:** Cumplir WCAG 2.2 AA aplicable, teclado, foco, contraste, alternativas, formularios, reduced motion y móvil. Medir Lighthouse/axe y revisar manualmente; establecer presupuesto de recursos, carga diferida y conexiones lentas. No inventar puntuaciones.
+
+**Aceptación obligatoria:** T071: Auditoría automática y manual; presupuesto de rendimiento.
+
+#### S072 · 072. Referentes (NF/G)
+
+**Obligación:** ChromeOS Flex/Back Market, LibreELEC, CoreELEC, LineageOS, Etcher, Kodi, Google TV, Roku, Xiaomi, Back Market, iFixit, Fairphone y ambos sitios propios.
+
+**Procedimiento de ejecución:** Inventariar https://www.backmarket.com/en-us/e/chrome-os, https://libreelec.tv/, https://coreelec.org/, https://lineageos.org/, https://etcher.balena.io/, https://kodi.tv/, https://store.google.com/product/google_tv_streamer, https://www.roku.com/, https://www.mi.com/global/product/xiaomi-tv-stick-4k/, https://www.backmarket.com/, https://www.ifixit.com/, https://www.fairphone.com/ y ambos sitios propios. Verificar URLs.
+
+**Aceptación obligatoria:** T072: URLs verificadas e inventario de 14 sitios.
+
+#### S073 · 073. Competencia directa (NF/G)
+
+**Obligación:** Investigar OS USB, Android embebido, firmware alternativo, reutilización, repositorios, academia y productos.
+
+**Procedimiento de ejecución:** Buscar OS USB, Android embebido, firmware alternativo, reutilización de TV, GitHub, academia y productos. Identificar procesamiento original no Smart y necesidad de hardware externo. No declarar unicidad mundial sin evidencia.
+
+**Aceptación obligatoria:** T073: Matriz con fuentes; no declarar unicidad mundial sin evidencia.
+
+#### S074 · 074. Capturas (NF/G)
+
+**Obligación:** Playwright Chromium, 1920×1080, 1440×900, 768×1024, 390×844; viewport y página completa; 112 previstas.
+
+**Procedimiento de ejecución:** Playwright Chromium: 1920×1080, 1440×900, 768×1024 y 390×844, viewport y página completa, 14 sitios × 8 =112 capturas previstas. Agregar menús, animaciones, instalación, descargas y ambiente. No sustituir con imágenes generadas ni eludir bloqueos.
+
+**Aceptación obligatoria:** T074: Archivos reales o bloqueo individual documentado; no eludir controles.
+
+#### S075 · 075. Inventario capturas (NF/G)
+
+**Obligación:** URL inicial/final, fecha, hora, resolución, navegador, HTTP, resultado, SHA y observaciones.
+
+**Procedimiento de ejecución:** Registrar URL original/final, fecha UTC, resolución, navegador, HTTP, resultado, SHA-256, ruta y observaciones. Verificar archivo no vacío y contenido esperado; una página de error no cuenta como captura válida.
+
+**Aceptación obligatoria:** T075: Registro por captura.
+
+#### S076 · 076. Siluetas (NF/G)
+
+**Obligación:** Original, gris, desenfoque, contraste, bordes, bloques, silueta y densidad; analizar jerarquía, proporciones, ritmo, espacios, tipografía y narrativa.
+
+**Procedimiento de ejecución:** Derivar original, gris, desenfoque, contraste, bordes, bloques, silueta y densidad con Python/Pillow/OpenCV/NumPy/scikit-image. Analizar header, navegación, texto/imagen, CTA, ritmo, densidad, espacios negativos, simetría, tipografía, paleta, tarjetas y narrativa.
+
+**Aceptación obligatoria:** T076: Derivados reproducibles por captura válida.
+
+#### S077 · 077. Panel (NF/G)
+
+**Obligación:** HTML local con comparación lado a lado, resolución, zoom, antes/después, observaciones y puntuaciones.
+
+**Procedimiento de ejecución:** Construir HTML local con comparación lado a lado, selector de resolución, zoom, antes/después, observaciones, fortalezas, debilidades y oportunidades. Enlazar archivos reales y probar controles.
+
+**Aceptación obligatoria:** T077: Interacciones y enlaces a evidencias probados.
+
+#### S078 · 078. Rúbrica (NF/G)
+
+**Obligación:** Originalidad 15; identidad, jerarquía, claridad, UX, narrativa, ambiente y accesibilidad 10 cada uno; rendimiento, responsive e instalación 5 cada uno.
+
+**Procedimiento de ejecución:** Rúbrica 100: originalidad 15; identidad, jerarquía, claridad, UX, narrativa, ambiente y accesibilidad 10 cada uno; rendimiento, responsive e instalación 5 cada uno. Justificar cada nota y distinguir medición de juicio cualitativo.
+
+**Aceptación obligatoria:** T078: 100 puntos, justificación y distinción cualitativa/automática.
+
+#### S079 · 079. Diferenciación (NF/G)
+
+**Obligación:** Comparar hardware, OS, USB, procesamiento, accesorios, instalación, compatibilidad, funciones, costo, sostenibilidad, accesibilidad, UX y madurez.
+
+**Procedimiento de ejecución:** Comparar hardware reutilizado, OS, USB, procesamiento local, accesorios, instalación, compatibilidad, funciones, costo, sostenibilidad, accesibilidad, UX y madurez. No copiar diseño ni confundir similitud con prueba de falta de originalidad.
+
+**Aceptación obligatoria:** T079: Matriz respaldada; no copiar diseños.
+
+#### S080 · 080. Iteraciones (NF/G)
+
+**Obligación:** Tres propuestas y hasta cinco ciclos de captura, comparación, auditoría, corrección y evaluación; críticos no se aprueban.
+
+**Procedimiento de ejecución:** Tres propuestas y hasta cinco iteraciones iniciales de captura, comparación, auditoría, corrección, recaptura y evaluación. Continuar si quedan defectos críticos. Registrar antes/después y regresión funcional.
+
+**Aceptación obligatoria:** T080: Historial de iteraciones y regresión.
+
+#### S081 · 081. Persistencia benchmark (NF/G)
+
+**Obligación:** research/competitive-benchmark con sources, screenshots, silhouettes, contrast/edge maps, comparison, iterations, reports, dashboard, scripts y benchmark.json.
+
+**Procedimiento de ejecución:** Persistir research/competitive-benchmark/{screenshots,silhouettes,contrast-maps,edge-maps,comparison,iterations,reports,dashboard,scripts}, sources.json, benchmark.json, BENCHMARK.md, DESIGN-AUDIT.md, COMPETITIVE-MATRIX.md y FINAL-REPORT.md. Capturas de terceros internas salvo derechos comprobados.
+
+**Aceptación obligatoria:** T081: Archivos internos; no redistribuir capturas sin revisar derechos.
+
+#### S082 · 082. Decisiones (NF/G)
+
+**Obligación:** ADR con problema, requisitos, fuentes, alternativas, costos, seguridad, compatibilidad, rendimiento, dependencias, reversibilidad, PoC y pruebas; tres alternativas si razonables.
+
+**Procedimiento de ejecución:** ADR: problema, requisitos, estado existente, fuentes oficiales, alternativas, costo, seguridad, compatibilidad, rendimiento, dependencias, reversibilidad, PoC, pruebas, resultado y decisión. Evaluar tres alternativas razonables si existen; justificar si no.
+
+**Aceptación obligatoria:** T082: ADR completo antes de decisión importante.
+
+#### S083 · 083. Decisiones incompletas (NF/G)
+
+**Obligación:** No concluir por primera búsqueda, opinión, hipótesis o fallo aislado; distinguir hechos e hipótesis.
+
+**Procedimiento de ejecución:** No concluir por primera búsqueda, opinión única, dificultad, dependencia no investigada o fallo aislado. Separar hecho, hipótesis, experimento y decisión. Investigar datos faltantes y evitar convertir hipótesis en restricciones permanentes.
+
+**Aceptación obligatoria:** T083: Revisión de evidencia y alternativas.
+
+#### S084 · 084. Trazabilidad (NF/G)
+
+**Obligación:** REQUIREMENTS_TRACEABILITY_MATRIX.json con ID, componente, implementación, archivo, prueba, evidencia, resultado, dependencia, estado, versión, responsable y fecha.
+
+**Procedimiento de ejecución:** REQUIREMENTS_TRACEABILITY_MATRIX.json: ID, descripción, componente, archivo, implementación, prueba, evidencia, resultado, dependencias, estado, versión, responsable y fecha. Validar referencias y detectar huérfanos.
+
+**Aceptación obligatoria:** T084: Sin requisitos huérfanos.
+
+#### S085 · 085. Terminado (NF/G)
+
+**Obligación:** Implementación real, integrada, compilada, pruebas, regresión, seguridad, documentación, evidencia, reproducibilidad y persistencia.
+
+**Procedimiento de ejecución:** Terminado exige código real integrado, compilación, pruebas, regresión, seguridad, documentación, evidencia reproducible, persistencia y gates aplicables. Publicación exige verificación posterior. No cerrar por informe o porcentaje.
+
+**Aceptación obligatoria:** T085: Todas puertas aplicables aprobadas.
+
+#### S086 · 086. Parcial (NF/G)
+
+**Obligación:** Prohibir presentar mocks, archivos vacíos, botones inertes, APIs ficticias, instaladores incompletos y pruebas no ejecutadas como finales.
+
+**Procedimiento de ejecución:** Rechazar como finales archivos vacíos, mocks, botones inertes, API ficticia, respuesta estática sustitutiva, instalador sin instalación, imagen sin arranque, contenedor no construido, pruebas no ejecutadas y documentación de funciones inexistentes. Registrar avances parciales con estado real.
+
+**Aceptación obligatoria:** T086: Inspección funcional y estado honesto.
+
+#### S087 · 087. Quality Gates (NF/G)
+
+**Obligación:** G0 requisitos, G1 arquitectura, G2 implementación, G3 unitarias, G4 integración, G5 regresión, G6 seguridad, G7 UX, G8 distribución, G9 producción, G10 hardware, G11 entrega.
+
+**Procedimiento de ejecución:** Implementar G0 requisitos, G1 arquitectura, G2 implementación, G3 unitarias, G4 integración, G5 regresión, G6 seguridad, G7 UX, G8 distribución, G9 producción, G10 físico y G11 entrega. Cada gate emite resultado y evidencia; fallo crítico bloquea cierre correspondiente.
+
+**Aceptación obligatoria:** T087: Puerta crítica fallida bloquea cierre correspondiente.
+
+#### S088 · 088. Manipulación (NF/G)
+
+**Obligación:** No eliminar pruebas fallidas, reducir umbrales, ocultar errores, sustituir pruebas reales por mocks ni fabricar evidencia.
+
+**Procedimiento de ejecución:** No borrar pruebas fallidas, desactivar validaciones, reducir umbrales, alterar aceptación, ocultar errores, sustituir pruebas reales por mocks ni fabricar evidencia. Corregir pruebas defectuosas con justificación sin reducir requisito.
+
+**Aceptación obligatoria:** T088: Auditoría de diff y resultados inmutables.
+
+#### S089 · 089. Auditoría independiente (NF/G)
+
+**Obligación:** Separar implementador, investigador, auditor, seguridad, pruebas y diseño si entorno permite; si no, segunda revisión explícita.
+
+**Procedimiento de ejecución:** Separar implementador, investigador, auditor, seguridad, QA y diseño cuando existan agentes independientes. Si no, segunda revisión explícita con limitación declarada. No simular independencia.
+
+**Aceptación obligatoria:** T089: Registrar independencia real o limitación.
+
+#### S090 · 090. Bloqueos (NF/G)
+
+**Obligación:** Error, causa, requisitos, fuentes, alternativas seguras, prototipos, pruebas, evidencia y continuidad.
+
+**Procedimiento de ejecución:** Registrar error exacto, causa, requisitos afectados, fuentes, alternativas seguras, PoC, pruebas, evidencia y próxima acción. Evitar bucles de intentos idénticos; si falta intervención física o permiso indispensable, continuar tareas independientes.
+
+**Aceptación obligatoria:** T090: Registro con próxima acción; no detener líneas independientes.
+
+#### S091 · 091. Niveles (NF/G)
+
+**Obligación:** 0 código, 1 unitarias, 2 emulación, 3 integración, 4 hardware, 5 Android TV, 6 Smart funcional, 7 integral.
+
+**Procedimiento de ejecución:** Niveles 0 código compilado, 1 unitarias, 2 emulación, 3 integración laboratorio, 4 ejecución física, 5 Android TV iniciado, 6 Smart funcional, 7 integral reproducible. No elevar nivel sin evidencia correspondiente.
+
+**Aceptación obligatoria:** T091: Evidencia específica por nivel y modelo.
+
+#### S092 · 092. Pruebas técnicas (NF/G)
+
+**Obligación:** Arranque, kernel, initramfs, particiones, Android, interfaz, CPU/RAM, multimedia, red, almacenamiento, remoto, apps, update, recovery, corrupción, firmas, incompatibles y corte de energía en laboratorio.
+
+**Procedimiento de ejecución:** Probar kernel, initramfs, particiones, filesystem, Android, UI, CPU/RAM, video/audio, red, almacenamiento, remoto, apps, update, recovery, corrupción, firma inválida, incompatibilidad y corte de energía en laboratorio. Registrar plataforma, arquitectura, configuración, versión, fecha y resultado.
+
+**Aceptación obligatoria:** T092: Logs con plataforma, configuración, fecha, versión y resultado.
+
+#### S093 · 093. Pruebas web (NF/G)
+
+**Obligación:** Playwright Chromium/Firefox/WebKit si disponibles; rutas, CTA, modelos, manifiestos, descargas, catálogo, demo, calculadora, móvil, accesibilidad y consola.
+
+**Procedimiento de ejecución:** Playwright en ambos dominios: navegación, CTA, redirecciones, modelo, manifiesto, descargas, enlaces, catálogo, simulador, animación, calculadora, móvil, accesibilidad y consola. Chromium, Firefox y WebKit cuando disponibles. Separar pruebas web de hardware.
+
+**Aceptación obligatoria:** T093: E2E y capturas; separar web de hardware.
+
+#### S094 · 094. Indicadores (NF/G)
+
+**Obligación:** Ingeniería, investigación, emulación, físico, integral, distribución, seguridad, diseño y ambiente; sincronizar JSON centrales.
+
+**Procedimiento de ejecución:** Sincronizar indicators.json, compatibility.json, FEATURES.json, updates.json y environmental-impact.json. Separar ingeniería, investigación, emulación, físico, integral, distribución, seguridad, diseño y ambiente. No inventar porcentajes ni contar parcial como completo.
+
+**Aceptación obligatoria:** T094: Cálculo desde evidencias; sin porcentajes inventados.
+
+#### S095 · 095. Persistencia (NF/G)
+
+**Obligación:** Ruta local del proyecto; conservar código, imágenes, OCI, scripts, pruebas, logs, docs, perfiles, releases, respaldos, capturas, auditorías y decisiones.
+
+**Procedimiento de ejecución:** Persistir en [carpeta maestra USBTV del propietario]. Conservar código, imágenes, OCI, scripts, pruebas, logs, docs, perfiles, releases, respaldos, capturas, auditorías, manifiestos y decisiones. No guardar secretos en sincronización.
+
+**Aceptación obligatoria:** T095: Inventario y restauración; secretos protegidos.
+
+#### S096 · 096. Líneas (NF/G)
+
+**Obligación:** Distribución, infraestructura, no Smart, Android, app, portal, Guardian, diseño, ambiente, apps complementarias, competencia y seguridad/calidad.
+
+**Procedimiento de ejecución:** Mantener doce líneas: distribución, infraestructura, no Smart, Android, app, portal, Guardian, diseño, ambiente, apps complementarias, competencia, seguridad/calidad. Prioridad tecnológica al arranque directo; bloqueo localizado no suspende otras líneas.
+
+**Aceptación obligatoria:** T096: 12 líneas con estado y siguiente acción; prioridad arranque USB.
+
+#### S097 · 097. Continuidad (NF/G)
+
+**Obligación:** PROJECT_STATE, NEXT_ACTIONS, EVIDENCE, DELIVERABLES, DECISION y RISK; última tarea, archivos, comandos, resultados, bloqueos y reanudación.
+
+**Procedimiento de ejecución:** Antes de límite de sesión guardar PROJECT_STATE.json, NEXT_ACTIONS.json y registros de evidencia, entregables, decisiones, riesgos y bloqueos. Incluir última tarea, archivos, comandos, resultados, dependencias y reanudación. Leerlos primero en próxima sesión.
+
+**Aceptación obligatoria:** T097: Nueva sesión recupera estado sin reiniciar.
+
+#### S098 · 098. Informe ciclo (NF/G)
+
+**Obligación:** Requisitos, código, archivos, artefactos, comandos, pruebas, resultados, versiones, URLs, hashes, digests, evidencia, defectos, decisiones, alternativas, bloqueos, riesgos, costos y próxima tarea/script.
+
+**Procedimiento de ejecución:** Por ciclo registrar requisitos trabajados/cumplidos/pendientes, código, archivos, artefactos, comandos, pruebas, resultados, versiones, URLs, hashes, digests, evidencia, defectos, decisiones, alternativas, bloqueos, riesgos, costos y siguiente acción/script con comando. No trasladar tareas ejecutables al propietario.
+
+**Aceptación obligatoria:** T098: Informe respaldado por archivos reales.
+
+#### S099 · 099. Entregables (NF/G)
+
+**Obligación:** 58 entregables de la directiva; Alpha real de laboratorio y producto físico integral son cierres distintos.
+
+**Procedimiento de ejecución:** Mantener 58 entregables originales y los adicionales de migración, versión, costos, autonomía, cumplimiento, regresión e integración. Alpha de laboratorio requiere imagen real, arranque, UI, funciones probadas, instalación, firma, hash, descarga y recuperación. Producto final exige demostración física no Smart con USB pasivo, Entry, Boot, kernel, Android, pantalla, remoto, multimedia, recuperación y repetición sin HDMI ni PC.
+
+**Aceptación obligatoria:** T099: Inventario completo y aceptación física por modelo.
+
+#### S100 · 100. Mandato (NF/G)
+
+**Obligación:** Ejecutar, investigar, construir, probar, corregir, publicar con permisos existentes, verificar y continuar sin confirmaciones ordinarias.
+
+**Procedimiento de ejecución:** Ejecutar investigación, código, compilación, pruebas, integración, corrección, optimización, publicación autorizada, verificación y persistencia. No esperar OK ordinario, no redefinir objetivos, no generar costos ni inventar evidencia. Continuar mientras existan tareas ejecutables y recursos; no prometer trabajo en segundo plano inexistente.
+
+**Aceptación obligatoria:** T100: No cerrar con trabajo ejecutable pendiente ni afirmar resultados inexistentes.
+
+### Entregables D01–D58 y D59–D65 (O02 §133)
+
+D01 Directiva maestra · D02 Contrato de requisitos · D03 Arquitectura · D04 Auditoría inicial · D05 USBTV 1.0 Alpha · D06 Imagen descargable · D07 Installer · D08 Builder · D09 Entry Launcher · D10 Boot Manager · D11 HAL · D12 Perfiles · D13 Core · D14 Guardian · D15 Update · D16 Recovery · D17 Contenedores · D18 Dockerfiles/Containerfiles · D19 Workflows · D20 Releases · D21 Manifiestos · D22 Firmas · D23 SBOM · D24 Pruebas · D25 Catálogo funcional · D26 Portal · D27 Plataforma app · D28 Animaciones · D29 Simulador · D30 Calculadora · D31 Investigación ambiental · D32 Documentación · D33 Capturas Playwright · D34 Auditorías visuales · D35 Auditoría seguridad · D36 Informe costos · D37 Registro cambios · D38 Inventario artefactos · D39 Protocolo físico · D40 Evidencias reproducibles · D41 Capturas competitivas · D42 Inventario capturas · D43 Siluetas · D44 Mapas contraste · D45 Panel comparativo · D46 Matriz competitiva · D47 Evaluaciones · D48 Tres propuestas · D49 Iteraciones · D50 Antes/después · D51 Matriz trazabilidad · D52 Registro decisiones · D53 Registro riesgos · D54 Quality Gates · D55 Registro bloqueos · D56 Estado persistente · D57 Continuidad · D58 Verificación producción · D59 migración verificada · D60 versionado oficial · D61 control preventivo de costos · D62 evidencia de autonomía · D63 informe de cumplimiento de requisitos · D64 regresión · D65 integración extremo a extremo
 
 ### Quality Gates (12) y líneas de desarrollo (12)
 
@@ -784,6 +1600,108 @@ Quality Gates (S087): G0 requisitos, G1 arquitectura, G2 implementación, G3 uni
 Líneas (S096): Distribución, infraestructura, no Smart, Android, app, portal, Guardian, diseño, ambiente, apps complementarias, competencia, seguridad/calidad.
 
 Capturas competitivas previstas (S074): 112.
+
+## Parte 3d. Controles adicionales de implementación y ejecución (O02, secciones 121–135)
+
+Texto literal de la Parte III de `governance/fuentes/O02.md`.
+
+### 121. Requisitos adicionales protegidos
+
+R063 verificación de fuentes técnicas; R064 evaluación de alternativas; R065 causa raíz; R066 dependencias; R067 control preventivo de costos; R068 compilaciones reproducibles; R069 integración extremo a extremo; R070 indicadores no manipulados; R071 ausencia de funcionalidades ficticias; R072 protección de datos y credenciales; R073 artefactos publicados verificados; R074 protección de funcionalidades existentes; R075 evidencia física. Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.
+
+### 122. Contrato de ejecución inmediata
+
+Al recibir este documento, inspeccionar el directorio actual y confirmar que corresponde al repositorio. Ejecutar `git status --short`, `git rev-parse HEAD`, `git remote -v` (redactar credenciales antes de registrar), `git ls-files` y el inventario de artefactos. Detectar cambios del propietario y preservarlos. No ejecutar reset destructivo ni limpiar archivos desconocidos. Identificar herramientas instaladas y ejecutar las pruebas existentes según sus instrucciones. Registrar comandos, códigos de salida y logs.
+
+### 123. Construcción reproducible
+
+Registrar commit de fuentes, versiones de toolchain, configuración de kernel/AOSP, arquitectura, dependencias fijadas y comandos de construcción. Crear un punto de entrada de build documentado y no interactivo para laboratorio. Construir en directorio separado; comprobar tamaño y SHA-256 del artefacto. Repetir la construcción cuando sea viable y explicar diferencias no deterministas. No afirmar reproducibilidad únicamente por conservar un binario.
+
+### 124. Contrato de Core y Builder
+
+La búsqueda devuelve una identidad de modelo y variante, estado, perfil revisado, nivel de evidencia y releases compatibles. Si hay múltiples variantes, exigir selección explícita; si falta perfil, mostrar investigación, no instalación certificada. El Builder valida capacidad, arquitectura y dependencias de funciones antes de producir configuración. Probar entradas desconocidas, variantes ambiguas, versiones incompatibles y errores de red. Los datos publicados se generan desde el registro central, no desde textos duplicados en HTML.
+
+### 125. Contrato de instalación
+
+Separar descarga, verificación, selección de unidad, preparación, escritura, relectura y resultado. La descarga incompleta no puede pasar a escritura. Revalidar identidad del dispositivo inmediatamente antes de formatear; ante cambio de unidad, abortar. La prueba destructiva automatizada utiliza exclusivamente discos virtuales de laboratorio. Generar informe con versión, perfil, método, bytes escritos y resultado de verificación, sin información personal innecesaria.
+
+### 126. Contrato de arranque y diagnóstico
+
+Registrar hitos independientes: reconocimiento USB, ejecución Entry, entrega a Boot Manager, kernel, init, servicios Android, launcher, entrada remota y reproducción. El fallo de un hito impide afirmar los posteriores. Para cada plataforma, registrar procedimiento de recuperación, límites de memoria, ABI y controladores. No ensayar escrituras persistentes en un televisor sin consentimiento específico. Conservar logs y evidencia visual del entorno declarado.
+
+### 127. Pruebas de multimedia y conectividad
+
+Usar archivos de prueba con licencia compatible, registrar codec, resolución, duración, cuadros descartados y sincronía audiovisual. Medir reproducción sostenida y navegación durante reproducción. Probar red disponible, desconexión, reconexión, timeout y archivo corrupto. Los resultados históricos de 0.4.1 (video visible 426×240 con cuadros descartados y teclado en QEMU) no certifican reproducción satisfactoria ni remoto físico.
+
+### 128. Integridad de distribución
+
+Publicar únicamente artefactos que superen gates de su nivel. Descargar nuevamente desde la URL pública, verificar tamaño, SHA y firma con clave de confianza independiente, comprobar manifiesto y ejecutar instalación de laboratorio desde la descarga. Registrar URL final y fecha. Una respuesta HTTP 200 no basta si el contenido es incorrecto.
+
+### 129. Seguridad de Guardian
+
+Separar verificación técnica de autorización legal. Limitar tiempos de conexión, tamaño de listas y redirecciones; tratar listas remotas como datos no confiables. No ejecutar comandos contenidos en metadatos. Rechazar URLs no autorizadas y mantener registro de revocación. Una lista vacía legítima es preferible a inventar canales; la investigación sigue activa.
+
+### 130. Pruebas de regresión y evidencias
+
+Cada prueba debe registrar ID, requisito, precondición, entorno, pasos, esperado, observado, código de salida, evidencia y fecha. Los estados válidos son no ejecutada, aprobada, fallida, bloqueada y no aplicable justificada por plataforma. No aplicar no aplicable al objetivo global. Conservar evidencia fallida y repetir tras corregir; no sobrescribir historial.
+
+### 131. Algoritmo de continuidad
+
+Leer línea base y estado. Seleccionar tareas cuyas dependencias estén satisfechas, priorizar ruta crítica y seguridad, ejecutar una unidad verificable, correr pruebas, corregir, registrar y seleccionar siguiente tarea. Si una tarea falla, investigar causa y alternativas; si requiere recurso externo indispensable, marcar bloqueo con evidencia y seguir otra línea. No detener por ausencia de OK. Al límite de sesión persistir siguiente comando ejecutable y contexto mínimo suficiente.
+
+### 132. Orden de ejecución vinculante
+
+1. Guardar directiva y copia independiente.
+2. Auditar Git, archivos locales, dominios y artefactos.
+3. Crear o actualizar AGENTS.md y CLAUDE.md.
+4. Implementar contrato, trazabilidad, validación de requisitos y gates.
+5. Recuperar imágenes históricas y verificar hashes.
+6. Migrar app.usbtv.win, DNS, HTTPS, CTA y rutas.
+7. Construir USBTV 1.0 Alpha integrando trabajo previo.
+8. Construir y verificar contenedores y CI gratuitos.
+9. Investigar Entry, Boot, HAL y piloto Samsung; mantener otras familias.
+10. Mantener apps complementarias y Guardian.
+11. Integrar ambas herramientas de diseño, benchmark, capturas, siluetas y panel.
+12. Implementar narrativa, simulador y calculadora ambiental.
+13. Ejecutar pruebas, auditorías y regresión; corregir defectos.
+14. Generar artefactos, publicar con permisos existentes y verificar producción.
+15. Persistir estado y ejecutar siguiente tarea disponible.
+
+Las fases no son excusa para postergar tareas independientes. No detener después del plan, documentación, portal o Alpha.
+
+### 133. Entregables adicionales
+
+D59 migración verificada; D60 versionado oficial; D61 control preventivo de costos; D62 evidencia de autonomía; D63 informe de cumplimiento de requisitos; D64 regresión; D65 integración extremo a extremo. Mantener D01–D58. Cada entregable registra ruta, versión, hash cuando corresponda, requisitos, prueba, evidencia y estado.
+
+### 134. Diagramas textuales autocontenidos
+
+```text
+Visitante → usbtv.win → Instalar → app.usbtv.win → Builder ↔ Core
+Builder → manifiesto firmado → Installer en PC → USB pasivo
+USB → [vía de ejecución compatible del firmware original] → Entry → Boot Manager
+Boot Manager → kernel + ramdisk → HAL + Android → Launcher → remoto/multimedia
+Android ↔ Guardian / Update → Recovery
+```
+
+```text
+Fuentes Git → CI/local → build/test → gates → Releases (imágenes) / GHCR (OCI)
+Registros locales → exportación JSON validada → Cloudflare Pages (ambos portales)
+Release → descarga → verificación de firma/hash → instalación → prueba → evidencia
+```
+
+```text
+manufacturer 1:N tv_model; soc 1:N board; board 1:N tv_model
+ tv_model 1:N hardware_profile 1:N boot_mechanism
+ release 1:N artifact; manifest N:M artifact (manifest_artifact)
+ release N:M feature (release_feature); profile 1:N manifest
+ requirement N:M test_run (requirement_test); test_run 1:N evidence
+ boot_mechanism N:M evidence (mechanism_evidence)
+ capture 1:N design_audit; release 1:N gate_result; requirement 1:N task
+```
+
+### 135. Mandato final
+
+No redefinas el producto, no reduzcas requisitos, no sustituyas Android ni el pendrive pasivo, no conviertas simulación en evidencia física, no introduzcas costos, no inventes resultados, no ocultes bloqueos y no abandones líneas complementarias. Investiga, decide, construye, compila, integra, prueba, audita, corrige, optimiza, documenta, publica con permisos existentes, verifica, conserva y continúa. El proyecto estará LISTO únicamente al satisfacer la totalidad de criterios aplicables y demostrar físicamente el objetivo principal. COMIENZA LA EJECUCIÓN EFECTIVA DEL PROYECTO.
 
 ## Parte 4. Hoja de ruta oficial (E01§5)
 
@@ -6659,5 +7577,6 @@ Orden de ejecución: proteger línea base, auditar, construir trazabilidad y gat
 |---|---|---|---|
 | LB-2026-12-04 | 2026-12-04 (reconfirmada 2026-12-05) | Enmienda constitucional E01 incorporada; consolidación de D01–D14 y B01–B09; R051–R062; smarTV.usbtv.win → app.usbtv.win; versión inicial USBTV 1.0 Alpha | `governance/fuentes/E01.txt` |
 | LB-2026-12-05 | 2026-12-05 | Especificación integral O01 incorporada: S001–S100 con T001–T100, R001–R050, D01–D58, 12 Quality Gates, 12 líneas, 112 capturas previstas. Las anotaciones de E01 se conservan | `governance/fuentes/O01.txt` |
+| LB-2026-12-05b | 2026-12-05 | Directiva oficial de 100 secciones O02 incorporada por declaración del propietario: procedimiento de ejecución en S001–S100, controles 121–135, R063–R075, D59–D65. Sin diferencias de contenido con O01 en S001–S100, R001–R062 ni D01–D58. E01 se conserva | `governance/fuentes/O02.md` |
 
 Copia independiente bajo control del propietario: carpeta maestra USBTV del Mac (`USBTV_MASTER_DIRECTIVE.md` y `governance/`).

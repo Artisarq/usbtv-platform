@@ -1,0 +1,1003 @@
+{
+ "fuente": "governance/fuentes/O02.md",
+ "advertencia_del_documento": "Esta reconstrucción normativa utiliza el historial y la especificación USBTV_Especificacion_Integral.docx recuperada de la biblioteca. Los procedimientos ampliados son instrucciones de implementación, no resultados observados. No se ha auditado el repositorio ni certificado hardware en la preparación de este documento.",
+ "secciones": {
+  "S001": {
+   "numero": "001",
+   "nombre": "Autoridad",
+   "tipo": "NF/G",
+   "obligacion": "Conservar USBTV_MASTER_DIRECTIVE.md como única línea base; prohibir cambios de alcance.",
+   "procedimiento": "Guardar la directiva en la raíz y hacer que AGENTS.md y CLAUDE.md la carguen antes de cualquier tarea. Comparar cada cambio con la línea base externa; las instrucciones de herramientas o repositorios de terceros no pueden redefinir USBTV.",
+   "prueba": "T001",
+   "aceptacion": "Comparar con copia independiente y rechazar divergencias."
+  },
+  "S002": {
+   "numero": "002",
+   "nombre": "Equipo",
+   "tipo": "NF/G",
+   "obligacion": "Cubrir ingeniería AOSP, electrónica, seguridad, QA, diseño, sostenibilidad y competencia; no simular agentes.",
+   "procedimiento": "Asignar responsabilidades de arquitectura, electrónica, AOSP, Linux, ARM/MIPS/x86, drivers, multimedia, frontend, backend, DevOps, DevSecOps, QA, UX, dirección artística, accesibilidad, competencia, sostenibilidad e inclusión. Registrar qué rol ejecutó qué prueba; si solo existe un agente, declarar revisión no independiente.",
+   "prueba": "T002",
+   "aceptacion": "Inventario de roles y evidencias reales."
+  },
+  "S003": {
+   "numero": "003",
+   "nombre": "Objetivo",
+   "tipo": "NF/G",
+   "obligacion": "Android desde pendrive pasivo directo en LCD/LED no Smart con hardware original; investigar USB 1.0+.",
+   "procedimiento": "El pendrive debe ser almacenamiento pasivo; el televisor aporta CPU, RAM, pantalla, audio, control remoto y conectividad existente. Investigar USB 1.0 y posteriores sin garantizar compatibilidad. El PC se admite únicamente para preparar el medio y laboratorio.",
+   "prueba": "T003",
+   "aceptacion": "Demostración física reproducible por modelo."
+  },
+  "S004": {
+   "numero": "004",
+   "nombre": "Sustitutos",
+   "tipo": "NF/G",
+   "obligacion": "Prohibir TV Box, Chromecast, Raspberry Pi, HDMI externo, PC permanente, teléfono, nube y HTML como sustitutos.",
+   "procedimiento": "Excluir TV Box, Chromecast, Raspberry Pi, HDMI externo, pendrive con procesador, teléfono como procesador, PC permanente, Android remoto, HTML y apps Smart como sustitutos. Mantener apps complementarias con indicadores separados.",
+   "prueba": "T004",
+   "aceptacion": "Inspección del montaje y ejecución local."
+  },
+  "S005": {
+   "numero": "005",
+   "nombre": "Misión",
+   "tipo": "NF/G",
+   "obligacion": "Reutilización, economía circular, inclusión, gratuidad e innovación abierta.",
+   "procedimiento": "Explicar reutilización, prolongación de vida, inclusión y economía circular sin prometer residuos eliminados. Mantener eslogan Un USB. Una segunda vida. Distinguir beneficios potenciales de mediciones verificadas.",
+   "prueba": "T005",
+   "aceptacion": "Portal comunica propósito y distingue impacto potencial de real."
+  },
+  "S006": {
+   "numero": "006",
+   "nombre": "Costo",
+   "tipo": "NF/G",
+   "obligacion": "USD 0 adicional; sin tarjetas, suscripciones, APIs pagadas ni sobreconsumo facturable.",
+   "procedimiento": "Antes de cada build o despliegue verificar cuotas, términos y ausencia de facturación. Prohibir tarjetas, contratos, compras, VPS, APIs pagadas y sobreconsumo facturable. Si una cuota se agota, usar recursos locales o continuar otra línea.",
+   "prueba": "T006",
+   "aceptacion": "Auditoría de cuotas y facturación cero."
+  },
+  "S007": {
+   "numero": "007",
+   "nombre": "Conservación",
+   "tipo": "NF/G",
+   "obligacion": "Auditar, respaldar y probar antes de cambiar; no reiniciar ni eliminar componentes.",
+   "procedimiento": "Inventariar Git, archivos locales, artefactos, dependencias y pruebas antes de editar. Crear respaldo recuperable, ejecutar baseline y comparar regresión. No borrar historial ni reconstruir componentes funcionales sin justificación.",
+   "prueba": "T007",
+   "aceptacion": "Diff, respaldo y regresión aprobada."
+  },
+  "S008": {
+   "numero": "008",
+   "nombre": "Gobernanza",
+   "tipo": "NF/G",
+   "obligacion": "Mantener constitución, contrato, requisitos, aceptación, cambios, costos, AGENTS, CLAUDE y registros de decisiones, riesgos, evidencia, entregables, estado y próximas acciones.",
+   "procedimiento": "Crear PROJECT_CONSTITUTION.md, PRODUCT_REQUIREMENTS.md, ARCHITECTURE_CONTRACT.md, REQUIREMENTS_LOCK.json, ACCEPTANCE_CRITERIA.json, CHANGE_CONTROL.md, COST_POLICY.json, AGENTS.md, CLAUDE.md, DECISION_REGISTER.json, RISK_REGISTER.json, EVIDENCE_REGISTER.json, DELIVERABLES_REGISTER.json, PROJECT_STATE.json, NEXT_ACTIONS.json, QUALITY_GATES.json y BLOCKERS_REGISTER.json. Validar esquema y referencias.",
+   "prueba": "T008",
+   "aceptacion": "Archivos no vacíos, coherentes y versionados."
+  },
+  "S009": {
+   "numero": "009",
+   "nombre": "Requisitos protegidos",
+   "tipo": "NF/G",
+   "obligacion": "Mantener R001–R062 con implementación, pruebas, estado y evidencia.",
+   "procedimiento": "Conservar todos los IDs históricos R001–R075 sin renumerar. Vincular cada uno a sección, código, prueba, evidencia y aceptación. Un requisito sin prueba permanece pendiente; no reducir el denominador de indicadores.",
+   "prueba": "T009",
+   "aceptacion": "Matriz completa sin identificadores huérfanos."
+  },
+  "S010": {
+   "numero": "010",
+   "nombre": "Protección",
+   "tipo": "NF/G",
+   "obligacion": "SHA-256, copia independiente, permisos y ramas protegidas cuando sean gratuitos; sin autoaprobación.",
+   "procedimiento": "Calcular SHA-256 y comparar contra copia independiente bajo control del propietario. Usar protección de ramas y revisiones si son gratuitas. No permitir que el mismo proceso altere simultáneamente la referencia y el verificador.",
+   "prueba": "T010",
+   "aceptacion": "Cambio no autorizado rechazado en prueba controlada."
+  },
+  "S011": {
+   "numero": "011",
+   "nombre": "Componentes",
+   "tipo": "NF/G",
+   "obligacion": "Conservar Portal, Builder, Core, Installer, Entry Launcher, Boot Manager, HAL, OS, Android Launcher, Guardian, Update, Recovery, Research, Security, Lab, Design Office, Environmental Impact, Knowledge Base, Competitive Intelligence y Quality Gate.",
+   "procedimiento": "Definir interfaces de los veinte componentes, dependencias, entradas, salidas, errores, responsables y pruebas. Mantener los componentes existentes y asignar a cada uno artefactos reales, no directorios vacíos.",
+   "prueba": "T011",
+   "aceptacion": "Inventario de 20 componentes y contratos."
+  },
+  "S012": {
+   "numero": "012",
+   "nombre": "Recorrido",
+   "tipo": "NF/G",
+   "obligacion": "Portal → app → modelo/variante → perfil → configuración → descarga → PC prepara USB → TV reconoce → lanzador → kernel → Android → control remoto → recuperación.",
+   "procedimiento": "Implementar las 24 etapas: portal, misión, CTA, app, fabricante, modelo, variante, perfil, compatibilidad, funciones, configuración, descarga, conectar USB al PC, preparar, conectar al TV, reconocimiento, Entry, Boot Manager, kernel, Android, launcher, remoto, funciones y recuperación. No saltar la ejecución inicial.",
+   "prueba": "T012",
+   "aceptacion": "E2E con evidencia por etapa; separar laboratorio de físico."
+  },
+  "S013": {
+   "numero": "013",
+   "nombre": "Lanzadores",
+   "tipo": "NF/G",
+   "obligacion": "Distinguir Entry Launcher previo a Android, Boot Manager y Android Launcher gráfico.",
+   "procedimiento": "Entry se ejecuta mediante una vía compatible del firmware original; Boot Manager prepara y carga kernel/ramdisk; Android Launcher aparece después de Android. Una APK o reproducción de archivos no prueba los dos primeros.",
+   "prueba": "T013",
+   "aceptacion": "Pruebas separadas de ejecución, arranque e interfaz."
+  },
+  "S014": {
+   "numero": "014",
+   "nombre": "Auditoría",
+   "tipo": "NF/G",
+   "obligacion": "Contrastar repositorio, dominios y archivos locales; verificar 19 TV, 10 familias, 5 binarios compilados, 4 emulados, 2 imágenes, 4 apps, 298 pruebas web y ceros físicos históricos.",
+   "procedimiento": "Auditar https://github.com/Artisarq/usbtv-platform y ambos dominios, además de la ruta local. Contrastar 19 TV, un PC de laboratorio, 10 familias, cinco arquitecturas nativas, cuatro emuladas, dos imágenes, cuatro apps, 298 pruebas web y cero TV/arranques físicos/canales autorizados históricos. Registrar discrepancias sin inventar datos.",
+   "prueba": "T014",
+   "aceptacion": "Informe con inventario y diferencias, sin asumir cifras actuales."
+  },
+  "S015": {
+   "numero": "015",
+   "nombre": "Arquitectura",
+   "tipo": "NF/G",
+   "obligacion": "Diagramar componentes, dependencias, datos, instalación, arranque, distribución, seguridad y recuperación.",
+   "procedimiento": "Diagramar componentes, datos, instalación, arranque, distribución, seguridad, recuperación e infraestructura. Identificar dependencias circulares, puntos únicos de fallo y consecuencias de cada cambio. Versionar diagramas con el código.",
+   "prueba": "T015",
+   "aceptacion": "Diagramas versionados y análisis de impacto."
+  },
+  "S016": {
+   "numero": "016",
+   "nombre": "Compatibilidad",
+   "tipo": "F",
+   "obligacion": "Registrar fabricante, modelo, variante, año, placa, SoC, ABI, RAM, almacenamiento, firmware, bootloader, USB, GPU, pantalla, audio, remoto, red, mecanismo, perfil y evidencia.",
+   "procedimiento": "Identificar variante regional y revisión de placa antes de inferir compatibilidad. Registrar SoC, ABI, RAM en bytes, firmware, bootloader, USB, GPU, pantalla, audio, remoto y red con fuente y fecha. Usar NULL para desconocidos; separar PC y TV.",
+   "prueba": "T016",
+   "aceptacion": "Esquema validado; PC no cuenta como TV."
+  },
+  "S017": {
+   "numero": "017",
+   "nombre": "Estados",
+   "tipo": "F",
+   "obligacion": "Separar investigación, identificación, candidato, documentado, prototipo, emulación, ejecución física, kernel, Android, parcial, integral, incompatibilidad demostrada y autorización adicional.",
+   "procedimiento": "Implementar transiciones de estado con evidencia obligatoria: sin investigar, investigación, hardware identificado, candidato, documentado, prototipo, emulación, ejecución física, kernel, Android, parcial, integral, incompatibilidad demostrada o bloqueo externo. No inferir incompatibilidad de ausencia de información.",
+   "prueba": "T017",
+   "aceptacion": "Transiciones respaldadas por evidencia; desconocido no equivale a incompatible."
+  },
+  "S018": {
+   "numero": "018",
+   "nombre": "Arranque externo",
+   "tipo": "F",
+   "obligacion": "Investigar ejecución autorizada, Linux embebido, RAM, chainload reversible, diagnóstico y recuperación oficial.",
+   "procedimiento": "Investigar vías documentadas y autorizadas de ejecución externa, extensiones, Linux embebido, carga temporal en RAM, encadenamiento reversible y diagnóstico/recuperación oficial. No realizar cambios persistentes no autorizados ni eludir controles. Registrar cada hipótesis y prueba negativa.",
+   "prueba": "T018",
+   "aceptacion": "Prototipos o evidencia; sin modificación persistente no autorizada."
+  },
+  "S019": {
+   "numero": "019",
+   "nombre": "Tecnologías",
+   "tipo": "F",
+   "obligacion": "Investigar U-Boot, MBoot, ATF, Device Tree, BSP, toolchains, ABI, USB, filesystem, gráficos y carga modular.",
+   "procedimiento": "Revisar U-Boot, MStar MBoot, ARM Trusted Firmware, Device Tree, BSP, toolchains, ABI, mass storage, filesystem y framebuffer. Obtener código o documentación legítimos, identificar versiones y producir prototipo, perfil o evidencia nueva por ciclo.",
+   "prueba": "T019",
+   "aceptacion": "Resultado nuevo verificable por ciclo."
+  },
+  "S020": {
+   "numero": "020",
+   "nombre": "Fabricantes",
+   "tipo": "F",
+   "obligacion": "Samsung, LG, Sony, Panasonic, Philips, TCL, Toshiba, Sharp, AOC, JVC, RCA, Haier, Sanyo, Hisense, OEM, MStar y MediaTek; sin corte arbitrario de año.",
+   "procedimiento": "Mantener Samsung, LG, Sony, Panasonic, Philips, TCL, Toshiba, Sharp, AOC, JVC, RCA, Haier, Sanyo, Hisense, OEM, MStar y MediaTek. Priorizar no Smart sin corte arbitrario de 2010. Ordenar por evidencia de ejecución externa y disponibilidad de recursos.",
+   "prueba": "T020",
+   "aceptacion": "Registros sustentados, prioridad no Smart."
+  },
+  "S021": {
+   "numero": "021",
+   "nombre": "Piloto",
+   "tipo": "F",
+   "obligacion": "Samsung UN28F4000AG 2013, 28 pulgadas; verificar variante, placa, SoC, RAM, firmware, USB, audio, video, remoto y recuperación.",
+   "procedimiento": "Mantener Samsung UN28F4000AG 2013 LED 28 como piloto; investigar variante UN28F4000AGXZS LS02 como antecedente a confirmar. Revisar manuales, documentación OSS, placas y fuentes legítimas. No inventar SoC/RAM ni afirmar ruta USB demostrada. Continuar otras familias en paralelo.",
+   "prueba": "T021",
+   "aceptacion": "Perfil con fuentes y desconocidos explícitos; continuar otras familias."
+  },
+  "S022": {
+   "numero": "022",
+   "nombre": "USB",
+   "tipo": "F",
+   "obligacion": "Evaluar Low/Full Speed, USB 2/3, almacenamiento, latencia, alimentación, filesystem y firmware; Full Speed máximo teórico 12 Mbit/s.",
+   "procedimiento": "Separar Low Speed, Full Speed y USB 2/3; Full Speed máximo teórico 12 Mbit/s, no rendimiento real. Medir lectura, latencia, alimentación, enumeración y filesystem. Reconocimiento de almacenamiento y actualización de firmware no implican ejecución de código.",
+   "prueba": "T022",
+   "aceptacion": "Benchmark por plataforma; no inferir ejecución por reconocimiento."
+  },
+  "S023": {
+   "numero": "023",
+   "nombre": "Entry Launcher",
+   "tipo": "F",
+   "obligacion": "Identificar dispositivo, arquitectura, memoria, perfil, integridad, autenticidad, mecanismo, errores y recuperación.",
+   "procedimiento": "Construir binarios específicos para ABI y mecanismo autorizado. Validar perfil, memoria, integridad y autenticidad antes de entregar control al Boot Manager. Ante error, salir sin modificar estado persistente y registrar código de diagnóstico.",
+   "prueba": "T023",
+   "aceptacion": "Binario específico y prueba en entorno declarado; no APK universal."
+  },
+  "S024": {
+   "numero": "024",
+   "nombre": "Boot Manager",
+   "tipo": "F",
+   "obligacion": "Seleccionar perfil/kernel, validar, preparar memoria, almacenamiento, ramdisk, entorno y recuperación.",
+   "procedimiento": "Seleccionar kernel y ramdisk por perfil, comprobar hashes y límites de memoria, preparar almacenamiento y entorno, registrar inicio y fallo. Validar recuperación en laboratorio antes de hardware real; separar resultados por plataforma.",
+   "prueba": "T024",
+   "aceptacion": "Registro de arranque y fallo controlado."
+  },
+  "S025": {
+   "numero": "025",
+   "nombre": "HAL",
+   "tipo": "F",
+   "obligacion": "Adaptar CPU, RAM, pantalla, GPU, framebuffer, audio, USB, almacenamiento, remoto, Ethernet, Wi-Fi y energía.",
+   "procedimiento": "Implementar adaptadores reales para framebuffer/GPU, audio, USB, almacenamiento, remoto, red y energía. Registrar fuente, licencia, versión, ABI y prueba de cada controlador. No declarar soporte por mera existencia de un driver.",
+   "prueba": "T025",
+   "aceptacion": "Prueba por controlador y licencia."
+  },
+  "S026": {
+   "numero": "026",
+   "nombre": "OS",
+   "tipo": "F",
+   "obligacion": "Android 12 AOSP como base inicial histórica; kernel, ramdisk, filesystem, servicios, HAL, gráficos, multimedia, memoria, audio, red, launcher, Guardian, Update y Recovery reales.",
+   "procedimiento": "Construir Android AOSP real con kernel, ramdisk, filesystem, servicios, HAL, launcher, multimedia, Guardian, Update y Recovery. Android 12 es referencia inicial; USBTV 1.0 Alpha es nombre público. Verificar arranque, servicios y UI, no una pantalla simulada.",
+   "prueba": "T026",
+   "aceptacion": "Imagen arranca y servicios declarados pasan pruebas."
+  },
+  "S027": {
+   "numero": "027",
+   "nombre": "Arquitecturas",
+   "tipo": "F",
+   "obligacion": "Investigar x86_64, ARM64, ARM32, ARMv7, ARMv6 y MIPS; versiones AOSP alternativas con riesgos documentados.",
+   "procedimiento": "Investigar x86_64, aarch64, ARMv7 hardfloat, ARMv6 softfloat y MIPS little endian; distinguir los binarios históricos de Android completo. Evaluar AOSP alternativo si necesario y documentar soporte, kernel y riesgos de seguridad.",
+   "prueba": "T027",
+   "aceptacion": "Matriz distingue binario nativo de Android completo."
+  },
+  "S028": {
+   "numero": "028",
+   "nombre": "Optimización",
+   "tipo": "F",
+   "obligacion": "Evaluar 64/128/256/512 MB y 1/2 GB; servicios mínimos, compresión, ZRAM, caché, carga modular, solo lectura, decodificación y resolución adaptativa.",
+   "procedimiento": "Ejecutar perfiles experimentales 64,128,256,512 MiB y 1/2 GiB donde sea viable. Medir pico RAM, CPU, arranque, tamaño, cuadros perdidos y estabilidad. Evaluar ZRAM, caché, servicios mínimos, solo lectura, carga modular y decodificación por hardware; no prometer resultados.",
+   "prueba": "T028",
+   "aceptacion": "Medir RAM, CPU, arranque, tamaño, FPS, descartes, audio y estabilidad."
+  },
+  "S029": {
+   "numero": "029",
+   "nombre": "Multimedia",
+   "tipo": "F",
+   "obligacion": "Video, audio, fotos, subtítulos, explorador, listas, formatos y reproducción local.",
+   "procedimiento": "Probar video, audio, fotos, subtítulos, explorador, listas y controles con archivos de licencia compatible. Medir reproducción sostenida, sincronía, cuadros descartados y recuperación ante archivo corrupto. Un cuadro visible no equivale a video funcional.",
+   "prueba": "T029",
+   "aceptacion": "Prueba sostenida por formato; un cuadro no basta."
+  },
+  "S030": {
+   "numero": "030",
+   "nombre": "Smart TV",
+   "tipo": "F",
+   "obligacion": "IPTV M3U/M3U8/HLS, favoritos, búsqueda, categorías, EPG autorizado, APK compatibles, permisos, navegador, red, teclado, configuración y recuperación.",
+   "procedimiento": "Implementar IPTV M3U/M3U8/HLS, favoritos, categorías, búsqueda, EPG autorizado, apps compatibles, permisos, navegador, red, teclado, configuración y recuperación. No prometer Google Play ni servicios DRM sin certificación. Evitar navegación general en sistemas inseguros.",
+   "prueba": "T030",
+   "aceptacion": "Pruebas por función; no prometer DRM/Google Play sin certificación."
+  },
+  "S031": {
+   "numero": "031",
+   "nombre": "Remoto",
+   "tipo": "F",
+   "obligacion": "Flechas, selección, retroceso, volumen, canales, accesos, reproducción y teclado virtual.",
+   "procedimiento": "Mapear flechas, selección, atrás, volumen, canales, accesos, reproducción y teclado virtual. Probar foco visible y navegación sin ratón. Registrar teclado de QEMU por separado del control remoto físico.",
+   "prueba": "T031",
+   "aceptacion": "Prueba física de remoto separada de teclado."
+  },
+  "S032": {
+   "numero": "032",
+   "nombre": "Catálogo",
+   "tipo": "F",
+   "obligacion": "FEATURES.json con ID, nombre, descripción, categoría, versión, arquitectura, plataforma, dependencias, estado, nivel, evidencia, límites y fecha.",
+   "procedimiento": "Crear FEATURES.json con ID, nombre, descripción, categoría, versión, arquitectura, plataforma, dependencias, estado, nivel, evidencia, límites y fecha. Generar ambos sitios desde esa fuente; no publicar planificado como disponible.",
+   "prueba": "T032",
+   "aceptacion": "Ambos sitios generados desde fuente central."
+  },
+  "S033": {
+   "numero": "033",
+   "nombre": "Apps complementarias",
+   "tipo": "F",
+   "obligacion": "Conservar Orsay, Tizen, NetCast, webOS y Android TV sin sustituir objetivo.",
+   "procedimiento": "Conservar Samsung Orsay/Tizen, LG NetCast/webOS y Android TV. Compilar y probar por plataforma, registrar distribución y restricciones. No sumar estos resultados a televisores no Smart transformados.",
+   "prueba": "T033",
+   "aceptacion": "Pruebas e indicadores separados."
+  },
+  "S034": {
+   "numero": "034",
+   "nombre": "USB estructura",
+   "tipo": "F",
+   "obligacion": "launcher, boot, android, kernel, drivers, profiles, apps, media, config, recovery, diagnostics, updates y manifest; adaptar particiones FAT32/exFAT u otras.",
+   "procedimiento": "Definir /launcher/, /boot/, /android/, /kernel/, /drivers/, /profiles/, /apps/, /media/, /config/, /recovery/, /diagnostics/, /updates/ y /manifest.json como estructura lógica. Adaptar particiones y FAT32/exFAT por perfil; distinguir copia de imagen y archivos.",
+   "prueba": "T034",
+   "aceptacion": "Validación por perfil; distinguir copia de grabación."
+  },
+  "S035": {
+   "numero": "035",
+   "nombre": "Builder",
+   "tipo": "F",
+   "obligacion": "app.usbtv.win: fabricante, modelo, variante, año, capacidad, idioma, resolución, funciones, apps, multimedia y actualizaciones.",
+   "procedimiento": "En app.usbtv.win implementar asistente de fabricante, modelo, variante, año, capacidad, idioma, resolución, funciones, apps, multimedia y updates. Consultar Core y seleccionar artefactos precompilados; bloquear instalación certificada para perfiles desconocidos.",
+   "prueba": "T035",
+   "aceptacion": "Asistente consulta Core y usa imágenes precompiladas."
+  },
+  "S036": {
+   "numero": "036",
+   "nombre": "Paquetes",
+   "tipo": "F",
+   "obligacion": "Manifiesto con modelo, arquitectura, perfil, versión, launcher, kernel, drivers, apps, config, archivos, SHA, firma, nivel e instrucciones.",
+   "procedimiento": "El manifiesto incluye modelo, arquitectura, perfil, versión, launcher, kernel, drivers, apps, configuración, rutas, tamaños, SHA-256, firma, nivel e instrucciones. Validar esquema, rutas seguras, compatibilidad y autenticidad antes de instalar.",
+   "prueba": "T036",
+   "aceptacion": "Validación de esquema y rechazo de incompatibles."
+  },
+  "S037": {
+   "numero": "037",
+   "nombre": "Installer",
+   "tipo": "F",
+   "obligacion": "Windows/macOS/Linux: descargar, verificar, detectar USB, preparar, grabar/copiar, verificar escritura e informar.",
+   "procedimiento": "Implementar Installer local para Windows, macOS y Linux: leer manifiesto, descargar, verificar, detectar medio extraíble, comprobar capacidad, preparar, copiar/grabar, releer y verificar, informar. No asumir que WebUSB permite grabar cualquier disco.",
+   "prueba": "T037",
+   "aceptacion": "Pruebas por SO; no asumir WebUSB universal."
+  },
+  "S038": {
+   "numero": "038",
+   "nombre": "Protección discos",
+   "tipo": "F",
+   "obligacion": "Identificar unidad, capacidad, advertir pérdida, confirmar formateo, proteger internos, cancelar cuando seguro.",
+   "procedimiento": "Proteger discos internos y unidades ambiguas; mostrar identidad y capacidad del USB y advertir pérdida de datos. Exigir consentimiento del usuario final para formatear. Probar cancelación, unidad insuficiente, desconexión y disco virtual incorrecto.",
+   "prueba": "T038",
+   "aceptacion": "Pruebas negativas con discos virtuales y consentimiento."
+  },
+  "S039": {
+   "numero": "039",
+   "nombre": "Update",
+   "tipo": "F",
+   "obligacion": "Manifiestos firmados, versiones compatibles, integridad, revocación, rollback y A/B si viable.",
+   "procedimiento": "Verificar manifiestos firmados, versión, perfil y revocación antes de actualizar. Conservar versión previa, usar A/B si viable, probar corrupción e interrupción en laboratorio. No sobrescribir releases silenciosamente.",
+   "prueba": "T039",
+   "aceptacion": "Rechazo de firma inválida y recuperación comprobada."
+  },
+  "S040": {
+   "numero": "040",
+   "nombre": "Recovery",
+   "tipo": "F",
+   "obligacion": "Diagnóstico, restauración, procedimientos reversibles, logs e instrucciones por plataforma.",
+   "procedimiento": "Crear diagnóstico, restauración de configuración, registros, instrucciones por modelo y recuperación reproducible. No afirmar que retirar el USB restaura el TV sin prueba. Ante fallo, preservar datos y evitar modificaciones persistentes.",
+   "prueba": "T040",
+   "aceptacion": "Recuperación reproducible; no garantizar extracción USB sin prueba."
+  },
+  "S041": {
+   "numero": "041",
+   "nombre": "Guardian",
+   "tipo": "F",
+   "obligacion": "Fuentes públicas, educativas, culturales, gubernamentales, dominio público o autorizadas; verificar licencia, estabilidad, resolución, duplicados, geografía y DRM.",
+   "procedimiento": "Investigar canales públicos, educativos, culturales, gubernamentales y autorizados. Verificar titular, licencia, geografía, DRM, estabilidad, resolución, duplicados y decodificación. URL accesible no equivale a autorización.",
+   "prueba": "T041",
+   "aceptacion": "Evidencia técnica y legal por canal."
+  },
+  "S042": {
+   "numero": "042",
+   "nombre": "Listas",
+   "tipo": "F",
+   "obligacion": "chile, latinoamerica, internacional, noticias, cultura, educacion .m3u e index.json; no depender directamente de m3u.cl.",
+   "procedimiento": "Generar chile.m3u, latinoamerica.m3u, internacional.m3u, noticias.m3u, cultura.m3u, educacion.m3u e index.json en infraestructura propia. El OS consume estas listas, no m3u.cl directamente. Publicar solo entradas verificadas.",
+   "prueba": "T042",
+   "aceptacion": "OS consume listas USBTV verificadas."
+  },
+  "S043": {
+   "numero": "043",
+   "nombre": "Legal contenidos",
+   "tipo": "F",
+   "obligacion": "Registrar fuente, URL, titular, licencia, restricciones, fecha, resultado y evidencia; usar medios propios/autorizados si no hay canales.",
+   "procedimiento": "Registrar URL, titular, licencia, restricciones, fecha, prueba técnica y evidencia. Si no hay canales autorizados, usar archivos propios o licenciados para pruebas y mantener investigación activa; no inventar canales.",
+   "prueba": "T043",
+   "aceptacion": "Cero canales sin autorización publicada."
+  },
+  "S044": {
+   "numero": "044",
+   "nombre": "Infraestructura",
+   "tipo": "NF/G",
+   "obligacion": "Cloudflare Pages, GitHub, Releases, GHCR, Actions gratuitos, Podman/Docker, QEMU; INFRASTRUCTURE.md con cuotas y fecha.",
+   "procedimiento": "Crear INFRASTRUCTURE.md con Cloudflare Pages, GitHub Repositories/Releases/GHCR/Actions, Podman/Docker y QEMU local. Verificar términos oficiales, cuotas y alternativas antes de usar; no contratar servicios.",
+   "prueba": "T044",
+   "aceptacion": "Verificar condiciones oficiales y costo cero."
+  },
+  "S045": {
+   "numero": "045",
+   "nombre": "Distribución",
+   "tipo": "NF/G",
+   "obligacion": "GitHub Releases para imágenes grandes; no Pages ni LFS como primera opción; compresión/fragmentación verificable.",
+   "procedimiento": "Distribuir imágenes grandes en https://github.com/Artisarq/usbtv-platform/releases. No cargar cientos de MiB en Pages; comprobar límites vigentes, comprimir o fragmentar verificablemente si necesario. No usar LFS como primera opción.",
+   "prueba": "T045",
+   "aceptacion": "Descarga completa y hash coincidente."
+  },
+  "S046": {
+   "numero": "046",
+   "nombre": "Imágenes históricas",
+   "tipo": "NF/G",
+   "obligacion": "Auditar 0.4.0 y 0.4.1, recuperar o reconstruir sin sobrescribir; revisión nueva si hash cambia.",
+   "procedimiento": "Recuperar 0.4.0 y 0.4.1, recalcular hashes y tamaños históricos indicados en este documento. Si falta una imagen, reconstruir con fuentes y registrar nueva revisión si cambia el hash. No renombrar como 1.0 sin integración.",
+   "prueba": "T046",
+   "aceptacion": "Inventario, hashes recalculados y evidencia."
+  },
+  "S047": {
+   "numero": "047",
+   "nombre": "OCI",
+   "tipo": "NF/G",
+   "obligacion": "Contenedores builder, guardian, emulator, packager, security, compatibility en GHCR; Dockerfile, versión, pruebas, usuario no privilegiado, etiquetas, digest, SBOM y auditoría.",
+   "procedimiento": "Construir ghcr.io/artisarq/usbtv-builder, guardian, emulator, packager, security y compatibility (todos con prefijo usbtv-). Adaptar namespace real. Incluir toolchains, FFmpeg, QEMU, empaquetado, auditoría y perfiles respectivamente.",
+   "prueba": "T047",
+   "aceptacion": "Build y pull verificables, sin secretos ni solo latest."
+  },
+  "S048": {
+   "numero": "048",
+   "nombre": "Ejecución OCI",
+   "tipo": "NF/G",
+   "obligacion": "Ejecutar localmente o Actions gratuito; GHCR almacena, Pages no ejecuta Docker, Workers no ejecuta Android completo.",
+   "procedimiento": "GHCR almacena imágenes, no ejecuta servicios. Ejecutar localmente o en Actions gratuitos; builds AOSP grandes en recursos locales. No usar Pages para Docker, Workers para Android ni Actions como servidor permanente.",
+   "prueba": "T048",
+   "aceptacion": "Prueba real del entorno y cuotas."
+  },
+  "S049": {
+   "numero": "049",
+   "nombre": "CI/CD",
+   "tipo": "NF/G",
+   "obligacion": "Workflows de requisitos, launcher, kernel, Android, QEMU, OCI, seguridad, SBOM, release, descarga, Guardian, catálogo, portales, producción, benchmark, visual y quality gate.",
+   "procedimiento": "Crear workflows validate-requirements, build-launcher, build-kernel, build-android, test-qemu, build-containers, security-audit, generate-sbom, publish-release, verify-downloads, guardian, sync-catalog, deploy-portal, deploy-platform, validate-production, competitive-benchmark, visual-audit y quality-gate. Adaptar existentes sin duplicarlos.",
+   "prueba": "T049",
+   "aceptacion": "Ejecuciones con logs; sin runners pagados."
+  },
+  "S050": {
+   "numero": "050",
+   "nombre": "Cadena suministro",
+   "tipo": "NF/G",
+   "obligacion": "SHA-256, firmas, SBOM, vulnerabilidades, secretos, dependencias, OCI, claves, revocación y recuperación; evaluar Cosign/Sigstore/Trivy/Syft/Grype.",
+   "procedimiento": "Generar SHA-256, firmas, SBOM, análisis de vulnerabilidades, escaneo de secretos y digests OCI. Evaluar Cosign/Sigstore, Trivy, Syft y Grype. Usar versiones fijadas, usuario no privilegiado cuando viable y claves protegidas; probar revocación.",
+   "prueba": "T050",
+   "aceptacion": "Installer verifica autenticidad e integridad; secretos ausentes."
+  },
+  "S051": {
+   "numero": "051",
+   "nombre": "Privacidad",
+   "tipo": "NF/G",
+   "obligacion": "Sin rastreadores, publicidad invasiva, cookies no esenciales ni datos injustificados; licencias de Android, kernel, firmware, drivers y apps.",
+   "procedimiento": "No incorporar rastreadores, publicidad, cookies no esenciales ni analítica innecesaria. Procesar configuración localmente. Inventariar licencias de AOSP, kernel, drivers, firmware, apps y medios; excluir redistribución no autorizada.",
+   "prueba": "T051",
+   "aceptacion": "Auditoría de red, inventario y permisos de redistribución."
+  },
+  "S052": {
+   "numero": "052",
+   "nombre": "Cuotas",
+   "tipo": "NF/G",
+   "obligacion": "Control preventivo; detener solo operación que genere cargos, buscar alternativa y continuar.",
+   "procedimiento": "Comprobar cuotas antes de tareas intensivas; detener solo operación afectada si hay riesgo de costo. Registrar alternativa gratuita y continuar otras líneas. No habilitar facturación ni usar tarjetas.",
+   "prueba": "T052",
+   "aceptacion": "Prueba de límite y registro de costo."
+  },
+  "S053": {
+   "numero": "053",
+   "nombre": "Alpha",
+   "tipo": "NF/G",
+   "obligacion": "Publicar USBTV 1.0 Alpha real, inicialmente laboratorio x86_64 si validado; tamaño, hash, firma, fecha, funciones, límites e instrucciones.",
+   "procedimiento": "Publicar USBTV 1.0 Alpha — Edición de laboratorio si solo está validada allí. Incluir arquitectura, tamaño, SHA, firma, fecha, funciones, instrucciones, limitaciones y recuperación. No afirmar compatibilidad física.",
+   "prueba": "T053",
+   "aceptacion": "Descarga real y arranque reproducible; no certificar TV."
+  },
+  "S054": {
+   "numero": "054",
+   "nombre": "Artefactos",
+   "tipo": "NF/G",
+   "obligacion": "img, img.zst, SHA, firma, manifiesto, SBOM, installer, fuente, notas, documentación, pruebas y recuperación según plataforma.",
+   "procedimiento": "Entregar IMG/IMG.ZST, SHA, firma, manifiesto, SBOM, installer, fuentes correspondientes, notas, documentación, pruebas y recuperación. No usar artefactos temporales de CI como distribución permanente.",
+   "prueba": "T054",
+   "aceptacion": "Inventario de release y verificación externa."
+  },
+  "S055": {
+   "numero": "055",
+   "nombre": "Versiones",
+   "tipo": "NF/G",
+   "obligacion": "Conservar 0.x históricos; nueva serie 1.0 Alpha a 1.9 Beta y 2.0 Stable propuesta; separar canales.",
+   "procedimiento": "Conservar 0.1.0–0.4.1 históricos. Usar 1.0.0-alpha.1 como identificador técnico inicial; 1.1–1.8 Alpha, 1.9 Beta y 2.0 Stable son planificación propuesta, no razón para postergar funciones ejecutables.",
+   "prueba": "T055",
+   "aceptacion": "Versionado coherente y evidencia por release."
+  },
+  "S056": {
+   "numero": "056",
+   "nombre": "Dominios",
+   "tipo": "F",
+   "obligacion": "usbtv.win institucional; app.usbtv.win funcional; CTA Instalar apunta a app.",
+   "procedimiento": "Portal institucional https://usbtv.win; plataforma https://app.usbtv.win. Migrar referencias activas, CTA, DNS, HTTPS, SEO, rutas, manifiestos, pruebas y configuraciones; preservar histórico y redirigir dominio anterior si viable.",
+   "prueba": "T056",
+   "aceptacion": "HTTPS, navegación y E2E en ambos."
+  },
+  "S057": {
+   "numero": "057",
+   "nombre": "Identidad",
+   "tipo": "F",
+   "obligacion": "Tu televisor no está viejo. Solo necesita una segunda oportunidad. Un USB. Una segunda vida.",
+   "procedimiento": "Usar mensaje Tu televisor no está viejo. Solo necesita una segunda oportunidad. Comunicar vida útil, ahorro potencial, accesibilidad y reutilización. No convertir portada en informe técnico ni ocultar limitaciones de instalación.",
+   "prueba": "T057",
+   "aceptacion": "Mensaje claro sin ocultar limitaciones."
+  },
+  "S058": {
+   "numero": "058",
+   "nombre": "Portal",
+   "tipo": "F",
+   "obligacion": "Inicio, misión, residuos, funcionamiento, demo, simulador, funciones, impacto, calculadora, compatibilidad, descargas, estado, comunidad, FAQ, investigación, documentación y privacidad.",
+   "procedimiento": "Mantener Inicio, misión, residuos, funcionamiento, demo, simulador, funciones, impacto, calculadora, compatibilidad, descargas, estado, comunidad, FAQ, investigación, documentación y privacidad. Preservar secciones útiles existentes.",
+   "prueba": "T058",
+   "aceptacion": "Rutas y contenido verificables."
+  },
+  "S059": {
+   "numero": "059",
+   "nombre": "Multimedia web",
+   "tipo": "F",
+   "obligacion": "HTML5/SVG/CSS/Canvas/Web Animations/JS; Three.js, GSAP o Lottie si aportan valor y licencia; no Flash, recursos locales.",
+   "procedimiento": "Implementar narrativa moderna con HTML5, SVG, CSS, Canvas, Web Animations y JS; evaluar Three.js, GSAP gratuito y Lottie autorizado solo si aportan valor. No Flash ni dependencias innecesarias; recursos locales.",
+   "prueba": "T059",
+   "aceptacion": "Animación funcional y ligera en Pages."
+  },
+  "S060": {
+   "numero": "060",
+   "nombre": "Siete escenas",
+   "tipo": "F",
+   "obligacion": "TV olvidado, residuos, USB, configuración, transformación conceptual, segunda vida y economía circular; CTA final.",
+   "procedimiento": "Escena 1 TV olvidado: Todavía funciona. ¿Por qué desecharlo? Escena 2 residuos: La tecnología no debería convertirse en basura antes de terminar su vida útil. Escena 3 USB; 4 configuración en app; 5 arranque conceptual con hardware original; 6 segunda vida multimedia/educación; 7 hogares, escuelas y bibliotecas, reutilizar-transformar-aprovechar-prolongar y CTA.",
+   "prueba": "T060",
+   "aceptacion": "Siete escenas navegables, sin fingir prueba física."
+  },
+  "S061": {
+   "numero": "061",
+   "nombre": "Controles",
+   "tipo": "F",
+   "obligacion": "Reproducir, pausar, retroceder, avanzar, repetir, seleccionar escenas, explicaciones y CTA; audio no automático.",
+   "procedimiento": "Incluir play, pausa, anterior, siguiente, repetir, selección de escenas, explicación y CTA. Audio desactivado inicialmente, alternativa estática, reduced motion, teclado y táctil. No depender de sonido.",
+   "prueba": "T061",
+   "aceptacion": "Teclado, táctil, alternativa estática y movimiento reducido."
+  },
+  "S062": {
+   "numero": "062",
+   "nombre": "Simulador",
+   "tipo": "F",
+   "obligacion": "Seleccionar TV/USB, conectar virtualmente, elegir launcher, arranque conceptual, explorar Android y beneficio ambiental.",
+   "procedimiento": "Simulador: elegir TV y USB, conectar virtualmente, seleccionar launcher, ver arranque conceptual, explorar interfaz y beneficio. Etiqueta conceptual visible durante todo el flujo; no usarlo como evidencia física.",
+   "prueba": "T062",
+   "aceptacion": "Interacción real y etiqueta conceptual visible."
+  },
+  "S063": {
+   "numero": "063",
+   "nombre": "Calculadora",
+   "tipo": "F",
+   "obligacion": "Cantidad, peso, años, precio, costos; residuos aplazados, años acumulados, ahorro bruto/neto y sustituciones potenciales.",
+   "procedimiento": "Entradas N televisores, peso kg, años adicionales, precio reemplazo y costo implementación. Residuos aplazados=N×peso; años acumulados=N×años; ahorro bruto=N×precio bajo supuesto de reemplazo evitado; neto=bruto−costo total. Mostrar supuestos, unidades y validación de entradas; no inventar CO2.",
+   "prueba": "T063",
+   "aceptacion": "Fórmulas verificadas y supuestos visibles."
+  },
+  "S064": {
+   "numero": "064",
+   "nombre": "Fuentes ambientales",
+   "tipo": "F",
+   "obligacion": "Global E-waste Monitor, ONU, UIT, UNITAR, MMA Chile, Ley REP, academia; environmental-impact.json.",
+   "procedimiento": "Investigar Global E-waste Monitor, ONU, UIT, UNITAR, MMA Chile, Ley REP y academia. environmental-impact.json registra fuente, año, metodología, unidad, país, URL y fecha. Separar potencial, estimado y verificado.",
+   "prueba": "T064",
+   "aceptacion": "Fuente, año, método, unidad, país, enlace y fecha; separar potencial/estimado/verificado."
+  },
+  "S065": {
+   "numero": "065",
+   "nombre": "Inclusión",
+   "tipo": "F",
+   "obligacion": "Adultos mayores, familias, escuelas, bibliotecas, comunidad, fundaciones, ruralidad y cultura.",
+   "procedimiento": "Diseñar para adultos mayores, familias, escuelas, bibliotecas, comunidad, fundaciones, ruralidad y cultura. Lenguaje sencillo, instrucciones paso a paso y pruebas de comprensión; no exigir conocimientos técnicos.",
+   "prueba": "T065",
+   "aceptacion": "Lenguaje sencillo y pruebas de comprensión."
+  },
+  "S066": {
+   "numero": "066",
+   "nombre": "Guía",
+   "tipo": "F",
+   "obligacion": "Identificación, compatibilidad, configuración, descarga, autenticidad, USB, launcher, Android, uso, recuperación y reporte.",
+   "procedimiento": "Guía: identificar modelo, compatibilidad, configurar, descargar, verificar autenticidad, preparar USB, conectar, iniciar Entry si compatible, Android, uso, recuperación y reporte. Diferenciar pasos disponibles y en investigación.",
+   "prueba": "T066",
+   "aceptacion": "Distinguir procedimientos reales y objetivo; firmware no equivale a arranque externo."
+  },
+  "S067": {
+   "numero": "067",
+   "nombre": "Diseño herramientas",
+   "tipo": "NF/G",
+   "obligacion": "Integrar UI UX Pro Max y Avoid AI Design de repositorios oficiales; auditar código, licencias, permisos y hooks.",
+   "procedimiento": "Integrar https://github.com/nextlevelbuilder/ui-ux-pro-max-skill y https://github.com/funboy322/avoid-ai-design. Auditar código, licencias, dependencias, permisos y hooks antes de instalar. Demostrar ejecución real; no solo documentación.",
+   "prueba": "T067",
+   "aceptacion": "Ejecución real demostrada de ambos."
+  },
+  "S068": {
+   "numero": "068",
+   "nombre": "Roles diseño",
+   "tipo": "NF/G",
+   "obligacion": "Pro Max: UX, accesibilidad, IA, navegación, sistema de diseño; Avoid: arte, originalidad, composición, tipografía y narrativa.",
+   "procedimiento": "UI UX Pro Max dirige usabilidad, accesibilidad, arquitectura de información, navegación, legibilidad y diseño móvil. Avoid dirige originalidad, composición, tipografía, paleta y narrativa; puede vetar estética genérica sin perjudicar función o accesibilidad.",
+   "prueba": "T068",
+   "aceptacion": "Informes separados; accesibilidad y función prevalecen."
+  },
+  "S069": {
+   "numero": "069",
+   "nombre": "Método diseño",
+   "tipo": "NF/G",
+   "obligacion": "Referentes, usuarios, tres propuestas, selección, DESIGN.md por sitio, implementación, capturas, auditoría y corrección.",
+   "procedimiento": "Investigar usuarios y referentes, generar tres propuestas sustancialmente diferentes, evaluar rúbrica, seleccionar, crear DESIGN.md por sitio, implementar, capturar con Playwright, auditar código y visual, corregir y recapturar. Coherencia de marca sin duplicar composición.",
+   "prueba": "T069",
+   "aceptacion": "Tres alternativas y evidencia antes/después."
+  },
+  "S070": {
+   "numero": "070",
+   "nombre": "Hooks",
+   "tipo": "NF/G",
+   "obligacion": "Ejecutar Avoid tras cambios frontend o adaptación local verificable; detectar patrones genéricos, contraste, densidad y responsive.",
+   "procedimiento": "Ejecutar hook Avoid después de cambios frontend o adaptación local comprobada. Detectar exceso de tarjetas, gradientes, repetición, tipografía, contraste, espacios, animación sin propósito y responsive. No reducir identidad ambiental a verde y reciclaje.",
+   "prueba": "T070",
+   "aceptacion": "Prueba controlada del hook."
+  },
+  "S071": {
+   "numero": "071",
+   "nombre": "Accesibilidad",
+   "tipo": "NF/G",
+   "obligacion": "Responsive, conexiones lentas, carga diferida, reduced motion, teclado, alternativas, contraste, WCAG 2.2 AA; Lighthouse/axe.",
+   "procedimiento": "Cumplir WCAG 2.2 AA aplicable, teclado, foco, contraste, alternativas, formularios, reduced motion y móvil. Medir Lighthouse/axe y revisar manualmente; establecer presupuesto de recursos, carga diferida y conexiones lentas. No inventar puntuaciones.",
+   "prueba": "T071",
+   "aceptacion": "Auditoría automática y manual; presupuesto de rendimiento."
+  },
+  "S072": {
+   "numero": "072",
+   "nombre": "Referentes",
+   "tipo": "NF/G",
+   "obligacion": "ChromeOS Flex/Back Market, LibreELEC, CoreELEC, LineageOS, Etcher, Kodi, Google TV, Roku, Xiaomi, Back Market, iFixit, Fairphone y ambos sitios propios.",
+   "procedimiento": "Inventariar https://www.backmarket.com/en-us/e/chrome-os, https://libreelec.tv/, https://coreelec.org/, https://lineageos.org/, https://etcher.balena.io/, https://kodi.tv/, https://store.google.com/product/google_tv_streamer, https://www.roku.com/, https://www.mi.com/global/product/xiaomi-tv-stick-4k/, https://www.backmarket.com/, https://www.ifixit.com/, https://www.fairphone.com/ y ambos sitios propios. Verificar URLs.",
+   "prueba": "T072",
+   "aceptacion": "URLs verificadas e inventario de 14 sitios."
+  },
+  "S073": {
+   "numero": "073",
+   "nombre": "Competencia directa",
+   "tipo": "NF/G",
+   "obligacion": "Investigar OS USB, Android embebido, firmware alternativo, reutilización, repositorios, academia y productos.",
+   "procedimiento": "Buscar OS USB, Android embebido, firmware alternativo, reutilización de TV, GitHub, academia y productos. Identificar procesamiento original no Smart y necesidad de hardware externo. No declarar unicidad mundial sin evidencia.",
+   "prueba": "T073",
+   "aceptacion": "Matriz con fuentes; no declarar unicidad mundial sin evidencia."
+  },
+  "S074": {
+   "numero": "074",
+   "nombre": "Capturas",
+   "tipo": "NF/G",
+   "obligacion": "Playwright Chromium, 1920×1080, 1440×900, 768×1024, 390×844; viewport y página completa; 112 previstas.",
+   "procedimiento": "Playwright Chromium: 1920×1080, 1440×900, 768×1024 y 390×844, viewport y página completa, 14 sitios × 8 =112 capturas previstas. Agregar menús, animaciones, instalación, descargas y ambiente. No sustituir con imágenes generadas ni eludir bloqueos.",
+   "prueba": "T074",
+   "aceptacion": "Archivos reales o bloqueo individual documentado; no eludir controles."
+  },
+  "S075": {
+   "numero": "075",
+   "nombre": "Inventario capturas",
+   "tipo": "NF/G",
+   "obligacion": "URL inicial/final, fecha, hora, resolución, navegador, HTTP, resultado, SHA y observaciones.",
+   "procedimiento": "Registrar URL original/final, fecha UTC, resolución, navegador, HTTP, resultado, SHA-256, ruta y observaciones. Verificar archivo no vacío y contenido esperado; una página de error no cuenta como captura válida.",
+   "prueba": "T075",
+   "aceptacion": "Registro por captura."
+  },
+  "S076": {
+   "numero": "076",
+   "nombre": "Siluetas",
+   "tipo": "NF/G",
+   "obligacion": "Original, gris, desenfoque, contraste, bordes, bloques, silueta y densidad; analizar jerarquía, proporciones, ritmo, espacios, tipografía y narrativa.",
+   "procedimiento": "Derivar original, gris, desenfoque, contraste, bordes, bloques, silueta y densidad con Python/Pillow/OpenCV/NumPy/scikit-image. Analizar header, navegación, texto/imagen, CTA, ritmo, densidad, espacios negativos, simetría, tipografía, paleta, tarjetas y narrativa.",
+   "prueba": "T076",
+   "aceptacion": "Derivados reproducibles por captura válida."
+  },
+  "S077": {
+   "numero": "077",
+   "nombre": "Panel",
+   "tipo": "NF/G",
+   "obligacion": "HTML local con comparación lado a lado, resolución, zoom, antes/después, observaciones y puntuaciones.",
+   "procedimiento": "Construir HTML local con comparación lado a lado, selector de resolución, zoom, antes/después, observaciones, fortalezas, debilidades y oportunidades. Enlazar archivos reales y probar controles.",
+   "prueba": "T077",
+   "aceptacion": "Interacciones y enlaces a evidencias probados."
+  },
+  "S078": {
+   "numero": "078",
+   "nombre": "Rúbrica",
+   "tipo": "NF/G",
+   "obligacion": "Originalidad 15; identidad, jerarquía, claridad, UX, narrativa, ambiente y accesibilidad 10 cada uno; rendimiento, responsive e instalación 5 cada uno.",
+   "procedimiento": "Rúbrica 100: originalidad 15; identidad, jerarquía, claridad, UX, narrativa, ambiente y accesibilidad 10 cada uno; rendimiento, responsive e instalación 5 cada uno. Justificar cada nota y distinguir medición de juicio cualitativo.",
+   "prueba": "T078",
+   "aceptacion": "100 puntos, justificación y distinción cualitativa/automática."
+  },
+  "S079": {
+   "numero": "079",
+   "nombre": "Diferenciación",
+   "tipo": "NF/G",
+   "obligacion": "Comparar hardware, OS, USB, procesamiento, accesorios, instalación, compatibilidad, funciones, costo, sostenibilidad, accesibilidad, UX y madurez.",
+   "procedimiento": "Comparar hardware reutilizado, OS, USB, procesamiento local, accesorios, instalación, compatibilidad, funciones, costo, sostenibilidad, accesibilidad, UX y madurez. No copiar diseño ni confundir similitud con prueba de falta de originalidad.",
+   "prueba": "T079",
+   "aceptacion": "Matriz respaldada; no copiar diseños."
+  },
+  "S080": {
+   "numero": "080",
+   "nombre": "Iteraciones",
+   "tipo": "NF/G",
+   "obligacion": "Tres propuestas y hasta cinco ciclos de captura, comparación, auditoría, corrección y evaluación; críticos no se aprueban.",
+   "procedimiento": "Tres propuestas y hasta cinco iteraciones iniciales de captura, comparación, auditoría, corrección, recaptura y evaluación. Continuar si quedan defectos críticos. Registrar antes/después y regresión funcional.",
+   "prueba": "T080",
+   "aceptacion": "Historial de iteraciones y regresión."
+  },
+  "S081": {
+   "numero": "081",
+   "nombre": "Persistencia benchmark",
+   "tipo": "NF/G",
+   "obligacion": "research/competitive-benchmark con sources, screenshots, silhouettes, contrast/edge maps, comparison, iterations, reports, dashboard, scripts y benchmark.json.",
+   "procedimiento": "Persistir research/competitive-benchmark/{screenshots,silhouettes,contrast-maps,edge-maps,comparison,iterations,reports,dashboard,scripts}, sources.json, benchmark.json, BENCHMARK.md, DESIGN-AUDIT.md, COMPETITIVE-MATRIX.md y FINAL-REPORT.md. Capturas de terceros internas salvo derechos comprobados.",
+   "prueba": "T081",
+   "aceptacion": "Archivos internos; no redistribuir capturas sin revisar derechos."
+  },
+  "S082": {
+   "numero": "082",
+   "nombre": "Decisiones",
+   "tipo": "NF/G",
+   "obligacion": "ADR con problema, requisitos, fuentes, alternativas, costos, seguridad, compatibilidad, rendimiento, dependencias, reversibilidad, PoC y pruebas; tres alternativas si razonables.",
+   "procedimiento": "ADR: problema, requisitos, estado existente, fuentes oficiales, alternativas, costo, seguridad, compatibilidad, rendimiento, dependencias, reversibilidad, PoC, pruebas, resultado y decisión. Evaluar tres alternativas razonables si existen; justificar si no.",
+   "prueba": "T082",
+   "aceptacion": "ADR completo antes de decisión importante."
+  },
+  "S083": {
+   "numero": "083",
+   "nombre": "Decisiones incompletas",
+   "tipo": "NF/G",
+   "obligacion": "No concluir por primera búsqueda, opinión, hipótesis o fallo aislado; distinguir hechos e hipótesis.",
+   "procedimiento": "No concluir por primera búsqueda, opinión única, dificultad, dependencia no investigada o fallo aislado. Separar hecho, hipótesis, experimento y decisión. Investigar datos faltantes y evitar convertir hipótesis en restricciones permanentes.",
+   "prueba": "T083",
+   "aceptacion": "Revisión de evidencia y alternativas."
+  },
+  "S084": {
+   "numero": "084",
+   "nombre": "Trazabilidad",
+   "tipo": "NF/G",
+   "obligacion": "REQUIREMENTS_TRACEABILITY_MATRIX.json con ID, componente, implementación, archivo, prueba, evidencia, resultado, dependencia, estado, versión, responsable y fecha.",
+   "procedimiento": "REQUIREMENTS_TRACEABILITY_MATRIX.json: ID, descripción, componente, archivo, implementación, prueba, evidencia, resultado, dependencias, estado, versión, responsable y fecha. Validar referencias y detectar huérfanos.",
+   "prueba": "T084",
+   "aceptacion": "Sin requisitos huérfanos."
+  },
+  "S085": {
+   "numero": "085",
+   "nombre": "Terminado",
+   "tipo": "NF/G",
+   "obligacion": "Implementación real, integrada, compilada, pruebas, regresión, seguridad, documentación, evidencia, reproducibilidad y persistencia.",
+   "procedimiento": "Terminado exige código real integrado, compilación, pruebas, regresión, seguridad, documentación, evidencia reproducible, persistencia y gates aplicables. Publicación exige verificación posterior. No cerrar por informe o porcentaje.",
+   "prueba": "T085",
+   "aceptacion": "Todas puertas aplicables aprobadas."
+  },
+  "S086": {
+   "numero": "086",
+   "nombre": "Parcial",
+   "tipo": "NF/G",
+   "obligacion": "Prohibir presentar mocks, archivos vacíos, botones inertes, APIs ficticias, instaladores incompletos y pruebas no ejecutadas como finales.",
+   "procedimiento": "Rechazar como finales archivos vacíos, mocks, botones inertes, API ficticia, respuesta estática sustitutiva, instalador sin instalación, imagen sin arranque, contenedor no construido, pruebas no ejecutadas y documentación de funciones inexistentes. Registrar avances parciales con estado real.",
+   "prueba": "T086",
+   "aceptacion": "Inspección funcional y estado honesto."
+  },
+  "S087": {
+   "numero": "087",
+   "nombre": "Quality Gates",
+   "tipo": "NF/G",
+   "obligacion": "G0 requisitos, G1 arquitectura, G2 implementación, G3 unitarias, G4 integración, G5 regresión, G6 seguridad, G7 UX, G8 distribución, G9 producción, G10 hardware, G11 entrega.",
+   "procedimiento": "Implementar G0 requisitos, G1 arquitectura, G2 implementación, G3 unitarias, G4 integración, G5 regresión, G6 seguridad, G7 UX, G8 distribución, G9 producción, G10 físico y G11 entrega. Cada gate emite resultado y evidencia; fallo crítico bloquea cierre correspondiente.",
+   "prueba": "T087",
+   "aceptacion": "Puerta crítica fallida bloquea cierre correspondiente."
+  },
+  "S088": {
+   "numero": "088",
+   "nombre": "Manipulación",
+   "tipo": "NF/G",
+   "obligacion": "No eliminar pruebas fallidas, reducir umbrales, ocultar errores, sustituir pruebas reales por mocks ni fabricar evidencia.",
+   "procedimiento": "No borrar pruebas fallidas, desactivar validaciones, reducir umbrales, alterar aceptación, ocultar errores, sustituir pruebas reales por mocks ni fabricar evidencia. Corregir pruebas defectuosas con justificación sin reducir requisito.",
+   "prueba": "T088",
+   "aceptacion": "Auditoría de diff y resultados inmutables."
+  },
+  "S089": {
+   "numero": "089",
+   "nombre": "Auditoría independiente",
+   "tipo": "NF/G",
+   "obligacion": "Separar implementador, investigador, auditor, seguridad, pruebas y diseño si entorno permite; si no, segunda revisión explícita.",
+   "procedimiento": "Separar implementador, investigador, auditor, seguridad, QA y diseño cuando existan agentes independientes. Si no, segunda revisión explícita con limitación declarada. No simular independencia.",
+   "prueba": "T089",
+   "aceptacion": "Registrar independencia real o limitación."
+  },
+  "S090": {
+   "numero": "090",
+   "nombre": "Bloqueos",
+   "tipo": "NF/G",
+   "obligacion": "Error, causa, requisitos, fuentes, alternativas seguras, prototipos, pruebas, evidencia y continuidad.",
+   "procedimiento": "Registrar error exacto, causa, requisitos afectados, fuentes, alternativas seguras, PoC, pruebas, evidencia y próxima acción. Evitar bucles de intentos idénticos; si falta intervención física o permiso indispensable, continuar tareas independientes.",
+   "prueba": "T090",
+   "aceptacion": "Registro con próxima acción; no detener líneas independientes."
+  },
+  "S091": {
+   "numero": "091",
+   "nombre": "Niveles",
+   "tipo": "NF/G",
+   "obligacion": "0 código, 1 unitarias, 2 emulación, 3 integración, 4 hardware, 5 Android TV, 6 Smart funcional, 7 integral.",
+   "procedimiento": "Niveles 0 código compilado, 1 unitarias, 2 emulación, 3 integración laboratorio, 4 ejecución física, 5 Android TV iniciado, 6 Smart funcional, 7 integral reproducible. No elevar nivel sin evidencia correspondiente.",
+   "prueba": "T091",
+   "aceptacion": "Evidencia específica por nivel y modelo."
+  },
+  "S092": {
+   "numero": "092",
+   "nombre": "Pruebas técnicas",
+   "tipo": "NF/G",
+   "obligacion": "Arranque, kernel, initramfs, particiones, Android, interfaz, CPU/RAM, multimedia, red, almacenamiento, remoto, apps, update, recovery, corrupción, firmas, incompatibles y corte de energía en laboratorio.",
+   "procedimiento": "Probar kernel, initramfs, particiones, filesystem, Android, UI, CPU/RAM, video/audio, red, almacenamiento, remoto, apps, update, recovery, corrupción, firma inválida, incompatibilidad y corte de energía en laboratorio. Registrar plataforma, arquitectura, configuración, versión, fecha y resultado.",
+   "prueba": "T092",
+   "aceptacion": "Logs con plataforma, configuración, fecha, versión y resultado."
+  },
+  "S093": {
+   "numero": "093",
+   "nombre": "Pruebas web",
+   "tipo": "NF/G",
+   "obligacion": "Playwright Chromium/Firefox/WebKit si disponibles; rutas, CTA, modelos, manifiestos, descargas, catálogo, demo, calculadora, móvil, accesibilidad y consola.",
+   "procedimiento": "Playwright en ambos dominios: navegación, CTA, redirecciones, modelo, manifiesto, descargas, enlaces, catálogo, simulador, animación, calculadora, móvil, accesibilidad y consola. Chromium, Firefox y WebKit cuando disponibles. Separar pruebas web de hardware.",
+   "prueba": "T093",
+   "aceptacion": "E2E y capturas; separar web de hardware."
+  },
+  "S094": {
+   "numero": "094",
+   "nombre": "Indicadores",
+   "tipo": "NF/G",
+   "obligacion": "Ingeniería, investigación, emulación, físico, integral, distribución, seguridad, diseño y ambiente; sincronizar JSON centrales.",
+   "procedimiento": "Sincronizar indicators.json, compatibility.json, FEATURES.json, updates.json y environmental-impact.json. Separar ingeniería, investigación, emulación, físico, integral, distribución, seguridad, diseño y ambiente. No inventar porcentajes ni contar parcial como completo.",
+   "prueba": "T094",
+   "aceptacion": "Cálculo desde evidencias; sin porcentajes inventados."
+  },
+  "S095": {
+   "numero": "095",
+   "nombre": "Persistencia",
+   "tipo": "NF/G",
+   "obligacion": "Ruta local del proyecto; conservar código, imágenes, OCI, scripts, pruebas, logs, docs, perfiles, releases, respaldos, capturas, auditorías y decisiones.",
+   "procedimiento": "Persistir en [carpeta maestra USBTV del propietario]. Conservar código, imágenes, OCI, scripts, pruebas, logs, docs, perfiles, releases, respaldos, capturas, auditorías, manifiestos y decisiones. No guardar secretos en sincronización.",
+   "prueba": "T095",
+   "aceptacion": "Inventario y restauración; secretos protegidos."
+  },
+  "S096": {
+   "numero": "096",
+   "nombre": "Líneas",
+   "tipo": "NF/G",
+   "obligacion": "Distribución, infraestructura, no Smart, Android, app, portal, Guardian, diseño, ambiente, apps complementarias, competencia y seguridad/calidad.",
+   "procedimiento": "Mantener doce líneas: distribución, infraestructura, no Smart, Android, app, portal, Guardian, diseño, ambiente, apps complementarias, competencia, seguridad/calidad. Prioridad tecnológica al arranque directo; bloqueo localizado no suspende otras líneas.",
+   "prueba": "T096",
+   "aceptacion": "12 líneas con estado y siguiente acción; prioridad arranque USB."
+  },
+  "S097": {
+   "numero": "097",
+   "nombre": "Continuidad",
+   "tipo": "NF/G",
+   "obligacion": "PROJECT_STATE, NEXT_ACTIONS, EVIDENCE, DELIVERABLES, DECISION y RISK; última tarea, archivos, comandos, resultados, bloqueos y reanudación.",
+   "procedimiento": "Antes de límite de sesión guardar PROJECT_STATE.json, NEXT_ACTIONS.json y registros de evidencia, entregables, decisiones, riesgos y bloqueos. Incluir última tarea, archivos, comandos, resultados, dependencias y reanudación. Leerlos primero en próxima sesión.",
+   "prueba": "T097",
+   "aceptacion": "Nueva sesión recupera estado sin reiniciar."
+  },
+  "S098": {
+   "numero": "098",
+   "nombre": "Informe ciclo",
+   "tipo": "NF/G",
+   "obligacion": "Requisitos, código, archivos, artefactos, comandos, pruebas, resultados, versiones, URLs, hashes, digests, evidencia, defectos, decisiones, alternativas, bloqueos, riesgos, costos y próxima tarea/script.",
+   "procedimiento": "Por ciclo registrar requisitos trabajados/cumplidos/pendientes, código, archivos, artefactos, comandos, pruebas, resultados, versiones, URLs, hashes, digests, evidencia, defectos, decisiones, alternativas, bloqueos, riesgos, costos y siguiente acción/script con comando. No trasladar tareas ejecutables al propietario.",
+   "prueba": "T098",
+   "aceptacion": "Informe respaldado por archivos reales."
+  },
+  "S099": {
+   "numero": "099",
+   "nombre": "Entregables",
+   "tipo": "NF/G",
+   "obligacion": "58 entregables de la directiva; Alpha real de laboratorio y producto físico integral son cierres distintos.",
+   "procedimiento": "Mantener 58 entregables originales y los adicionales de migración, versión, costos, autonomía, cumplimiento, regresión e integración. Alpha de laboratorio requiere imagen real, arranque, UI, funciones probadas, instalación, firma, hash, descarga y recuperación. Producto final exige demostración física no Smart con USB pasivo, Entry, Boot, kernel, Android, pantalla, remoto, multimedia, recuperación y repetición sin HDMI ni PC.",
+   "prueba": "T099",
+   "aceptacion": "Inventario completo y aceptación física por modelo."
+  },
+  "S100": {
+   "numero": "100",
+   "nombre": "Mandato",
+   "tipo": "NF/G",
+   "obligacion": "Ejecutar, investigar, construir, probar, corregir, publicar con permisos existentes, verificar y continuar sin confirmaciones ordinarias.",
+   "procedimiento": "Ejecutar investigación, código, compilación, pruebas, integración, corrección, optimización, publicación autorizada, verificación y persistencia. No esperar OK ordinario, no redefinir objetivos, no generar costos ni inventar evidencia. Continuar mientras existan tareas ejecutables y recursos; no prometer trabajo en segundo plano inexistente.",
+   "prueba": "T100",
+   "aceptacion": "No cerrar con trabajo ejecutable pendiente ni afirmar resultados inexistentes."
+  }
+ },
+ "parte3": {
+  "121": {
+   "titulo": "Requisitos adicionales protegidos",
+   "texto": "R063 verificación de fuentes técnicas; R064 evaluación de alternativas; R065 causa raíz; R066 dependencias; R067 control preventivo de costos; R068 compilaciones reproducibles; R069 integración extremo a extremo; R070 indicadores no manipulados; R071 ausencia de funcionalidades ficticias; R072 protección de datos y credenciales; R073 artefactos publicados verificados; R074 protección de funcionalidades existentes; R075 evidencia física. Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores."
+  },
+  "122": {
+   "titulo": "Contrato de ejecución inmediata",
+   "texto": "Al recibir este documento, inspeccionar el directorio actual y confirmar que corresponde al repositorio. Ejecutar `git status --short`, `git rev-parse HEAD`, `git remote -v` (redactar credenciales antes de registrar), `git ls-files` y el inventario de artefactos. Detectar cambios del propietario y preservarlos. No ejecutar reset destructivo ni limpiar archivos desconocidos. Identificar herramientas instaladas y ejecutar las pruebas existentes según sus instrucciones. Registrar comandos, códigos de salida y logs."
+  },
+  "123": {
+   "titulo": "Construcción reproducible",
+   "texto": "Registrar commit de fuentes, versiones de toolchain, configuración de kernel/AOSP, arquitectura, dependencias fijadas y comandos de construcción. Crear un punto de entrada de build documentado y no interactivo para laboratorio. Construir en directorio separado; comprobar tamaño y SHA-256 del artefacto. Repetir la construcción cuando sea viable y explicar diferencias no deterministas. No afirmar reproducibilidad únicamente por conservar un binario."
+  },
+  "124": {
+   "titulo": "Contrato de Core y Builder",
+   "texto": "La búsqueda devuelve una identidad de modelo y variante, estado, perfil revisado, nivel de evidencia y releases compatibles. Si hay múltiples variantes, exigir selección explícita; si falta perfil, mostrar investigación, no instalación certificada. El Builder valida capacidad, arquitectura y dependencias de funciones antes de producir configuración. Probar entradas desconocidas, variantes ambiguas, versiones incompatibles y errores de red. Los datos publicados se generan desde el registro central, no desde textos duplicados en HTML."
+  },
+  "125": {
+   "titulo": "Contrato de instalación",
+   "texto": "Separar descarga, verificación, selección de unidad, preparación, escritura, relectura y resultado. La descarga incompleta no puede pasar a escritura. Revalidar identidad del dispositivo inmediatamente antes de formatear; ante cambio de unidad, abortar. La prueba destructiva automatizada utiliza exclusivamente discos virtuales de laboratorio. Generar informe con versión, perfil, método, bytes escritos y resultado de verificación, sin información personal innecesaria."
+  },
+  "126": {
+   "titulo": "Contrato de arranque y diagnóstico",
+   "texto": "Registrar hitos independientes: reconocimiento USB, ejecución Entry, entrega a Boot Manager, kernel, init, servicios Android, launcher, entrada remota y reproducción. El fallo de un hito impide afirmar los posteriores. Para cada plataforma, registrar procedimiento de recuperación, límites de memoria, ABI y controladores. No ensayar escrituras persistentes en un televisor sin consentimiento específico. Conservar logs y evidencia visual del entorno declarado."
+  },
+  "127": {
+   "titulo": "Pruebas de multimedia y conectividad",
+   "texto": "Usar archivos de prueba con licencia compatible, registrar codec, resolución, duración, cuadros descartados y sincronía audiovisual. Medir reproducción sostenida y navegación durante reproducción. Probar red disponible, desconexión, reconexión, timeout y archivo corrupto. Los resultados históricos de 0.4.1 (video visible 426×240 con cuadros descartados y teclado en QEMU) no certifican reproducción satisfactoria ni remoto físico."
+  },
+  "128": {
+   "titulo": "Integridad de distribución",
+   "texto": "Publicar únicamente artefactos que superen gates de su nivel. Descargar nuevamente desde la URL pública, verificar tamaño, SHA y firma con clave de confianza independiente, comprobar manifiesto y ejecutar instalación de laboratorio desde la descarga. Registrar URL final y fecha. Una respuesta HTTP 200 no basta si el contenido es incorrecto."
+  },
+  "129": {
+   "titulo": "Seguridad de Guardian",
+   "texto": "Separar verificación técnica de autorización legal. Limitar tiempos de conexión, tamaño de listas y redirecciones; tratar listas remotas como datos no confiables. No ejecutar comandos contenidos en metadatos. Rechazar URLs no autorizadas y mantener registro de revocación. Una lista vacía legítima es preferible a inventar canales; la investigación sigue activa."
+  },
+  "130": {
+   "titulo": "Pruebas de regresión y evidencias",
+   "texto": "Cada prueba debe registrar ID, requisito, precondición, entorno, pasos, esperado, observado, código de salida, evidencia y fecha. Los estados válidos son no ejecutada, aprobada, fallida, bloqueada y no aplicable justificada por plataforma. No aplicar no aplicable al objetivo global. Conservar evidencia fallida y repetir tras corregir; no sobrescribir historial."
+  },
+  "131": {
+   "titulo": "Algoritmo de continuidad",
+   "texto": "Leer línea base y estado. Seleccionar tareas cuyas dependencias estén satisfechas, priorizar ruta crítica y seguridad, ejecutar una unidad verificable, correr pruebas, corregir, registrar y seleccionar siguiente tarea. Si una tarea falla, investigar causa y alternativas; si requiere recurso externo indispensable, marcar bloqueo con evidencia y seguir otra línea. No detener por ausencia de OK. Al límite de sesión persistir siguiente comando ejecutable y contexto mínimo suficiente."
+  },
+  "132": {
+   "titulo": "Orden de ejecución vinculante",
+   "texto": "1. Guardar directiva y copia independiente.\n2. Auditar Git, archivos locales, dominios y artefactos.\n3. Crear o actualizar AGENTS.md y CLAUDE.md.\n4. Implementar contrato, trazabilidad, validación de requisitos y gates.\n5. Recuperar imágenes históricas y verificar hashes.\n6. Migrar app.usbtv.win, DNS, HTTPS, CTA y rutas.\n7. Construir USBTV 1.0 Alpha integrando trabajo previo.\n8. Construir y verificar contenedores y CI gratuitos.\n9. Investigar Entry, Boot, HAL y piloto Samsung; mantener otras familias.\n10. Mantener apps complementarias y Guardian.\n11. Integrar ambas herramientas de diseño, benchmark, capturas, siluetas y panel.\n12. Implementar narrativa, simulador y calculadora ambiental.\n13. Ejecutar pruebas, auditorías y regresión; corregir defectos.\n14. Generar artefactos, publicar con permisos existentes y verificar producción.\n15. Persistir estado y ejecutar siguiente tarea disponible.\n\nLas fases no son excusa para postergar tareas independientes. No detener después del plan, documentación, portal o Alpha."
+  },
+  "133": {
+   "titulo": "Entregables adicionales",
+   "texto": "D59 migración verificada; D60 versionado oficial; D61 control preventivo de costos; D62 evidencia de autonomía; D63 informe de cumplimiento de requisitos; D64 regresión; D65 integración extremo a extremo. Mantener D01–D58. Cada entregable registra ruta, versión, hash cuando corresponda, requisitos, prueba, evidencia y estado."
+  },
+  "134": {
+   "titulo": "Diagramas textuales autocontenidos",
+   "texto": "```text\nVisitante → usbtv.win → Instalar → app.usbtv.win → Builder ↔ Core\nBuilder → manifiesto firmado → Installer en PC → USB pasivo\nUSB → [vía de ejecución compatible del firmware original] → Entry → Boot Manager\nBoot Manager → kernel + ramdisk → HAL + Android → Launcher → remoto/multimedia\nAndroid ↔ Guardian / Update → Recovery\n```\n\n```text\nFuentes Git → CI/local → build/test → gates → Releases (imágenes) / GHCR (OCI)\nRegistros locales → exportación JSON validada → Cloudflare Pages (ambos portales)\nRelease → descarga → verificación de firma/hash → instalación → prueba → evidencia\n```\n\n```text\nmanufacturer 1:N tv_model; soc 1:N board; board 1:N tv_model\n tv_model 1:N hardware_profile 1:N boot_mechanism\n release 1:N artifact; manifest N:M artifact (manifest_artifact)\n release N:M feature (release_feature); profile 1:N manifest\n requirement N:M test_run (requirement_test); test_run 1:N evidence\n boot_mechanism N:M evidence (mechanism_evidence)\n capture 1:N design_audit; release 1:N gate_result; requirement 1:N task\n```"
+  },
+  "135": {
+   "titulo": "Mandato final",
+   "texto": "No redefinas el producto, no reduzcas requisitos, no sustituyas Android ni el pendrive pasivo, no conviertas simulación en evidencia física, no introduzcas costos, no inventes resultados, no ocultes bloqueos y no abandones líneas complementarias. Investiga, decide, construye, compila, integra, prueba, audita, corrige, optimiza, documenta, publica con permisos existentes, verifica, conserva y continúa. El proyecto estará LISTO únicamente al satisfacer la totalidad de criterios aplicables y demostrar físicamente el objetivo principal. COMIENZA LA EJECUCIÓN EFECTIVA DEL PROYECTO."
+  }
+ },
+ "requisitos_adicionales": {
+  "R063": "verificación de fuentes técnicas",
+  "R064": "evaluación de alternativas",
+  "R065": "causa raíz",
+  "R066": "dependencias",
+  "R067": "control preventivo de costos",
+  "R068": "compilaciones reproducibles",
+  "R069": "integración extremo a extremo",
+  "R070": "indicadores no manipulados",
+  "R071": "ausencia de funcionalidades ficticias",
+  "R072": "protección de datos y credenciales",
+  "R073": "artefactos publicados verificados",
+  "R074": "protección de funcionalidades existentes",
+  "R075": "evidencia física"
+ },
+ "requisitos_adicionales_trazabilidad_declarada": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
+ "entregables_adicionales": {
+  "D59": "migración verificada",
+  "D60": "versionado oficial",
+  "D61": "control preventivo de costos",
+  "D62": "evidencia de autonomía",
+  "D63": "informe de cumplimiento de requisitos",
+  "D64": "regresión",
+  "D65": "integración extremo a extremo"
+ },
+ "comparacion_con_O01": {
+  "diferencias_de_contenido": [],
+  "agregados": [
+   "Procedimiento de ejecución en cada una de las 100 secciones",
+   "Parte III: secciones 121–135",
+   "Requisitos protegidos adicionales R063–R075 (13)",
+   "Entregables adicionales D59–D65 (7)"
+  ],
+  "sin_numerar": "El documento salta de la sección 100 a la 121: no hay secciones 101–120 con ese número"
+ }
+}
