@@ -26,10 +26,12 @@ import webbrowser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import grabador as G  # noqa: E402
 
-try:  # aviso anonimo opcional de "pendrive preparado" (usb-creator/aviso_uso.py); la app funciona sin el
+try:  # aviso anonimo de "pendrive preparado" (usb-creator/aviso_uso.py); la app funciona sin el
     import aviso_uso
 except ImportError:
     aviso_uso = None
+POLITICA_URL = getattr(aviso_uso, "POLITICA_URL", "https://app.usbtv.win/privacidad#avisos")
+TEXTO_POLITICA = getattr(aviso_uso, "TEXTO_POLITICA", None) or getattr(aviso_uso, "TEXTO_CONSENTIMIENTO", "")
 
 AYUDA = "https://app.usbtv.win/descargas#preparar-usb"
 C = {"muro": "#ECEEE9", "muro2": "#E0E3DD", "tinta": "#151714", "tinta2": "#474A44", "linea": "#B4B8B0",
@@ -148,17 +150,71 @@ class App:
                 pass
         raiz.configure(bg=C["muro"])
         raiz.minsize(560, 520)
+        self.aceptada = aviso_uso is None  # sin modulo de avisos no hay nada que aceptar
+        self._franja()
+        if self.aceptada:
+            self._empezar()
+        else:
+            self._politica()
+
+    def _empezar(self):
         self._construir()
         self._sondear()
-        raiz.after(100, self._atender)
+        self.raiz.after(100, self._atender)
+
+    def _franja(self):
+        franja = self.tk.Canvas(self.raiz, height=8, highlightthickness=0, bd=0, bg=C["muro"])
+        franja.pack(fill="x", side="top")
+        franja.bind("<Configure>", lambda e: self._barras(franja, e.width))
+
+    # --- politica de privacidad: aceptarla autoriza el aviso anonimo; sin aceptarla no se instala
+    def _politica(self):
+        tk = self.tk
+        f = ("TkDefaultFont",)
+        marco = tk.Frame(self.raiz, bg=C["muro"], padx=32, pady=24)
+        marco.pack(fill="both", expand=True)
+        self.marco_politica = marco
+        tk.Label(marco, text="Antes de empezar", font=f + (22, "bold"), bg=C["muro"], fg=C["tinta"], anchor="w").pack(fill="x")
+        tk.Label(marco, text="Política de privacidad de USBTV Instalador", font=f + (12,), bg=C["muro"], fg=C["tinta2"],
+                 anchor="w").pack(fill="x", pady=(2, 12))
+        caja = tk.Frame(marco, bg=C["muro2"], highlightthickness=1, highlightbackground=C["linea"])
+        caja.pack(fill="both", expand=True)
+        barra = tk.Scrollbar(caja)
+        barra.pack(side="right", fill="y")
+        texto = tk.Text(caja, wrap="word", height=12, bd=0, padx=14, pady=10, bg=C["muro2"], fg=C["tinta"],
+                        font=f + (12,), yscrollcommand=barra.set, highlightthickness=0)
+        texto.insert("1.0", TEXTO_POLITICA)
+        texto.config(state="disabled")
+        texto.pack(side="left", fill="both", expand=True)
+        barra.config(command=texto.yview)
+        enlace = tk.Label(marco, text="Leer la política completa en app.usbtv.win", font=f + (11, "underline"),
+                          bg=C["muro"], fg=C["tinta2"], cursor="hand2", anchor="w")
+        enlace.pack(fill="x", pady=(8, 0))
+        enlace.bind("<Button-1>", lambda e: webbrowser.open(POLITICA_URL))
+        tk.Label(marco, text="Si pulsas Siguiente, aceptas esta política. Sin aceptarla no se puede preparar el pendrive.",
+                 font=f + (12,), bg=C["muro"], fg=C["tinta2"], anchor="w", justify="left", wraplength=490).pack(
+            fill="x", pady=(12, 0))
+        fila = tk.Frame(marco, bg=C["muro"])
+        fila.pack(fill="x", pady=(16, 0))
+        self.boton_siguiente = Boton(fila, "Siguiente", self._aceptar)
+        self.boton_siguiente.marco.pack(side="left")
+        Boton(fila, "No acepto", self._rechazar, primario=False).marco.pack(side="left", padx=(12, 0))
+
+    def _aceptar(self):
+        self.aceptada = True
+        self.marco_politica.destroy()
+        self._empezar()
+
+    def _rechazar(self):
+        from tkinter import messagebox
+        messagebox.showinfo("USBTV Instalador", "Sin aceptar la política no se puede preparar el pendrive. "
+                            "No se tocó ningún disco.", parent=self.raiz)
+        self.raiz.destroy()
 
     # --- interfaz
     def _construir(self):
         tk = self.tk
         f = ("TkDefaultFont",)
-        franja = tk.Canvas(self.raiz, height=8, highlightthickness=0, bd=0, bg=C["muro"])
-        franja.pack(fill="x")
-        franja.bind("<Configure>", lambda e: self._barras(franja, e.width))
         cuerpo = tk.Frame(self.raiz, bg=C["muro"], padx=32, pady=24)
         cuerpo.pack(fill="both", expand=True)
         self.cuerpo = cuerpo
@@ -183,11 +239,6 @@ class App:
         self.estado.pack(fill="x", pady=(18, 6))
         self.barra = tk.Canvas(cuerpo, height=10, highlightthickness=1, highlightbackground=C["linea"], bd=0, bg=C["muro2"])
         self.barra.pack(fill="x")
-        self.avisar = tk.BooleanVar(value=True)
-        if aviso_uso is not None:
-            tk.Checkbutton(cuerpo, text=aviso_uso.TEXTO_CONSENTIMIENTO, variable=self.avisar, anchor="w", justify="left",
-                           wraplength=470, bg=C["muro"], fg=C["tinta2"], activebackground=C["muro"], selectcolor=C["muro"],
-                           font=f + (11,), highlightthickness=0).pack(fill="x", pady=(14, 0))
         self.boton = Boton(cuerpo, "Borrar y preparar", self._preparar)
         self.boton.pack(anchor="w", pady=(20, 0))
         pie = tk.Frame(self.raiz, bg=C["muro"], padx=32, pady=12)
@@ -293,7 +344,7 @@ class App:
             return
         self.ocupado = True
         self.boton.habilitar(False, "Preparando…")
-        threading.Thread(target=self._trabajo, args=(d, bool(self.avisar.get())), daemon=True).start()
+        threading.Thread(target=self._trabajo, args=(d, self.aceptada), daemon=True).start()
 
     def _avance(self, fase, hecho=0, total=0, **_):
         self.q.put(("avance", (fase, hecho, total)))
@@ -317,11 +368,12 @@ class App:
             self.q.put(("fin", (False, f"error inesperado: {e}")))
 
     def _aviso(self, d, avisar):
-        """Aviso opcional y anonimo (nunca falla) y, en macOS, expulsar el pendrive despues."""
+        """Aviso anonimo autorizado al aceptar la politica (nunca falla) y, en macOS, expulsar el pendrive despues."""
         if aviso_uso is not None and avisar:
             mac = sys.platform == "darwin"
             aviso_uso.enviar(self.man.get("modelo", ""), self.man.get("release") or self.man.get("version", ""),
-                             origen="app-macos" if mac else "app-windows", disco=d["path"] if mac else None)
+                             origen="app-macos" if mac else "app-windows", disco=d["path"] if mac else None,
+                             consentimiento=True)
         if sys.platform == "darwin":
             G.expulsar_mac(os.path.basename(d["path"]))
 
@@ -372,8 +424,12 @@ def ventana(discos_simulados=None, cerrar_en=None, log=None):
     raiz = tk.Tk()
     app = App(raiz, discos_simulados)
     if cerrar_en:
+        politica = not app.aceptada
+        if politica:  # la prueba acepta la politica a mitad de camino para ver las dos pantallas
+            raiz.after(int(cerrar_en * 400), app._aceptar)
+
         def fin():
-            registrar(log, json.dumps({"gui": "ok", "aptos": [d["path"] for d in app.aptos],
+            registrar(log, json.dumps({"gui": "ok", "politica": politica, "aptos": [d["path"] for d in app.aptos],
                                        "tk": raiz.tk.eval("info patchlevel")}))
             raiz.destroy()
         raiz.after(int(cerrar_en * 1000), fin)
