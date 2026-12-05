@@ -93,6 +93,15 @@ class H(http.server.SimpleHTTPRequestHandler):
         if path == "/" and host == "app.usbtv.win":
             self.path = "/plataforma.html" + ("?" + u.query if u.query else "")
             return super().send_head()
+        if path == "/api/contadores":
+            # imita la API de Pages Functions con una MUESTRA marcada (tests/fixtures); produccion lee D1
+            b = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "contadores.muestra.json"), "rb").read()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(b)))
+            self.end_headers()
+            import io
+            return io.BytesIO(b)
         if path in REDIRECTS:
             loc, code = REDIRECTS[path]
             return self._redirect(loc, code)

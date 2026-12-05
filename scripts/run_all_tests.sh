@@ -21,6 +21,7 @@ step() { echo; echo "===== $1 ====="; }
   step "[SIMULADA] instalador USBTV OS (proteccion de disco, confirmacion, verificacion)"; (cd tests/installer && python3 -m unittest -v test_installer.py) 2>&1 || fails=$((fails+1))
   step "[SIMULADA] asistente Preparar USB (macOS diskutil simulado, descompresion, eleccion y confirmacion)"; (cd tests/installer && python3 -m unittest -v test_preparar.py) 2>&1 || fails=$((fails+1))
   step "[SIMULADA] USBTV Installer con interfaz grafica (motor, firmas Ed25519, servidor local)"; (cd tests/installer && python3 -m unittest -v test_installer_gui.py) 2>&1 || fails=$((fails+1))
+  step "[SIMULADA] aviso anonimo de pendrive preparado (sitio y pendrive simulados)"; (cd tests/installer && python3 -m unittest -v test_aviso_uso.py) 2>&1 || fails=$((fails+1))
   step "[SIMULADA] Hello World web en Chromium de escritorio"
   if command -v node >/dev/null; then (cd /tmp && NODE_PATH="$(npm root -g)" node "$OLDPWD/tests/html/test_tizen_hello.js") || fails=$((fails+1)); else echo "OMITIDA: falta node+playwright"; fi
   step "[SIMULADA] app ReSmart TV (Tizen y webOS) en Chromium de escritorio, reproductor HTML5"

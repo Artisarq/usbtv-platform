@@ -38,7 +38,7 @@ const BEACON = /cloudflareinsights/;
     const op = await p.evaluate(() => getComputedStyle(document.querySelector('.e-captura')).opacity);
     check(t + ': paso 6 muestra la pantalla de USBTV OS', Number(op) > 0.9, op);
     const txt = await p.textContent('#instalar');
-    check(t + ': dice que el arranque en un TV real aún no se logra', /Aún no logrado en un TV real/.test(txt) && /emulación/.test(txt));
+    check(t + ': dice que los pasos 4 a 6 están en implementación y la captura es de emulación', /En proceso de implementación/.test(txt) && /emulación/.test(txt));
     const sw = await p.evaluate(() => document.documentElement.scrollWidth);
     check(t + ': sin desborde horizontal', sw <= vp.width, sw);
     check(t + ': sin errores de JavaScript propios', errs.length === 0, errs.slice(0, 3));

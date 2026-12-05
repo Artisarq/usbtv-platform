@@ -1,0 +1,4 @@
+{"muestra": "DATOS DE PRUEBA de tests/serve.py, no de produccion", "usb_preparados": 3, "usb_preparados_por_so": {"macos": 2, "windows": 1},
+ "tv_recuperados": 1, "arranques_descartados": {"emulacion": 2, "pc_fisico": 0, "placa_desarrollo": 0},
+ "modelos": [{"modelo_id": "samsung-un28f4000-piloto", "preparados": 2, "tv_recuperados": 1}, {"modelo_id": "otro", "preparados": 1, "tv_recuperados": 0}],
+ "desde": "2026-12-05T00:00:00Z", "nota": "muestra"}

@@ -157,6 +157,8 @@
       : "Se copiarán los archivos de prueba a " + st.destino + " (sin formatear) y se comprobará cada uno.";
     mostrar("caja-experimental", p.experimental);
     $("acepto-experimental").checked = false;
+    // el aviso anonimo solo aplica a pendrives con USBTV OS grabado (no a la copia de archivos)
+    mostrar("caja-aviso", disco);
     $("texto-experimental").textContent = "Entiendo que es una prueba experimental: " + p.motivo + ".";
     $("etiqueta-confirmacion").textContent = "Para continuar escribe exactamente: " + esperado();
     $("confirmacion").value = "";
@@ -177,10 +179,11 @@
     error("");
     $("preparar").disabled = true;
     api("preparar", { id: st.modelo, destino: st.destino, confirmacion: $("confirmacion").value.trim(),
-                      acepto_experimental: $("acepto-experimental").checked })
+                      acepto_experimental: $("acepto-experimental").checked, avisar: disco_y_aviso() })
       .then(function () { mostrar("paso-progreso", true); vaciar($("resultado")); seguir(); })
       .catch(function (e) { error(e.message); validar(); });
   });
+  function disco_y_aviso() { return st.discos.modo === "disco" && $("avisar").checked; }
   function seguir() {
     api("progreso").then(function (t) {
       $("estado-trabajo").textContent = t.estado === "trabajando" ? "Preparando… no desconectes el pendrive." : t.estado === "listo" ? "Terminado." : "Detenido.";
@@ -193,6 +196,7 @@
         c.appendChild(el("p", {}, [estado("compatible_verificado", "Verificación " + res.verificacion), res.simulacion ? "Simulación: se escribió en un archivo, no en un pendrive." : "Se releyó y coincide."]));
         c.appendChild(el("h3", { texto: "Tus instrucciones" }));
         c.appendChild(el("pre", { texto: res.instrucciones }));
+        if (res.aviso) c.appendChild(el("p", { "class": "nota", texto: res.aviso.enviado ? "Aviso anónimo enviado: este pendrive ya cuenta en usbtv.win." : "Aviso a usbtv.win: " + res.aviso.detalle + "." }));
         if (res.archivo_instrucciones) c.appendChild(el("p", { "class": "nota" }, ["Guardadas en ", el("code", { texto: res.archivo_instrucciones })]));
       } else {
         c.appendChild(el("p", { "class": "error", texto: "No se completó: " + (res.error || "error desconocido") }));

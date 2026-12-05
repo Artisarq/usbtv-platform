@@ -27,6 +27,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 CREADOR = os.path.dirname(AQUI)                      # carpeta usb-creator
 sys.path.insert(0, CREADOR)
 import usbtv_installer as I          # noqa: E402
+import aviso_uso                     # noqa: E402
 import resmart_creator as RC         # noqa: E402
 import ed25519_puro                  # noqa: E402
 
@@ -176,7 +177,7 @@ class Motor:
         return {"modo": "ninguno", "aptos": [], "excluidos": [], "simulacion": bool(self.simulacion)}
 
     # ------------------------------------------------------------ preparar (en un hilo; la interfaz consulta progreso)
-    def iniciar(self, model_id, destino, confirmacion, acepto_experimental=False, imagen=None):
+    def iniciar(self, model_id, destino, confirmacion, acepto_experimental=False, imagen=None, avisar=True):
         with self._lock:
             if self.trabajo["estado"] == "trabajando":
                 raise I.Bloqueo("ya hay una preparacion en curso")
@@ -201,7 +202,8 @@ class Motor:
                     raise I.Bloqueo(f"{destino} no esta entre las unidades aptas")
                 if (confirmacion or "").strip().upper() != "COPIAR":
                     raise I.Bloqueo("confirmacion incorrecta: escriba COPIAR")
-            self.trabajo = {"estado": "trabajando", "pasos": [], "resultado": None, "modelo": model_id}
+            self.trabajo = {"estado": "trabajando", "pasos": [], "resultado": None, "modelo": model_id,
+                            "avisar": bool(avisar)}
         t = threading.Thread(target=self._ejecutar, args=(model_id, plan, destino, confirmacion, imagen), daemon=True)
         t.start()
         return self.trabajo
@@ -213,6 +215,7 @@ class Motor:
         try:
             if plan["tipo"] == "imagen" and sys.platform == "win32" and not self.simulacion:
                 self.trabajo["resultado"] = self._rufus(model_id, imagen)
+                self._avisar_rufus(model_id)
                 self.trabajo["estado"] = "listo"
                 return
             if plan["tipo"] == "imagen":
@@ -229,6 +232,8 @@ class Motor:
                                out=self._paso, info_discos=info, macos_experimental=sys.platform == "darwin")
                 self.trabajo["resultado"] = {"ok": True, "verificacion": rep["verificacion"], "sha256": rep["sha256_leido"],
                                              "simulacion": bool(archivo), "instrucciones": self.instrucciones(model_id)}
+                if not archivo:
+                    self._avisar(model_id, destino)
             else:
                 m = self.modelos[model_id]
                 man = RC.prepare(m, destino, [], "vfat" if self.simulacion else _fs_de(destino),
@@ -244,6 +249,30 @@ class Motor:
         except (I.Bloqueo, RC.CreatorError, OSError, subprocess.CalledProcessError) as e:
             self._paso("DETENIDO: " + str(e))
             self.trabajo.update(estado="error", resultado={"ok": False, "error": str(e)})
+
+    # ------------------------------------------------------------ aviso anonimo (contador de USB preparados)
+    def _avisar(self, model_id, disco):
+        """Solo pendrives con USBTV OS grabado y verificado, nunca en simulacion, y solo con la casilla marcada."""
+        if not self.trabajo.get("avisar") or self.simulacion:
+            self.trabajo["resultado"]["aviso"] = {"enviado": False, "detalle": "aviso desactivado"}
+            return
+        r = aviso_uso.enviar(model_id, self.manifiesto.get("release", ""), origen="installer_gui", disco=disco)
+        r.pop("registro", None)
+        self.trabajo["resultado"]["aviso"] = r
+        self._paso("aviso anonimo a usbtv.win: " + ("enviado" if r["enviado"] else r["detalle"])
+                   + ("; registro dejado en el pendrive" if r.get("pendrive") else "; no se encontro USBTV_BOOT"))
+
+    def _avisar_rufus(self, model_id):
+        if not self.trabajo.get("avisar"):
+            return
+        reg = aviso_uso.nuevo_registro(model_id, self.manifiesto.get("release", ""), "installer_gui")
+        self.trabajo["resultado"]["aviso"] = {"enviado": False, "detalle": "se enviara cuando Rufus termine"}
+
+        def esperar():
+            r = aviso_uso.marcar_y_avisar(reg, espera=1800)
+            self.trabajo["resultado"]["aviso"] = r
+            self._paso("aviso anonimo a usbtv.win: " + ("enviado" if r["enviado"] else r["detalle"]))
+        threading.Thread(target=esperar, daemon=True).start()
 
     def _rufus(self, model_id, imagen=None):
         """Windows: Rufus no se puede automatizar por linea de comandos (solo -i preselecciona la imagen).
