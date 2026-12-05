@@ -2357,6 +2357,75 @@
    ],
    "minimo_0_4_1": 17,
    "nota": "La descarga pública desde GitHub Releases queda disponible cuando se ejecuta publicar-imagen.yml."
+  },
+  {
+   "id": "notbrowser-escritorio",
+   "modulo": "web",
+   "nombre": "Escritorio NotBrowser",
+   "descripcion": "Escritorio web local con ventanas, barra de tareas, foco y teclado en pantalla, dentro de una app Android.",
+   "beneficio": "Usar la TV como un escritorio con el control remoto.",
+   "version": "1.0.0-alpha.1",
+   "estado": "desarrollo",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [
+    {
+     "prueba": "escritorio",
+     "ruta": "evidence/notbrowser/desktop/resultados.json"
+    },
+    {
+     "prueba": "qemu",
+     "ruta": "evidence/notbrowser/qemu/corrida-1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": "Componente NotBrowser 1.0.0-alpha.1 probado en una imagen derivada (QEMU, sin KVM). La imagen publicada 1.0.0-alpha.1 NO lo incluye; queda en desarrollo hasta publicar una imagen que lo contenga. Sin prueba en TV real."
+  },
+  {
+   "id": "notbrowser-navegacion",
+   "modulo": "web",
+   "nombre": "Navegación web real",
+   "descripcion": "Cada ventana es un WebView del sistema aislado del escritorio: atrás, adelante, recargar, marcadores, historial y descargas con consentimiento.",
+   "beneficio": "Abrir sitios reales sin instalar un navegador.",
+   "version": "1.0.0-alpha.1",
+   "estado": "desarrollo",
+   "dependencias": [
+    "notbrowser-escritorio"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [
+    {
+     "prueba": "escritorio",
+     "ruta": "evidence/notbrowser/desktop/resultados.json"
+    },
+    {
+     "prueba": "qemu",
+     "ruta": "evidence/notbrowser/qemu/corrida-1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": "Componente NotBrowser 1.0.0-alpha.1 probado en una imagen derivada (QEMU, sin KVM). La imagen publicada 1.0.0-alpha.1 NO lo incluye; queda en desarrollo hasta publicar una imagen que lo contenga. Sin prueba en TV real."
+  },
+  {
+   "id": "notbrowser-mi-pc",
+   "modulo": "web",
+   "nombre": "MI PC con Google Drive",
+   "descripcion": "Acceso a Google Drive con OAuth oficial de Google (código de dispositivo o PKCE). Necesita el cliente OAuth gratuito del propietario.",
+   "beneficio": "Ver archivos propios de Drive en la TV.",
+   "version": "1.0.0-alpha.1",
+   "estado": "desarrollo",
+   "dependencias": [
+    "notbrowser-escritorio"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [
+    {
+     "prueba": "oauth-jvm",
+     "ruta": "evidence/notbrowser/oauth-jvm.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": "Componente NotBrowser 1.0.0-alpha.1 probado en una imagen derivada (QEMU, sin KVM). La imagen publicada 1.0.0-alpha.1 NO lo incluye; queda en desarrollo hasta publicar una imagen que lo contenga. Sin prueba en TV real."
   }
  ]
 }

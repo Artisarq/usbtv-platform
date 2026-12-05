@@ -85,7 +85,13 @@ class TestEspecificacion(unittest.TestCase):
         self.assertEqual(sorted(o["entregables_notbrowser"]), [f"D{n}" for n in range(66, 73)])
         self.assertNotIn("/Users/", (ROOT / "governance" / "fuentes" / "O03.md").read_text())
         rf = json.loads((ROOT / "governance" / "registros" / "FUNCTIONAL_REQUIREMENTS.json").read_text())["filas"]
-        self.assertTrue(all(x["estado"] == "no auditado" for x in rf))
+        # Estado inicial "no auditado" (§146); solo cambia a un estado de E01 §13 y con evidencia registrada.
+        estados = {"no auditado", "No iniciado", "En investigación", "En implementación", "En pruebas", "En corrección",
+                   "En integración", "En auditoría", "Bloqueado con evidencia", "Aprobado", "Publicado", "Verificado en producción"}
+        for x in rf:
+            self.assertIn(x["estado"], estados, x["ID"])
+            if x["estado"] != "no auditado":
+                self.assertTrue(x.get("evidencia"), x["ID"])
         self.assertIn("Congelamiento de la directiva hasta producción", (ROOT / "USBTV_MASTER_DIRECTIVE.md").read_text())
 
     def test_matriz_r001_r050(self):

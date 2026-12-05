@@ -73,8 +73,8 @@
    "Fórmula o medición": "P95 segundos launcher a escritorio",
    "Meta": "≤5 s laboratorio referencia",
    "Frecuencia": "Por build",
-   "valor": null,
-   "fecha_utc": null
+   "valor": "p95 10303 ms (QEMU TCG sin KVM, 20 aperturas en frío; meta ≤5 s no cumplida en este laboratorio)",
+   "fecha_utc": "2026-12-05T17:39:39+00:00"
   },
   {
    "ID": "KPI009",
@@ -118,8 +118,8 @@
    "Fórmula o medición": "Pico MiB por perfil",
    "Meta": "Dentro presupuesto congelado",
    "Frecuencia": "Por build",
-   "valor": null,
-   "fecha_utc": null
+   "valor": "TOTAL PSS:   116822            TOTAL RSS:   278520      TOTAL SWAP (KB):        0 · app NotBrowser en QEMU, perfil tv-estandar (presupuesto 350 MiB)",
+   "fecha_utc": "2026-12-05T17:59:31+00:00"
   },
   {
    "ID": "KPI014",

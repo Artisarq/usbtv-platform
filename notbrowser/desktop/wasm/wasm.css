@@ -1,0 +1,5 @@
+body { margin: 0; background: #000; color: #F1F0EA; font: 16px/1.4 system-ui, sans-serif; }
+#estado, #medidas { margin: 4px 8px; font-size: 14px; color: #ABACA4; }
+#screen_container { margin: 0 8px; }
+#texto { white-space: pre; font: 14px/14px ui-monospace, "Roboto Mono", monospace; color: #E6E6E1; }
+#lienzo { display: none; }

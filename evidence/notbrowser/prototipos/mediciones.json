@@ -1,0 +1,85 @@
+{
+  "fecha": "2026-12-05T17:33:00.933Z",
+  "tipo_evidencia": "laboratorio (Chromium headless x86_64, contenedor 4 vCPU); no Android ni TV",
+  "repeticiones": 5,
+  "chromium": "158.0.8127.88",
+  "prototipos": {
+    "escritorio_web": {
+      "inicio_ms": {
+        "p50": 62,
+        "p95": 67,
+        "muestras": [
+          62,
+          53,
+          67,
+          67,
+          62
+        ]
+      },
+      "rss_extra_mib": {
+        "p50": 37.4,
+        "max": 37.5
+      },
+      "cpu_pct_10s": {
+        "p50": 0,
+        "max": 0.1
+      }
+    },
+    "wasm_v86": {
+      "inicio_ms": {
+        "p50": 296,
+        "p95": 305,
+        "muestras": [
+          291,
+          296,
+          297,
+          305,
+          291
+        ]
+      },
+      "rss_extra_mib": {
+        "p50": 97.1,
+        "max": 97.9
+      },
+      "cpu_pct_10s": {
+        "p50": 100.4,
+        "max": 100.9
+      }
+    },
+    "hibrido": {
+      "inicio_ms": {
+        "p50": 61,
+        "p95": 63,
+        "muestras": [
+          61,
+          53,
+          61,
+          57,
+          63
+        ]
+      },
+      "rss_extra_mib": {
+        "p50": 118.1,
+        "max": 119.7
+      },
+      "cpu_pct_10s": {
+        "p50": 100.5,
+        "max": 101.1
+      },
+      "rss_tras_detener_mib": {
+        "p50": 95.8
+      }
+    }
+  },
+  "hibrido_invitado_ms": [
+    351,
+    350,
+    338,
+    337,
+    380
+  ],
+  "tamanos_bytes": {
+    "escritorio": 88096,
+    "wasm": 2525867
+  }
+}

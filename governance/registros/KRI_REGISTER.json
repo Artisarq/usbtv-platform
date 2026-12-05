@@ -73,8 +73,8 @@
    "Medición": "Captura de contraseña o token expuesto",
    "Alerta / crítico": "0 / ≥1",
    "Acción obligatoria": "Deshabilitar conexión afectada y revocar",
-   "valor": null,
-   "fecha_utc": null
+   "valor": "0 (N10 en QEMU, TNF004 en JVM)",
+   "fecha_utc": "2026-12-05T17:59:31+00:00"
   },
   {
    "ID": "KRI009",
@@ -82,8 +82,8 @@
    "Medición": "Ámbitos sin justificación",
    "Alerta / crítico": "0 / ≥1",
    "Acción obligatoria": "Reducir ámbitos y revisar consentimiento",
-   "valor": null,
-   "fecha_utc": null
+   "valor": "0 ámbitos sin justificación (drive.file + openid + email)",
+   "fecha_utc": "2026-12-05T17:59:31+00:00"
   },
   {
    "ID": "KRI010",

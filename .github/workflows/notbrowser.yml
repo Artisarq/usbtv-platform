@@ -1,0 +1,48 @@
+name: NotBrowser - pruebas de escritorio, OAuth y APK
+# Evidencia de DESARROLLO: escritorio en Chromium con anfitrión simulado, adaptador OAuth/Drive en la JVM contra un
+# servidor local que imita a Google, y compilación del APK (sin cliente OAuth ni secretos). La prueba en Android
+# (QEMU) está en usbtv-os-alpha.yml (T21) y en notbrowser/tests/test_notbrowser_qemu.py.
+on:
+  push:
+    paths: ['notbrowser/**', '.github/workflows/notbrowser.yml']
+  pull_request:
+    paths: ['notbrowser/**', '.github/workflows/notbrowser.yml']
+  workflow_dispatch: {}
+permissions: { contents: read }
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Dependencias
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Componentes Wasm verificados por SHA-256
+        run: python3 notbrowser/wasm-guest/fetch_v86.py
+      - name: Escritorio (Chromium + anfitrión simulado)
+        run: node notbrowser/tests/test_desktop.js "$RUNNER_TEMP/escritorio"
+      - name: APK sin SDK de Google (claves efímeras)
+        run: |
+          set -euo pipefail
+          P=$(openssl rand -hex 16)
+          python3 notbrowser/android/build_notbrowser.py --tools "$RUNNER_TEMP/tools" --keystore "$RUNNER_TEMP/efimera.jks" --storepass "$P" --out "$RUNNER_TEMP/NotBrowser.apk"
+          rm -f "$RUNNER_TEMP/efimera.jks"
+      - name: OAuth y Drive en la JVM (servidor local simulado)
+        run: |
+          set -euo pipefail
+          AJ=$(ls "$RUNNER_TEMP"/tools/android-all-*.jar)
+          mkdir -p "$RUNNER_TEMP/cls"
+          javac -nowarn -encoding UTF-8 --release 8 -cp "$AJ" -d "$RUNNER_TEMP/cls" $(find notbrowser/android/src/win/usbtv/notbrowser/oauth -name '*.java')
+          javac -nowarn -encoding UTF-8 -cp "$AJ:$RUNNER_TEMP/cls" -d "$RUNNER_TEMP/cls" notbrowser/android/test/OAuthTest.java
+          java -Dfile.encoding=UTF-8 -cp "$AJ:$RUNNER_TEMP/cls" OAuthTest "$RUNNER_TEMP/escritorio/oauth-jvm.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: notbrowser-evidencia-desarrollo
+          retention-days: 14
+          path: ${{ runner.temp }}/escritorio/

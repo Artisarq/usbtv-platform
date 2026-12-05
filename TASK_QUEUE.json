@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28T14:53:54+00:00",
+ "actualizado": "2026-12-05T18:15:00+00:00",
  "estados_permitidos": [
   "Pendiente",
   "En ejecucion",
@@ -160,6 +160,19 @@
    "proxima_accion": "Clasificar condiciones reales de cada fuente",
    "motivo_bloqueo": null,
    "criterio_aceptacion": "Listas con canales verificados o justificacion documentada"
+  },
+  {
+   "id": "T12",
+   "componente": "notbrowser",
+   "objetivo": "NotBrowser dentro de USBTV OS (secciones 136-151, R076-R085)",
+   "dependencias": [],
+   "estado": "En pruebas",
+   "evidencia": "evidence/notbrowser/",
+   "resultado": "Escritorio 40/40 (Chromium), OAuth JVM 20/20, QEMU en imagen derivada; ver evidence/notbrowser/qemu/",
+   "ultima_ejecucion": "2026-12-05T18:15:00+00:00",
+   "proxima_accion": "Cliente OAuth de Google (B-NB01) y prueba en TV real",
+   "motivo_bloqueo": "MI PC con Drive real depende del cliente OAuth del propietario (B-NB01)",
+   "criterio_aceptacion": "R076-R085 cumplidos con evidencia en hardware real"
   }
  ]
 }

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "fijado": "2026-12-05",
+  "nota": "Presupuestos fijados ANTES de las pruebas (sección 142, RNF023). La selección automática usa la RAM total que informa Android. Ningún perfil de televisor físico está verificado: los perfiles tv-* son presupuestos de diseño, no compatibilidad certificada.",
+  "perfiles": [
+    {
+      "id": "laboratorio-x86_64",
+      "nombre": "Laboratorio (PC x86_64 emulado)",
+      "tipo": "laboratorio",
+      "ram_min_mib": 3072,
+      "max_ventanas": 6,
+      "superficies_vivas": 3,
+      "presupuesto_mib": 600,
+      "descarga_max_mib": 512,
+      "wasm": "evaluacion",
+      "wasm_mem_mib": 64,
+      "modo_liviano_forzado": false
+    },
+    {
+      "id": "tv-estandar",
+      "nombre": "TV con 1,5 GiB o más",
+      "tipo": "fisico-diseno",
+      "ram_min_mib": 1536,
+      "max_ventanas": 4,
+      "superficies_vivas": 2,
+      "presupuesto_mib": 350,
+      "descarga_max_mib": 256,
+      "wasm": "deshabilitado",
+      "wasm_mem_mib": 0,
+      "modo_liviano_forzado": false
+    },
+    {
+      "id": "tv-ligero",
+      "nombre": "TV con 768 MiB a 1,5 GiB",
+      "tipo": "fisico-diseno",
+      "ram_min_mib": 768,
+      "max_ventanas": 2,
+      "superficies_vivas": 1,
+      "presupuesto_mib": 220,
+      "descarga_max_mib": 128,
+      "wasm": "deshabilitado",
+      "wasm_mem_mib": 0,
+      "modo_liviano_forzado": true
+    },
+    {
+      "id": "tv-nano",
+      "nombre": "TV con menos de 768 MiB",
+      "tipo": "fisico-diseno",
+      "ram_min_mib": 0,
+      "max_ventanas": 1,
+      "superficies_vivas": 1,
+      "presupuesto_mib": 160,
+      "descarga_max_mib": 64,
+      "wasm": "deshabilitado",
+      "wasm_mem_mib": 0,
+      "modo_liviano_forzado": true
+    }
+  ]
+}

@@ -9,6 +9,8 @@
 #   RELEASE: p. ej. 1.0.0-alpha.1 (la version del sistema es la parte antes del guion: 1.0.0)
 #   USBTV_NAME (opcional): nombre publico; por defecto "USBTV X.Y <Canal> — Edición de laboratorio"
 #   CHANNEL: alpha | beta | stable
+#   NOTBROWSER_APK (variable de entorno): APK de NotBrowser (componente 21, R076). Sin ella la imagen sale sin NotBrowser
+#   y el script lo advierte: una imagen asi NO cumple la directiva para 1.0 Alpha.
 # Requisitos (Ubuntu 24.04, root): e2fsprogs squashfs-tools mtools dosfstools syslinux syslinux-common fdisk zstd cpio python3
 set -euo pipefail
 BASE=$1; BASE_SHA=$2; APK=$3; MEDIA=$4; OUT=$5; REL=$6; CH=${7:-alpha}
@@ -42,6 +44,14 @@ S=$W/sys/system
 
 log "4. aplicar launcher, servicios y configuracion del repositorio"
 install -m 0644 "$APK" "$S/app/USBTVLauncher/USBTVLauncher.apk"
+if [ -n "${NOTBROWSER_APK:-}" ]; then
+  [ -f "$NOTBROWSER_APK" ] || { echo "NOTBROWSER_APK no existe: $NOTBROWSER_APK"; exit 1; }
+  install -d -m 0755 "$S/app/NotBrowser"
+  install -m 0644 "$NOTBROWSER_APK" "$S/app/NotBrowser/NotBrowser.apk"
+  echo "NotBrowser instalado en system/app/NotBrowser ($(sha256sum "$NOTBROWSER_APK" | cut -c1-16)...)"
+else
+  echo "AVISO: imagen sin NotBrowser (falta NOTBROWSER_APK): no cumple R076"
+fi
 install -m 0755 "$HERE/usbtv-bootok.sh" "$S/bin/usbtv-bootok.sh"
 install -m 0755 "$HERE/usbtv-devperm.sh" "$S/bin/usbtv-devperm.sh"
 # Congelador de apps de Android desactivado desde el arranque. Android 12 lo enciende por defecto antes de que
@@ -126,9 +136,11 @@ mke2fs -q -t ext4 -L USBTV -d "$W/part" -E root_owner=0:0 "$W/part.img" ${SZ}M
 (cd "$W" && bash "$HERE/mkusb.sh" "$OUT/$IMG" part.img "$W/vmlinuz" "$W/initrd.img" "$CMD")
 cp "$W/part/slots/a/system.img" "$OUT/system-$REL-$ARCH.sqfs"
 cp "$APK" "$OUT/USBTVLauncher-$REL.apk"
+NBSUM=""
+if [ -n "${NOTBROWSER_APK:-}" ]; then cp "$NOTBROWSER_APK" "$OUT/NotBrowser-$REL.apk"; NBSUM="NotBrowser-$REL.apk"; fi
 rm -rf "$W"
 log "8. compresion y SHA-256"
 zstd -q -f -T0 -12 "$OUT/$IMG" -o "$OUT/$IMG.zst"
-(cd "$OUT" && sha256sum "$IMG" "$IMG.zst" "system-$REL-$ARCH.sqfs" "USBTVLauncher-$REL.apk" > SHA256SUMS && cat SHA256SUMS)
+(cd "$OUT" && sha256sum "$IMG" "$IMG.zst" "system-$REL-$ARCH.sqfs" "USBTVLauncher-$REL.apk" $NBSUM > SHA256SUMS && cat SHA256SUMS)
 echo "BUILD=$BUILD" > "$OUT/build.env"
 echo "LISTO: $OUT/$IMG"

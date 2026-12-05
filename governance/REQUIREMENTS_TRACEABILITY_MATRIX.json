@@ -5,8 +5,8 @@
  "alcance": "R001–R050, R063–R075 y R076–R085 (R051–R062 se siguen en governance/requisitos_protegidos.json)",
  "metodo": "Criterios de aceptación de la directiva oficial O03 (idénticos a O01 y O02 para R001–R075). RF, HU y RNF de la Parte IV quedan en governance/registros/ con estado inicial no auditado, sin verificación individual todavía. Revisión del repositorio (rama main al 05-dic + PR 21), resultados de pruebas versionados, corridas de GitHub Actions y la release publicada. Cumplido = criterio de aceptación de la especificación satisfecho con evidencia; Parcial = hay implementación pero falta parte del criterio; Pendiente = no hay implementación o falta la prueba física. Emulación no cuenta como hardware real.",
  "resumen": {
-  "Pendiente": 20,
-  "Parcial": 42,
+  "Pendiente": 11,
+  "Parcial": 51,
   "Cumplido": 11
  },
  "resumen_hardware_real": "0 requisitos verificados en un TV físico",
@@ -889,10 +889,10 @@
    ],
    "fuente": "O03 §145",
    "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
-   "resultado": "Pendiente",
+   "resultado": "Parcial",
    "nivel": "desarrollo",
-   "evidencia": "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).",
-   "falta": "Implementar NotBrowser como app Android dentro de USBTV OS 1.0 Alpha (§136)."
+   "evidencia": "notbrowser/android (APK win.usbtv.notbrowser 1.0.0-alpha.1) instalado en /system/app por rebuild_from_base.sh; abierto desde el launcher (T21) y por intent en QEMU (N00-N01, evidence/notbrowser/qemu/). Emulación, no hardware.",
+   "falta": "Publicar una imagen que lo incluya y abrirlo en un TV no Smart real."
   },
   {
    "id": "R077",
@@ -903,10 +903,10 @@
    ],
    "fuente": "O03 §145",
    "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
-   "resultado": "Pendiente",
+   "resultado": "Parcial",
    "nivel": "desarrollo",
-   "evidencia": "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).",
-   "falta": "Escritorio funcional con ventanas, barra de tareas y foco (§141)."
+   "evidencia": "notbrowser/desktop: ventanas, barra de tareas, foco y teclado; 40/40 pruebas Playwright (evidence/notbrowser/desktop/resultados.json) y capturas QEMU.",
+   "falta": "Prueba en hardware real."
   },
   {
    "id": "R078",
@@ -917,10 +917,10 @@
    ],
    "fuente": "O03 §145",
    "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
-   "resultado": "Pendiente",
+   "resultado": "Parcial",
    "nivel": "desarrollo",
-   "evidencia": "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).",
-   "falta": "Icono MI PC con acceso a Google Drive, modo enlace y modo API (§139, §140)."
+   "evidencia": "Icono MI PC con estados (conectado, pendiente, sin configurar, error); modo enlace abierto en QEMU (N08); modo API Drive probado contra servidor simulado (evidence/notbrowser/oauth-jvm.json).",
+   "falta": "Conexión con Google Drive real: requiere el cliente OAuth del propietario (BLOCKERS B-NB01)."
   },
   {
    "id": "R079",
@@ -931,10 +931,10 @@
    ],
    "fuente": "O03 §145",
    "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
-   "resultado": "Pendiente",
+   "resultado": "Parcial",
    "nivel": "desarrollo",
-   "evidencia": "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).",
-   "falta": "OAuth 2.0 con PKCE en la interfaz oficial de Google y cliente OAuth gratuito registrado (§139)."
+   "evidencia": "GoogleOAuth.java: flujo de dispositivo de Google y loopback con PKCE S256 + state; vector RFC 7636 y 20/20 pruebas JVM contra servidor simulado; notbrowser/research/OAUTH_SEGURIDAD.md.",
+   "falta": "Cliente OAuth gratuito registrado por el propietario (B-NB01) y prueba con la interfaz oficial de Google."
   },
   {
    "id": "R080",
@@ -945,10 +945,10 @@
    ],
    "fuente": "O03 §145",
    "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
-   "resultado": "Pendiente",
+   "resultado": "Parcial",
    "nivel": "desarrollo",
-   "evidencia": "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).",
-   "falta": "Navegación real con WebView/navegador compatible, sin iframes arbitrarios (§138)."
+   "evidencia": "Cada ventana es un WebView del sistema (com.android.webview 125) sin iframes; navegación, atrás/adelante/recargar en QEMU (N02-N04).",
+   "falta": "Navegación a Internet desde un TV real."
   },
   {
    "id": "R081",
@@ -959,10 +959,10 @@
    ],
    "fuente": "O03 §145",
    "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
-   "resultado": "Pendiente",
+   "resultado": "Parcial",
    "nivel": "desarrollo",
-   "evidencia": "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).",
-   "falta": "Aislamiento de contenido externo y tokens en almacenamiento protegido (§140, §141)."
+   "evidencia": "WebView de contenido sin puente JS ni acceso a archivos, sin contenido mixto, tokens en bóveda AES-GCM del Android Keystore (TokenVault), registros redactados; N10 sin secretos en logcat.",
+   "falta": "Revisión de seguridad externa y prueba en hardware real."
   },
   {
    "id": "R082",
@@ -973,10 +973,10 @@
    ],
    "fuente": "O03 §145",
    "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
-   "resultado": "Pendiente",
+   "resultado": "Parcial",
    "nivel": "desarrollo",
-   "evidencia": "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).",
-   "falta": "Navegación con D-pad y control remoto (§141)."
+   "evidencia": "NBFocus (navegación espacial), teclas MENU/BACK/colores en NotBrowserActivity; pruebas D-pad en Chromium y teclas enviadas por QEMU.",
+   "falta": "Control remoto IR de un TV real."
   },
   {
    "id": "R083",
@@ -987,10 +987,10 @@
    ],
    "fuente": "O03 §145",
    "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
-   "resultado": "Pendiente",
+   "resultado": "Parcial",
    "nivel": "desarrollo",
-   "evidencia": "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).",
-   "falta": "Presupuesto de CPU/RAM por perfil medido (§142)."
+   "evidencia": "notbrowser/desktop/profiles.json con presupuestos por perfil; memoria medida en QEMU (N05) y suspensión ante memoria crítica (N06).",
+   "falta": "Medición en equipos físicos de cada perfil."
   },
   {
    "id": "R084",
@@ -1001,10 +1001,10 @@
    ],
    "fuente": "O03 §145",
    "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
-   "resultado": "Pendiente",
+   "resultado": "Parcial",
    "nivel": "investigacion",
-   "evidencia": "Sin prototipos comparativos.",
-   "falta": "Comparar escritorio web, emulación Wasm (v86) e híbrido con prototipos medidos (§137, §142)."
+   "evidencia": "notbrowser/research/WASM_PROTOTIPOS.md y evidence/notbrowser/prototipos/mediciones.json: escritorio web, v86 (Wasm) e híbrido medidos en Chromium de laboratorio (N=5).",
+   "falta": "Medición en Android/TV."
   },
   {
    "id": "R085",
@@ -1017,8 +1017,8 @@
    "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
    "resultado": "Parcial",
    "nivel": "proceso",
-   "evidencia": "governance/registros/: RF, HU, RNF, KPI y KRI importados con IDs estables y validados por la auditoría (A19).",
-   "falta": "Casos TF/TNF con pasos, resultado y evidencia; NOTBROWSER_ARCHITECTURE.md; integrar NotBrowser a G0–G11 (§151)."
+   "evidencia": "governance/registros/ RF/HU/RNF/KPI/KRI (A19); notbrowser/NOTBROWSER_ARCHITECTURE.md; RF097-RF136 con evidencia (notbrowser/tests/registrar_evidencias.py).",
+   "falta": "Casos TF/TNF con evidencia para todo el catálogo e integración en G0-G11."
   }
  ]
 }

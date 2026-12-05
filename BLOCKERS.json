@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28T13:06:22+00:00",
+ "actualizado": "2026-12-05T18:15:00+00:00",
  "bloqueos": [
   {
    "id": "B01",
@@ -39,6 +39,18 @@
    "accion": "Se resuelve al publicar el sitio (T05)",
    "estado": "abierto",
    "desde": "2026-11-28T13:06:22+00:00"
+  },
+  {
+   "id": "B-NB01",
+   "tarea": "T12",
+   "herramienta": "Google Cloud Console (fuera del alcance de la sesión)",
+   "operacion": "Crear un cliente OAuth 2.0 tipo 'TV y dispositivos de entrada limitada' para NotBrowser (MI PC → Google Drive)",
+   "recurso": "Proyecto de Google Cloud del propietario",
+   "permiso": "Cuenta de Google del propietario",
+   "mensaje": "NotBrowser muestra 'MI PC sin configurar' porque no existe notbrowser-oauth.json; la sesión no puede crear clientes OAuth en nombre del propietario.",
+   "accion": "Pasos en NOTBROWSER_ARCHITECTURE.md §7: crear el cliente (gratis), descargar el JSON como notbrowser-oauth.json y guardarlo en la carpeta USBTV del Mac (nunca en GitHub).",
+   "estado": "abierto",
+   "desde": "2026-12-05T18:15:00+00:00"
   }
  ]
 }

@@ -9,3 +9,6 @@
 {"ts": "2026-11-28T14:53:54+00:00", "tarea": "T10", "op": "prueba de video en QEMU", "resultado": "ok", "detalle": "imagen y colores iguales a la referencia; descarte por retraso 57-84 % en TCG"}
 {"ts": "2026-11-28T14:53:54+00:00", "tarea": "T10", "op": "build_image.sh 0.4.1", "resultado": "ok", "detalle": "usbtv-os-0.4.1-x86_64.img construida"}
 {"ts": "2026-11-28T14:53:54+00:00", "tarea": "T03", "op": "fusionar PR #1", "resultado": "no ejecutado", "detalle": "el modo automatico de la sesion bloqueo la fusion; se pide confirmacion"}
+{"ts": "2026-12-05T17:58:00+00:00", "tarea": "T12", "op": "test_notbrowser_qemu.py corrida 1", "resultado": "fallo", "detalle": "10/11; N08: Bridge.openExternal se llamaba a sí mismo (sombra de método en clase interna)"}
+{"ts": "2026-12-05T18:09:00+00:00", "tarea": "T12", "op": "test_notbrowser_qemu.py corrida 2", "resultado": "ok", "detalle": "11/11 con APK e7f22d8a e imagen derivada 613c51a0 (no publicada)"}
+{"ts": "2026-12-05T18:25:00+00:00", "tarea": "T12", "op": "registrar_evidencias.py + verificacion_r001_r050.py + audit_governance.py", "resultado": "ok", "detalle": "RF097-RF136: 32 En pruebas, 8 Bloqueado con evidencia; R076-R085 Parcial; auditoría 18 PASA, 0 FALLA, 1 NO_VERIFICABLE (A03 sin red)"}

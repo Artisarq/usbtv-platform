@@ -971,8 +971,8 @@
    "Criterio de aceptación verificable": "El icono abre un escritorio web real dentro de Android",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF097",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF098,TF128: PASA/PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N00,N01: PASA/PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF098",
@@ -981,8 +981,8 @@
    "Criterio de aceptación verificable": "Se muestran fondo, iconos, barra de tareas y reloj local",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF098",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF098: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N01: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF099",
@@ -991,8 +991,8 @@
    "Criterio de aceptación verificable": "El icono de computador abre acceso a Google Drive o conexión de cuenta",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF099",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF099: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N08: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF100",
@@ -1001,8 +1001,8 @@
    "Criterio de aceptación verificable": "El modal explica permisos y abre autenticación oficial en navegador compatible",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF100",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF100: PASA [evidence/notbrowser/desktop/resultados.json] · desarrollo (JVM + servidor que imita a Google) TF100: PASA [evidence/notbrowser/oauth-jvm.json] · Falta: prueba con Google real (cliente OAuth del propietario, BLOCKERS B-NB01)"
   },
   {
    "ID": "RF101",
@@ -1011,8 +1011,8 @@
    "Criterio de aceptación verificable": "Se retorna al escritorio sin token ni sesión nueva",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF101",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF101: PASA [evidence/notbrowser/desktop/resultados.json] · desarrollo (JVM + servidor que imita a Google) TF101,TF101b: PASA/PASA [evidence/notbrowser/oauth-jvm.json] · Falta: prueba con Google real (cliente OAuth del propietario, BLOCKERS B-NB01)"
   },
   {
    "ID": "RF102",
@@ -1021,8 +1021,8 @@
    "Criterio de aceptación verificable": "Se muestra identidad autorizada sin exponer token",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF102",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF102: PASA [evidence/notbrowser/desktop/resultados.json] · desarrollo (JVM + servidor que imita a Google) TF100: PASA [evidence/notbrowser/oauth-jvm.json] · Falta: prueba con Google real (cliente OAuth del propietario, BLOCKERS B-NB01)"
   },
   {
    "ID": "RF103",
@@ -1031,8 +1031,8 @@
    "Criterio de aceptación verificable": "Se abre la interfaz oficial o integración autorizada según capacidad",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF103",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF103: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N08: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: prueba con Google real (cliente OAuth del propietario, BLOCKERS B-NB01); navegador externo en el perfil"
   },
   {
    "ID": "RF104",
@@ -1041,8 +1041,8 @@
    "Criterio de aceptación verificable": "Con permiso explícito se listan archivos accesibles o se informa limitación",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF104",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF104: PASA [evidence/notbrowser/desktop/resultados.json] · desarrollo (JVM + servidor que imita a Google) TF104,TF104b: PASA/PASA [evidence/notbrowser/oauth-jvm.json] · Falta: prueba con Google real (cliente OAuth del propietario, BLOCKERS B-NB01)"
   },
   {
    "ID": "RF105",
@@ -1051,8 +1051,8 @@
    "Criterio de aceptación verificable": "La consulta devuelve resultados autorizados sin indexar datos ajenos",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF105",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF105: PASA [evidence/notbrowser/desktop/resultados.json] · desarrollo (JVM + servidor que imita a Google) TF105: PASA [evidence/notbrowser/oauth-jvm.json] · Falta: prueba con Google real (cliente OAuth del propietario, BLOCKERS B-NB01)"
   },
   {
    "ID": "RF106",
@@ -1061,8 +1061,8 @@
    "Criterio de aceptación verificable": "Se utiliza visor compatible o enlace oficial con manejo de errores",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF106",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF106: PASA [evidence/notbrowser/desktop/resultados.json] · desarrollo (JVM + servidor que imita a Google) TF106: PASA [evidence/notbrowser/oauth-jvm.json] · Falta: prueba con Google real (cliente OAuth del propietario, BLOCKERS B-NB01)"
   },
   {
    "ID": "RF107",
@@ -1071,8 +1071,8 @@
    "Criterio de aceptación verificable": "Se eliminan tokens locales y se revoca acceso cuando corresponda",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF107",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF107: PASA [evidence/notbrowser/desktop/resultados.json] · desarrollo (JVM + servidor que imita a Google) TF107: PASA [evidence/notbrowser/oauth-jvm.json] · Falta: prueba con Google real (cliente OAuth del propietario, BLOCKERS B-NB01)"
   },
   {
    "ID": "RF108",
@@ -1081,8 +1081,8 @@
    "Criterio de aceptación verificable": "La barra valida esquema y abre HTTPS mediante motor compatible",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF108",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF108: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N02: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: HTTPS a Internet desde el equipo; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF109",
@@ -1091,8 +1091,8 @@
    "Criterio de aceptación verificable": "El texto se envía al buscador configurado con codificación correcta",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF109",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF109: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: búsqueda real en Android con red a Internet; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF110",
@@ -1101,8 +1101,8 @@
    "Criterio de aceptación verificable": "Se restaura página anterior de la sesión",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF110",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF110: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N03: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF111",
@@ -1111,8 +1111,8 @@
    "Criterio de aceptación verificable": "Se recupera página siguiente cuando existe",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF111",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF111: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N03: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF112",
@@ -1121,8 +1121,8 @@
    "Criterio de aceptación verificable": "Se actualiza la página y se informa fallo de red",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF112",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF112: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N03: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF113",
@@ -1131,8 +1131,8 @@
    "Criterio de aceptación verificable": "Se crea ventana con foco y estado independiente",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF113",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF113: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N04: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF114",
@@ -1141,8 +1141,8 @@
    "Criterio de aceptación verificable": "La ventana permanece accesible desde barra de tareas",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF114",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF114: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: prueba en Android; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF115",
@@ -1151,8 +1151,8 @@
    "Criterio de aceptación verificable": "La ventana ocupa área útil sin ocultar controles esenciales",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF115",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF115: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: prueba en Android; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF116",
@@ -1161,8 +1161,8 @@
    "Criterio de aceptación verificable": "Se liberan recursos y se advierte pérdida de datos si procede",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF116",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF116: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N04: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF117",
@@ -1171,8 +1171,8 @@
    "Criterio de aceptación verificable": "El remoto permite alternar entre ventanas abiertas",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF117",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF117: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N04: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: control remoto real; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF118",
@@ -1181,8 +1181,8 @@
    "Criterio de aceptación verificable": "La URL y título persisten localmente",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF118",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF118: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: prueba en Android; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF119",
@@ -1191,8 +1191,8 @@
    "Criterio de aceptación verificable": "El marcador desaparece sin afectar otros",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF119",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF119: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: prueba en Android; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF120",
@@ -1201,8 +1201,8 @@
    "Criterio de aceptación verificable": "Se muestran visitas locales si el usuario habilitó historial",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF120",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF120: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: prueba en Android; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF121",
@@ -1211,8 +1211,8 @@
    "Criterio de aceptación verificable": "Se eliminan datos seleccionados y se confirma resultado",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF121",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF121: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: prueba en Android; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF122",
@@ -1221,8 +1221,8 @@
    "Criterio de aceptación verificable": "No se conserva historial local de esa sesión",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF122",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF122: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: prueba en Android; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF123",
@@ -1231,8 +1231,8 @@
    "Criterio de aceptación verificable": "Se muestran archivos descargados y estado real",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF123",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF123: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N09: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: guardar con el selector de Android en un equipo real; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF124",
@@ -1241,8 +1241,8 @@
    "Criterio de aceptación verificable": "Se detiene transferencia y se limpia archivo parcial según política",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF124",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF124: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: cancelación con transferencia real en Android; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF125",
@@ -1251,8 +1251,8 @@
    "Criterio de aceptación verificable": "Se utiliza selector Android y permiso limitado al archivo",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF125",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF125: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: selector de Android (DocumentsUI) probado en QEMU; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF126",
@@ -1261,8 +1261,8 @@
    "Criterio de aceptación verificable": "Se puede escribir URL y texto con remoto",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF126",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF126: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: control remoto real; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF127",
@@ -1271,8 +1271,8 @@
    "Criterio de aceptación verificable": "Las teclas y atajos declarados funcionan en dispositivo compatible",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF127",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF127: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N02,N03,N04: PASA/PASA/PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: teclado físico USB en un TV; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF128",
@@ -1281,8 +1281,8 @@
    "Criterio de aceptación verificable": "Se verifica selección y desplazamiento sin depender del mouse",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF128",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF128: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: mouse USB en Android; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF129",
@@ -1291,8 +1291,8 @@
    "Criterio de aceptación verificable": "Texto y controles siguen legibles a distancia",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF129",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF129: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: legibilidad a distancia en un TV; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF130",
@@ -1301,8 +1301,8 @@
    "Criterio de aceptación verificable": "Se limitan ventanas y recursos según perfil sin perder sesión",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF130",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF130: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: perfil liviano en un equipo con poca RAM; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF131",
@@ -1311,8 +1311,8 @@
    "Criterio de aceptación verificable": "Se cierra tarea afectada y se ofrece restauración segura",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF131",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF131: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N06: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: equipo con poca RAM; hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF132",
@@ -1321,8 +1321,8 @@
    "Criterio de aceptación verificable": "Se informa indisponibilidad y se conservan funciones locales",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF132",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF132: PASA [evidence/notbrowser/desktop/resultados.json] · emulación (Android 12 + WebView 125 en QEMU) N07: PASA [evidence/notbrowser/qemu/corrida-2/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF133",
@@ -1331,8 +1331,8 @@
    "Criterio de aceptación verificable": "Solo se habilita en perfil probado con imagen legal y límites de recursos",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF133",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF133,TF134: PASA/PASA [evidence/notbrowser/desktop/resultados.json] · Falta: Wasm dentro del WebView de Android; perfiles físicos deshabilitados por diseño"
   },
   {
    "ID": "RF134",
@@ -1341,8 +1341,8 @@
    "Criterio de aceptación verificable": "Se liberan memoria y CPU sin afectar Android",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF134",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF134: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: liberación de memoria medida en Android"
   },
   {
    "ID": "RF135",
@@ -1351,8 +1351,8 @@
    "Criterio de aceptación verificable": "Se explican almacenamiento, permisos y servicios externos",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF135",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF135: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF136",
@@ -1361,8 +1361,8 @@
    "Criterio de aceptación verificable": "Se restauran preferencias tras confirmación sin borrar Drive",
    "Origen": "S26–S32, N136–N145",
    "Prueba": "TF136",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "desarrollo (Chromium + anfitrión simulado) TF136: PASA [evidence/notbrowser/desktop/resultados.json] · Falta: hardware real (ningún TV ejecutó NotBrowser)"
   },
   {
    "ID": "RF137",

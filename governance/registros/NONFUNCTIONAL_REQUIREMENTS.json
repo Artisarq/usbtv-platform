@@ -41,8 +41,8 @@
    "Umbral / criterio": "0 contraseñas Google capturadas",
    "Método de verificación": "Inspeccionar formularios y tráfico de prueba",
    "Prueba": "TNF004",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "0 formularios de contraseña propios (TF099), sin tokens en DOM/localStorage (TF101, TF102), sin patrones de token en datos de la app ni en el registro en QEMU (N10). Falta: inspección de tráfico con Google real."
   },
   {
    "ID": "RNF005",
@@ -51,8 +51,8 @@
    "Umbral / criterio": "S256 y state verificados cuando aplique",
    "Método de verificación": "Simular callback alterado",
    "Prueba": "TNF005",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "S256 con vector del RFC 7636 y callback con state alterado rechazado (TNF005a-f, JVM) [evidence/notbrowser/oauth-jvm.json]. Aplica al flujo de escritorio; el flujo para TV no usa PKCE por definición de Google."
   },
   {
    "ID": "RNF006",
@@ -71,8 +71,8 @@
    "Umbral / criterio": "Solo ámbitos mínimos necesarios",
    "Método de verificación": "Revisar consentimiento y llamadas API",
    "Prueba": "TNF007",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "Solo openid, email y drive.file; ámbitos mayores rechazados en la configuración y en la respuesta (TNF007a-b, KRI009, JVM). Falta: revisar la pantalla de consentimiento real."
   },
   {
    "ID": "RNF008",
@@ -191,8 +191,8 @@
    "Umbral / criterio": "P95 ≤ 5 s en perfil de referencia de laboratorio",
    "Método de verificación": "Medir 20 aperturas frías",
    "Prueba": "TNF019",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En corrección",
+   "evidencia": "Medido en QEMU TCG sin aceleración (4 vCPU emuladas): 20 aperturas en frío, escritorio cargado p50=8868 ms, p95=10303 ms (umbral ≤5000 ms NO cumplido en este laboratorio). En Chromium del contenedor el escritorio está listo en p95=67 ms. Falta: medir en un laboratorio con KVM y en hardware."
   },
   {
    "ID": "RNF020",
@@ -231,8 +231,8 @@
    "Umbral / criterio": "Presupuesto por perfil fijado antes de pruebas",
    "Método de verificación": "Medir ventanas, navegación y cierre",
    "Prueba": "TNF023",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "Presupuesto por perfil fijado antes de las pruebas (notbrowser/desktop/profiles.json). QEMU con 1 página abierta: TOTAL PSS:   116822            TOTAL RSS:   278520      TOTAL SWAP (KB):        0 (perfil tv-estandar, presupuesto 350 MiB)."
   },
   {
    "ID": "RNF024",
@@ -241,8 +241,8 @@
    "Umbral / criterio": "No superar límite configurado por perfil",
    "Método de verificación": "Forzar agotamiento controlado",
    "Prueba": "TNF024",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "La memoria del invitado se limita por perfil (wasm_mem_mib); con memoria crítica la emulación se detiene (desktop.js). Medido en Chromium: 97 MiB con 32 MiB invitados [evidence/notbrowser/prototipos/mediciones.json]. Falta: agotamiento controlado dentro de Android."
   },
   {
    "ID": "RNF025",
@@ -461,8 +461,8 @@
    "Umbral / criterio": "0 reinicios del OS en prueba de límite NotBrowser",
    "Método de verificación": "Forzar límite y verificar escritorio",
    "Prueba": "TNF046",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "onTrimMemory RUNNING_CRITICAL en QEMU: páginas suspendidas, escritorio vivo y system_server con el mismo PID (N06)."
   },
   {
    "ID": "RNF047",

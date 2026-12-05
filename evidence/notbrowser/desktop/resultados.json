@@ -1,0 +1,209 @@
+{
+  "suite": "notbrowser-escritorio",
+  "tipo_evidencia": "desarrollo (Chromium + anfitrión simulado)",
+  "fecha": "2026-12-05T17:59:42.105Z",
+  "pasa": 40,
+  "falla": 0,
+  "resultados": [
+    {
+      "id": "TF098",
+      "name": "Escritorio con fondo, iconos, barra de tareas y reloj local",
+      "result": "PASA"
+    },
+    {
+      "id": "TF128",
+      "name": "Solo control remoto: abrir el navegador con flechas y OK",
+      "result": "PASA"
+    },
+    {
+      "id": "TF126",
+      "name": "Teclado virtual con D-pad escribe en la barra",
+      "result": "PASA"
+    },
+    {
+      "id": "TF108",
+      "name": "Navegar a URL: valida esquema y abre HTTPS en superficie nativa",
+      "result": "PASA"
+    },
+    {
+      "id": "TF109",
+      "name": "Buscar en web con codificación correcta",
+      "result": "PASA"
+    },
+    {
+      "id": "TF110",
+      "name": "Retroceder restaura la página anterior",
+      "result": "PASA"
+    },
+    {
+      "id": "TF111",
+      "name": "Avanzar recupera la página siguiente",
+      "result": "PASA"
+    },
+    {
+      "id": "TF112",
+      "name": "Recargar y error de red informado",
+      "result": "PASA"
+    },
+    {
+      "id": "TF118",
+      "name": "Guardar marcador persiste localmente",
+      "result": "PASA"
+    },
+    {
+      "id": "TF119",
+      "name": "Eliminar marcador sin afectar otros",
+      "result": "PASA"
+    },
+    {
+      "id": "TF120",
+      "name": "Consultar historial con visitas locales",
+      "result": "PASA"
+    },
+    {
+      "id": "TF121",
+      "name": "Borrar historial seleccionado y completo",
+      "result": "PASA"
+    },
+    {
+      "id": "TF122",
+      "name": "Ventana privada no guarda historial",
+      "result": "PASA"
+    },
+    {
+      "id": "TF113",
+      "name": "Nueva ventana con foco y estado independiente",
+      "result": "PASA"
+    },
+    {
+      "id": "TF114",
+      "name": "Minimizar: la ventana queda en la barra de tareas",
+      "result": "PASA"
+    },
+    {
+      "id": "TF115",
+      "name": "Maximizar ocupa el área útil sin ocultar la barra de tareas",
+      "result": "PASA"
+    },
+    {
+      "id": "TF117",
+      "name": "Cambiar ventana activa con el remoto (Menú)",
+      "result": "PASA"
+    },
+    {
+      "id": "TF116",
+      "name": "Cerrar ventana libera la superficie y advierte texto no enviado",
+      "result": "PASA"
+    },
+    {
+      "id": "TF127",
+      "name": "Atajos de teclado físico",
+      "result": "PASA"
+    },
+    {
+      "id": "TF130",
+      "name": "Modo liviano: limita ventanas y páginas activas según perfil",
+      "result": "PASA"
+    },
+    {
+      "id": "TF133",
+      "name": "Wasm deshabilitado en perfil de TV",
+      "result": "PASA"
+    },
+    {
+      "id": "TF131",
+      "name": "Recuperar tras falta de memoria: cierra la página y ofrece restauración",
+      "result": "PASA"
+    },
+    {
+      "id": "TF134",
+      "name": "Detener emulación Wasm libera el marco (perfil de laboratorio)",
+      "result": "PASA"
+    },
+    {
+      "id": "TF132",
+      "name": "Sin conexión: aviso y funciones locales disponibles",
+      "result": "PASA"
+    },
+    {
+      "id": "TF099",
+      "name": "MI PC abre modal propio de acceso a Google Drive",
+      "result": "PASA"
+    },
+    {
+      "id": "TF100",
+      "name": "Conectar muestra autorización oficial (código para google.com/device)",
+      "result": "PASA"
+    },
+    {
+      "id": "TF101",
+      "name": "Cancelar conexión vuelve sin token ni sesión",
+      "result": "PASA"
+    },
+    {
+      "id": "TF102",
+      "name": "Cuenta conectada visible sin exponer token",
+      "result": "PASA"
+    },
+    {
+      "id": "TF104",
+      "name": "Listar archivos Drive con limitación de permiso informada",
+      "result": "PASA"
+    },
+    {
+      "id": "TF105",
+      "name": "Buscar archivos Drive",
+      "result": "PASA"
+    },
+    {
+      "id": "TF106",
+      "name": "Abrir archivo Drive con visor compatible",
+      "result": "PASA"
+    },
+    {
+      "id": "TF107",
+      "name": "Desconectar Google pide confirmación y limpia la sesión",
+      "result": "PASA"
+    },
+    {
+      "id": "TF103",
+      "name": "Sin cliente OAuth: modo enlace oficial a drive.google.com, sin simular API",
+      "result": "PASA"
+    },
+    {
+      "id": "TF123",
+      "name": "Descarga con consentimiento y estado real",
+      "result": "PASA"
+    },
+    {
+      "id": "TF124",
+      "name": "Cancelar descarga",
+      "result": "PASA"
+    },
+    {
+      "id": "TF125",
+      "name": "Abrir archivo local con selector Android (separado de MI PC)",
+      "result": "PASA"
+    },
+    {
+      "id": "TF129",
+      "name": "Cambiar escala de interfaz",
+      "result": "PASA"
+    },
+    {
+      "id": "TF136",
+      "name": "Restablecer escritorio tras confirmación sin borrar marcadores ni Drive",
+      "result": "PASA"
+    },
+    {
+      "id": "TF135",
+      "name": "Privacidad explica almacenamiento, permisos y servicios",
+      "result": "PASA"
+    },
+    {
+      "id": "RNF-errores",
+      "name": "Sin errores de JavaScript en las sesiones",
+      "result": "PASA"
+    }
+  ]
+}

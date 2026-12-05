@@ -971,8 +971,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "El icono abre un escritorio web real dentro de Android",
    "RF / prueba": "RF097 / TF097",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF097 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU112",
@@ -981,8 +981,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se muestran fondo, iconos, barra de tareas y reloj local",
    "RF / prueba": "RF098 / TF098",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF098 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU113",
@@ -991,8 +991,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "El icono de computador abre acceso a Google Drive o conexión de cuenta",
    "RF / prueba": "RF099 / TF099",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF099 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU114",
@@ -1001,8 +1001,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "El modal explica permisos y abre autenticación oficial en navegador compatible",
    "RF / prueba": "RF100 / TF100",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "ver RF100 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU115",
@@ -1011,8 +1011,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se retorna al escritorio sin token ni sesión nueva",
    "RF / prueba": "RF101 / TF101",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "ver RF101 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU116",
@@ -1021,8 +1021,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se muestra identidad autorizada sin exponer token",
    "RF / prueba": "RF102 / TF102",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "ver RF102 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU117",
@@ -1031,8 +1031,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se abre la interfaz oficial o integración autorizada según capacidad",
    "RF / prueba": "RF103 / TF103",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "ver RF103 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU118",
@@ -1041,8 +1041,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Con permiso explícito se listan archivos accesibles o se informa limitación",
    "RF / prueba": "RF104 / TF104",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "ver RF104 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU119",
@@ -1051,8 +1051,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "La consulta devuelve resultados autorizados sin indexar datos ajenos",
    "RF / prueba": "RF105 / TF105",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "ver RF105 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU120",
@@ -1061,8 +1061,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se utiliza visor compatible o enlace oficial con manejo de errores",
    "RF / prueba": "RF106 / TF106",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "ver RF106 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU121",
@@ -1071,8 +1071,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se eliminan tokens locales y se revoca acceso cuando corresponda",
    "RF / prueba": "RF107 / TF107",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "Bloqueado con evidencia",
+   "evidencia": "ver RF107 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU122",
@@ -1081,8 +1081,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "La barra valida esquema y abre HTTPS mediante motor compatible",
    "RF / prueba": "RF108 / TF108",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF108 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU123",
@@ -1091,8 +1091,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "El texto se envía al buscador configurado con codificación correcta",
    "RF / prueba": "RF109 / TF109",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF109 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU124",
@@ -1101,8 +1101,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se restaura página anterior de la sesión",
    "RF / prueba": "RF110 / TF110",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF110 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU125",
@@ -1111,8 +1111,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se recupera página siguiente cuando existe",
    "RF / prueba": "RF111 / TF111",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF111 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU126",
@@ -1121,8 +1121,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se actualiza la página y se informa fallo de red",
    "RF / prueba": "RF112 / TF112",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF112 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU127",
@@ -1131,8 +1131,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se crea ventana con foco y estado independiente",
    "RF / prueba": "RF113 / TF113",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF113 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU128",
@@ -1141,8 +1141,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "La ventana permanece accesible desde barra de tareas",
    "RF / prueba": "RF114 / TF114",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF114 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU129",
@@ -1151,8 +1151,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "La ventana ocupa área útil sin ocultar controles esenciales",
    "RF / prueba": "RF115 / TF115",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF115 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU130",
@@ -1161,8 +1161,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se liberan recursos y se advierte pérdida de datos si procede",
    "RF / prueba": "RF116 / TF116",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF116 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU131",
@@ -1171,8 +1171,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "El remoto permite alternar entre ventanas abiertas",
    "RF / prueba": "RF117 / TF117",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF117 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU132",
@@ -1181,8 +1181,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "La URL y título persisten localmente",
    "RF / prueba": "RF118 / TF118",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF118 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU133",
@@ -1191,8 +1191,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "El marcador desaparece sin afectar otros",
    "RF / prueba": "RF119 / TF119",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF119 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU134",
@@ -1201,8 +1201,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se muestran visitas locales si el usuario habilitó historial",
    "RF / prueba": "RF120 / TF120",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF120 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU135",
@@ -1211,8 +1211,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se eliminan datos seleccionados y se confirma resultado",
    "RF / prueba": "RF121 / TF121",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF121 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU136",
@@ -1221,8 +1221,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "No se conserva historial local de esa sesión",
    "RF / prueba": "RF122 / TF122",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF122 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU137",
@@ -1231,8 +1231,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se muestran archivos descargados y estado real",
    "RF / prueba": "RF123 / TF123",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF123 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU138",
@@ -1241,8 +1241,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se detiene transferencia y se limpia archivo parcial según política",
    "RF / prueba": "RF124 / TF124",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF124 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU139",
@@ -1251,8 +1251,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se utiliza selector Android y permiso limitado al archivo",
    "RF / prueba": "RF125 / TF125",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF125 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU140",
@@ -1261,8 +1261,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se puede escribir URL y texto con remoto",
    "RF / prueba": "RF126 / TF126",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF126 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU141",
@@ -1271,8 +1271,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Las teclas y atajos declarados funcionan en dispositivo compatible",
    "RF / prueba": "RF127 / TF127",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF127 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU142",
@@ -1281,8 +1281,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se verifica selección y desplazamiento sin depender del mouse",
    "RF / prueba": "RF128 / TF128",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF128 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU143",
@@ -1291,8 +1291,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Texto y controles siguen legibles a distancia",
    "RF / prueba": "RF129 / TF129",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF129 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU144",
@@ -1301,8 +1301,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se limitan ventanas y recursos según perfil sin perder sesión",
    "RF / prueba": "RF130 / TF130",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF130 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU145",
@@ -1311,8 +1311,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se cierra tarea afectada y se ofrece restauración segura",
    "RF / prueba": "RF131 / TF131",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF131 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU146",
@@ -1321,8 +1321,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se informa indisponibilidad y se conservan funciones locales",
    "RF / prueba": "RF132 / TF132",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF132 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU147",
@@ -1331,8 +1331,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Solo se habilita en perfil probado con imagen legal y límites de recursos",
    "RF / prueba": "RF133 / TF133",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF133 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU148",
@@ -1341,8 +1341,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se liberan memoria y CPU sin afectar Android",
    "RF / prueba": "RF134 / TF134",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF134 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU149",
@@ -1351,8 +1351,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se explican almacenamiento, permisos y servicios externos",
    "RF / prueba": "RF135 / TF135",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF135 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU150",
@@ -1361,8 +1361,8 @@
    "Para": "utilizar el escritorio y sus servicios de forma segura",
    "Aceptación": "Se restauran preferencias tras confirmación sin borrar Drive",
    "RF / prueba": "RF136 / TF136",
-   "estado": "no auditado",
-   "evidencia": null
+   "estado": "En pruebas",
+   "evidencia": "ver RF136 en FUNCTIONAL_REQUIREMENTS.json"
   },
   {
    "ID": "HU151",

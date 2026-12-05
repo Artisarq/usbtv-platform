@@ -15,7 +15,7 @@ Salida: DIR_EVIDENCIAS/resultados.json, capturas PNG, logcat-launcher.txt, conso
 import argparse, datetime as dt, json, os, re, socket, subprocess, sys, time
 
 MENU = ["TV en vivo", "Multimedia", "Aplicaciones", "Listas USBTV", "Configuracion", "Almacenamiento",
-        "Informacion del dispositivo", "Diagnostico", "Actualizaciones", "Acerca de"]
+        "Informacion del dispositivo", "Diagnostico", "Actualizaciones", "Acerca de", "NotBrowser"]
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -247,9 +247,9 @@ def run(L, a):
     # ------------------------------------------------ T03 navegacion con teclado (control remoto USB equivalente)
     seen = []; ok = True
     L.menu_focus(); L.key(*(["up"] * 10), gap=0.9); L.clear_log()
-    L.key(*(["down"] * 9), gap=1.8); time.sleep(3)
+    L.key(*(["down"] * (len(MENU) - 1)), gap=1.8); time.sleep(3)
     seen = [x.split("seccion: ")[1] for x in L.lines("seccion: ")]
-    ok = seen[-1:] == ["Acerca de"] and all(m in seen for m in MENU[1:])
+    ok = seen[-1:] == [MENU[-1]] and all(m in seen for m in MENU[1:])
     L.record("T03", "Navegacion vertical por el menu con flechas", [3, 4], ok, ["secciones recorridas: " + " > ".join(seen)], [L.shot("03-menu-acerca-de")])
 
     # ------------------------------------------------ T04 TV en vivo (IPTV, HLS)
@@ -421,6 +421,18 @@ def run(L, a):
     L.clear_log(); L.key("ret"); good = L.wait_log(r"listas: verificado", 60)
     L.record("T20", "Verificacion de integridad: indice de listas alterado se rechaza (firma Ed25519) y el original se acepta", [14],
              bool(bad and good), [bad, good], [L.shot("26-integridad", settle=1)])
+
+    # ------------------------------------------------ T21 NotBrowser desde el launcher (componente 21, R076, TF097)
+    okg = L.goto(len(MENU) - 1); L.clear_log(); L.sh("logcat -b main -c")
+    L.key("ret")
+    nb = None; t = time.time()
+    while time.time() - t < 180 and not nb:
+        time.sleep(5)
+        for l in L.sh("logcat -d -s NotBrowser:*", 30).split("\n"):
+            if "escritorio listo" in l or "escritorio cargado" in l: nb = l.strip()
+    top = L.top()
+    L.record("T21", "NotBrowser se abre desde el launcher con su escritorio web (intent local)", [],
+             bool(okg and nb and "win.usbtv.notbrowser" in top), [nb, top], [L.shot("27-notbrowser-escritorio", settle=6)])
 
 
 if __name__ == "__main__":

@@ -75,8 +75,8 @@ public class MainActivity extends Activity {
     static final String[] PUBKEYS = {"@@USBTV_PUBKEY@@"};
     static final int BG = 0xFF0B1220, PANEL = 0xFF131C2E, ACCENT = 0xFF22D3EE, TXT = 0xFFE5E7EB, DIM = 0xFF94A3B8, WARN = 0xFFFBBF24;
     static final String[] MENU = {"TV en vivo", "Multimedia", "Aplicaciones", "Listas USBTV", "Configuracion",
-            "Almacenamiento", "Informacion del dispositivo", "Diagnostico", "Actualizaciones", "Acerca de"};
-    static final int S_TV = 0, S_MEDIA = 1, S_APPS = 2, S_LISTS = 3, S_SETTINGS = 4, S_STORAGE = 5, S_DEVICE = 6, S_DIAG = 7, S_UPDATES = 8, S_ABOUT = 9;
+            "Almacenamiento", "Informacion del dispositivo", "Diagnostico", "Actualizaciones", "Acerca de", "NotBrowser"};
+    static final int S_TV = 0, S_MEDIA = 1, S_APPS = 2, S_LISTS = 3, S_SETTINGS = 4, S_STORAGE = 5, S_DEVICE = 6, S_DIAG = 7, S_UPDATES = 8, S_ABOUT = 9, S_NOTBROWSER = 10;
     static final Set<String> VIDEO_EXT = new HashSet<String>(Arrays.asList("mp4", "m4v", "mkv", "webm", "avi", "ts", "3gp", "mov"));
     static final Set<String> AUDIO_EXT = new HashSet<String>(Arrays.asList("mp3", "aac", "m4a", "ogg", "oga", "opus", "flac", "wav"));
     static final Set<String> IMAGE_EXT = new HashSet<String>(Arrays.asList("jpg", "jpeg", "png", "webp", "bmp", "gif"));
@@ -285,7 +285,7 @@ public class MainActivity extends Activity {
             public void onNothingSelected(AdapterView<?> p) {}
         });
         menu.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            public void onItemClick(AdapterView<?> p, View v, int i, long id) { show(i); focusContent(); }
+            public void onItemClick(AdapterView<?> p, View v, int i, long id) { show(i); if (i == S_NOTBROWSER) openNotBrowser(); else focusContent(); }
         });
         channels.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             public void onItemClick(AdapterView<?> p, View v, int i, long id) { retries = 0; playChannel(i); }
@@ -435,6 +435,11 @@ public class MainActivity extends Activity {
             break;
         case S_DEVICE: { String di = deviceInfo(); s.append(di); android.util.Log.i("USBTV", "info dispositivo: " + di.replace('\n', '|')); break; }
         case S_DIAG: s.append(diagnostics()); runNetCheck(); break;
+        case S_NOTBROWSER:
+            s.append("NotBrowser: escritorio web de USBTV OS con navegador, ventanas, marcadores, descargas y MI PC (acceso a Google Drive).\n\n");
+            s.append("Pulse OK para abrirlo. Dentro de NotBrowser: flechas para moverse, OK para abrir, Atras para volver y Menu para cambiar de ventana.\n\n");
+            s.append(isInstalled("win.usbtv.notbrowser") ? "Estado: instalado." : "Estado: NotBrowser no esta instalado en esta imagen.");
+            break;
         case S_UPDATES:
             s.append("Version instalada: ").append(publicName()).append("\nIdentificador: ").append(prop("ro.usbtv.release", versionLabel())).append("  (build ").append(prop("ro.usbtv.build", "?")).append(")\n");
             android.util.Log.i("USBTV", "version mostrada: " + publicName() + " | " + prop("ro.usbtv.release", "?") + " | canal " + prop("ro.usbtv.channel", "?"));
@@ -747,6 +752,17 @@ public class MainActivity extends Activity {
         }
         if (appInfos.isEmpty()) appLabels.add("No hay aplicaciones con pantalla de inicio.");
         appsAdapter.notifyDataSetChanged();
+    }
+
+    boolean isInstalled(String pkg) {
+        try { getPackageManager().getPackageInfo(pkg, 0); return true; } catch (Exception e) { return false; }
+    }
+
+    /** Contrato Launcher -> NotBrowser: intent local explicito (componente 21, seccion 143). */
+    void openNotBrowser() {
+        try { Intent in = new Intent("win.usbtv.notbrowser.OPEN"); in.setPackage("win.usbtv.notbrowser");
+            in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(in); ev("notbrowser abierto"); }
+        catch (Exception e) { err("abrir NotBrowser", e); notifyUser("NotBrowser no esta instalado en esta imagen"); }
     }
 
     void launchApp(int i) {

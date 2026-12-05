@@ -1,6 +1,6 @@
 {
- "fecha_utc": "2026-12-05T15:02:42Z",
- "commit": "77aa5b0",
+ "fecha_utc": "2026-12-05T18:11:53Z",
+ "commit": "378c6ab",
  "linea_base": "LB-2026-12-05c",
  "resumen": {
   "PASA": 18,
@@ -27,7 +27,17 @@
    "id": "A03",
    "nombre": "usbtv.win y app.usbtv.win responden 200 por HTTPS (R051, R059)",
    "resultado": "NO_VERIFICABLE",
-   "detalle": "ejecutado con --sin-red"
+   "detalle": "sin acceso de red a alguno de los dominios desde este entorno",
+   "respuestas": {
+    "https://usbtv.win/": {
+     "estado": 200,
+     "final": "https://usbtv.win/"
+    },
+    "https://app.usbtv.win/": {
+     "estado": null,
+     "final": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+    }
+   }
   },
   {
    "id": "A04",
@@ -78,7 +88,7 @@
    "id": "A11",
    "nombre": "BLOCKERS.json válido y completo (R057, R058)",
    "resultado": "PASA",
-   "detalle": "3 bloqueos registrados"
+   "detalle": "4 bloqueos registrados"
   },
   {
    "id": "A12",
