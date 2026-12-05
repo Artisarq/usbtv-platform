@@ -1,0 +1,50 @@
+/* Panel de indicadores de app.usbtv.win (platform/DESIGN.md §2c). Tokens de style.css. */
+.section-indicadores { border-top: 1px solid var(--linea); }
+.ind-cab { max-width: var(--lectura); }
+.ind-escena { margin: 8px 0 28px; background: var(--panel); border: 1px solid var(--linea); border-radius: var(--r); padding: 16px 16px 10px; }
+.ind-svg { display: block; width: 100%; height: auto; }
+.ind-suelo { stroke: var(--linea); stroke-width: 2; }
+.ind-tv-viejo { fill: var(--panel-alto); stroke: var(--apagado); stroke-width: 2; }
+.ind-grieta { stroke: var(--apagado); stroke-width: 1.5; fill: none; }
+.ind-camino { fill: none; stroke: var(--senal); stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; }
+.ind-tv-viajando { fill: var(--pared); stroke: var(--senal); stroke-width: 2; }
+.ind-usb { fill: var(--senal); }
+.ind-techo { fill: none; stroke: var(--texto); stroke-width: 3; stroke-linejoin: round; }
+.ind-muro { fill: var(--pared); stroke: var(--texto); stroke-width: 2; }
+.ind-puerta { fill: var(--panel-alto); stroke: var(--apagado); stroke-width: 1.5; }
+.ind-tv-nuevo { fill: #10241A; stroke: var(--sube); stroke-width: 3; }
+.ind-ojo { fill: var(--sube); }
+.ind-boca { fill: none; stroke: var(--sube); stroke-width: 4; stroke-linecap: round; }
+.ind-txt { fill: var(--apagado); font: 600 17px var(--sans); }
+.ind-txt-c { text-anchor: middle; }
+/* sin televisores recuperados: pantalla apagada y cara en espera (no se muestra una cara feliz sin datos) */
+.ind-svg[data-tv="0"] .ind-tv-nuevo { fill: var(--panel-alto); stroke: var(--apagado); }
+.ind-svg[data-tv="0"] .ind-ojo { fill: var(--apagado); }
+.ind-svg[data-tv="0"] .ind-boca { stroke: var(--apagado); }
+.ind-svg[data-tv="0"] .ind-boca-feliz, .ind-svg:not([data-tv="0"]) .ind-boca-espera { display: none; }
+.ind-viajero { transform: translate(345px, 200px); }
+@media (prefers-reduced-motion: no-preference) {
+  .ind-viajero { offset-path: path("M345 200 C 450 120, 560 120, 655 190"); offset-rotate: 0deg; transform: none; animation: ind-viaje 6s ease-in-out infinite; }
+  @keyframes ind-viaje { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+}
+.ind-tablero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 14px; }
+.ind-kpi, .ind-grafico { background: var(--panel); border: 1px solid var(--linea); border-radius: var(--r); padding: 18px 20px; }
+.ind-kpi-principal { border-color: var(--sube); }
+.ind-kpi-t { margin: 0; color: var(--apagado); font-size: 15px; font-weight: 600; }
+.ind-kpi-n { margin: 2px 0 6px; font: 700 clamp(3rem, 6vw, 4.4rem)/1 var(--titular); font-variant-numeric: tabular-nums; }
+.ind-kpi-d { margin: 0; color: var(--apagado); font-size: 15px; }
+.ind-grafico { grid-column: span 3; }
+@media (min-width: 900px) { .ind-grafico { grid-column: span 1; } .ind-grafico + .ind-grafico { grid-column: span 2; } }
+.ind-g-t { font-size: 17px; margin-bottom: 12px; }
+.ind-barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ind-barra { display: grid; grid-template-columns: 6.5em 1fr 3em; align-items: center; gap: 10px; font-size: 15px; }
+.ind-barra-pista { height: 14px; background: var(--panel-alto); border-radius: 0 4px 4px 0; }
+.ind-barra-valor { display: block; height: 14px; width: 0; min-width: 2px; background: var(--senal); border-radius: 0 4px 4px 0; }
+.ind-barra .num { text-align: right; }
+.tabla-scroll { overflow-x: auto; }
+.ind-tabla { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ind-tabla th, .ind-tabla td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--linea); }
+.ind-tabla .num { text-align: right; }
+.ind-kpi, .ind-grafico { min-width: 0; }
+@media (max-width: 760px) { .ind-tablero { grid-template-columns: minmax(0, 1fr); } .ind-grafico, .ind-grafico + .ind-grafico { grid-column: auto; } }
+@media (max-width: 600px) { .ind-txt { font-size: 28px; } }

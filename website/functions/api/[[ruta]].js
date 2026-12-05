@@ -1,4 +1,6 @@
-// API publica de usbtv.win (Cloudflare Pages Functions + D1). Solo lectura salvo POST /api/reportes.
+// API publica de usbtv.win (Cloudflare Pages Functions + D1). Solo lectura salvo POST /api/reportes y los avisos
+// anonimos POST /api/avisos/preparado y /api/avisos/arranque (ver website/lib/avisos.mjs y DECISIONS.md).
+import { validarPreparado, validarArranque, LIMITE_DIA } from '../../lib/avisos.mjs';
 // Todos los datos salen de D1; si una tabla esta vacia se devuelve vacia (nunca datos de relleno).
 const JSONH = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: JSONH });
@@ -8,6 +10,24 @@ const lim = (v, d = 50, max = 200) => Math.max(1, Math.min(max, parseInt(v || d,
 async function sha256hex(s) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+// Lee un cuerpo JSON pequeno; devuelve {b} o {r: Response de error}.
+async function cuerpoJSON(req, max) {
+  if ((req.headers.get('content-type') || '').split(';')[0] !== 'application/json') return { r: err(415, 'se espera JSON') };
+  const raw = await req.text();
+  if (raw.length > max) return { r: err(413, 'demasiado grande') };
+  try { return { b: JSON.parse(raw) }; } catch { return { r: err(400, 'JSON invalido') }; }
+}
+
+// Limite por origen y dia sin guardar la IP: clave = SHA-256(IP|dia|tipo|sal). Borra las filas de dias anteriores.
+async function limiteDiario(db, req, env, tipo) {
+  const dia = new Date().toISOString().slice(0, 10);
+  const clave = await sha256hex(`${req.headers.get('cf-connecting-ip') || '0'}|${dia}|${tipo}|${env.REPORT_SALT || 'usbtv'}`);
+  await db.prepare('DELETE FROM avisos_limite WHERE dia < ?').bind(dia).run();
+  const f = await db.prepare(`INSERT INTO avisos_limite (clave, dia, n) VALUES (?, ?, 1)
+    ON CONFLICT(clave) DO UPDATE SET n = n + 1 RETURNING n`).bind(clave, dia).first();
+  return f.n > LIMITE_DIA[tipo];
 }
 
 const NIVELES = ['fisica_verificada', 'documentada', 'experimental', 'parcial', 'mecanismo_no_identificado', 'investigacion_insuficiente', 'incompatible_restricciones'];
@@ -105,6 +125,49 @@ const rutas = {
     return json({ ok: true, id: r.meta.last_row_id, estado: 'pendiente_investigacion',
       nota: 'Un reporte de usuario no se clasifica como compatibilidad verificada.' }, 201);
   },
+  async 'POST avisos/preparado'(db, u, _id, req, env) {
+    const { b, r } = await cuerpoJSON(req, 2000); if (r) return r;
+    const v = validarPreparado(b); if (v.error) return err(400, v.error);
+    if (await limiteDiario(db, req, env, 'preparado')) return err(429, 'limite diario alcanzado');
+    const f = v.fila;
+    const existe = await db.prepare('SELECT 1 FROM television_models WHERE id=?').bind(f.modelo_id).first();
+    const res = await db.prepare(`INSERT OR IGNORE INTO usb_preparados (id, token_hash, creado, modelo_id, version_os, version_instalador, so_pc, origen)
+      VALUES (?,?,?,?,?,?,?,?)`).bind(f.id, await sha256hex(f.token), new Date().toISOString(), existe ? f.modelo_id : 'otro',
+      f.version_os, f.version_instalador, f.so_pc, f.origen).run();
+    return json({ ok: true, nuevo: res.meta.changes === 1 }, res.meta.changes === 1 ? 201 : 200);
+  },
+  async 'POST avisos/arranque'(db, u, _id, req, env) {
+    const { b, r } = await cuerpoJSON(req, 4000); if (r) return r;
+    const v = validarArranque(b); if (v.error) return err(400, v.error);
+    if (await limiteDiario(db, req, env, 'arranque')) return err(429, 'limite diario alcanzado');
+    const f = v.fila;
+    const p = await db.prepare('SELECT token_hash FROM usb_preparados WHERE id=?').bind(f.id).first();
+    // Solo cuenta un pendrive que el instalador registro antes, con su token: frena avisos inventados.
+    if (!p || p.token_hash !== await sha256hex(f.token)) return err(404, 'pendrive no registrado');
+    const res = await db.prepare(`INSERT OR IGNORE INTO usb_arranques (usb_id, creado, version_os, arquitectura, clasificacion, senales)
+      VALUES (?,?,?,?,?,?)`).bind(f.id, new Date().toISOString(), f.version_os, f.arquitectura, f.clasificacion, f.senales).run();
+    return json({ ok: true, nuevo: res.meta.changes === 1, clasificacion: f.clasificacion,
+      cuenta_como_tv: f.clasificacion === 'tv_candidato' }, res.meta.changes === 1 ? 201 : 200);
+  },
+  async 'GET contadores'(db) {
+    const n = async (sql, ...p) => ((await db.prepare(sql).bind(...p).first()) || {}).n || 0;
+    const arr = {};
+    for (const x of (await db.prepare('SELECT clasificacion k, COUNT(*) n FROM usb_arranques GROUP BY 1').all()).results) arr[x.k] = x.n;
+    const so = {};
+    for (const x of (await db.prepare('SELECT so_pc k, COUNT(*) n FROM usb_preparados GROUP BY 1').all()).results) so[x.k] = x.n;
+    return {
+      usb_preparados: await n('SELECT COUNT(*) n FROM usb_preparados'),
+      usb_preparados_por_so: so,
+      tv_recuperados: arr.tv_candidato || 0,
+      arranques_descartados: { emulacion: arr.emulacion || 0, pc_fisico: arr.pc_fisico || 0, placa_desarrollo: arr.placa_desarrollo || 0 },
+      modelos: (await db.prepare(`SELECT p.modelo_id, COUNT(*) preparados,
+          SUM(CASE WHEN a.clasificacion='tv_candidato' THEN 1 ELSE 0 END) tv_recuperados
+        FROM usb_preparados p LEFT JOIN usb_arranques a ON a.usb_id=p.id GROUP BY 1 ORDER BY 2 DESC LIMIT 20`).all()).results,
+      desde: ((await db.prepare('SELECT MIN(creado) n FROM usb_preparados').first()) || {}).n || null,
+      nota: 'Avisos anonimos y voluntarios. Solo se cuentan pendrives cuyo dueno acepto el aviso en el instalador. '
+        + 'Un arranque cuenta como TV recuperado solo si USBTV OS no detecto emulacion ni un PC: es un reporte automatico, no una verificacion fisica.'
+    };
+  },
 };
 
 export async function onRequest({ request, env, params }) {
@@ -112,6 +175,7 @@ export async function onRequest({ request, env, params }) {
   const partes = [].concat(params.ruta || []);
   let clave = `${request.method} ${partes[0] || ''}`, id = null;
   if (partes[0] === 'modelos' && partes[1]) { clave = `${request.method} modelo`; id = decodeURIComponent(partes[1]); }
+  if (partes[0] === 'avisos' && partes[1]) clave = `${request.method} avisos/${partes[1]}`;
   const h = rutas[clave];
   if (!h) return err(404, 'ruta desconocida');
   if (!env.DB) return err(503, 'base de datos no configurada');

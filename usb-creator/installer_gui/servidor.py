@@ -24,7 +24,7 @@ from urllib.parse import parse_qs, urlparse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from motor import Motor, I, RC  # noqa: E402
+from motor import Motor, I, RC, aviso_uso  # noqa: E402
 
 WEB = os.path.join(AQUI, "web")
 TIPOS = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8"}
@@ -95,13 +95,16 @@ def crear_servidor(motor: Motor, puerto=0, token=None):
                     return self._json(200, {"texto": motor.instrucciones(q.get("id", ""))})
                 if metodo == "GET" and r == "recuperacion":
                     return self._json(200, motor.recuperacion(q.get("id", "")))
+                if metodo == "GET" and r == "aviso":
+                    return self._json(200, {"texto": aviso_uso.TEXTO_CONSENTIMIENTO})
                 if metodo == "GET" and r == "diagnostico":
                     return self._json(200, motor.diagnostico())
                 if metodo == "POST" and r == "comprobar-descarga":
                     return self._json(200, motor.comprobar_descarga())
                 if metodo == "POST" and r == "preparar":
                     return self._json(200, motor.iniciar(cuerpo.get("id", ""), cuerpo.get("destino", ""),
-                                                         cuerpo.get("confirmacion", ""), bool(cuerpo.get("acepto_experimental"))))
+                                                         cuerpo.get("confirmacion", ""), bool(cuerpo.get("acepto_experimental")),
+                                                         avisar=cuerpo.get("avisar", True) is not False))
             except (I.Bloqueo, RC.CreatorError) as e:
                 return self._json(409, {"error": str(e)})
             return self._json(404, {"error": "no existe"})

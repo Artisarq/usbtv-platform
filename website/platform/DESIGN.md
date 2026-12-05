@@ -34,6 +34,18 @@ Manuel revisó app.usbtv.win y pidió una plataforma operacional y gráfica: que
 
 Esto reemplaza, solo en el inicio, la regla "sin animaciones" de la sección 4.
 
+## 2c. Indicadores "De chatarra digital a Smart TV" (v2.2, 5-dic-2026)
+
+Manuel pidió cambiar "Aún no logrado en un TV real" por un mensaje positivo y agregar un panel de indicadores tipo Power BI con televisores que pasan de un montón de chatarra a una casa con una cara feliz.
+
+| Pieza | Regla |
+|---|---|
+| Etiqueta de los pasos 4 a 6 | "En proceso de implementación" (`tag-part`, ámbar). El texto sigue diciendo que la versión publicada es x86_64 y que la captura es de emulación. |
+| Ilustración (`#indicadores`) | SVG conceptual y no proporcional (lo dice el pie). Con 0 TV recuperados la pantalla de la casa está apagada y la cara en espera: no se dibuja una cara feliz sin datos. Un TV con USB viaja por el camino solo con `prefers-reduced-motion: no-preference`. |
+| Cifras | Solo desde `/api/contadores` (D1, avisos anónimos con consentimiento). Sin respuesta, quedan en "—". Tarjeta principal "Televisores recuperados" con borde `sube`; emulación, PC y placas de desarrollo van aparte y nunca suman como TV. |
+| Gráficos | Barras de una sola serie (ámbar `senal`, sin leyenda, valor rotulado) y tabla por modelo como vista de datos. |
+| Archivos | `assets/css/indicadores.css`, `assets/js/indicadores.js`. Prueba local con la muestra marcada `tests/fixtures/contadores.muestra.json`. |
+
 ## 3. Identidad y coherencia con el portal
 
 Comparte con el portal la tira de barras de ajuste, el logotipo del televisor de línea, Barlow Condensed para titulares y el ámbar `#F4B740` para la acción principal. Se diferencia a propósito en el fondo (carbón aquí, claro en el portal) y en la densidad (aquí tablas, filtros y cifras).
@@ -84,4 +96,5 @@ Avoid AI Design: el único hallazgo de código es K7 (falso positivo documentado
 | 2026-12-01 | Manuel pide estilo panel de pared: v2.0 "Pared" |
 | 2026-12-02 | v2.0 publicada en usbtv.win |
 | 2026-12-03 | La plataforma pasa a app.usbtv.win sin rediseño; usbtv.win queda para el portal |
+| 2026-12-05 | v2.2: "En proceso de implementación" y panel de indicadores con contadores reales (pedido de Manuel) |
 | 2026-12-04 | v2.1: inicio con botón Instalar USBTV que descarga el instalador y guía animada de 6 pasos (pedido de Manuel) |

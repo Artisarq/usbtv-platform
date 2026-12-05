@@ -204,6 +204,7 @@ public class MainActivity extends Activity {
         audio = (AudioManager) getSystemService(AUDIO_SERVICE);
         prefs = getSharedPreferences("usbtv", MODE_PRIVATE);
         lm = new ListManager(getFilesDir(), prop("persist.usbtv.lists_base", prop("ro.usbtv.lists_base", ListManager.DEFAULT_BASE)), PUBKEYS);
+        avisoArranque();
         try { BufferedReader r = new BufferedReader(new FileReader(new File(getFilesDir(), "errores.log"))); String l;
             while ((l = r.readLine()) != null) { errors.add(l); if (errors.size() > 50) errors.remove(0); } r.close(); }
         catch (Exception e) { /* primer arranque */ }
@@ -884,12 +885,41 @@ public class MainActivity extends Activity {
         s.append("Listas: ").append(last == null ? "cargando" : last.indexState).append("\n");
         s.append("Recursos: memoria disponible ").append(size(mi.availMem)).append(" de ").append(size(mi.totalMem)).append("   ·   carga ").append(file("/proc/loadavg")).append("\n");
         s.append("Video: ").append(softRender ? "composicion por software" : "superficie").append("   ·   EGL ").append(prop("ro.hardware.egl", "?")).append("\n");
+        s.append("Aviso de arranque a usbtv.win: ").append(avisoEstado).append("\n");
         s.append("Ranura: ").append(prop("ro.boot.usbtv_slot", "?")).append("  (").append(file("/usbtv/boot/slot.env").replace('\n', ' ')).append(")\n");
         s.append("\nRegistro de arranque (ultimas lineas):\n").append(tail("/usbtv/boot/boot.log", 4)).append("\n");
         s.append("\nErrores recientes:\n");
         if (errors.isEmpty()) s.append("(ninguno)\n");
         for (int i = errors.size() - 1; i >= Math.max(0, errors.size() - 12); i--) s.append(errors.get(i)).append('\n');
         return s.toString();
+    }
+
+    String avisoEstado = "desactivado (el pendrive no tiene registro con consentimiento)";
+
+    /** Aviso anonimo de arranque: una vez por pendrive, cuando hay internet. Reintenta cada minuto durante 30 min. */
+    void avisoArranque() {
+        final String id = prop("ro.boot.usbtv_aviso_id", ""), token = prop("ro.boot.usbtv_aviso_token", "");
+        if (!AvisoArranque.idValido(id, token)) return;
+        if (prefs.getBoolean("aviso_enviado_" + id, false)) { avisoEstado = "enviado (este pendrive ya cuenta)"; return; }
+        avisoEstado = "pendiente: se enviara cuando haya internet";
+        new Thread(new Runnable() { public void run() {
+            java.util.Map<String, Object> s = AvisoArranque.senales("");
+            final java.util.List<String> emu = AvisoArranque.motivosEmulacion(s);
+            String abi = Build.SUPPORTED_ABIS.length > 0 ? Build.SUPPORTED_ABIS[0] : "";
+            String body = AvisoArranque.cuerpo(id, token, prop("ro.usbtv.version", VERSION), System.getProperty("os.arch"), abi, s);
+            for (int i = 0; i < 30; i++) {
+                int code = AvisoArranque.enviar(body);
+                android.util.Log.i("USBTV", "aviso de arranque: HTTP " + code + (emu.isEmpty() ? "" : " (emulacion: " + emu + ")"));
+                if (code == 200 || code == 201 || code == 404 || code == 400) {
+                    final String st = code == 404 || code == 400 ? "rechazado por el sitio (HTTP " + code + ")"
+                            : emu.isEmpty() ? "enviado" : "enviado; el sitio lo registra como emulacion y no lo cuenta como TV";
+                    prefs.edit().putBoolean("aviso_enviado_" + id, true).apply();
+                    ui.post(new Runnable() { public void run() { avisoEstado = st; } });
+                    return;
+                }
+                try { Thread.sleep(60000); } catch (InterruptedException e) { return; }
+            }
+        }}).start();
     }
 
     void runNetCheck() {
