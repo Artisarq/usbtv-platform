@@ -267,7 +267,7 @@ def canales(m, canal, estado_pub=None):
                 "validacion": "emulacion", "televisores_verificados": m["televisores_verificados"],
                 "bytes": i["bytes_comprimida"], "bytes_img": i["bytes"], "tam_comprimida": _tam(i["bytes_comprimida"]), "tam_img": _tam(i["bytes"]),
                 "sha256_comprimida": i["sha256_comprimida"], "sha256_img": i["sha256"],
-                "url_descarga": i["url"], "url_sha256": i["url"].rsplit("/", 1)[0] + "/usbtv-os-%s.sha256" % m["release"],
+                "url_descarga": i["url"], "url_sha256": i["url"] + ".sha256",   # publicar-imagen.yml sube <archivo>.img.zst.sha256
                 "url_notas": "%s/blob/main/releases/usbtv-os/%s/RELEASE-NOTES.md" % (REPO_URL, m["release"]),
                 "estado_publicacion": estado_pub or (viejo.get("estado_publicacion") if viejo.get("sha256_comprimida") == i["sha256_comprimida"] else "pendiente"),
                 "limitaciones": ["Solo laboratorio: PC x86_64 BIOS/CSM o QEMU. No arranca en televisores.",
