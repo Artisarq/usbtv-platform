@@ -61,6 +61,7 @@ jobs:
           "$BIN" --autoprueba --log auto.json; cat auto.json
           ("$BIN" --autoprueba-gui 6 --log gui.json &) ; sleep 4; screencapture -x ventana-macos.png || echo "sin captura"
           sleep 4; cat gui.json
+          if [ -f ventana-macos.png ]; then sips -Z 1200 ventana-macos.png --out ventana-chica.png >/dev/null; echo "CAPTURA-BASE64-INICIO"; base64 -i ventana-chica.png; echo "CAPTURA-BASE64-FIN"; fi
           python -c "import json;d=json.loads(open('gui.json').read().splitlines()[-1]);assert d['aptos']==['/dev/disk4'],d"
           echo "MNT=$MNT" >> "$GITHUB_ENV"
       - name: "[CI] Grabacion real en un disco virtual (RAM) y rechazos"
@@ -82,7 +83,7 @@ jobs:
           r2=$?
           set -e
           cat r1.txt r2.txt
-          [ $r1 = 4 ] || { echo "::error::sin --prueba-ci debio rechazar el disco virtual"; exit 1; }
+          [ $r1 = 4 ] && grep -q "USB" r1.txt || { echo "::error::sin --prueba-ci debio rechazar el disco virtual por no ser USB"; exit 1; }
           [ $r2 = 4 ] || { echo "::error::debio rechazar el disco interno disk0"; exit 1; }
           hdiutil detach "$DEV" || true; hdiutil detach "$MNT" || true
       - name: Guardar
@@ -140,6 +141,7 @@ jobs:
             $bmp.Save("ventana-windows.png")
           } catch { Write-Host "sin captura: $_" }
           $g.WaitForExit(); Get-Content gui.json
+          if (Test-Path ventana-windows.png) { "CAPTURA-BASE64-INICIO"; [Convert]::ToBase64String([IO.File]::ReadAllBytes("ventana-windows.png")); "CAPTURA-BASE64-FIN" }
       - name: "[CI] Grabacion real en un disco virtual (VHD) y rechazos"
         shell: pwsh
         env: { USBTV_PRUEBA_CI: "1" }
@@ -162,7 +164,7 @@ jobs:
           $r1 = Start-Process -FilePath $exe -ArgumentList "--escribir","--origen",$o,"--disco","$n","--manifiesto",$m,"--log","r1.txt" -Wait -PassThru
           $r2 = Start-Process -FilePath $exe -ArgumentList "--escribir","--origen",$o,"--disco","$sis","--manifiesto",$m,"--prueba-ci","--log","r2.txt" -Wait -PassThru
           Get-Content r1.txt, r2.txt
-          if ($r1.ExitCode -ne 4) { throw "sin --prueba-ci debio rechazar el VHD" }
+          if ($r1.ExitCode -ne 4 -or -not (Select-String -Path r1.txt -Pattern "USB" -Quiet)) { throw "sin --prueba-ci debio rechazar el VHD por no ser USB" }
           if ($r2.ExitCode -ne 4) { throw "debio rechazar el disco del sistema ($sis)" }
           "select vdisk file=`"$vhd`"`ndetach vdisk" | Set-Content "$env:RUNNER_TEMP\dp2.txt" -Encoding ascii
           diskpart /s "$env:RUNNER_TEMP\dp2.txt"

@@ -401,12 +401,40 @@ class Estado:
         os.replace(tmp, self.ruta)
 
 
+def revisar_destino(disco, tam, prueba=False, uid=None):
+    """Solo revisa (no desmonta ni limpia). La preparacion vuelve a revisar justo antes de escribir."""
+    if sys.platform == "darwin":
+        if not re.fullmatch(r"disk\d+", disco or ""):
+            raise Bloqueo(f"identificador de disco no valido: {disco!r}")
+        if prueba:
+            datos = I._plist(["diskutil", "info", "-plist", disco])
+            info = I.normalizar_macos(I._plist(["diskutil", "list", "-plist", disco]), {disco: datos},
+                                      I.discos_sistema_macos(I._plist(["diskutil", "info", "-plist", "/"])))
+            return _revisar_prueba(info, "/dev/" + disco, tam, MAX_GB, datos.get("BusProtocol", ""))
+        return I.revisar_disco(I.discos_macos(), "/dev/" + disco, tam, MAX_GB)
+    if sys.platform == "win32":
+        numero = int(disco)
+        info = info_windows(discos_windows_crudo())
+        d = next((x for x in info["blockdevices"] if x.get("numero") == numero), None)
+        if d is None:
+            raise Bloqueo("el pendrive ya no esta conectado.")
+        if uid and d.get("uid") != uid:
+            raise Bloqueo("el disco cambio desde que lo elegiste (otro dispositivo tiene ese numero). No se toco nada.")
+        if d.get("solo_lectura"):
+            raise Bloqueo("el pendrive esta protegido contra escritura (revisa su interruptor de bloqueo).")
+        if prueba:
+            return _revisar_prueba(info, d["path"], tam, MAX_GB, d.get("bus_crudo"))
+        return I.revisar_disco(info, d["path"], tam, MAX_GB)
+    raise Bloqueo("en Linux usa el asistente usbtv-installer.sh (esta app es para macOS y Windows).")
+
+
 def ejecutar_grabacion(origen, disco, estado=None, manifiesto=None, prueba=False, uid=None):
     """Lo que corre con permisos de administrador. Vuelve a leer el manifiesto firmado (no confia en argumentos para
     los SHA-256), revisa la descarga y el disco, y graba. Devuelve un informe."""
     est = estado or Estado()
     man = cargar_manifiesto(manifiesto, exigir_firma=not prueba) if (manifiesto and prueba) else cargar_manifiesto()
     im = man["imagen"]
+    revisar_destino(disco, im["bytes_img"], prueba, uid)  # primero el disco: rapido y sin tocar nada
     est("verificando", 0, im["bytes_comprimida"])
     if os.path.getsize(origen) != im["bytes_comprimida"] or sha256_archivo(origen, est) != im["sha256_comprimida"]:
         raise Bloqueo("el archivo descargado no coincide con el SHA-256 publicado.")
