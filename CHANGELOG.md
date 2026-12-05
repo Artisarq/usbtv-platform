@@ -1,5 +1,17 @@
 # Changelog
 
+## USBTV 1.0 Alpha — Edición de laboratorio (1.0.0-alpha.1, 2026-12-04), primera version oficial de USBTV
+- Primera version oficial del sistema Android personalizado de USBTV (enmienda del 4-12-2026). Las versiones 0.1.0 a 0.4.1 quedan como antecedentes experimentales y de investigacion; se conservan sus archivos, pruebas y evidencias.
+- Canal Alpha, edicion de laboratorio. Compilacion derivada de la imagen experimental 0.4.1 publicada (mismo kernel, initramfs y Android 12), con launcher nuevo. Validada solo en emulacion (QEMU x86_64); ningun televisor ni PC fisico verificado.
+- Launcher: menu de 10 secciones (TV en vivo, Multimedia, Aplicaciones, Listas, Configuracion, Almacenamiento, Informacion del dispositivo, Diagnostico, Actualizaciones, Acerca de); fecha en espanol, indicador de red y avisos en pantalla.
+- TV en vivo: favoritos, historial (Recientes), filtros por lista, pais y categoria, buscador por nombre, reconexion automatica (2 reintentos) antes de marcar un canal como no disponible. Lee tambien latinoamerica.m3u y educacion.m3u.
+- Multimedia: explorador de archivos (pendrive, almacenamiento interno, otras unidades); video MP4 y MKV, audio MP3/AAC/M4A, fotos JPEG/PNG; subtitulos SRT, pistas de audio, relacion de aspecto, pausa, avance/retroceso, volumen y listas de reproduccion. AVI no: la base no trae extractor.
+- Aplicaciones: lanzador, instalacion de APK desde el explorador (instalador de Android) y desinstalacion.
+- Configuracion: idioma (es-CL por defecto), fecha y zona (America/Santiago), volumen, red, pantalla, sonido, teclado, aspecto, restablecer preferencias. Almacenamiento con uso por unidad y limpieza. Informacion del dispositivo y diagnostico con prueba de conexion y registro de errores.
+- Correccion de estabilidad: el congelador de apps de Android 12 queda desactivado desde el arranque (atributo FreezerState de task_profiles.json). Antes se encendia por defecto, las apps congeladas no se descongelaban y el kernel 6.8 respondia con BR_TRANSACTION_PENDING_FROZEN, que Android 12 no conoce: system_server se caia y Android se reiniciaba al abrir apps del sistema (instalador de paquetes, Archivos). Con la correccion, la instalacion de APK (T13) pasa y no hay excepciones fatales del sistema en la prueba.
+- Menu de SYSLINUX visible 3 s (normal, recuperacion, depuracion). Contenido de laboratorio propio en /usbtv/media.
+- Catalogo funcional unico product/FEATURES.json, canales Alpha/Beta/Stable (releases/channels.json), prueba funcional automatica en QEMU (operating-system/lab/test_release.py) y carpeta de distribucion releases/usbtv-os/1.0.0-alpha.1. Nombre publico en la imagen (ro.usbtv.name) y en la interfaz.
+
 ## 0.4.0 (2026-11-27), ciclo 3: USBTV OS y listas firmadas
 - USBTV OS 0.4.0 x86_64: imagen de disco arrancable desde pendrive (MBR + SYSLINUX, kernel 6.8, initramfs propio, Android 12 AOSP de redroid en squashfs con overlay). Ranuras A/B con vuelta automática tras 3 arranques fallidos. Launcher de TV propio como HOME. Probado en QEMU (emulado): arranque, interfaz, teclado, red, listas y recuperación. Video no funciona en el emulador.
 - Listas: solo `https://usbtv.win/listas/`. Índice formato 2 con serial, SHA-256 por lista y firma Ed25519; caché, última lista válida y rechazo de serial anterior. Implementado en Java (launcher), JS (app web, TweetNaCl) y en el sitio. m3u.cl eliminado.

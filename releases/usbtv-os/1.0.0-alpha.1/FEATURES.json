@@ -1,0 +1,2362 @@
+{
+ "formato": 1,
+ "producto": "USBTV OS",
+ "nombre_publico": "USBTV 1.0 Alpha — Edición de laboratorio",
+ "version_actual": "1.0.0-alpha.1",
+ "canal": "alpha",
+ "fuente": "product/FEATURES.json (catálogo único: el sitio y los informes se generan desde aquí)",
+ "nota": "Estado por funcionalidad respaldado por evidencia. 'emulacion' = probada en el laboratorio (QEMU u herramientas), nunca en un televisor. Ninguna funcionalidad está verificada en hardware real.",
+ "estados": {
+  "verificada": "Implementada y verificada en hardware real",
+  "emulacion": "Implementada y probada en emulación",
+  "sin_validar": "Implementada sin validación",
+  "desarrollo": "En desarrollo",
+  "hardware": "Dependiente del hardware",
+  "no_disponible": "No disponible"
+ },
+ "modulos": [
+  {
+   "id": "sistema",
+   "nombre": "Sistema operativo"
+  },
+  {
+   "id": "interfaz",
+   "nombre": "Interfaz Smart TV"
+  },
+  {
+   "id": "iptv",
+   "nombre": "Televisión por Internet"
+  },
+  {
+   "id": "multimedia",
+   "nombre": "Multimedia"
+  },
+  {
+   "id": "apps",
+   "nombre": "Aplicaciones Android"
+  },
+  {
+   "id": "web",
+   "nombre": "Navegación web"
+  },
+  {
+   "id": "conectividad",
+   "nombre": "Conectividad"
+  },
+  {
+   "id": "control",
+   "nombre": "Control remoto"
+  },
+  {
+   "id": "configuracion",
+   "nombre": "Configuración"
+  },
+  {
+   "id": "rendimiento",
+   "nombre": "Rendimiento"
+  },
+  {
+   "id": "seguridad",
+   "nombre": "Seguridad"
+  },
+  {
+   "id": "compatibilidad",
+   "nombre": "Compatibilidad"
+  },
+  {
+   "id": "actualizaciones",
+   "nombre": "Actualizaciones"
+  }
+ ],
+ "portal": [
+  {
+   "id": "sistema-android",
+   "nombre": "Sistema operativo Android personalizado",
+   "funcionalidades": [
+    "sistema-android",
+    "arranque-usb",
+    "version-identificada"
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación"
+  },
+  {
+   "id": "interfaz-smart-tv",
+   "nombre": "Interfaz Smart TV",
+   "funcionalidades": [
+    "pantalla-inicio",
+    "menu-principal",
+    "navegacion-flechas",
+    "diseno-tv"
+   ],
+   "estado": "emulacion",
+   "resumen": "4 implementada y probada en emulación"
+  },
+  {
+   "id": "tv-internet",
+   "nombre": "Televisión por Internet",
+   "funcionalidades": [
+    "reproductor-iptv",
+    "hls",
+    "m3u",
+    "listas-usbtv-win"
+   ],
+   "estado": "emulacion",
+   "resumen": "4 implementada y probada en emulación"
+  },
+  {
+   "id": "multimedia",
+   "nombre": "Reproducción multimedia",
+   "funcionalidades": [
+    "video-mp4",
+    "video-mkv",
+    "audio-mp3",
+    "audio-aac",
+    "fotos-jpeg",
+    "subtitulos"
+   ],
+   "estado": "emulacion",
+   "resumen": "6 implementada y probada en emulación"
+  },
+  {
+   "id": "canales-autorizados",
+   "nombre": "Canales nacionales e internacionales autorizados",
+   "funcionalidades": [
+    "canales-autorizados",
+    "canales-nacionales",
+    "canales-internacionales"
+   ],
+   "estado": "desarrollo",
+   "resumen": "3 en desarrollo"
+  },
+  {
+   "id": "apps-android",
+   "nombre": "Aplicaciones Android compatibles",
+   "funcionalidades": [
+    "apps-android",
+    "lanzador-apps",
+    "instalar-apk"
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación"
+  },
+  {
+   "id": "navegacion-internet",
+   "nombre": "Navegación por Internet",
+   "funcionalidades": [
+    "navegador"
+   ],
+   "estado": "no_disponible",
+   "resumen": "1 no disponible"
+  },
+  {
+   "id": "control-remoto",
+   "nombre": "Control remoto",
+   "funcionalidades": [
+    "control-remoto-nav",
+    "teclas-basicas",
+    "teclas-canal"
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación"
+  },
+  {
+   "id": "explorador-archivos",
+   "nombre": "Explorador de archivos",
+   "funcionalidades": [
+    "explorador"
+   ],
+   "estado": "emulacion",
+   "resumen": "1 implementada y probada en emulación"
+  },
+  {
+   "id": "configuracion-sistema",
+   "nombre": "Configuración del sistema",
+   "funcionalidades": [
+    "seleccion-idioma",
+    "zona-horaria",
+    "ajustes-audio",
+    "info-almacenamiento"
+   ],
+   "estado": "emulacion",
+   "resumen": "4 implementada y probada en emulación"
+  },
+  {
+   "id": "actualizaciones",
+   "nombre": "Actualizaciones",
+   "funcionalidades": [
+    "gestor-actualizaciones",
+    "ranuras-ab"
+   ],
+   "estado": "emulacion",
+   "resumen": "2 implementada y probada en emulación"
+  },
+  {
+   "id": "seguridad",
+   "nombre": "Seguridad",
+   "funcionalidades": [
+    "sha256",
+    "firmas",
+    "compatibilidad-instalador"
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación"
+  },
+  {
+   "id": "optimizacion-hardware-antiguo",
+   "nombre": "Optimización para hardware antiguo",
+   "funcionalidades": [
+    "compresion",
+    "menos-escrituras",
+    "menos-servicios",
+    "perfiles-hardware-limitado"
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación; 1 en desarrollo"
+  },
+  {
+   "id": "diagnostico",
+   "nombre": "Diagnóstico",
+   "funcionalidades": [
+    "diagnostico",
+    "registro-errores",
+    "diagnostico-red"
+   ],
+   "estado": "emulacion",
+   "resumen": "3 implementada y probada en emulación"
+  },
+  {
+   "id": "recuperacion",
+   "nombre": "Recuperación",
+   "funcionalidades": [
+    "recuperacion",
+    "ranuras-ab"
+   ],
+   "estado": "emulacion",
+   "resumen": "2 implementada y probada en emulación"
+  }
+ ],
+ "funcionalidades": [
+  {
+   "id": "sistema-android",
+   "modulo": "sistema",
+   "nombre": "Sistema operativo Android personalizado",
+   "descripcion": "Distribución Android 12 (AOSP, binarios del proyecto redroid) reducida para TV, con kernel Linux, initramfs propio, launcher USBTV y servicios propios, en una imagen de pendrive.",
+   "beneficio": "Convierte el equipo en un Smart TV sin instalar nada en su memoria interna.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [
+    "Equipo con arranque desde USB (hoy: PC x86_64 BIOS/CSM)"
+   ],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 1,
+   "nota": ""
+  },
+  {
+   "id": "arranque-usb",
+   "modulo": "sistema",
+   "nombre": "Arranque desde pendrive USB",
+   "descripcion": "BIOS/CSM -> SYSLINUX -> kernel -> initramfs USBTV -> Android, todo leído desde el pendrive.",
+   "beneficio": "Se usa con un pendrive común; se quita y el equipo vuelve a su sistema original.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [
+    "Firmware del equipo que permita arrancar desde USB"
+   ],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 18,
+   "nota": ""
+  },
+  {
+   "id": "version-identificada",
+   "modulo": "sistema",
+   "nombre": "Identificación de versión",
+   "descripcion": "ro.usbtv.name=USBTV 1.0 Alpha — Edición de laboratorio, ro.usbtv.version=1.0.0, ro.usbtv.release=1.0.0-alpha.1, canal alpha y fecha de compilación visibles en la interfaz y en device.json.",
+   "beneficio": "Sabes exactamente qué versión tienes y si hay que actualizarla.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T19",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 10,
+   "nota": ""
+  },
+  {
+   "id": "pantalla-inicio",
+   "modulo": "interfaz",
+   "nombre": "Pantalla de inicio USBTV",
+   "descripcion": "Launcher propio registrado como HOME de Android: reloj, fecha, estado de red y de listas.",
+   "beneficio": "Lo primero que ves al encender es una interfaz pensada para el televisor.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T02",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 2,
+   "nota": ""
+  },
+  {
+   "id": "menu-principal",
+   "modulo": "interfaz",
+   "nombre": "Menú principal",
+   "descripcion": "Diez secciones: TV en vivo, Multimedia, Aplicaciones, Listas, Configuración, Almacenamiento, Información, Diagnóstico, Actualizaciones y Acerca de.",
+   "beneficio": "Todo a dos o tres pulsaciones del control.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T03",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 3,
+   "nota": ""
+  },
+  {
+   "id": "navegacion-flechas",
+   "modulo": "interfaz",
+   "nombre": "Navegación horizontal y vertical",
+   "descripcion": "Flechas arriba/abajo en listas, izquierda/derecha entre el menú y el contenido.",
+   "beneficio": "Se maneja solo con las flechas y OK.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T03",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T07",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 4,
+   "nota": ""
+  },
+  {
+   "id": "acceso-apps",
+   "modulo": "interfaz",
+   "nombre": "Acceso rápido a aplicaciones",
+   "descripcion": "Sección Aplicaciones con todas las apps instaladas que tienen pantalla de inicio.",
+   "beneficio": "Abres cualquier app sin salir de la interfaz de TV.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T14",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "diseno-tv",
+   "modulo": "interfaz",
+   "nombre": "Interfaz optimizada para televisores",
+   "descripcion": "Textos grandes, foco resaltado y alto contraste para ver a 2-3 metros.",
+   "beneficio": "Se lee bien desde el sillón.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T02",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "resoluciones",
+   "modulo": "interfaz",
+   "nombre": "Diseño adaptable a resoluciones",
+   "descripcion": "Diseño con proporciones relativas; solo se probó a 1280x720.",
+   "beneficio": "Debería verse bien en pantallas HD y Full HD.",
+   "version": "1.0.0-alpha.1",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": "Falta probar 1920x1080 y 720x576."
+  },
+  {
+   "id": "modo-oscuro",
+   "modulo": "interfaz",
+   "nombre": "Modo oscuro",
+   "descripcion": "La interfaz usa un tema oscuro fijo. No hay tema claro.",
+   "beneficio": "Menos brillo y cansancio visual de noche.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T02",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": "Tema único oscuro; no hay selector."
+  },
+  {
+   "id": "indicador-red",
+   "modulo": "interfaz",
+   "nombre": "Indicador de conectividad",
+   "descripcion": "'En línea' o 'Sin red' arriba a la derecha y estado de red en la barra; aviso al perder o recuperar la red.",
+   "beneficio": "Sabes si el problema es la conexión.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T02",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "fecha-hora",
+   "modulo": "interfaz",
+   "nombre": "Fecha y hora",
+   "descripcion": "Fecha en español y hora local (zona America/Santiago por defecto).",
+   "beneficio": "Reloj siempre visible.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T02",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T15",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "info-version",
+   "modulo": "interfaz",
+   "nombre": "Información de versión",
+   "descripcion": "Versión, canal y compilación en la cabecera, Actualizaciones y Acerca de.",
+   "beneficio": "Transparencia sobre lo que estás usando.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T19",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 10,
+   "nota": ""
+  },
+  {
+   "id": "avisos",
+   "modulo": "interfaz",
+   "nombre": "Notificaciones del sistema",
+   "descripcion": "Avisos en pantalla del launcher (listas actualizadas, red, favoritos, errores). No hay centro de notificaciones de Android.",
+   "beneficio": "Te enteras de lo importante sin interrumpir.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T06",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T16",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": "Solo avisos del launcher."
+  },
+  {
+   "id": "control-remoto-nav",
+   "modulo": "interfaz",
+   "nombre": "Navegación mediante control remoto compatible",
+   "descripcion": "Funciona con teclados y controles remotos USB que Android reconoce como teclado (HID).",
+   "beneficio": "Puedes usar un control remoto USB barato.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [
+    "Control remoto o teclado USB HID"
+   ],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T03",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "reproductor-iptv",
+   "modulo": "iptv",
+   "nombre": "Reproductor IPTV",
+   "descripcion": "Reproduce canales de las listas firmadas de usbtv.win (o de un servidor local equivalente).",
+   "beneficio": "TV por Internet sin apps de terceros.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [
+    "Conexión a Internet"
+   ],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T04",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 6,
+   "nota": ""
+  },
+  {
+   "id": "m3u",
+   "modulo": "iptv",
+   "nombre": "Soporte M3U",
+   "descripcion": "Lector M3U extendido (#EXTINF, tvg-*, group-title), elimina duplicados.",
+   "beneficio": "Compatible con el formato estándar de listas.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T02",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T06",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "hls",
+   "modulo": "iptv",
+   "nombre": "Soporte M3U8 / HLS",
+   "descripcion": "Reproducción HLS con el reproductor de Android (NuPlayer).",
+   "beneficio": "Funciona con la mayoría de las señales abiertas por Internet.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T04",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "canales-autorizados",
+   "modulo": "iptv",
+   "nombre": "Canales de televisión abierta autorizados",
+   "descripcion": "Solo se publican canales con disponibilidad verificada por Guardian y autorización documentada. Hoy las listas publicadas tienen 0 canales.",
+   "beneficio": "Canales legales y que funcionan.",
+   "version": "0.3.0",
+   "estado": "desarrollo",
+   "dependencias": [
+    "USBTV Guardian",
+    "Autorizaciones de los canales"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": "0 canales autorizados publicados al 03-12-2026."
+  },
+  {
+   "id": "canales-nacionales",
+   "modulo": "iptv",
+   "nombre": "Canales nacionales",
+   "descripcion": "Lista chile.m3u.",
+   "beneficio": "Canales de Chile.",
+   "version": "0.3.0",
+   "estado": "desarrollo",
+   "dependencias": [
+    "canales-autorizados"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": "Lista vacía hasta tener autorizaciones."
+  },
+  {
+   "id": "canales-internacionales",
+   "modulo": "iptv",
+   "nombre": "Canales internacionales",
+   "descripcion": "Listas latinoamerica.m3u e internacional.m3u.",
+   "beneficio": "Canales de otros países.",
+   "version": "0.3.0",
+   "estado": "desarrollo",
+   "dependencias": [
+    "canales-autorizados"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": "Listas vacías hasta tener autorizaciones."
+  },
+  {
+   "id": "clasificacion-pais",
+   "modulo": "iptv",
+   "nombre": "Clasificación por país",
+   "descripcion": "Filtro por lista y por tvg-country.",
+   "beneficio": "Encuentras los canales de tu país.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T06",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "clasificacion-categoria",
+   "modulo": "iptv",
+   "nombre": "Clasificación por categoría",
+   "descripcion": "Filtro por group-title.",
+   "beneficio": "Noticias, cultura, etc.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T06",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "buscador-canales",
+   "modulo": "iptv",
+   "nombre": "Buscador de canales",
+   "descripcion": "Escribir letras filtra los canales por nombre.",
+   "beneficio": "Encuentras un canal sin recorrer la lista.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T06",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "favoritos",
+   "modulo": "iptv",
+   "nombre": "Canales favoritos",
+   "descripcion": "Tecla F (o amarilla) marca o quita favoritos; se guardan entre reinicios.",
+   "beneficio": "Tus canales siempre a mano.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T06",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "historial",
+   "modulo": "iptv",
+   "nombre": "Historial de reproducción",
+   "descripcion": "Filtro 'Recientes' con los últimos 30 canales vistos.",
+   "beneficio": "Vuelves rápido a lo último que viste.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T06",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "actualizacion-listas",
+   "modulo": "iptv",
+   "nombre": "Actualización automática de listas",
+   "descripcion": "Al iniciar y cada 6 horas. La comprobación al iniciar está probada; el ciclo de 6 h no se midió.",
+   "beneficio": "Las listas se mantienen al día solas.",
+   "version": "0.4.0",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [
+    {
+     "prueba": "T02",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": "Probado solo el refresco al iniciar."
+  },
+  {
+   "id": "listas-locales",
+   "modulo": "iptv",
+   "nombre": "Recuperación de listas almacenadas localmente",
+   "descripcion": "Si la red, la firma o el hash fallan se usa la última lista válida guardada.",
+   "beneficio": "Sigues viendo TV aunque el servidor falle.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "historica",
+     "ruta": "tests/results/usbtv-os/evid-03-launcher-home-produccion-sin-dns.png",
+     "nota": "0.4.0: sin DNS usa la caché"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "canal-no-disponible",
+   "modulo": "iptv",
+   "nombre": "Detección de canales no disponibles",
+   "descripcion": "Un canal que falla se marca '[no disponible]'.",
+   "beneficio": "No pierdes tiempo con canales caídos.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T05",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 12,
+   "nota": ""
+  },
+  {
+   "id": "reconexion",
+   "modulo": "iptv",
+   "nombre": "Reconexión automática",
+   "descripcion": "Dos reintentos a los 3 s antes de marcar el canal como no disponible.",
+   "beneficio": "Cortes breves se recuperan solos.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T05",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "control-reproduccion-tv",
+   "modulo": "iptv",
+   "nombre": "Control de reproducción",
+   "descripcion": "OK pausa/reanuda, CH+/CH- cambia de canal, Atrás vuelve a la lista.",
+   "beneficio": "Control como en un TV.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T04",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T05",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "pantalla-completa",
+   "modulo": "iptv",
+   "nombre": "Visualización a pantalla completa",
+   "descripcion": "El video ocupa toda la pantalla manteniendo la proporción.",
+   "beneficio": "Ves el canal sin bordes de menú.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T04",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "listas-usbtv-win",
+   "modulo": "iptv",
+   "nombre": "Listas obtenidas desde usbtv.win",
+   "descripcion": "Los dispositivos solo consultan https://usbtv.win/listas/ (índice firmado Ed25519 + SHA-256 por lista). Sin m3u.cl. En el laboratorio se usa un servidor local equivalente; la conexión TLS real a usbtv.win desde el equipo emulado no se pudo probar (el laboratorio intercepta TLS).",
+   "beneficio": "Una sola fuente controlada y verificable.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [
+    "usbtv.win"
+   ],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T02",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T20",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 13,
+   "nota": "Firma del índice publicado en usbtv.win verificada desde el laboratorio con la clave usbtv-prod-2026."
+  },
+  {
+   "id": "video-mp4",
+   "modulo": "multimedia",
+   "nombre": "Video MP4",
+   "descripcion": "H.264 + AAC desde el pendrive.",
+   "beneficio": "Ves tus videos.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T08",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 5,
+   "nota": ""
+  },
+  {
+   "id": "video-mkv",
+   "modulo": "multimedia",
+   "nombre": "Video MKV",
+   "descripcion": "Matroska con H.264 + AAC.",
+   "beneficio": "Formato común de películas.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T09",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "video-avi",
+   "modulo": "multimedia",
+   "nombre": "Video AVI",
+   "descripcion": "Android 12 de esta base no incluye extractor AVI: el archivo se rechaza con un aviso.",
+   "beneficio": "-",
+   "version": "1.0.0-alpha.1",
+   "estado": "no_disponible",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [
+    {
+     "prueba": "T10",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": "Requiere agregar un extractor AVI (p. ej. FFmpeg) en una versión futura."
+  },
+  {
+   "id": "audio-mp3",
+   "modulo": "multimedia",
+   "nombre": "Audio MP3",
+   "descripcion": "Reproducción desde el pendrive.",
+   "beneficio": "Escuchas tu música.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T11",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "audio-aac",
+   "modulo": "multimedia",
+   "nombre": "Audio AAC / M4A",
+   "descripcion": "AAC (ADTS) y M4A.",
+   "beneficio": "Formatos comunes de audio.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T11",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "fotos-jpeg",
+   "modulo": "multimedia",
+   "nombre": "Fotografías JPEG",
+   "descripcion": "Visor con anterior/siguiente.",
+   "beneficio": "Ves tus fotos en la tele.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T12",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "fotos-png",
+   "modulo": "multimedia",
+   "nombre": "Fotografías PNG",
+   "descripcion": "Visor con anterior/siguiente.",
+   "beneficio": "Ves imágenes.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T12",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "subtitulos",
+   "modulo": "multimedia",
+   "nombre": "Subtítulos",
+   "descripcion": "SRT con el mismo nombre del video (video.srt, video.es.srt). Tecla S activa o desactiva.",
+   "beneficio": "Películas con subtítulos.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T08",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "reproduccion-usb",
+   "modulo": "multimedia",
+   "nombre": "Reproducción desde almacenamiento USB",
+   "descripcion": "Archivos en la carpeta media/ del propio pendrive USBTV.",
+   "beneficio": "Llevas tu contenido en el mismo pendrive.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T08",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T11",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T12",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "segundo-usb",
+   "modulo": "multimedia",
+   "nombre": "Unidades USB adicionales",
+   "descripcion": "El explorador lista /storage y /mnt/media_rw, pero no se probó un segundo pendrive.",
+   "beneficio": "Usar otro pendrive con películas.",
+   "version": "1.0.0-alpha.1",
+   "estado": "sin_validar",
+   "dependencias": [
+    "Montaje de unidades por Android (vold)"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "explorador",
+   "modulo": "multimedia",
+   "nombre": "Explorador de archivos",
+   "descripcion": "Carpetas y archivos del pendrive, del almacenamiento interno y de otras unidades, con tipo y tamaño.",
+   "beneficio": "Encuentras y abres tus archivos.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T07",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 8,
+   "nota": ""
+  },
+  {
+   "id": "listas-reproduccion",
+   "modulo": "multimedia",
+   "nombre": "Listas de reproducción",
+   "descripcion": "Los archivos del mismo tipo en la carpeta forman una lista; pasa solo al siguiente y CH+/CH- salta.",
+   "beneficio": "Escuchas un álbum completo.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T11",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "pausa",
+   "modulo": "multimedia",
+   "nombre": "Pausa y reanudación",
+   "descripcion": "OK o Play/Pausa.",
+   "beneficio": "Control básico.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T08",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "volumen",
+   "modulo": "multimedia",
+   "nombre": "Control de volumen",
+   "descripcion": "Teclas de volumen, + y -, o en Configuración.",
+   "beneficio": "Ajustas el sonido desde el control.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T08",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T15",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "pistas-audio",
+   "modulo": "multimedia",
+   "nombre": "Selección de pistas de audio",
+   "descripcion": "Tecla T (o verde) cambia de pista (idioma).",
+   "beneficio": "Películas en otro idioma.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T08",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": "Solo en modo de composición por software (el del laboratorio)."
+  },
+  {
+   "id": "aspecto",
+   "modulo": "multimedia",
+   "nombre": "Ajuste de relación de aspecto",
+   "descripcion": "Tecla A (o roja): Ajustar, Rellenar, Estirar, 16:9, 4:3.",
+   "beneficio": "La imagen llena tu pantalla como prefieras.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T08",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "avance-retroceso",
+   "modulo": "multimedia",
+   "nombre": "Avance y retroceso",
+   "descripcion": "Izquierda/derecha saltan 10 s.",
+   "beneficio": "Saltas partes del video.",
+   "version": "1.0.0-alpha.1",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "lanzador-apps",
+   "modulo": "apps",
+   "nombre": "Lanzador de aplicaciones",
+   "descripcion": "Lista de apps con pantalla de inicio; OK abre.",
+   "beneficio": "Usas otras apps Android.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T14",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "instalar-apk",
+   "modulo": "apps",
+   "nombre": "Instalación de APK compatibles",
+   "descripcion": "Desde el explorador: OK sobre un .apk abre el instalador de Android, que pide confirmación.",
+   "beneficio": "Agregas apps libres que descargues.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T13",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "desinstalar-apps",
+   "modulo": "apps",
+   "nombre": "Desinstalación de aplicaciones",
+   "descripcion": "Tecla U o Menú sobre una app instalada por el usuario.",
+   "beneficio": "Liberas espacio.",
+   "version": "1.0.0-alpha.1",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "permisos-apps",
+   "modulo": "apps",
+   "nombre": "Gestión de almacenamiento y permisos de apps",
+   "descripcion": "Mediante los ajustes de Android (Configuración > Todos los ajustes).",
+   "beneficio": "Control de lo que cada app puede hacer.",
+   "version": "1.0.0-alpha.1",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "repositorio-apps",
+   "modulo": "apps",
+   "nombre": "Repositorio de aplicaciones gratuitas y autorizadas",
+   "descripcion": "No existe todavía.",
+   "beneficio": "Instalar apps verificadas con un clic.",
+   "version": "1.6.0",
+   "estado": "desarrollo",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "servicios-drm",
+   "modulo": "apps",
+   "nombre": "Google Play, Netflix, Disney+, Prime Video",
+   "descripcion": "No incluidos: requieren certificación de Google y DRM con licencia. No se promete compatibilidad.",
+   "beneficio": "-",
+   "version": "-",
+   "estado": "no_disponible",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "apps-android",
+   "modulo": "apps",
+   "nombre": "Aplicaciones Android compatibles",
+   "descripcion": "Apps Android 12 x86_64 sin servicios de Google, instaladas desde APK.",
+   "beneficio": "Amplías lo que puede hacer el TV.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T13",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T14",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "navegador",
+   "modulo": "web",
+   "nombre": "Navegación por Internet",
+   "descripcion": "Sin navegador en 1.0 Alpha (el de AOSP se quitó para ahorrar recursos). El motor WebView del sistema está presente.",
+   "beneficio": "Ver sitios web en el TV.",
+   "version": "1.6.0",
+   "estado": "no_disponible",
+   "dependencias": [
+    "WebView del sistema"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "teclado-virtual",
+   "modulo": "web",
+   "nombre": "Teclado virtual",
+   "descripcion": "Teclado de AOSP (LatinIME) incluido en la imagen; no se probó con control remoto.",
+   "beneficio": "Escribir sin teclado físico.",
+   "version": "0.4.0",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "ethernet",
+   "modulo": "conectividad",
+   "nombre": "Ethernet con DHCP y DNS",
+   "descripcion": "El initramfs configura la red por DHCP y entrega los DNS a Android.",
+   "beneficio": "Conectas el cable y funciona.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [
+    "Adaptador Ethernet con controlador en el kernel"
+   ],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T02",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "diagnostico-red",
+   "modulo": "conectividad",
+   "nombre": "Diagnóstico de conectividad",
+   "descripcion": "Prueba DNS + HTTP contra el servidor de listas con tiempo de respuesta.",
+   "beneficio": "Sabes si falla la red o el servidor.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T18",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "wifi",
+   "modulo": "conectividad",
+   "nombre": "Wi-Fi",
+   "descripcion": "No incluido: la base no trae HAL Wi-Fi ni controladores para tarjetas de TV.",
+   "beneficio": "-",
+   "version": "1.6.0",
+   "estado": "hardware",
+   "dependencias": [
+    "Chip Wi-Fi del equipo y su controlador"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "reconexion-red",
+   "modulo": "conectividad",
+   "nombre": "Reconexión automática de red",
+   "descripcion": "Android reintenta la conexión; no se midió.",
+   "beneficio": "-",
+   "version": "0.4.0",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "teclas-basicas",
+   "modulo": "control",
+   "nombre": "Flechas, OK, Atrás e Inicio",
+   "descripcion": "Atrás = Back/Esc; Inicio = el launcher es la pantalla HOME de Android.",
+   "beneficio": "Lo mínimo para manejar el TV.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T02",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T03",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "teclas-canal",
+   "modulo": "control",
+   "nombre": "Cambio de canales",
+   "descripcion": "CH+/CH- (o Re Pág/Av Pág).",
+   "beneficio": "Como un control de TV.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T05",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "teclas-rapidas",
+   "modulo": "control",
+   "nombre": "Accesos rápidos",
+   "descripcion": "F favoritos, G filtro, T pista, A aspecto, S subtítulos, I información; también teclas de color.",
+   "beneficio": "Menos pulsaciones.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T06",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "T08",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "perfiles-control",
+   "modulo": "control",
+   "nombre": "Configuración de botones y perfiles de controles",
+   "descripcion": "No implementado.",
+   "beneficio": "Adaptar cualquier control remoto.",
+   "version": "1.6.0",
+   "estado": "desarrollo",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "ir-original",
+   "modulo": "control",
+   "nombre": "Receptor infrarrojo original del televisor",
+   "descripcion": "Línea de investigación: depende de cada televisor.",
+   "beneficio": "Usar el control original.",
+   "version": "1.5.0",
+   "estado": "hardware",
+   "dependencias": [
+    "Acceso al receptor IR del TV"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "idioma-es",
+   "modulo": "configuracion",
+   "nombre": "Idioma español",
+   "descripcion": "es-CL por defecto en la imagen.",
+   "beneficio": "Todo en español desde el primer arranque.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "seleccion-idioma",
+   "modulo": "configuracion",
+   "nombre": "Selección de idioma",
+   "descripcion": "Abre los ajustes de idioma de Android.",
+   "beneficio": "Cambiar de idioma.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T15",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 7,
+   "nota": ""
+  },
+  {
+   "id": "zona-horaria",
+   "modulo": "configuracion",
+   "nombre": "Fecha, hora y zona horaria",
+   "descripcion": "America/Santiago por defecto; se cambia en los ajustes de fecha de Android.",
+   "beneficio": "Hora correcta.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T15",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 7,
+   "nota": ""
+  },
+  {
+   "id": "ajustes-pantalla",
+   "modulo": "configuracion",
+   "nombre": "Configuración de pantalla y resolución",
+   "descripcion": "Muestra resolución y densidad; abre los ajustes de pantalla. Cambiar la resolución de salida depende del hardware.",
+   "beneficio": "Ver y ajustar la pantalla.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T15",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "ajustes-audio",
+   "modulo": "configuracion",
+   "nombre": "Configuración de audio",
+   "descripcion": "Volumen en Configuración y ajustes de sonido de Android.",
+   "beneficio": "Sonido a tu gusto.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T15",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "ajustes-red",
+   "modulo": "configuracion",
+   "nombre": "Configuración de red",
+   "descripcion": "Abre los ajustes de red de Android.",
+   "beneficio": "Configurar la conexión.",
+   "version": "1.0.0-alpha.1",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "info-almacenamiento",
+   "modulo": "configuracion",
+   "nombre": "Información y gestión de almacenamiento",
+   "descripcion": "Uso de cada unidad, contenido multimedia, caché de listas, temporales y registro de errores, con limpieza.",
+   "beneficio": "Sabes cuánto espacio queda y lo liberas.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T16",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 11,
+   "nota": ""
+  },
+  {
+   "id": "info-dispositivo",
+   "modulo": "configuracion",
+   "nombre": "Información del dispositivo",
+   "descripcion": "Versión, Android, fabricante/modelo, arquitectura, ABI, procesador, memoria, kernel, pantalla, idioma, red, ranura.",
+   "beneficio": "Datos para soporte y compatibilidad.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T17",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 9,
+   "nota": ""
+  },
+  {
+   "id": "restablecer",
+   "modulo": "configuracion",
+   "nombre": "Restablecimiento de configuraciones",
+   "descripcion": "Borra favoritos, historial y preferencias de USBTV (confirmación con doble OK).",
+   "beneficio": "Volver a empezar sin reinstalar.",
+   "version": "1.0.0-alpha.1",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "diagnostico",
+   "modulo": "configuracion",
+   "nombre": "Diagnóstico del sistema",
+   "descripcion": "Errores recientes, último evento, red, listas, recursos, video, ranura y registro de arranque.",
+   "beneficio": "Encuentras la causa de un problema.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T18",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 12,
+   "nota": ""
+  },
+  {
+   "id": "compresion",
+   "modulo": "rendimiento",
+   "nombre": "Compresión del sistema",
+   "descripcion": "Android en squashfs zstd (≈491 MB) de solo lectura.",
+   "beneficio": "Imagen más chica y menos lectura del USB.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "menos-escrituras",
+   "modulo": "rendimiento",
+   "nombre": "Reducción de escrituras en USB",
+   "descripcion": "Sistema de solo lectura con capa en RAM; solo /data se escribe.",
+   "beneficio": "Alarga la vida del pendrive.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "historica",
+     "ruta": "tests/results/usbtv-os/../../../operating-system/README.md",
+     "nota": "0.4.0: 66 MB escritos en el primer arranque"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "menos-servicios",
+   "modulo": "rendimiento",
+   "nombre": "Reducción de servicios innecesarios",
+   "descripcion": "23 apps de AOSP que no sirven en un TV se quitaron.",
+   "beneficio": "Más memoria libre.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "monitoreo",
+   "modulo": "rendimiento",
+   "nombre": "Monitoreo de recursos",
+   "descripcion": "Memoria disponible y carga del sistema en Diagnóstico.",
+   "beneficio": "Ver si el equipo está al límite.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T18",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "tiempo-arranque",
+   "modulo": "rendimiento",
+   "nombre": "Tiempo de arranque medido",
+   "descripcion": "Medido en emulación sin aceleración (TCG); en hardware real no está medido.",
+   "beneficio": "-",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "perfiles-hardware-limitado",
+   "modulo": "rendimiento",
+   "nombre": "Perfiles para hardware limitado y modo de bajo consumo",
+   "descripcion": "No implementado. No se declaran requisitos mínimos sin pruebas.",
+   "beneficio": "Funcionar en equipos con poca RAM.",
+   "version": "1.1.0",
+   "estado": "desarrollo",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "sha256",
+   "modulo": "seguridad",
+   "nombre": "Validación SHA-256",
+   "descripcion": "Imagen, partes y listas con SHA-256; el instalador vuelve a leer el pendrive y compara.",
+   "beneficio": "Detecta descargas o grabaciones dañadas.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T20",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    },
+    {
+     "prueba": "instalador",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/instalador.json"
+    }
+   ],
+   "minimo_0_4_1": 14,
+   "nota": ""
+  },
+  {
+   "id": "firmas",
+   "modulo": "seguridad",
+   "nombre": "Firmas criptográficas Ed25519",
+   "descripcion": "Índice de listas, manifiesto preparar.json y artefactos firmados con la clave usbtv-prod-2026.",
+   "beneficio": "Nadie puede colar una lista o imagen falsa.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T20",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 14,
+   "nota": ""
+  },
+  {
+   "id": "compatibilidad-instalador",
+   "modulo": "seguridad",
+   "nombre": "Validación de compatibilidad y prevención de instalaciones incorrectas",
+   "descripcion": "El instalador se niega a grabar para modelos sin vía de arranque verificada y solo graba discos USB extraíbles con confirmación BORRAR <disco>.",
+   "beneficio": "Evita borrar el disco equivocado o preparar algo que no arrancará.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "instalador",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/instalador.json"
+    }
+   ],
+   "minimo_0_4_1": 15,
+   "nota": ""
+  },
+  {
+   "id": "registro-errores",
+   "modulo": "seguridad",
+   "nombre": "Registro de errores",
+   "descripcion": "errores.log persistente del launcher (50 últimos) visible en Diagnóstico.",
+   "beneficio": "Soporte con datos reales.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T18",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "modo-diagnostico",
+   "modulo": "seguridad",
+   "nombre": "Modo de diagnóstico",
+   "descripcion": "Entrada 'depuracion' de SYSLINUX: consola root por puerto serie (laboratorio).",
+   "beneficio": "Investigar fallos sin abrir el equipo.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "recuperacion",
+   "modulo": "seguridad",
+   "nombre": "Procedimiento de recuperación",
+   "descripcion": "Ranuras A/B con vuelta automática tras 3 arranques fallidos; entrada 'recuperacion' con consola del initramfs.",
+   "beneficio": "Una actualización fallida no deja el equipo inutilizable.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "historica",
+     "ruta": "tests/results/usbtv-os/boot-rollback.log",
+     "nota": "0.4.0: vuelta automática de ranura en QEMU"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "firmware-original",
+   "modulo": "seguridad",
+   "nombre": "Protección del firmware original",
+   "descripcion": "USBTV OS no escribe en la memoria interna del equipo: todo vive en el pendrive.",
+   "beneficio": "Quitas el pendrive y el equipo queda como estaba.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": "En emulación no hay disco interno; diseño verificado por código (init.stage0 solo monta la partición USBTV)."
+  },
+  {
+   "id": "pc-x86-qemu",
+   "modulo": "compatibilidad",
+   "nombre": "PC x86_64 BIOS/CSM (máquina virtual QEMU)",
+   "descripcion": "Única plataforma validada de USBTV 1.0 Alpha.",
+   "beneficio": "Probar USBTV OS sin hardware especial.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "pc-x86-fisico",
+   "modulo": "compatibilidad",
+   "nombre": "PC x86_64 físico",
+   "descripcion": "Mismo perfil que QEMU; ningún PC real probado todavía.",
+   "beneficio": "Revivir un PC viejo como Smart TV.",
+   "version": "0.4.0",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "uefi",
+   "modulo": "compatibilidad",
+   "nombre": "Arranque UEFI",
+   "descripcion": "No implementado (solo MBR + SYSLINUX).",
+   "beneficio": "-",
+   "version": "1.2.0",
+   "estado": "no_disponible",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "arm",
+   "modulo": "compatibilidad",
+   "nombre": "ARM / arm64",
+   "descripcion": "Investigación: la base redroid tiene arm64, pero no se construyó imagen.",
+   "beneficio": "Llegar a los SoC de televisores.",
+   "version": "1.2.0",
+   "estado": "desarrollo",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "tv-piloto",
+   "modulo": "compatibilidad",
+   "nombre": "Samsung UN28F4000AG (TV piloto)",
+   "descripcion": "Sin mecanismo documentado de arranque o ejecución desde USB.",
+   "beneficio": "-",
+   "version": "-",
+   "estado": "hardware",
+   "dependencias": [
+    "Vía autorizada de arranque externo"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "usb-1",
+   "modulo": "compatibilidad",
+   "nombre": "USB 1.x",
+   "descripcion": "Solo estimación (362 MB leídos al arrancar ≈ 6-8 min a 12 Mbit/s). Sin medición.",
+   "beneficio": "-",
+   "version": "-",
+   "estado": "hardware",
+   "dependencias": [
+    "Puerto USB del equipo"
+   ],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "usb-2",
+   "modulo": "compatibilidad",
+   "nombre": "USB 2.0 / 3.0",
+   "descripcion": "El pendrive emulado (usb-storage en xHCI) arranca.",
+   "beneficio": "-",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "ranuras-ab",
+   "modulo": "actualizaciones",
+   "nombre": "Actualización en ranuras A/B con vuelta atrás",
+   "descripcion": "La nueva versión se escribe en la ranura inactiva; si no arranca 3 veces vuelve sola a la anterior.",
+   "beneficio": "Actualizar sin miedo.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "historica",
+     "ruta": "tests/results/usbtv-os/prueba-rollback-qemu.txt",
+     "nota": "0.4.0: prueba de vuelta atrás"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "gestor-actualizaciones",
+   "modulo": "actualizaciones",
+   "nombre": "Gestor de actualizaciones",
+   "descripcion": "updater/usbtv_update.py: manifiesto + SHA-256 + Ed25519, arquitectura y anti-reversión.",
+   "beneficio": "Actualizaciones seguras.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "tests/updater",
+     "ruta": "tests/updater/test_updater.py"
+    }
+   ],
+   "minimo_0_4_1": null,
+   "nota": ""
+  },
+  {
+   "id": "canales-distribucion",
+   "modulo": "actualizaciones",
+   "nombre": "Canales Alpha, Beta y Stable",
+   "descripcion": "releases/channels.json define los tres canales y sus reglas; USBTV 1.0 Alpha (1.0.0-alpha.1) está en Alpha.",
+   "beneficio": "Eliges entre lo más nuevo y lo más probado.",
+   "version": "1.0.0-alpha.1",
+   "estado": "sin_validar",
+   "dependencias": [],
+   "plataforma_validada": [],
+   "evidencia": [],
+   "minimo_0_4_1": null,
+   "nota": "Definido y publicado; el dispositivo todavía no consulta el canal."
+  },
+  {
+   "id": "instalador",
+   "modulo": "actualizaciones",
+   "nombre": "USBTV Installer para la plataforma validada",
+   "descripcion": "Graba la imagen en un pendrive (o archivo de laboratorio), verifica SHA-256 leyendo de vuelta y genera informe; interfaz gráfica local.",
+   "beneficio": "Preparar el pendrive sin comandos.",
+   "version": "0.4.0",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "instalador",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/instalador.json"
+    },
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json",
+     "nota": "la imagen probada en QEMU es la que grabó el instalador"
+    }
+   ],
+   "minimo_0_4_1": 15,
+   "nota": ""
+  },
+  {
+   "id": "documentacion-ejecucion",
+   "modulo": "sistema",
+   "nombre": "Documentación de ejecución",
+   "descripcion": "INSTALLATION, RECOVERY, BUILD-REPORT, TEST-REPORT y COMPATIBILITY de la versión, con el procedimiento de laboratorio que se ejecutó para las pruebas.",
+   "beneficio": "Cualquiera puede repetir la instalación y las pruebas.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "documento",
+     "ruta": "releases/usbtv-os/1.0.0-alpha.1/INSTALLATION.md"
+    },
+    {
+     "prueba": "documento",
+     "ruta": "releases/usbtv-os/1.0.0-alpha.1/TEST-REPORT.md"
+    },
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 16,
+   "nota": ""
+  },
+  {
+   "id": "imagen-descargable",
+   "modulo": "sistema",
+   "nombre": "Imagen descargable real",
+   "descripcion": "usbtv-os-1.0.0-alpha.1-x86_64.img.zst con SHA-256 publicado; el instalador la grabó y esa grabación arrancó en QEMU.",
+   "beneficio": "Se descarga y se graba en un pendrive común.",
+   "version": "1.0.0-alpha.1",
+   "estado": "emulacion",
+   "dependencias": [],
+   "plataforma_validada": [
+    "QEMU q35 x86_64 (emulación, sin KVM)"
+   ],
+   "evidencia": [
+    {
+     "prueba": "instalador",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/instalador.json"
+    },
+    {
+     "prueba": "manifiesto",
+     "ruta": "releases/usbtv-os/1.0.0-alpha.1/manifest.json"
+    },
+    {
+     "prueba": "T01",
+     "ruta": "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json"
+    }
+   ],
+   "minimo_0_4_1": 17,
+   "nota": "La descarga pública desde GitHub Releases queda disponible cuando se ejecuta publicar-imagen.yml."
+  }
+ ]
+}

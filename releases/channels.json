@@ -1,0 +1,68 @@
+{
+ "formato": 1,
+ "producto": "USBTV OS",
+ "nota": "Clasificar una version en un canal no reemplaza generar archivos reales ni ejecutar pruebas. Un canal sin version vigente queda en null.",
+ "canales": [
+  {
+   "id": "alpha",
+   "nombre": "Experimental (Alpha)",
+   "regla": "Para desarrolladores y pruebas de laboratorio. Puede no tener ningun televisor certificado.",
+   "vigente": {
+    "nombre_publico": "USBTV 1.0 Alpha — Edición de laboratorio",
+    "version": "1.0.0",
+    "release": "1.0.0-alpha.1",
+    "fecha": "2026-12-04T09:50:00+00:00",
+    "compilacion": "20261204T0950Z",
+    "base_android": "Android 12 (AOSP SP1A.210812.016.C2, binarios redroid 12.0.0_64only, Apache-2.0)",
+    "arquitecturas": [
+     "x86_64"
+    ],
+    "plataformas_validadas": [
+     "qemu-x86_64-q35 (emulacion)"
+    ],
+    "validacion": "emulacion",
+    "televisores_verificados": 0,
+    "bytes": 537282145,
+    "bytes_img": 2270167040,
+    "tam_comprimida": "537 MB",
+    "tam_img": "2,27 GB",
+    "sha256_comprimida": "636d1de0f979b0bb478375f246acb594f16490f939169ab4bb4bf10af87997b5",
+    "sha256_img": "9ccf23da4c28a8f9788dd339bb4e2fa38335f105922aed23fe3606f60b91258d",
+    "url_descarga": "https://github.com/Artisarq/usbtv-platform/releases/download/usbtv-os-1.0.0-alpha.1/usbtv-os-1.0.0-alpha.1-x86_64.img.zst",
+    "url_sha256": "https://github.com/Artisarq/usbtv-platform/releases/download/usbtv-os-1.0.0-alpha.1/usbtv-os-1.0.0-alpha.1-x86_64.img.zst.sha256",
+    "url_notas": "https://github.com/Artisarq/usbtv-platform/blob/main/releases/usbtv-os/1.0.0-alpha.1/RELEASE-NOTES.md",
+    "estado_publicacion": "publicada",
+    "limitaciones": [
+     "Solo laboratorio: PC x86_64 BIOS/CSM o QEMU. No arranca en televisores.",
+     "Validada en emulacion; ningun PC fisico ni televisor verificado.",
+     "AVI no se reproduce; sin Wi-Fi, navegador web, UEFI ni ARM.",
+     "Las listas oficiales de usbtv.win publican hoy 0 canales autorizados."
+    ]
+   }
+  },
+  {
+   "id": "beta",
+   "nombre": "Pruebas (Beta)",
+   "regla": "Demostro ejecucion en hardware objetivo y requiere validacion adicional.",
+   "vigente": null
+  },
+  {
+   "id": "stable",
+   "nombre": "Estable (Stable)",
+   "regla": "Funcionamiento integral, instalacion reproducible, recuperacion y compatibilidad fisicamente verificada.",
+   "vigente": null
+  }
+ ],
+ "historial": [
+  {
+   "version": "0.4.1",
+   "release": "0.4.1",
+   "fecha": "2026-12-02",
+   "sha256_comprimida": "5fe5805ee2c3dbf59b63a1e2df9a1daff17c673819ecd3b8248de3b608849448",
+   "url_descarga": "https://github.com/Artisarq/usbtv-platform/releases/download/usbtv-os-0.4.1/usbtv-os-0.4.1-x86_64.img.zst",
+   "estado_publicacion": "publicada",
+   "validacion": "emulacion",
+   "nota": "Antecedente experimental: arranque, inicio, listas e IPTV. Sin explorador, multimedia local, ajustes ni gestion de apps."
+  }
+ ]
+}

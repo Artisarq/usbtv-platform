@@ -1,0 +1,11 @@
+{
+ "release": "1.0.0-alpha.1",
+ "estado": "aprobada-alpha",
+ "kernel": "Linux kernel x86 boot executable bzImage, version 6.8.0-151-generic (buildd@lcy0",
+ "particiones": [
+  "c",
+  "83"
+ ],
+ "errores": [],
+ "verificado": "2026-12-04T10:20:18+00:00"
+}

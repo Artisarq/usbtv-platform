@@ -1,0 +1,281 @@
+12-04 05:58:10.560   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:10.562   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:10.570 11251 11259 I Gralloc4: mapper 4.x is not supported
+12-04 05:58:10.574   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:10.574   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:10.576 11251 11259 W Gralloc3: mapper 3.x is not supported
+12-04 05:58:10.577   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:10.667   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:11.755   376   376 W livelock: sample 2.105s
+12-04 05:58:11.934     0     0 I logd    : logdr: UID=0 GID=0 PID=11281 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-04 05:58:13.064   295   295 D hwcomposer: VSYNC event status:1
+12-04 05:58:14.694   295   295 D hwcomposer: VSYNC event status:0
+12-04 05:58:14.716   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:14.717   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:14.728 11277 11293 I Gralloc4: mapper 4.x is not supported
+12-04 05:58:14.732   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:14.732   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:14.733 11277 11293 W Gralloc3: mapper 3.x is not supported
+12-04 05:58:14.736   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:14.826   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:15.387   295   295 D hwcomposer: VSYNC event status:1
+12-04 05:58:15.779   295   295 D hwcomposer: VSYNC event status:0
+12-04 05:58:18.587   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:18.588   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:18.594 11299 11305 I Gralloc4: mapper 4.x is not supported
+12-04 05:58:18.599   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:18.600   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:18.601 11299 11305 W Gralloc3: mapper 3.x is not supported
+12-04 05:58:18.605   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:18.691   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:20.085   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:20.086   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:20.091   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:20.092   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:20.156   295   295 D hwcomposer: VSYNC event status:1
+12-04 05:58:20.202   295   317 D hwcomposer: hw_composer sent 177 syncs in 65s
+12-04 05:58:20.303   635  1301 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=file:///data/user_de/0/com.android.packageinstaller/no_backup/package6597973563082380837.apk flg=0x2010001 cmp=com.android.packageinstaller/.DeleteStagedFileOnResult (has extras)} from uid 10021
+12-04 05:58:20.319   635   796 I input_focus: [Focus entering 547383b com.android.packageinstaller/com.android.packageinstaller.InstallStaging (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-04 05:58:20.344   635  1301 I wm_task_moved: [11,1,6]
+12-04 05:58:20.346   635  1301 I wm_set_resumed_activity: [0,com.android.packageinstaller/.InstallStaging,positionChildAt]
+12-04 05:58:20.346   635  1301 I wm_create_activity: [0,204790509,11,com.android.packageinstaller/.DeleteStagedFileOnResult,android.intent.action.VIEW,NULL,file:///data/user_de/0/com.android.packageinstaller/no_backup/package6597973563082380837.apk,33619969]
+12-04 05:58:20.352   635  1301 I wm_pause_activity: [0,147410662,com.android.packageinstaller/.InstallStaging,userLeaving=true,resumeTopActivityInnerLocked]
+12-04 05:58:20.396   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:20.411   635   688 I wm_destroy_activity: [0,212711184,11,com.android.packageinstaller/.InstallStart,finish-imm:transit]
+12-04 05:58:20.420   635  1301 I wm_finish_activity: [0,147410662,11,com.android.packageinstaller/.InstallStaging,app-request]
+12-04 05:58:20.423  2216  2216 I Choreographer: Skipped 177 frames!  The application may be doing too much work on its main thread.
+12-04 05:58:20.456   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:20.462  2216  2216 I wm_on_top_resumed_lost_called: [147410662,com.android.packageinstaller.InstallStaging,topStateChangedWhenResumed]
+12-04 05:58:20.471  2216  2216 I wm_on_paused_called: [147410662,com.android.packageinstaller.InstallStaging,performPause]
+12-04 05:58:20.479   635  1066 I wm_add_to_stopping: [0,147410662,com.android.packageinstaller/.InstallStaging,completeFinishing]
+12-04 05:58:20.490   635  1066 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (1110047)
+12-04 05:58:20.504   635  1066 I wm_restart_activity: [0,204790509,11,com.android.packageinstaller/.DeleteStagedFileOnResult]
+12-04 05:58:20.524   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:20.527   295   295 D hwcomposer: VSYNC event status:0
+12-04 05:58:20.528   635  1066 I wm_set_resumed_activity: [0,com.android.packageinstaller/.DeleteStagedFileOnResult,minimalResumeActivityLocked]
+12-04 05:58:20.559   635   688 I sysui_multi_action: [757,803,799,window_time_0,802,12]
+12-04 05:58:20.561   635   697 I am_pss  : [2216,10021,com.android.packageinstaller,45496320,33906688,0,168067072,0,2,14]
+12-04 05:58:20.569  2216  2216 I wm_on_destroy_called: [212711184,com.android.packageinstaller.InstallStart,performDestroy]
+12-04 05:58:20.582   304   304 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-04 05:58:20.598   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:20.660   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:20.671   635   796 I input_focus: [Focus leaving 547383b com.android.packageinstaller/com.android.packageinstaller.InstallStaging (server),reason=NO_WINDOW]
+12-04 05:58:20.677  2216 11314 D libEGL  : dlopen (libGLESv2_angle.so) success at 0xcd3c0d49ac041569
+12-04 05:58:20.686   635  1301 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=file:///data/user_de/0/com.android.packageinstaller/no_backup/package6597973563082380837.apk flg=0x10000 cmp=com.android.packageinstaller/.PackageInstallerActivity (has extras)} from uid 10021
+12-04 05:58:20.697   635  1301 I wm_task_moved: [11,1,6]
+12-04 05:58:20.698   635  1301 I wm_set_resumed_activity: [0,com.android.packageinstaller/.DeleteStagedFileOnResult,positionChildAt]
+12-04 05:58:20.699   635  1301 I wm_create_activity: [0,31615342,11,com.android.packageinstaller/.PackageInstallerActivity,android.intent.action.VIEW,NULL,file:///data/user_de/0/com.android.packageinstaller/no_backup/package6597973563082380837.apk,65536]
+12-04 05:58:20.705   635  1301 I wm_pause_activity: [0,204790509,com.android.packageinstaller/.DeleteStagedFileOnResult,userLeaving=true,resumeTopActivityInnerLocked]
+12-04 05:58:20.719  2216  2216 I wm_on_create_called: [204790509,com.android.packageinstaller.DeleteStagedFileOnResult,performCreate]
+12-04 05:58:20.721   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:20.754  2216  2216 I wm_on_start_called: [204790509,com.android.packageinstaller.DeleteStagedFileOnResult,handleStartActivity]
+12-04 05:58:20.757  2216  2216 I wm_on_resume_called: [204790509,com.android.packageinstaller.DeleteStagedFileOnResult,RESUME_ACTIVITY]
+12-04 05:58:20.784   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:21.210   635   688 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{c34daed u0 com.android.packageinstaller/.DeleteStagedFileOnResult t11}
+12-04 05:58:21.212   635   688 W ActivityTaskManager: Activity pause timeout for ActivityRecord{c34daed u0 com.android.packageinstaller/.DeleteStagedFileOnResult t11}
+12-04 05:58:21.222   635   688 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (1122511)
+12-04 05:58:21.229   635   688 I wm_restart_activity: [0,31615342,11,com.android.packageinstaller/.PackageInstallerActivity]
+12-04 05:58:21.236   635   688 I wm_set_resumed_activity: [0,com.android.packageinstaller/.PackageInstallerActivity,minimalResumeActivityLocked]
+12-04 05:58:21.284   635   688 I sysui_multi_action: [757,803,799,window_time_0,802,1]
+12-04 05:58:21.318   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:23.568   304   304 W RenderEngine: fence wait timed out
+12-04 05:58:23.568   304   304 E RenderEngine: Failed to flush RenderEngine commands
+12-04 05:58:23.576   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:23.595   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:23.596   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:23.608 11308 11324 I Gralloc4: mapper 4.x is not supported
+12-04 05:58:23.612   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:23.613   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:23.614 11308 11324 W Gralloc3: mapper 3.x is not supported
+12-04 05:58:23.615   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:23.759   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:24.272   295   295 D hwcomposer: VSYNC event status:1
+12-04 05:58:24.317   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:24.452   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:24.462  2216  2216 I wm_on_top_resumed_gained_called: [204790509,com.android.packageinstaller.DeleteStagedFileOnResult,topStateChangedWhenResumed]
+12-04 05:58:24.463  2216  2216 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+12-04 05:58:24.471   635   796 I InputDispatcher: 547383b com.android.packageinstaller/com.android.packageinstaller.InstallStaging (server) spent 3799ms processing FocusEvent(hasFocus=false)
+12-04 05:58:24.520   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:24.584   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:24.656   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:24.661   295   295 D hwcomposer: VSYNC event status:0
+12-04 05:58:24.682  2216 11247 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-04 05:58:24.683  2216 11247 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-04 05:58:24.695  2216 11247 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-04 05:58:24.696  2216 11247 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-04 05:58:24.722   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:24.783   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:24.798  2216  2216 I wm_on_top_resumed_lost_called: [204790509,com.android.packageinstaller.DeleteStagedFileOnResult,topStateChangedWhenResumed]
+12-04 05:58:24.815  2216  2216 I wm_on_paused_called: [204790509,com.android.packageinstaller.DeleteStagedFileOnResult,performPause]
+12-04 05:58:24.816   635  1872 I wm_failed_to_pause: [0,204790509,com.android.packageinstaller/.DeleteStagedFileOnResult,(none)]
+12-04 05:58:24.846  2216 11333 D libEGL  : dlopen (libGLESv2_angle.so) success at 0xcd3c0d49ac041569
+12-04 05:58:24.852   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:24.918   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:24.983   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:25.043  2216  2216 I wm_on_create_called: [31615342,com.android.packageinstaller.PackageInstallerActivity,performCreate]
+12-04 05:58:25.050   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:25.063  2216  2216 I wm_on_start_called: [31615342,com.android.packageinstaller.PackageInstallerActivity,handleStartActivity]
+12-04 05:58:25.116   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:25.176   344   388 E Netd    : Failed to dump IPv4 sockets struct tcp_info: No such file or directory
+12-04 05:58:25.176   344   388 E TcpSocketMonitor: Failed to poll TCP socket info: No such file or directory
+12-04 05:58:25.187   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:25.199  2216  2216 I wm_on_resume_called: [31615342,com.android.packageinstaller.PackageInstallerActivity,RESUME_ACTIVITY]
+12-04 05:58:25.251   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:25.265  2216  2216 I wm_on_top_resumed_gained_called: [31615342,com.android.packageinstaller.PackageInstallerActivity,topStateChangedWhenResumed]
+12-04 05:58:25.319   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:25.345   635   689 I input_focus: [Focus request fc34734 com.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity,reason=UpdateInputWindows]
+12-04 05:58:25.388   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:25.412  2216 11247 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-04 05:58:25.412  2216 11247 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-04 05:58:25.424  2216 11247 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 43 usage b00: 3
+12-04 05:58:25.424  2216 11247 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -3), handle=0x0
+12-04 05:58:25.452   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:25.587   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:25.650   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:26.321   295   295 D hwcomposer: VSYNC event status:1
+12-04 05:58:26.450   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:26.529   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:26.615   635   689 W system_server: Long monitor contention with owner android.display (688) at void com.android.server.wm.AppTransition.handleAppTransitionTimeout()(AppTransition.java:1813) waiters=0 in void com.android.server.wm.WindowAnimator.lambda$new$1$WindowAnimator(long) for 194ms
+12-04 05:58:26.620   635   689 I dvm_lock_sample: [system_server,1,android.anim,194,WindowAnimator.java,103,void com.android.server.wm.WindowAnimator.lambda$new$1$WindowAnimator(long),AppTransition.java,1813,void com.android.server.wm.AppTransition.handleAppTransitionTimeout(),38]
+12-04 05:58:26.693   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:26.725   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:26.729   295   295 D hwcomposer: VSYNC event status:0
+12-04 05:58:26.789   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:26.855   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:26.933   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:26.986   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:28.995   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:29.010   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:29.020 11335 11350 I Gralloc4: mapper 4.x is not supported
+12-04 05:58:29.027   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:29.027   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:29.028 11335 11350 W Gralloc3: mapper 3.x is not supported
+12-04 05:58:29.029   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:29.125   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:29.820   295   295 D hwcomposer: VSYNC event status:1
+12-04 05:58:29.860   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:29.905   635   688 I wm_destroy_activity: [0,147410662,11,com.android.packageinstaller/.InstallStaging,finish-imm:transit]
+12-04 05:58:29.926   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:29.935   635   796 I input_focus: [Focus entering fc34734 com.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-04 05:58:29.992   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:30.055  2216  2216 I Choreographer: Skipped 71 frames!  The application may be doing too much work on its main thread.
+12-04 05:58:30.055   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:30.120   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:30.184   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:30.188   295   295 D hwcomposer: VSYNC event status:0
+12-04 05:58:30.249   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:30.283  2216  2216 I wm_on_stop_called: [147410662,com.android.packageinstaller.InstallStaging,LIFECYCLER_STOP_ACTIVITY]
+12-04 05:58:30.291  2216  2216 I wm_on_destroy_called: [147410662,com.android.packageinstaller.InstallStaging,performDestroy]
+12-04 05:58:30.323   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:30.335   635  1872 W InputManager-JNI: Input channel object '547383b com.android.packageinstaller/com.android.packageinstaller.InstallStaging (client)' was disposed without first being removed with the input manager!
+12-04 05:58:30.391   304   304 I sf_frame_dur: [com.android.packageinstaller/com.android.packageinstaller.InstallStaging#0,18,6,0,0,1,2,0]
+12-04 05:58:30.403   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:30.453   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:30.516   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:30.584   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:30.636   635   688 I ActivityManager: PendingStartActivityUids startActivity to updateOomAdj delay:22587ms, uid:10021
+12-04 05:58:30.716   635   697 I am_pss  : [2216,10021,com.android.packageinstaller,51262464,39256064,0,175316992,0,2,32]
+12-04 05:58:30.740   635   697 I am_pss  : [968,10047,com.android.permissioncontroller,16992256,13103104,0,104984576,0,19,13]
+12-04 05:58:30.758   635   697 I am_pss  : [2264,10022,com.android.statementservice,10029056,6742016,0,95338496,0,19,14]
+12-04 05:58:30.769   635   697 I am_pss  : [2245,2000,com.android.shell,6807552,3940352,0,86355968,0,19,9]
+12-04 05:58:30.783   635   697 I am_pss  : [1230,1000,com.android.settings,25513984,12836864,0,146903040,0,19,12]
+12-04 05:58:30.794   635   697 I am_pss  : [1843,10017,android.process.media,11485184,7835648,0,100200448,0,19,7]
+12-04 05:58:30.808   635   697 I am_pss  : [2188,10035,com.android.onetimeinitializer,6092800,3215360,0,85082112,0,19,9]
+12-04 05:58:30.824   635   697 I am_pss  : [1575,10039,com.android.inputmethod.latin,16438272,11710464,0,112463872,0,7,12]
+12-04 05:58:30.839   635   697 I am_pss  : [1694,10014,android.process.acore,14302208,8859648,0,115064832,0,19,10]
+12-04 05:58:30.854   635   697 I am_pss  : [1739,1000,com.android.keychain,9187328,6275072,0,88719360,0,19,13]
+12-04 05:58:30.869   635   697 I am_pss  : [1766,10016,com.android.externalstorage,6838272,3702784,0,89989120,0,19,11]
+12-04 05:58:30.883   635   697 I am_pss  : [1930,10034,com.android.printspooler,7393280,4382720,0,89157632,0,19,10]
+12-04 05:58:30.895   635   697 I am_pss  : [1913,1000,com.android.localtransport,6491136,3526656,0,87523328,0,19,10]
+12-04 05:58:30.910   635   697 I am_pss  : [1712,10040,com.android.provision,8949760,4501504,0,103178240,0,19,8]
+12-04 05:58:30.922   635   697 I am_pss  : [1663,10018,com.android.documentsui,14052352,8847360,0,108150784,0,19,10]
+12-04 05:58:30.941   635   697 I am_pss  : [1598,10049,android.ext.services,19692544,6193152,0,147480576,0,5,9]
+12-04 05:58:30.957   635   697 I am_pss  : [1404,1002,com.android.bluetooth,28553216,23248896,0,132026368,0,0,13]
+12-04 05:58:30.969   635   697 I am_pss  : [1425,10043,com.android.smspush,6688768,3616768,0,88424448,0,6,8]
+12-04 05:58:30.981   635   697 I am_pss  : [1195,1000,com.android.settings:CryptKeeper,13999104,4616192,0,116436992,0,19,9]
+12-04 05:58:30.995   635   697 I am_pss  : [1178,1001,com.android.phone,32294912,24113152,0,142946304,0,0,10]
+12-04 05:58:31.007   635   697 I am_pss  : [1161,1068,com.android.se,7121920,4018176,0,89845760,0,0,8]
+12-04 05:58:31.020   635   697 I am_pss  : [1125,1073,com.android.networkstack.process,16631808,11722752,0,110968832,0,0,10]
+12-04 05:58:31.052   635   697 I am_pss  : [949,10042,com.android.systemui,120936448,100139008,0,281755648,0,0,25]
+12-04 05:58:31.642 11353 11353 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-04 05:58:32.823 11353 11353 I AndroidRuntime: Using default boot image
+12-04 05:58:32.859 11353 11353 I AndroidRuntime: Leaving lock profiling enabled
+12-04 05:58:32.868  2216  2216 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-04 05:58:33.046 11353 11353 W app_process: ART APEX data files are untrusted.
+12-04 05:58:33.053 11353 11353 I app_process: Core platform API reporting enabled, enforcing=false
+12-04 05:58:33.508   304   304 W RenderEngine: fence wait timed out
+12-04 05:58:33.509   304   304 E RenderEngine: Failed to flush RenderEngine commands
+12-04 05:58:33.515   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:33.545   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:33.546   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:33.555 11355 11362 I Gralloc4: mapper 4.x is not supported
+12-04 05:58:33.560   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:33.561   231   231 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-04 05:58:33.562 11355 11362 W Gralloc3: mapper 3.x is not supported
+12-04 05:58:33.564   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:33.583   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:33.695   231   231 I snet_event_log: [121035042,-1,]
+12-04 05:58:34.209 11353 11353 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 05:58:34.212 11353 11353 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt68l.dat
+12-04 05:58:34.427 11353 11353 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 05:58:34.542 11353 11353 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*1585996318])
+12-04 05:58:35.027 11353 11353 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 05:58:35.163 11353 11353 I service_manager_slow: [38,window]
+12-04 05:58:35.280   635   667 I service_manager_slow: [13,platform_compat]
+12-04 05:58:35.294   295   295 D hwcomposer: VSYNC event status:1
+12-04 05:58:35.323   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:35.343   635   635 E IPCThreadState: *** BAD COMMAND 29204 received from Binder driver
+12-04 05:58:35.357   635   635 E Zygote  : System zygote died with fatal exception
+12-04 05:58:35.357   635   635 E Zygote  : java.lang.RuntimeException: Unknown error
+12-04 05:58:35.357   635   635 E Zygote  : 	at android.os.BinderProxy.transactNative(Native Method)
+12-04 05:58:35.357   635   635 E Zygote  : 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-04 05:58:35.357   635   635 E Zygote  : 	at android.view.accessibility.IAccessibilityManagerClient$Stub$Proxy.setRelevantEventTypes(IAccessibilityManagerClient.java:202)
+12-04 05:58:35.357   635   635 E Zygote  : 	at com.android.server.accessibility.AccessibilityManagerService.lambda$updateRelevantEventsLocked$5$AccessibilityManagerService(AccessibilityManagerService.java:1697)
+12-04 05:58:35.357   635   635 E Zygote  : 	at com.android.server.accessibility.AccessibilityManagerService$$ExternalSyntheticLambda2.acceptOrThrow(Unknown Source:6)
+12-04 05:58:35.357   635   635 E Zygote  : 	at com.android.internal.util.FunctionalUtils$RemoteExceptionIgnoringConsumer.accept(FunctionalUtils.java:167)
+12-04 05:58:35.357   635   635 E Zygote  : 	at android.os.RemoteCallbackList.broadcastForEachCookie(RemoteCallbackList.java:350)
+12-04 05:58:35.357   635   635 E Zygote  : 	at com.android.server.accessibility.AccessibilityManagerService.broadcastToClients(AccessibilityManagerService.java:1796)
+12-04 05:58:35.357   635   635 E Zygote  : 	at com.android.server.accessibility.AccessibilityManagerService.lambda$updateRelevantEventsLocked$6$AccessibilityManagerService(AccessibilityManagerService.java:1685)
+12-04 05:58:35.357   635   635 E Zygote  : 	at com.android.server.accessibility.AccessibilityManagerService$$ExternalSyntheticLambda14.run(Unknown Source:4)
+12-04 05:58:35.357   635   635 E Zygote  : 	at android.os.Handler.handleCallback(Handler.java:938)
+12-04 05:58:35.357   635   635 E Zygote  : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-04 05:58:35.357   635   635 E Zygote  : 	at android.os.Looper.loopOnce(Looper.java:201)
+12-04 05:58:35.357   635   635 E Zygote  : 	at android.os.Looper.loop(Looper.java:288)
+12-04 05:58:35.357   635   635 E Zygote  : 	at com.android.server.SystemServer.run(SystemServer.java:903)
+12-04 05:58:35.357   635   635 E Zygote  : 	at com.android.server.SystemServer.main(SystemServer.java:610)
+12-04 05:58:35.357   635   635 E Zygote  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-04 05:58:35.357   635   635 E Zygote  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-04 05:58:35.357   635   635 E Zygote  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:981)
+12-04 05:58:35.359   635   635 D AndroidRuntime: Shutting down VM
+--------- beginning of crash
+12-04 05:58:35.362   635   635 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-04 05:58:35.362   635   635 E AndroidRuntime: java.lang.RuntimeException: Unknown error
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:571)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at android.view.accessibility.IAccessibilityManagerClient$Stub$Proxy.setRelevantEventTypes(IAccessibilityManagerClient.java:202)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at com.android.server.accessibility.AccessibilityManagerService.lambda$updateRelevantEventsLocked$5$AccessibilityManagerService(AccessibilityManagerService.java:1697)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at com.android.server.accessibility.AccessibilityManagerService$$ExternalSyntheticLambda2.acceptOrThrow(Unknown Source:6)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at com.android.internal.util.FunctionalUtils$RemoteExceptionIgnoringConsumer.accept(FunctionalUtils.java:167)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at android.os.RemoteCallbackList.broadcastForEachCookie(RemoteCallbackList.java:350)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at com.android.server.accessibility.AccessibilityManagerService.broadcastToClients(AccessibilityManagerService.java:1796)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at com.android.server.accessibility.AccessibilityManagerService.lambda$updateRelevantEventsLocked$6$AccessibilityManagerService(AccessibilityManagerService.java:1685)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at com.android.server.accessibility.AccessibilityManagerService$$ExternalSyntheticLambda14.run(Unknown Source:4)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at com.android.server.SystemServer.run(SystemServer.java:903)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at com.android.server.SystemServer.main(SystemServer.java:610)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-04 05:58:35.362   635   635 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:981)
+12-04 05:58:35.365 11353 11387 V UiAutomation: Init UiAutomation@686fc8f[id=1, flags=0]
+12-04 05:58:35.369   635   635 I am_crash: [635,0,system_server,-1,java.lang.RuntimeException,Unknown error,BinderProxy.java,-2]
+12-04 05:58:35.384   635   635 I DropBoxManagerService: add tag=system_server_crash isTagEnabled=true flags=0x2
+12-04 05:58:35.386   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:35.416   635   635 I Process : Sending signal. PID: 635 SIG: 9
+12-04 05:58:35.650   304   304 E CompositionEngine: [Dim Layer for - WindowedMagnification:0:31#0] Invalid device requested composition type change: SOLID_COLOR (3) --> DEVICE (2)
+12-04 05:58:35.654   295   295 D hwcomposer: VSYNC event status:0
+12-04 05:58:35.660   321   347 I adbd    : adbd_auth: hit EOF on framework fd
+12-04 05:58:35.667   321   347 I adbd    : adbd_auth: received new framework fd -1 (current = 27)
+12-04 05:58:35.738   229   229 I lowmemorykiller: lmkd data connection dropped

@@ -1,0 +1,7 @@
+CachedAppOptimi-790     [001] .N...   738.159032: frz: (binder_ioctl_freeze+0x0/0x310 [binder_linux])
+ CachedAppOptimi-790     [000] .....   765.125445: frz: (binder_ioctl_freeze+0x0/0x310 [binder_linux])
+ CachedAppOptimi-790     [000] .....   765.626672: frz: (binder_ioctl_freeze+0x0/0x310 [binder_linux])
+ CachedAppOptimi-790     [000] .....   765.626672: frz: (binder_ioctl_freeze+0x0/0x310 [binder_linux])
+ CachedAppOptimi-790     [000] .....   765.626672: frz: (binder_ioctl_freeze+0x0/0x310 [binder_linux])
+ CachedAppOptimi-790     [000] .....   765.873510: frz: (binder_ioctl_freeze+0x0/0x310 [binder_linux])
+ CachedAppOptimi-790     [000] .....   766.668674: frz: (binder_ioctl_freeze+0x0/0x310 [binder_linux])

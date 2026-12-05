@@ -100,9 +100,11 @@ async function newPage(browser, vp, opts = {}) {
   for (const l of internal) {
     const [url, hash] = l.split('#');
     const r = await fetch(url, { redirect: 'follow' });
+    // el cuerpo se lee siempre: dejarlo sin consumir hace fallar a undici (assert(!this.paused)) con archivos grandes
+    const body = await r.text();
     if (r.status !== 200) { broken.push(`${l} (${r.status})`); continue; }
     if (hash) {
-      if (!(url in anchorCache)) { anchorCache[url] = await r.text(); }
+      if (!(url in anchorCache)) { anchorCache[url] = body; }
       if (!anchorCache[url].includes(`id="${hash}"`)) { broken.push(`${l} (ancla inexistente)`); }
     }
   }
@@ -170,6 +172,49 @@ async function newPage(browser, vp, opts = {}) {
     check('descargas: el ZIP servido coincide con su SHA-256', h === latest.sha256 && buf.length === latest.size_bytes, h);
     const n = await page.$$eval('a[href^="downloads/"]', a => a.map(x => x.getAttribute('href')));
     check('descargas: cada enlace de descarga apunta a un archivo real', n.every(href => fs.existsSync(path.join(SITE, href))), n.join(','));
+    await ctx.close();
+  }
+
+  // 5b. inicio de la plataforma: "Instalar USBTV" descarga el instalador y pone en marcha la guía animada
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.escritorio);
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    if (await page.$('#btn-instalar')) {
+      const espera = page.waitForEvent('download', { timeout: 10000 }).catch(() => null);
+      await page.click('#btn-instalar');
+      const d = await espera;
+      const zips = await page.$eval('#btn-instalar', b => ['windows', 'macos', 'linux'].map(s => b.getAttribute('data-zip-' + s)));
+      check('instalar: el botón inicia la descarga de un instalador publicado', d && zips.some(z => z.endsWith('/' + d.suggestedFilename()) && fs.existsSync(path.join(SITE, z))), d && d.suggestedFilename());
+      check('instalar: la guía arranca en el paso 1 y avisa la descarga', (await page.getAttribute('#escena', 'data-paso')) === '1' && await page.isVisible('#guia-descarga'));
+      await page.click('#pasos li[data-paso="6"] .paso-btn');
+      check('instalar: el paso 6 se marca como actual', (await page.getAttribute('#pasos li[data-paso="6"]', 'aria-current')) === 'step');
+      const aviso = await page.textContent('#instalar');
+      check('instalar: la guía dice que el arranque en un TV real aún no se logra', /Aún no logrado en un TV real/.test(aviso) && /emulación/.test(aviso));
+    } else {
+      check('instalar: (portal) sin guía de instalación en esta raíz', true);
+    }
+    await ctx.close();
+  }
+
+  // 5c. instalador según el sistema operativo: solo el del sistema detectado, los otros detrás de un botón
+  for (const [so, ua] of [['macos', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'],
+                          ['windows', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36']]) {
+    const ctx = await browser.newContext({ viewport: VIEWPORTS.escritorio, userAgent: ua });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/descargas', { waitUntil: 'networkidle' });
+    const vis = await page.$$eval('.pu-opcion', a => a.filter(x => !x.hidden).map(x => x.dataset.so));
+    check(`sistema (${so}): solo se ofrece su instalador`, vis.length === 1 && vis[0] === so, vis.join(','));
+    const href = await page.getAttribute('#pu-boton-principal', 'href');
+    check(`sistema (${so}): el botón principal descarga su ZIP`, new RegExp('preparar-' + so + '-').test(href || ''), href);
+    await page.click('#pu-otro');
+    const n = await page.$$eval('.pu-opcion', a => a.filter(x => !x.hidden).length);
+    check(`sistema (${so}): "otros sistemas" muestra los tres`, n === 3 && (await page.getAttribute('#pu-otro', 'aria-expanded')) === 'true', n);
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await newPage(browser, VIEWPORTS.movil, { js: false });
+    await page.goto(BASE + '/descargas');
+    check('sin JS: se ven los tres instaladores', (await page.$$eval('.pu-opcion', a => a.filter(x => !x.hidden).length)) === 3);
     await ctx.close();
   }
 

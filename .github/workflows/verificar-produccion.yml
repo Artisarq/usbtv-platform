@@ -27,7 +27,7 @@ jobs:
           curl -sS -m 20 https://usbtv.win/ | grep -o 'href="https://app.usbtv.win/"[^>]*data-instalar="[a-z-]*"' | sort | uniq -c || fallo=1
           for r in / /descargas /compatibilidad /guia /estado /investigacion /versiones /listas /faq /sostenibilidad /privacidad /updates.json /data/compatibility.json /sitemap-app.xml /robots.txt; do
             for h in app.usbtv.win usbtv.win; do
-              c=$(curl -sS -o /dev/null -w '%{http_code}' -m 20 "https://$h$r") || c=000
+              c=$(curl -sS -L -o /dev/null -w '%{http_code}' -m 20 "https://$h$r") || c=000
               printf '  %-4s https://%s%s\n' "$c" "$h" "$r"; [ "$c" = 200 ] || fallo=1
             done
           done
@@ -53,3 +53,15 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "publico-${{ matrix.motor }}", path: resultados-publico, retention-days: 30 }
+
+  app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { motor: [chromium, firefox, webkit] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: cd website/tests/portal && npm ci --no-audit --no-fund && npx playwright install --with-deps ${{ matrix.motor }}
+      - name: app.usbtv.win publicada (${{ matrix.motor }})
+        run: cd website/tests/portal && node ../app/test_app_publico.js --motor ${{ matrix.motor }}

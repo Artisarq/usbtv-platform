@@ -1,0 +1,390 @@
+{
+ "imagen": "pendrive2.img",
+ "plataforma": "QEMU q35 x86_64, tcg, 4 vCPU, 4 GB, pendrive USB emulado (xHCI usb-storage)",
+ "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+ "inicio_utc": "2026-12-04T09:51:42+00:00",
+ "fallos_fatales_launcher": 0,
+ "fallos_fatales_sistema": 0,
+ "pruebas": [
+  {
+   "id": "T01",
+   "nombre": "Arranque real de Android desde pendrive USB emulado",
+   "requisito_minimo": [
+    1,
+    10,
+    18
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "sys.boot_completed=1 a los 128 s desde la seleccion en SYSLINUX",
+    "1.0.0 | 1.0.0-alpha.1 | alpha | 20261204T0950Z | 12 | redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys | 6.8.0-151-generic x86_64 | America/Santiago |  | es-CL | usbtv.label=USBTV | androidboot.usbtv_debug=1 | 73 | 2-1:1.0 | bind | module | usb2"
+   ],
+   "capturas": [
+    "01b-tras-arranque.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T09:54:15+00:00"
+  },
+  {
+   "id": "T02",
+   "nombre": "Pantalla de inicio USBTV (HOME) con menu y listas verificadas",
+   "requisito_minimo": [
+    2,
+    3,
+    10,
+    13
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 06:54:18.918  1680  1680 I USBTV   : listas: verificado, nuevo (serial 2026120301) canales=3",
+    "mCurrentFocus=Window{825cb99 u0 win.usbtv.launcher/win.usbtv.launcher.MainActivity}",
+    "name=win.usbtv.launcher.MainActivity"
+   ],
+   "capturas": [
+    "02-inicio.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T09:54:32+00:00"
+  },
+  {
+   "id": "T03",
+   "nombre": "Navegacion vertical por el menu con flechas",
+   "requisito_minimo": [
+    3,
+    4
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "secciones recorridas: Multimedia > Aplicaciones > Listas USBTV > Configuracion > Almacenamiento > Informacion del dispositivo > Diagnostico > Actualizaciones > Acerca de"
+   ],
+   "capturas": [
+    "03-menu-acerca-de.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T09:55:23+00:00"
+  },
+  {
+   "id": "T04",
+   "nombre": "Reproductor IPTV: canal HLS del servidor local, pantalla completa, pausa y reanudacion",
+   "requisito_minimo": [
+    5,
+    6
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 06:56:01.406  1680  1680 I USBTV   : reproduciendo USBTV LAB senal de prueba 426x240 (composicion por software)",
+    "12-04 06:56:03.121  1680  2356 I USBTV   : cuadros mostrados: 1",
+    "12-04 06:56:18.734  1680  1680 I USBTV   : pausa en 0:15",
+    "12-04 06:56:23.629  1680  1680 I USBTV   : reanudado en 0:15"
+   ],
+   "capturas": [
+    "04-iptv-reproduciendo.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T09:56:32+00:00"
+  },
+  {
+   "id": "T05",
+   "nombre": "Cambio de canal (CH+), reconexion automatica y deteccion de canal no disponible",
+   "requisito_minimo": [
+    6,
+    12
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 06:56:34.177  1680  1680 W USBTV   : error: canal USBTV LAB canal caido (prueba de error) error 1/-1004, reintento 1",
+    "12-04 06:56:37.456  1680  1680 W USBTV   : error: canal USBTV LAB canal caido (prueba de error) error 1/-1004, reintento 2",
+    "12-04 06:56:41.141  1680  1680 W USBTV   : error: Canal no disponible error 1/-1004"
+   ],
+   "capturas": [
+    "05-canal-caido.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T09:56:47+00:00"
+  },
+  {
+   "id": "T06",
+   "nombre": "Favoritos, filtros (lista, pais, categoria, recientes) y buscador de canales",
+   "requisito_minimo": [
+    6
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 06:57:26.771  1680  1680 I USBTV   : aviso: Agregado a favoritos: USBTV LAB canal caido (prueba de error)",
+    "12-04 06:57:29.466  1680  1680 I USBTV   : filtro: Favoritos busqueda: '' canales=1",
+    "12-04 06:57:33.030  1680  1680 I USBTV   : filtro: Recientes busqueda: '' canales=1",
+    "12-04 06:57:39.241  1680  1680 I USBTV   : filtro: Lista: internacional busqueda: '' canales=1",
+    "12-04 06:57:44.745  1680  1680 I USBTV   : filtro: Lista: internacional busqueda: 'bar' canales=1",
+    "12-04 06:57:47.395  1680  1680 I USBTV   : filtro: Lista: internacional busqueda: 'barx' canales=0",
+    "12-04 06:57:29.466  1680  1680 I USBTV   : filtro: Favoritos busqueda: '' canales=1",
+    "12-04 06:57:58.212  1680  1680 I USBTV   : filtro: Pais: CL busqueda: '' canales=2",
+    "12-04 06:58:01.977  1680  1680 I USBTV   : filtro: Pais: INT busqueda: '' canales=1",
+    "12-04 06:58:05.891  1680  1680 I USBTV   : filtro: Categoria: laboratorio busqueda: '' canales=2",
+    "12-04 06:58:09.621  1680  1680 I USBTV   : filtro: Categoria: pruebas busqueda: '' canales=1"
+   ],
+   "capturas": [
+    "06-busqueda.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T09:58:19+00:00"
+  },
+  {
+   "id": "T07",
+   "nombre": "Explorador de archivos del pendrive",
+   "requisito_minimo": [
+    8
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 06:58:57.105  1680  1680 I USBTV   : abrir: /usbtv/media",
+    "12-04 06:59:11.090  1680  1680 I USBTV   : abrir: /usbtv/media/video",
+    "12-04 06:59:25.496  1680  1680 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264-aac.mp4"
+   ],
+   "capturas": [
+    "07-explorador-video.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:01:09+00:00"
+  },
+  {
+   "id": "T08",
+   "nombre": "Video MP4 (H.264/AAC) desde el pendrive: subtitulos SRT, pista de audio, aspecto, pausa, volumen",
+   "requisito_minimo": [
+    5
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 06:59:27.213  1680  1680 I USBTV   : reproduciendo archivo usbtv-prueba-h264-aac.mp4 426x240",
+    "12-04 06:59:30.647  1680  1680 I USBTV   : subtitulo: 'USBTV 1.0 Alpha - subtitulo de prueba 1' en 0:02",
+    "12-04 07:00:02.339  1680  1680 I USBTV   : pista de audio 2 eng seleccionada",
+    "12-04 07:00:11.725  1680  1680 I USBTV   : aspecto Rellenar",
+    "12-04 07:00:37.981  1680  1680 I USBTV   : pausa en 0:57",
+    "12-04 07:00:43.952  1680  1680 I USBTV   : reanudado en 0:57",
+    "12-04 07:00:56.323  1680  1680 I USBTV   : Volumen 40 %",
+    "12-04 06:59:32.925  1680  1680 I USBTV   : posicion usbtv-prueba-h264-aac.mp4 0:04 / 3:00"
+   ],
+   "capturas": [
+    "08-mp4-subtitulos.png",
+    "09-mp4-aspecto-rellenar.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:01:09+00:00"
+  },
+  {
+   "id": "T09",
+   "nombre": "Video MKV (H.264/AAC) desde el pendrive",
+   "requisito_minimo": [
+    5
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:02:21.408  1680  1680 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-h264.mkv",
+    "12-04 07:02:22.588  1680  1680 I USBTV   : reproduciendo archivo usbtv-prueba-h264.mkv 426x240",
+    "12-04 07:02:24.051  1680  7971 I USBTV   : cuadros mostrados: 1"
+   ],
+   "capturas": [
+    "10-mkv.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:02:54+00:00"
+  },
+  {
+   "id": "T10",
+   "nombre": "Video AVI (MPEG-4 Part 2 / MP3)",
+   "requisito_minimo": [],
+   "resultado": "no_disponible",
+   "evidencia": [
+    "12-04 07:04:10.091  1680  1680 I USBTV   : abrir: /usbtv/media/video/usbtv-prueba-mpeg4.avi",
+    "12-04 07:04:10.489  1680  1680 W USBTV   : error: Archivo no reproducible: usbtv-prueba-mpeg4.avi error 1/-2147483648"
+   ],
+   "capturas": [
+    "11-avi.png"
+   ],
+   "nota": "Android 12 de esta base no trae extractor AVI: el archivo se rechaza con un error claro.",
+   "hora_utc": "2026-12-04T10:04:17+00:00"
+  },
+  {
+   "id": "T11",
+   "nombre": "Audio MP3, AAC (ADTS) y M4A desde el pendrive, lista de reproduccion con siguiente pista",
+   "requisito_minimo": [
+    5
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:05:22.807  1680  1680 I USBTV   : abrir: /usbtv/media/audio",
+    "12-04 07:05:32.701  1680  1680 I USBTV   : abrir: /usbtv/media/audio/usbtv-tono-523hz.mp3",
+    "12-04 07:05:33.336  1680  1680 I USBTV   : reproduciendo archivo usbtv-tono-523hz.mp3 (audio)",
+    "12-04 07:05:39.754  1680  1680 I USBTV   : reproduciendo archivo usbtv-tono-659hz.aac (audio)",
+    "12-04 07:05:43.016  1680  1680 I USBTV   : reproduciendo archivo usbtv-tono-784hz.m4a (audio)"
+   ],
+   "capturas": [
+    "12-audio-mp3.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:05:46+00:00"
+  },
+  {
+   "id": "T12",
+   "nombre": "Fotografias JPEG y PNG desde el pendrive (visor con anterior/siguiente)",
+   "requisito_minimo": [
+    5
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:06:50.307  1680  1680 I USBTV   : abrir: /usbtv/media/imagenes",
+    "12-04 07:06:59.706  1680  1680 I USBTV   : abrir: /usbtv/media/imagenes/usbtv-prueba-jpg.jpg",
+    "12-04 07:07:00.049  1680  1680 I USBTV   : imagen usbtv-prueba-jpg.jpg 1280x720",
+    "12-04 07:07:14.098  1680  1680 I USBTV   : imagen usbtv-prueba-png.png 1280x720"
+   ],
+   "capturas": [
+    "13-imagen-jpg.png",
+    "14-imagen-png.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:07:21+00:00"
+  },
+  {
+   "id": "T13",
+   "nombre": "Instalacion de un APK desde el pendrive con el instalador de Android",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:08:22.847  1680  1680 I USBTV   : abrir: /usbtv/media/apps",
+    "12-04 07:08:32.168  1680  1680 I USBTV   : abrir: /usbtv/media/apps/ReSmartTV-0.1.apk",
+    "12-04 07:08:32.845  1680  1680 I USBTV   : instalador abierto para ReSmartTV-0.1.apk",
+    "mCurrentFocus=null",
+    "foco: CANCELAR",
+    "foco: INSTALAR",
+    "pm: package:cl.resmart.tv"
+   ],
+   "capturas": [
+    "15-instalador-apk.png",
+    "16-apk-instalado.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:10:02+00:00"
+  },
+  {
+   "id": "T14",
+   "nombre": "Lanzador de aplicaciones: lista de apps y apertura",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:10:52.417  1680  1680 I USBTV   : app abierta: com.android.documentsui",
+    "mCurrentFocus=Window{92a6513 u0 com.android.documentsui/com.android.documentsui.files.FilesActivity}"
+   ],
+   "capturas": [
+    "17-aplicaciones.png",
+    "18-app-abierta.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:11:13+00:00"
+  },
+  {
+   "id": "T15",
+   "nombre": "Configuracion basica: idioma, fecha/zona, volumen, red, pantalla y ajustes de Android",
+   "requisito_minimo": [
+    7
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:12:11.306  1680  1680 I USBTV   : Volumen 46 %",
+    "12-04 07:12:19.824  1680  1680 I USBTV   : ajustes: android.settings.LOCALE_SETTINGS",
+    "mCurrentFocus=Window{1f6ceb8 u0 com.android.settings/com.android.settings.Settings$LocalePickerActivity}",
+    "America/Santiago | Fri Dec  4 07:12:43 -03 2026"
+   ],
+   "capturas": [
+    "19-configuracion.png",
+    "20-ajustes-idioma.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:12:43+00:00"
+  },
+  {
+   "id": "T16",
+   "nombre": "Gestion basica de almacenamiento (uso por unidad y limpieza)",
+   "requisito_minimo": [
+    11
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:13:50.692  1680  1680 I USBTV   : aviso: Temporales eliminados",
+    "/dev/sda2       1.9G 513M  1.4G  26% /storage/emulated/0/Android/obb | /dev/sda2       1.9G 513M  1.4G  26% /storage/emulated/0/Android/obb"
+   ],
+   "capturas": [
+    "21-almacenamiento.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:13:55+00:00"
+  },
+  {
+   "id": "T17",
+   "nombre": "Informacion del dispositivo (version, Android, CPU, memoria, pantalla, red)",
+   "requisito_minimo": [
+    9,
+    10
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:14:32.937  1680  1680 I USBTV   : info dispositivo: USBTV: USBTV 1.0 Alpha — Edición de laboratorio  (1.0.0-alpha.1)   build 20261204T0950Z|Android: 12 (API 31)   SP1A.210812.016.C2|Dispositivo: redroid redroid12_x86_64_only  (redroid_x86_64_only, hardware redroid)|Arquitectura: x86_64   ABI: [x86_64, arm64-v8a]|Procesador: QEMU TCG CPU version 2.5+   ·   4 nucleos|Memoria: 3.82 GB en total, 2.99 GB disponibles|Kernel: Linux 6.8.0-151-generic|Pantalla: 1280x720, 160 dpi|Idioma: es_CL   ·   Zona horaria: America/Santiago|Red: Ethernet conectada   ·   IP: eth0 10.0.2.15  |Ranura de arranque: a   ·   Encendido hace 22 min|Huella del sistema: redroid/redroid_x86_64_only/redroid_x86_64_only:12/SP1A.210812.016.C2/eng.frank.20240527.145941:userdebug/test-keys"
+   ],
+   "capturas": [
+    "22-informacion-dispositivo.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:14:45+00:00"
+  },
+  {
+   "id": "T18",
+   "nombre": "Diagnostico de errores (registro de errores, prueba de conexion, recursos, arranque)",
+   "requisito_minimo": [
+    12
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:15:24.578  1680 11598 I USBTV   : diagnostico red: DNS 10.0.2.2 -> 10.0.2.2, HTTP 200 en 1103 ms"
+   ],
+   "capturas": [
+    "23-diagnostico.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:15:42+00:00"
+  },
+  {
+   "id": "T19",
+   "nombre": "Actualizaciones y Acerca de (USBTV 1.0 Alpha, identificador, canal, base Android)",
+   "requisito_minimo": [
+    10
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:16:20.819  1680  1680 I USBTV   : version mostrada: USBTV 1.0 Alpha — Edición de laboratorio | 1.0.0-alpha.1 | canal alpha",
+    "12-04 07:17:13.686  1680  1680 I USBTV   : acerca de: USBTV 1.0 Alpha — Edición de laboratorio | Android 12",
+    "ro.usbtv.release=1.0.0-alpha.1"
+   ],
+   "capturas": [
+    "24-actualizaciones.png",
+    "25-acerca-de.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:17:24+00:00"
+  },
+  {
+   "id": "T20",
+   "nombre": "Verificacion de integridad: indice de listas alterado se rechaza (firma Ed25519) y el original se acepta",
+   "requisito_minimo": [
+    14
+   ],
+   "resultado": "ok",
+   "evidencia": [
+    "12-04 07:18:30.254  1680  1680 I USBTV   : listas: firma invalida: se usa la ultima lista valida canales=0",
+    "12-04 07:18:34.328  1680  1680 I USBTV   : listas: verificado, nuevo (serial 2026120301) canales=3"
+   ],
+   "capturas": [
+    "26-integridad.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-04T10:18:40+00:00"
+  }
+ ]
+}

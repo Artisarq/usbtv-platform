@@ -16,7 +16,8 @@ def main():
     sys.path.insert(0, os.path.join(a.repo, "platform-adapters", "android-tv"))
     import build_apk as B
     pkg = "win.usbtv.launcher"
-    B.ATTR.update({"launchMode": 0x0101001D, "stateNotNeeded": 0x01010016, "clearTaskOnLaunch": 0x01010015})
+    B.ATTR.update({"launchMode": 0x0101001D, "stateNotNeeded": 0x01010016, "clearTaskOnLaunch": 0x01010015,
+                   "authorities": 0x01010018, "grantUriPermissions": 0x0101001B})
     E, at = B.Elem, B.a
     cfg = 0x10 | 0x20 | 0x40 | 0x80 | 0x400
     ver = open(os.path.join(a.repo, "VERSION")).read().strip()
@@ -25,6 +26,8 @@ def main():
         E("uses-sdk", [at("minSdkVersion", 21), at("targetSdkVersion", 25)]),
         E("uses-permission", [at("name", "android.permission.INTERNET")]),
         E("uses-permission", [at("name", "android.permission.ACCESS_NETWORK_STATE")]),
+        E("uses-permission", [at("name", "android.permission.READ_EXTERNAL_STORAGE")]),
+        E("uses-permission", [at("name", "android.permission.REQUEST_INSTALL_PACKAGES")]),
         E("uses-feature", [at("name", "android.software.leanback"), at("required", False)]),
         E("uses-feature", [at("name", "android.hardware.touchscreen"), at("required", False)]),
         E("application", [at("label", "USBTV"), at("hardwareAccelerated", True), at("usesCleartextTraffic", True)], [
@@ -37,7 +40,11 @@ def main():
                     E("category", [at("name", "android.intent.category.DEFAULT")]),
                     E("category", [at("name", "android.intent.category.LAUNCHER")]),
                     E("category", [at("name", "android.intent.category.LEANBACK_LAUNCHER")]),
-                ])])])])
+                ])]),
+            # entrega archivos del explorador (solo lectura) al instalador de paquetes y a otras apps
+            E("provider", [at("name", pkg + ".FilesProvider"), at("authorities", pkg + ".files"),
+                           at("exported", False), at("grantUriPermissions", True)]),
+        ])])
     tools = B.fetch_tools(a.tools)
     work = tempfile.mkdtemp(prefix="usbtv-launcher-")
     src = os.path.join(work, "src"); shutil.copytree(os.path.join(HERE, "src"), src)

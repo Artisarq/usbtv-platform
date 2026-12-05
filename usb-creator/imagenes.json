@@ -3,12 +3,13 @@
  "perfil_laboratorio": "pc-x86_64-bios",
  "perfiles": {
   "pc-x86_64-bios": {
-   "version": "0.4.1",
+   "version": "1.0.0",
    "arquitectura": "x86_64",
    "arranque": "BIOS/CSM + SYSLINUX (MBR)",
-   "url": "https://github.com/Artisarq/usbtv-platform/releases/download/usbtv-os-0.4.1/usbtv-os-0.4.1-x86_64.img.zst",
-   "sha256": "6b60c40b6aac2d48a11271c0c7cb362717c482a19fdac8c5c57b4b63aaf75776",
-   "instrucciones": "1. Conecte el pendrive al equipo x86_64 apagado.\n2. Encienda y abra el menu de arranque (F12, F11, F8 o Esc segun el fabricante); elija el pendrive USB en modo Legacy/CSM (esta version no arranca en UEFI puro).\n3. USBTV OS tarda unos minutos en el primer arranque. Flechas, Enter y Esc manejan la interfaz.\n4. Si una actualizacion no arranca 3 veces seguidas, el sistema vuelve solo a la version anterior.\n5. Menu de SYSLINUX: 'depuracion' abre consola root por puerto serie; 'recuperacion' abre una consola del initramfs."
+   "url": "https://github.com/Artisarq/usbtv-platform/releases/download/usbtv-os-1.0.0-alpha.1/usbtv-os-1.0.0-alpha.1-x86_64.img.zst",
+   "sha256": "9ccf23da4c28a8f9788dd339bb4e2fa38335f105922aed23fe3606f60b91258d",
+   "instrucciones": "1. Conecte el pendrive al equipo x86_64 apagado.\n2. Encienda y abra el menu de arranque (F12, F11, F8 o Esc segun el fabricante); elija el pendrive USB en modo Legacy/CSM (esta version no arranca en UEFI puro).\n3. USBTV OS tarda unos minutos en el primer arranque. Flechas, Enter y Esc manejan la interfaz.\n4. Si una actualizacion no arranca 3 veces seguidas, el sistema vuelve solo a la version anterior.\n5. Menu de SYSLINUX: 'depuracion' abre consola root por puerto serie; 'recuperacion' abre una consola del initramfs.",
+   "release": "1.0.0-alpha.1"
   }
  },
  "modelos": [

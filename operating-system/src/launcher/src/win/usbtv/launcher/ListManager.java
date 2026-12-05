@@ -25,7 +25,7 @@ import org.json.JSONObject;
  */
 public final class ListManager {
     public static final String DEFAULT_BASE = "https://usbtv.win/listas/";
-    public static final String[] LISTS = {"chile", "internacional", "noticias", "cultura"};
+    public static final String[] LISTS = {"chile", "latinoamerica", "internacional", "noticias", "cultura", "educacion"};
 
     public static final class Result {
         public final Map<String, String> state = new LinkedHashMap<String, String>();

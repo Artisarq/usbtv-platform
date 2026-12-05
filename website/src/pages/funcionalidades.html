@@ -1,0 +1,17 @@
+{{> head}}
+</head>
+<body class="page-{{pagina}}">
+{{> header}}
+<main id="contenido">
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Funcionalidades de USBTV 1.0 Alpha</h1>
+    <p class="lead">Las {{n_funcionalidades}} funcionalidades de {{os_nombre}} ({{os_release}}), cada una con su estado real y la prueba que lo respalda. Esta página se genera desde <a href="https://github.com/Artisarq/usbtv-platform/blob/main/product/FEATURES.json">product/FEATURES.json</a>, la única fuente del catálogo.</p>
+    <p class="lead"><strong>Probada en emulación no significa que funcione en un televisor.</strong> Hoy ninguna funcionalidad está verificada en hardware real: la plataforma validada es un PC x86_64 emulado con QEMU.</p>
+    <ul class="estados">{{leyenda_estados}}</ul>
+    <p class="small muted">Panel con los indicadores calculados desde este catálogo: <a href="panel.html">Panel de avance</a>.</p>
+  </div>
+</section>
+{{catalogo_funcionalidades}}
+</main>
+{{> footer}}

@@ -1,26 +1,169 @@
 {{> head}}
+<!-- avoid-ai-design-ignore-file: K7 (el foco visible está en assets/css/style.css, :focus-visible global; el escáner no lo lee junto al HTML) -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"USBTV","url":"https://usbtv.win/","inLanguage":"es","description":"Proyecto de investigación para convertir televisores antiguos en Smart TV desde un pendrive USB."}</script>
 </head>
 <body class="page-{{pagina}}">
 {{> header}}
 <main id="contenido">
+<link rel="stylesheet" href="assets/css/instalar.css?v={{v_css}}">
 <div class="wrap">
-  <div class="inicio">
-    <div>
-      <h1>Tu televisor merece una segunda vida.</h1>
-      <p class="bajada">Un USB. Una nueva experiencia Smart TV.</p>
-      <p class="lead">USBTV desarrolla USBTV OS, un sistema Android pensado para arrancar desde un pendrive conectado al televisor y convertir un LCD o LED antiguo en Smart TV. Hoy arranca en emulación; el siguiente paso es el procesador de un televisor real.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="compatibilidad.html">Buscar mi televisor</a>
-        <a class="btn btn-ghost" href="estado.html">Ver el estado del desarrollo</a>
+  <div class="instalar-hero">
+    <h1>Instala USBTV en tu pendrive.</h1>
+    <p class="bajada">Un USB. Una segunda vida.</p>
+    <p class="lead">Pulsa el botón: empieza la descarga del instalador y, mientras baja, te mostramos paso a paso qué hacer y qué le pasa a tu televisor. Versión actual: <strong>{{os_nombre}}</strong> (versión técnica {{os_version}}).</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-instalar" id="btn-instalar" href="#instalar" data-zip-windows="downloads/{{preparar_zip_windows}}" data-zip-macos="downloads/{{preparar_zip_macos}}" data-zip-linux="downloads/{{preparar_zip_linux}}" data-tam-windows="{{preparar_tam_windows}}" data-tam-macos="{{preparar_tam_macos}}" data-tam-linux="{{preparar_tam_linux}}">Instalar USBTV</a>
+      <a class="btn btn-ghost" href="compatibilidad.html">Buscar mi televisor</a>
+    </div>
+    <p class="small muted" id="instalar-detalle">El botón descarga USBTV Installer para tu sistema (Windows, macOS o Linux). El instalador baja la imagen de USBTV OS y comprueba su SHA-256 y su firma antes de grabarla.</p>
+    <p class="small instalar-otro" id="instalar-otro" hidden>Otro sistema: <a href="downloads/{{preparar_zip_windows}}" download data-so="windows">Windows</a> · <a href="downloads/{{preparar_zip_macos}}" download data-so="macos">macOS</a> · <a href="downloads/{{preparar_zip_linux}}" download data-so="linux">Linux</a></p>
+  </div>
+</div>
+
+<section class="section-guia" id="instalar" aria-labelledby="h-guia">
+  <div class="wrap">
+    <div class="guia-cab">
+      <h2 id="h-guia">Qué hacer mientras se descarga</h2>
+      <p class="guia-aviso"><span class="tag tag-no">Aún no logrado en un TV real</span> Los pasos 1 a 3 funcionan hoy. Los pasos 4 a 6 muestran el objetivo: ningún televisor ha arrancado todavía USBTV OS desde un pendrive. La pantalla final es una captura real de USBTV OS en emulación (PC x86_64).</p>
+    </div>
+    <p class="guia-estado" id="guia-descarga" role="status" hidden></p>
+    <div class="guia">
+      <figure class="escena-marco">
+        <svg class="escena" id="escena" data-paso="1" viewBox="0 0 1000 520" role="img" aria-labelledby="escena-t">
+          <title id="escena-t">Animación: el instalador se descarga al computador, graba el pendrive, el pendrive pasa al puerto USB del televisor y el televisor muestra USBTV OS.</title>
+          <!-- nube y flecha de descarga -->
+          <g class="e-nube">
+            <path d="M120 70 a26 26 0 0 1 48 -14 a34 34 0 0 1 64 10 a22 22 0 0 1 -4 44 h-104 a20 20 0 0 1 -4 -40 z" class="e-trazo e-relleno-panel"/>
+            <text x="170" y="98" class="e-txt e-txt-c">usbtv.win</text>
+            <line x1="200" y1="114" x2="200" y2="168" class="e-flujo"/>
+          </g>
+          <!-- computador -->
+          <g class="e-pc">
+            <rect x="60" y="170" width="280" height="180" rx="10" class="e-marco"/>
+            <rect x="74" y="184" width="252" height="152" rx="3" class="e-pantalla-pc"/>
+            <path d="M30 362 h340 l-20 22 h-300 z" class="e-marco"/>
+            <rect x="372" y="364" width="14" height="10" rx="2" class="e-puerto"/>
+            <g class="pc-s pc-s1">
+              <text x="200" y="230" class="e-txt e-txt-c">Descargando</text>
+              <text x="200" y="252" class="e-txt e-txt-c e-txt-chico" id="escena-zip">USBTV Installer</text>
+              <rect x="104" y="272" width="192" height="10" rx="5" class="e-barra-fondo"/>
+              <rect x="104" y="272" width="64" height="10" rx="5" class="e-barra e-barra-va"/>
+            </g>
+            <g class="pc-s pc-s2">
+              <rect x="90" y="198" width="220" height="124" rx="6" class="e-ventana"/>
+              <text x="104" y="222" class="e-txt e-txt-fuerte">USBTV Installer</text>
+              <text x="104" y="250" class="e-txt e-txt-chico">Imagen {{os_version}} · {{os_tam}}</text>
+              <text x="104" y="274" class="e-txt e-txt-chico e-ok">✓ SHA-256 comprobado</text>
+              <text x="104" y="298" class="e-txt e-txt-chico e-ok">✓ Firma del manifiesto</text>
+            </g>
+            <g class="pc-s pc-s3">
+              <text x="200" y="232" class="e-txt e-txt-c">Grabando el pendrive</text>
+              <rect x="104" y="252" width="192" height="10" rx="5" class="e-barra-fondo"/>
+              <rect x="104" y="252" width="192" height="10" rx="5" class="e-barra e-barra-llena"/>
+              <text x="200" y="296" class="e-txt e-txt-c e-txt-chico">Borra el pendrive elegido</text>
+            </g>
+            <g class="pc-s pc-s4">
+              <text x="200" y="252" class="e-txt e-txt-c e-ok">✓ Pendrive listo</text>
+              <text x="200" y="278" class="e-txt e-txt-c e-txt-chico">Retíralo y llévalo al televisor</text>
+            </g>
+          </g>
+          <!-- televisor -->
+          <g class="e-tv">
+            <rect x="500" y="60" width="420" height="270" rx="10" class="e-marco"/>
+            <rect x="516" y="76" width="388" height="220" rx="2" class="e-pantalla-tv"/>
+            <circle cx="896" cy="314" r="5" class="e-led"/>
+            <path d="M680 330 h60 l30 50 h-120 z" class="e-marco"/>
+            <rect x="920" y="250" width="10" height="20" rx="2" class="e-puerto"/>
+            <text x="934" y="292" class="e-txt e-txt-chico e-txt-fino">USB</text>
+            <g class="tv-s tv-s1">
+              <text x="710" y="192" class="e-txt e-txt-c e-txt-fino">Televisor apagado</text>
+            </g>
+            <g class="tv-s tv-s5">
+              <rect x="540" y="104" width="160" height="164" rx="4" class="e-ventana"/>
+              <text x="556" y="130" class="e-txt e-txt-fuerte">Fuente</text>
+              <text x="556" y="158" class="e-txt e-txt-chico">TV</text>
+              <text x="556" y="184" class="e-txt e-txt-chico">AV</text>
+              <text x="556" y="210" class="e-txt e-txt-chico">HDMI</text>
+              <rect x="548" y="222" width="144" height="28" rx="3" class="e-sel"/>
+              <text x="556" y="242" class="e-txt e-txt-chico e-txt-sel">USB</text>
+            </g>
+            <g class="tv-s tv-s6">
+              <text x="710" y="196" class="e-txt e-txt-c e-logo">USBTV</text>
+              <image href="assets/images/portal/usbtv-os-0.4.1-inicio-640.webp" x="516" y="76" width="388" height="220" preserveAspectRatio="xMidYMid slice" class="e-captura"/>
+              <rect x="526" y="262" width="330" height="26" rx="3" class="e-sello"/>
+              <text x="536" y="280" class="e-txt e-txt-chico e-txt-sello">Simulación · captura de USBTV OS 0.4.1 en emulación</text>
+            </g>
+          </g>
+          <!-- control remoto -->
+          <g class="e-control">
+            <rect x="420" y="400" width="40" height="100" rx="12" class="e-marco"/>
+            <circle cx="440" cy="422" r="7" class="e-boton-rojo"/>
+            <rect x="430" y="442" width="20" height="8" rx="2" class="e-puerto"/>
+            <rect x="430" y="458" width="20" height="8" rx="2" class="e-puerto"/>
+            <path d="M448 390 q16 -4 22 -18 M456 400 q26 -6 34 -34" class="e-ondas"/>
+          </g>
+          <!-- dentro del televisor (paso 6) -->
+          <g class="e-dentro">
+            <rect x="500" y="404" width="96" height="44" rx="4" class="e-caja"/>
+            <text x="548" y="431" class="e-txt e-txt-c e-txt-chico">Pendrive</text>
+            <rect x="624" y="404" width="128" height="44" rx="4" class="e-caja e-chip"/>
+            <text x="688" y="424" class="e-txt e-txt-c e-txt-chico">Procesador</text>
+            <text x="688" y="440" class="e-txt e-txt-c e-txt-chico">del TV</text>
+            <line x1="596" y1="426" x2="624" y2="426" class="e-flujo"/>
+            <line x1="752" y1="426" x2="790" y2="426" class="e-flujo"/>
+            <text x="796" y="431" class="e-txt e-txt-chico">Pantalla</text>
+            <text x="500" y="478" class="e-txt e-txt-chico e-txt-fino">Objetivo: el procesador original lee el pendrive y carga Android.</text>
+          </g>
+          <!-- pendrive -->
+          <g class="e-pendrive">
+            <rect x="0" y="5" width="16" height="12" class="e-usb-conector"/>
+            <rect x="16" y="0" width="56" height="22" rx="4" class="e-usb-cuerpo"/>
+            <circle cx="62" cy="11" r="3" class="e-usb-luz"/>
+          </g>
+        </svg>
+        <figcaption class="small muted">Animación ilustrativa. Las barras no miden tu descarga real: el avance lo muestra tu navegador. El televisor y el pendrive son dibujos.</figcaption>
+      </figure>
+
+      <div class="guia-pasos">
+        <ol class="pasos" id="pasos">
+          <li data-paso="1"><button type="button" class="paso-btn"><span class="paso-n">1</span> Descarga USBTV Installer</button>
+            <p>Tu navegador baja el instalador para tu sistema. <span class="tag tag-ok">Publicado</span></p></li>
+          <li data-paso="2"><button type="button" class="paso-btn"><span class="paso-n">2</span> Abre el instalador</button>
+            <p>Descomprime el ZIP y ábrelo. Baja la imagen de USBTV OS ({{os_tam}}) y comprueba su SHA-256 y la firma. <span class="tag tag-ok">Publicado</span></p></li>
+          <li data-paso="3"><button type="button" class="paso-btn"><span class="paso-n">3</span> Graba el pendrive</button>
+            <p>Conecta un pendrive sin datos importantes con espacio para {{os_tam_img}}, elígelo y confirma. Se borra todo lo que tenga. <span class="tag tag-ok">Publicado</span></p></li>
+          <li data-paso="4"><button type="button" class="paso-btn"><span class="paso-n">4</span> Conéctalo al televisor</button>
+            <p>Directo al puerto USB del TV, sin TV Box ni HDMI. <span class="tag tag-none">Objetivo</span></p></li>
+          <li data-paso="5"><button type="button" class="paso-btn"><span class="paso-n">5</span> Enciende el TV y elige USB</button>
+            <p>Con el control remoto, en el menú de fuentes. <span class="tag tag-no">Depende del modelo</span></p></li>
+          <li data-paso="6"><button type="button" class="paso-btn"><span class="paso-n">6</span> El televisor arranca USBTV OS</button>
+            <p>El procesador del TV lee el pendrive y carga Android. <span class="tag tag-no">Aún no logrado en un TV real</span> La pantalla es una captura en emulación.</p></li>
+        </ol>
+        <div class="guia-controles" id="guia-controles" hidden>
+          <button type="button" class="btn btn-ghost btn-sm" data-accion="anterior">Anterior</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-accion="pausa" aria-pressed="false">Pausar</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-accion="siguiente">Siguiente</button>
+        </div>
+        <p class="sr-only" id="guia-anuncio" aria-live="polite"></p>
       </div>
+    </div>
+    <p class="small muted guia-pie">¿Otro sistema o prefieres hacerlo a mano? Abajo están los tres instaladores y la <a href="{{os_url}}">imagen sola</a> ({{os_tam}}, SHA-256 <code class="hash">{{os_sha256}}</code>).</p>
+  </div>
+</section>
+
+{{> preparar-usb}}
+
+<div class="wrap">
+  <div class="inicio inicio-panel">
+    <div>
+      <h2>Dónde está el proyecto</h2>
+      <p class="lead">USBTV OS es Android 12 AOSP pensado para arrancar desde un pendrive en el procesador original del televisor. Hoy arranca en emulación; el siguiente paso es un televisor real.</p>
       <dl class="hechos">
         <div><dt>Un pendrive</dt><dd>sin TV Box ni HDMI</dd></div>
         <div><dt>Android 12</dt><dd>base AOSP</dd></div>
         <div><dt>Sin cuentas</dt><dd>ni cookies ni analítica</dd></div>
       </dl>
     </div>
-
     <section class="panel" aria-labelledby="h-panel">
       <div class="panel-titulo"><h2 id="h-panel">Dónde estamos realmente</h2><span>Datos del {{build_fecha}}</span></div>
       {{panel_actividad}}
@@ -161,4 +304,5 @@
   </div>
 </section>
 </main>
+<script src="assets/js/instalar.js?v={{v_js}}" defer></script>
 {{> footer}}

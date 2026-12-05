@@ -31,6 +31,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "tools"))
 import guardian_to_listas  # noqa: E402
+import catalogo  # noqa: E402  (product/FEATURES.json, releases/channels.json)
 
 DOMAIN = "usbtv.win"
 BASE = f"https://{DOMAIN}"
@@ -453,9 +454,13 @@ PAGINAS = [
      "Qué funciona hoy, qué es USBTV OS, si puede dañar tu televisor y cómo se calculan los indicadores.", "0.6"),
     ("sostenibilidad", "/sostenibilidad", "Sostenibilidad y reutilización de televisores con USBTV",
      "Por qué USBTV busca reutilizar televisores que ya existen y qué se puede afirmar hoy sobre su impacto.", "0.5"),
+    ("funcionalidades", "/funcionalidades", "Funcionalidades de USBTV OS y su estado real",
+     "Catálogo de funcionalidades de USBTV OS por módulo, con versión, estado, dependencias, plataforma validada y evidencia.", "0.8"),
+    ("panel", "/panel", "Panel de avance de USBTV OS",
+     "Indicadores del producto calculados desde el catálogo y las pruebas, separando software y compatibilidad física.", "0.7"),
     ("404", None, "Página no encontrada · USBTV", "La página que buscas no existe en usbtv.win. Vuelve al inicio o busca tu televisor en la matriz de compatibilidad.", None),
 ]
-NAV = [("index", "Inicio"), ("estado", "Estado"), ("compatibilidad", "Compatibilidad"), ("descargas", "Descargas"),
+NAV = [("index", "Inicio"), ("estado", "Estado"), ("funcionalidades", "Funcionalidades"), ("compatibilidad", "Compatibilidad"), ("descargas", "Descargas"),
        ("guia", "Guía"), ("investigacion", "Investigación")]
 
 
@@ -681,6 +686,12 @@ def construir(rs: str, out: str, informe_guardian: str | None, features: str | N
                "os_arquitectura": reg.get("arquitectura", ""), "os_validacion": reg.get("validacion", ""),
                "os_url_sha256": img["url"] + ".sha256", "os_release": img["url"].rsplit("/download/", 1)[0] + "/tag/"
                + img["url"].rsplit("/download/", 1)[1].split("/")[0]}
+    # nombre publico (p. ej. "USBTV 1.0 Alpha"): del canal vigente de releases/channels.json con la misma version
+    canal = next((c.get("vigente") or {} for c in (_leer_json(os.path.join(rs, "releases", "channels.json")) or {}).get("canales", [])
+                  if (c.get("vigente") or {}).get("version") == man["version"]), {})
+    vars_os["os_nombre"] = canal.get("nombre_publico") or f"USBTV OS {man['version']}"
+    vars_os["os_tam_img"] = tam(img.get("bytes_img") or 0)
+    vars_os["os_publicada"] = "si" if canal.get("estado_publicacion") == "publicada" else "no"
 
     # listas del Guardian
     listas = guardian_to_listas.generar(os.path.join(HERE, "data_src", "autorizaciones.json"),
@@ -838,6 +849,7 @@ def construir(rs: str, out: str, informe_guardian: str | None, features: str | N
                                 f'<td>{E(l["titulo"])}</td><td class="num">{l["canales"]}</td></tr>'
                                 for l in listas["listas"]),
         "canales_publicados": listas["canales_publicados"],
+        **catalogo.ctx(rs),
     }
     urls = []
     for nombre, ruta, titulo, desc, prio in PAGINAS:
