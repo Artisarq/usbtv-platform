@@ -29,3 +29,4 @@
 - Decisión: se incorpora como fuente O01 (texto literal en `governance/fuentes/O01.txt`, datos estructurados en `governance/especificacion.json`). Las secciones S001–S100 de O01 pasan a ser las canónicas; las cláusulas de las directivas textuales se renumeran C001…
 - Decisión: R001–R050 pasan de "Bloqueado con evidencia" a "En auditoría": el documento los declara "no auditado" y ninguno se da por cumplido.
 - Decisión: las comprobaciones de la auditoría se renombran A01–A17 para no confundirlas con las Quality Gates G0–G11. A14 verifica los conteos contra O01; A17 verifica que R001–R062 tracen a secciones existentes.
+- 2026-12-05 (verificación R001–R050): se revisó cada requisito contra el repositorio, las pruebas, las corridas de Actions y la release. Resultado en `governance/REQUIREMENTS_TRACEABILITY_MATRIX.json` (generado por `governance/verificacion_r001_r050.py`): 9 Cumplido, 31 Parcial, 10 Pendiente, 0 en hardware real. El estado global sigue "En auditoría".

@@ -19,7 +19,7 @@ Generada por `governance/build_directive.py`. Pruebas A01–A17: `scripts/audit_
 
 ## R001–R050 (especificación integral O01)
 
-Texto y trazabilidad de R001–R050 tomados de la especificación integral O01 entregada por el propietario el 2026-12-05. O01 declara su estado inicial como 'no auditado': cada requisito queda en auditoría hasta enlazar implementación, prueba y evidencia. Ninguno se declara cumplido.
+Texto y trazabilidad de R001–R050 tomados de la especificación integral O01 entregada por el propietario el 2026-12-05. O01 declara su estado inicial como 'no auditado': cada requisito queda en auditoría hasta enlazar implementación, prueba y evidencia. Ninguno se declara cumplido. Verificación del 2026-12-05: el estado global sigue 'En auditoría' porque el criterio de cierre (R050) exige hardware real; el resultado por requisito está en la matriz.
 
 | Requisito | Sección | Obligación (S) | Prueba | Aceptación (T) | Estado |
 |---|---|---|---|---|---|

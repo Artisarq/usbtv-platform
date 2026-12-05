@@ -22,8 +22,14 @@
  "r001_r050": {
   "estado": "En auditoría",
   "fuente": "governance/especificacion.json (O01, sección 2.2)",
-  "detalle": "Texto y trazabilidad de R001–R050 tomados de la especificación integral O01 entregada por el propietario el 2026-12-05. O01 declara su estado inicial como 'no auditado': cada requisito queda en auditoría hasta enlazar implementación, prueba y evidencia. Ninguno se declara cumplido.",
-  "evidencia": "evidence/governance/busqueda-directiva-original.md"
+  "detalle": "Texto y trazabilidad de R001–R050 tomados de la especificación integral O01 entregada por el propietario el 2026-12-05. O01 declara su estado inicial como 'no auditado': cada requisito queda en auditoría hasta enlazar implementación, prueba y evidencia. Ninguno se declara cumplido. Verificación del 2026-12-05: el estado global sigue 'En auditoría' porque el criterio de cierre (R050) exige hardware real; el resultado por requisito está en la matriz.",
+  "evidencia": "evidence/governance/busqueda-directiva-original.md",
+  "verificacion": {
+   "fecha": "2026-12-05",
+   "matriz": "governance/REQUIREMENTS_TRACEABILITY_MATRIX.json",
+   "informe": "evidence/governance/verificacion-R001-R050-2026-12-05.md",
+   "resumen": "9 Cumplido, 31 Parcial, 10 Pendiente; 0 verificados en hardware real"
+  }
  },
  "requisitos": [
   {
