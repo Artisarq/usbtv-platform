@@ -151,7 +151,8 @@ def normalizar_macos(lista, infos, sistema):
         quitable = bool(inf.get("Removable") or inf.get("RemovableMedia") or inf.get("Ejectable"))
         hijos = []
         for p in d.get("Partitions") or []:
-            hijos.append({"path": "/dev/" + p.get("DeviceIdentifier", ""), "type": "part", "mountpoint": p.get("MountPoint")})
+            hijos.append({"path": "/dev/" + p.get("DeviceIdentifier", ""), "type": "part", "mountpoint": p.get("MountPoint"),
+                          "label": p.get("VolumeName")})
         for v in d.get("APFSVolumes") or []:
             hijos.append({"path": "/dev/" + v.get("DeviceIdentifier", ""), "type": "part", "mountpoint": v.get("MountPoint")})
         dev = {"name": ident, "path": "/dev/" + ident, "type": "disk",

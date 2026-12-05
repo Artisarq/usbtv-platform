@@ -138,15 +138,53 @@ class Discos(unittest.TestCase):
         with self.assertRaises(G.Bloqueo):
             G.script_diskpart("1; clean all")
         self.assertIn("select disk 3\n", G.script_diskpart(3))
-        with self.assertRaises(G.Bloqueo):
-            G.disco_mac_listo("disk4; rm -rf /", 10)
 
-    def test_comando_admin_mac_comillas(self):
-        c = G.comando_admin_mac(["/Volumes/USBTV Instalador/USBTV.app/Contents/MacOS/x", "--origen", 'a"b\\c'])
-        self.assertEqual(c[:2], ["osascript", "-e"])
-        self.assertTrue(c[2].endswith('with administrator privileges'))
-        self.assertIn("'/Volumes/USBTV Instalador/USBTV.app/Contents/MacOS/x'", c[2])
-        self.assertIn('a\\"b\\\\c', c[2])
+    def test_nombre_con_etiqueta_del_volumen(self):
+        d = dev("/dev/disk4", model="Disk 2.0", size=62_300_000_000)
+        d["children"] = [{"path": "/dev/disk4s1", "type": "part", "mountpoint": "/Volumes/PHILIPS UFD", "label": "PHILIPS UFD"}]
+        self.assertEqual(G.nombre_disco(d), "PHILIPS UFD (Disk 2.0) — 62.3 GB (disk4)")
+
+
+FALSO_AUTHOPEN = """#!/usr/bin/env python3
+import os, socket, sys
+args = sys.argv[1:]
+if os.environ.get("AUTHOPEN_CANCELA"):
+    sys.exit(1)
+assert args[:2] == ["-stdoutpipe", "-o"], args
+fd = os.open(args[3], int(args[2]))
+s = socket.socket(fileno=1)
+socket.send_fds(s, [b"x"], [fd])
+"""
+
+
+class Authopen(unittest.TestCase):
+    """macOS: el descriptor llega por SCM_RIGHTS desde authopen (aqui un authopen falso que hace lo mismo)."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.falso = os.path.join(self.d, "authopen")
+        open(self.falso, "w").write(FALSO_AUTHOPEN.replace("/usr/bin/env python3", sys.executable))
+        os.chmod(self.falso, 0o755)
+        self.viejo, G.AUTHOPEN = G.AUTHOPEN, self.falso
+        self.pen = os.path.join(self.d, "rdisk9"); open(self.pen, "wb").write(b"\0" * (4 * MIB))
+
+    def tearDown(self):
+        G.AUTHOPEN = self.viejo
+        os.environ.pop("AUTHOPEN_CANCELA", None)
+        shutil.rmtree(self.d)
+
+    def test_recibe_descriptor_y_graba(self):
+        fd = G.abrir_con_authopen(self.pen, timeout=20)
+        datos = imagen(2 * MIB)
+        p = os.path.join(self.d, "i.img"); open(p, "wb").write(datos)
+        G.grabar(p, hashlib.sha256(datos).hexdigest(), len(datos), self.pen, fd=fd)
+        os.close(fd)
+        self.assertEqual(open(self.pen, "rb").read(len(datos)), datos)
+
+    def test_cancelado(self):
+        os.environ["AUTHOPEN_CANCELA"] = "1"
+        with self.assertRaises(G.PermisoMac):
+            G.abrir_con_authopen(self.pen, timeout=20)
 
 
 class Sitio(unittest.TestCase):

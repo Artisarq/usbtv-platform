@@ -19,10 +19,12 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import logging
 import lzma
 import os
 import re
 import shutil
+import socket
 import ssl
 import subprocess
 import sys
@@ -30,7 +32,7 @@ import tempfile
 import time
 import urllib.request
 
-APP_VERSION = "1.2.0"
+APP_VERSION = "1.3.0"
 APP_NOMBRE = "USBTV Instalador"
 MIB = 1 << 20
 CABECERA = MIB          # se escribe al final
@@ -53,6 +55,30 @@ import ed25519_puro  # noqa: E402
 import usbtv_installer as I  # noqa: E402
 
 Bloqueo = I.Bloqueo
+log = logging.getLogger("usbtv")
+
+
+class PermisoMac(Bloqueo):
+    """macOS no dejo abrir el pendrive: falta 'Acceso total al disco' para la app o se cancelo la contrasena."""
+
+
+def iniciar_registro(carpeta=None):
+    """Registro detallado de cada intento (para investigar fallos). Devuelve la ruta del archivo."""
+    if carpeta is None:
+        if sys.platform == "darwin":
+            carpeta = os.path.expanduser("~/Library/Logs/USBTV")
+        else:
+            carpeta = os.path.join(carpeta_cache(), "registros")
+    os.makedirs(carpeta, exist_ok=True)
+    ruta = os.path.join(carpeta, time.strftime("instalador-%Y%m%d-%H%M%S.log"))
+    h = logging.FileHandler(ruta, encoding="utf-8")
+    h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    log.addHandler(h)
+    log.setLevel(logging.DEBUG)
+    import platform
+    log.info("USBTV Instalador %s | Python %s | %s %s | %s", APP_VERSION, sys.version.split()[0], platform.system(),
+             platform.release(), platform.mac_ver()[0] or platform.version())
+    return ruta
 
 
 def recurso(*partes):
@@ -193,7 +219,10 @@ def pendrives(tam_imagen, info=None, max_gb=MAX_GB):
 
 
 def nombre_disco(d):
+    etiquetas = [c.get("label") for c in d.get("children") or [] if c.get("label")]
     modelo = (d.get("model") or "").strip() or "Pendrive USB"
+    if etiquetas and etiquetas[0] != modelo:
+        modelo = f"{etiquetas[0]} ({modelo})"
     return f"{modelo} — {int(d.get('size') or 0) / 1e9:.1f} GB ({os.path.basename(d['path'])})"
 
 
@@ -209,34 +238,60 @@ def _revisar_prueba(info, ruta, tam, max_gb, bus_crudo):
 
 
 # --- macOS
-def disco_mac_listo(disco, tam, prueba=False, max_gb=MAX_GB):
-    """Revisa de nuevo el disco (diskN) y lo desmonta. Devuelve la ruta sin cache /dev/rdiskN."""
-    if not re.fullmatch(r"disk\d+", disco or ""):
-        raise Bloqueo(f"identificador de disco no valido: {disco!r}")
-    ruta = "/dev/" + disco
-    if prueba:  # los discos virtuales no salen en 'diskutil list physical': se lee solo ese disco
-        datos = I._plist(["diskutil", "info", "-plist", disco])
-        info = I.normalizar_macos(I._plist(["diskutil", "list", "-plist", disco]), {disco: datos},
-                                  I.discos_sistema_macos(I._plist(["diskutil", "info", "-plist", "/"])))
-        _revisar_prueba(info, ruta, tam, max_gb, datos.get("BusProtocol", ""))
-    else:
-        I.revisar_disco(I.discos_macos(), ruta, tam, max_gb)
-    r = subprocess.run(["diskutil", "unmountDisk", "force", ruta], capture_output=True, text=True, timeout=120)
+def desmontar_mac(disco):
+    r = subprocess.run(["diskutil", "unmountDisk", "force", "/dev/" + disco], capture_output=True, text=True, timeout=120)
+    log.info("diskutil unmountDisk %s -> %s %s", disco, r.returncode, (r.stdout + r.stderr).strip())
     if r.returncode:
         raise Bloqueo("macOS no dejo desmontar el pendrive: " + (r.stderr or r.stdout).strip())
-    return "/dev/r" + disco
+
+
+AUTHOPEN = "/usr/libexec/authopen"
+
+
+def abrir_con_authopen(ruta, timeout=300):
+    """Abre el dispositivo con authopen de Apple: macOS pide la contrasena de administrador con su propia ventana y
+    entrega el descriptor abierto por un socket (SCM_RIGHTS). Es la via que usan los grabadores de imagenes en macOS."""
+    padre, hijo = socket.socketpair(socket.AF_UNIX, socket.SOCK_STREAM)
+    try:
+        p = subprocess.Popen([AUTHOPEN, "-stdoutpipe", "-o", str(os.O_RDWR), ruta], stdout=hijo.fileno(),
+                             stdin=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        hijo.close()
+        padre.settimeout(timeout)
+        try:
+            _msg, fds, _f, _a = socket.recv_fds(padre, 64, 1)
+        except (socket.timeout, OSError) as e:
+            p.kill()
+            raise PermisoMac(f"authopen no respondio ({e}).")
+        err = ""
+        try:
+            _, err = p.communicate(timeout=30)
+            err = (err or b"").decode(errors="replace").strip()
+        except subprocess.TimeoutExpired:
+            p.kill()
+        log.info("authopen %s -> codigo %s, fds %s, stderr %r", ruta, p.returncode, fds, err)
+        if not fds:
+            if p.returncode in (1,) and not err:
+                raise PermisoMac("no se autorizo el acceso al pendrive (contrasena cancelada).")
+            raise PermisoMac(f"macOS no permitio abrir el pendrive ({err or 'codigo ' + str(p.returncode)}).")
+        return fds[0]
+    finally:
+        padre.close()
+
+
+def abrir_disco_mac(disco, permitir_directo=False):
+    """Descriptor de /dev/rdiskN listo para escribir. permitir_directo solo en CI como root si authopen no responde."""
+    ruta = "/dev/r" + disco
+    try:
+        return abrir_con_authopen(ruta, timeout=60 if permitir_directo else 300), "authopen"
+    except PermisoMac:
+        if not (permitir_directo and os.geteuid() == 0):
+            raise
+        log.warning("authopen no entrego el disco; modo prueba como root: apertura directa")
+        return os.open(ruta, os.O_RDWR), "directo"
 
 
 def expulsar_mac(disco):
     subprocess.run(["diskutil", "eject", "/dev/" + disco], capture_output=True, timeout=120)
-
-
-def comando_admin_mac(argv):
-    """osascript que ejecuta argv como administrador: macOS muestra su propia ventana de contrasena."""
-    import shlex
-    shell = " ".join(shlex.quote(a) for a in argv)
-    applescript = shell.replace("\\", "\\\\").replace('"', '\\"')
-    return ["osascript", "-e", f'do shell script "{applescript}" with administrator privileges']
 
 
 # --- Windows
@@ -323,7 +378,7 @@ def _alinear(b, a=4096):
     return b if not resto else b + bytes(a - resto)
 
 
-def grabar(origen, sha_img, bytes_img, destino, progreso=None, es_archivo=False):
+def grabar(origen, sha_img, bytes_img, destino, progreso=None, es_archivo=False, fd=None):
     """Descomprime 'origen' directo al destino (sin archivo temporal de 2 GB) y verifica.
 
     Orden: todo menos el primer MiB -> comprobar SHA-256 de la imagen -> primer MiB -> sincronizar -> releer y comparar.
@@ -331,7 +386,10 @@ def grabar(origen, sha_img, bytes_img, destino, progreso=None, es_archivo=False)
     progreso = progreso or (lambda *a: None)
     h = hashlib.sha256(); leidos = 0
     cabecera = bytearray(); buf = bytearray(); buf_ini = CABECERA
-    fd = _abrir_destino(destino, es_archivo)
+    propio = fd is None
+    if propio:
+        fd = _abrir_destino(destino, es_archivo)
+    log.info("grabando %s -> %s (%d bytes, fd %s)", origen, destino, bytes_img, "propio" if propio else "recibido")
     try:
         with abrir_descompresor(origen) as src:
             while True:
@@ -360,11 +418,18 @@ def grabar(origen, sha_img, bytes_img, destino, progreso=None, es_archivo=False)
                           "particiones (no se usa); vuelve a intentarlo.")
         _escribir_en(fd, 0, _alinear(bytes(cabecera)))
         os.fsync(fd)
-    finally:
+        log.info("escritura terminada; SHA-256 de la imagen OK")
+    except BaseException:
+        if propio:
+            os.close(fd)
+        raise
+    if propio:
         os.close(fd)
     progreso("comprobando", 0, bytes_img)
     hl = hashlib.sha256(); n = 0
-    fd = os.open(destino, os.O_RDONLY | getattr(os, "O_BINARY", 0))
+    if propio:
+        fd = os.open(destino, os.O_RDONLY | getattr(os, "O_BINARY", 0))
+    os.lseek(fd, 0, os.SEEK_SET)
     try:
         while n < bytes_img:
             b = os.read(fd, min(BLOQUE, bytes_img - n) if es_archivo else BLOQUE)
@@ -374,7 +439,9 @@ def grabar(origen, sha_img, bytes_img, destino, progreso=None, es_archivo=False)
             hl.update(b); n += len(b)
             progreso("comprobando", n, bytes_img)
     finally:
-        os.close(fd)
+        if propio:
+            os.close(fd)
+    log.info("relectura: %d bytes sha256=%s", n, hl.hexdigest())
     if n != bytes_img or hl.hexdigest() != sha_img:
         raise Bloqueo("al releer el pendrive no coincide con la imagen: pendrive defectuoso o se desconecto.")
     return {"sha256": sha_img, "bytes": bytes_img, "verificacion": "OK"}
@@ -438,15 +505,33 @@ def ejecutar_grabacion(origen, disco, estado=None, manifiesto=None, prueba=False
     est("verificando", 0, im["bytes_comprimida"])
     if os.path.getsize(origen) != im["bytes_comprimida"] or sha256_archivo(origen, est) != im["sha256_comprimida"]:
         raise Bloqueo("el archivo descargado no coincide con el SHA-256 publicado.")
+    fd, metodo = None, "directo"
     if sys.platform == "darwin":
-        destino = disco_mac_listo(disco, im["bytes_img"], prueba)
+        est("desmontando", 0, 0)
+        revisar_destino(disco, im["bytes_img"], prueba)
+        desmontar_mac(disco)
+        est("permiso", 0, 0)
+        destino = "/dev/r" + disco
+        fd, metodo = abrir_disco_mac(disco, permitir_directo=prueba)
     elif sys.platform == "win32":
+        est("desmontando", 0, 0)
         destino = disco_windows_listo(int(disco), uid, im["bytes_img"], prueba)
     else:
         raise Bloqueo("en Linux usa el asistente usbtv-installer.sh (esta app es para macOS y Windows).")
     est("grabando", 0, im["bytes_img"])
-    rep = grabar(origen, im["sha256_img"], im["bytes_img"], destino, est)
-    rep.update(disco=disco, destino=destino, release=man.get("release"), app=APP_VERSION)
+    try:
+        rep = grabar(origen, im["sha256_img"], im["bytes_img"], destino, est, fd=fd)
+    except PermissionError as e:
+        if sys.platform == "darwin":
+            raise PermisoMac(f"macOS no permitio escribir en el pendrive ({e}).")
+        raise Bloqueo(f"Windows no permitio escribir en el pendrive ({e}). Cierra programas que lo esten usando.")
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+    rep.update(disco=disco, destino=destino, metodo=metodo, release=man.get("release"), app=APP_VERSION)
     if sys.platform == "darwin" and expulsar and not prueba:
         expulsar_mac(disco)
     est("listo", im["bytes_img"], im["bytes_img"], fin=True)

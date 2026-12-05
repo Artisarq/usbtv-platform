@@ -51,7 +51,8 @@ NATIVO = {
               "de desarrollador cuesta USD 99 al año), así que la primera vez macOS no la deja abrir. En macOS 15 o "
               "posterior: intenta abrirla, cierra el aviso, ve a Ajustes del Sistema › Privacidad y seguridad, baja "
               "hasta el aviso de USBTV Instalador y pulsa «Abrir igualmente». En macOS 14 o anterior: clic derecho "
-              "sobre la app › Abrir.",
+              "sobre la app › Abrir. Si al grabar macOS no da permiso, la app te lleva a Privacidad y seguridad › "
+              "Acceso total al disco para activarla.",
               "Grabación probada solo en un disco virtual de GitHub Actions (macOS), no en un Mac con un pendrive "
               "real."),
 }

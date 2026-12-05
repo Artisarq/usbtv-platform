@@ -63,10 +63,11 @@ jobs:
           MNT=$(hdiutil attach -nobrowse -readonly "USBTV-Instalador-${{ steps.v.outputs.version }}.dmg" | tail -1 | cut -f3-)
           BIN="$MNT/USBTV Instalador.app/Contents/MacOS/USBTV Instalador"
           "$BIN" --autoprueba --log auto.json; cat auto.json
-          ("$BIN" --autoprueba-gui 7 --log gui.json &) ; sleep 1.5; screencapture -x ventana-politica-macos.png || echo "sin captura"
-          sleep 3; screencapture -x ventana-macos.png || echo "sin captura"
-          sleep 4; cat gui.json
-          for c in ventana-politica-macos ventana-macos; do if [ -f $c.png ]; then sips -Z 1200 $c.png --out chica.png >/dev/null; echo "CAPTURA-BASE64-INICIO $c"; base64 -i chica.png; echo "CAPTURA-BASE64-FIN"; fi; done
+          ("$BIN" --autoprueba-gui 10 --log gui.json &) ; sleep 2; screencapture -x ventana-politica-macos.png || echo "sin captura"
+          sleep 3.5; screencapture -x ventana-macos.png || echo "sin captura"
+          sleep 3.5; screencapture -x ventana-error-macos.png || echo "sin captura"
+          sleep 3; cat gui.json
+          for c in ventana-politica-macos ventana-macos ventana-error-macos; do if [ -f $c.png ]; then sips -Z 1200 $c.png --out chica.png >/dev/null; echo "CAPTURA-BASE64-INICIO $c"; base64 -i chica.png; echo "CAPTURA-BASE64-FIN"; fi; done
           python -c "import json;d=json.loads(open('gui.json').read().splitlines()[-1]);assert d['aptos']==['/dev/disk4'],d"
           echo "MNT=$MNT" >> "$GITHUB_ENV"
       - name: "[CI] Grabacion real en un disco virtual (RAM) y rechazos"
@@ -78,8 +79,9 @@ jobs:
           DEV=$(hdiutil attach -nomount ram://65536 | awk '{print $1}'); ID=${DEV#/dev/}; echo "disco virtual: $DEV"
           diskutil info "$DEV" | grep -E "Protocol|Internal|Removable|Virtual" || true
           sudo env USBTV_PRUEBA_CI=1 "$BIN" --escribir --origen "$RUNNER_TEMP/p/prueba.img.zst" --disco "$ID" \
-            --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json" --prueba-ci --estado "$RUNNER_TEMP/estado.json" --log grabacion.json || { cat grabacion.json; exit 1; }
-          cat grabacion.json; cat "$RUNNER_TEMP/estado.json"
+            --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json" --prueba-ci --estado "$RUNNER_TEMP/estado.json" --log grabacion.json || { cat grabacion.json instalador-*.log; exit 1; }
+          cat grabacion.json; cat "$RUNNER_TEMP/estado.json"; echo; cat instalador-*.log || true
+          grep -o '"metodo": "[a-z]*"' grabacion.json
           sudo "$(which python)" usb-creator/app/prueba_ci.py comprobar --disco "/dev/r$ID" --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json"
           set +e
           sudo env USBTV_PRUEBA_CI=1 "$BIN" --escribir --origen "$RUNNER_TEMP/p/prueba.img.zst" --disco "$ID" --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json" --log r1.txt
@@ -146,11 +148,12 @@ jobs:
               $bmp.Save($nombre)
             } catch { Write-Host "sin captura: $_" }
           }
-          $g = Start-Process -FilePath $exe -ArgumentList "--autoprueba-gui","10","--log","gui.json" -PassThru
-          Start-Sleep 2; Captura "ventana-politica-windows.png"
-          Start-Sleep 5; Captura "ventana-windows.png"
+          $g = Start-Process -FilePath $exe -ArgumentList "--autoprueba-gui","12","--log","gui.json" -PassThru
+          Start-Sleep 3; Captura "ventana-politica-windows.png"
+          Start-Sleep 3; Captura "ventana-windows.png"
+          Start-Sleep 4; Captura "ventana-error-windows.png"
           $g.WaitForExit(); Get-Content gui.json
-          foreach ($c in "ventana-politica-windows","ventana-windows") { if (Test-Path "$c.png") { "CAPTURA-BASE64-INICIO $c"; [Convert]::ToBase64String([IO.File]::ReadAllBytes("$c.png")); "CAPTURA-BASE64-FIN" } }
+          foreach ($c in "ventana-politica-windows","ventana-windows","ventana-error-windows") { if (Test-Path "$c.png") { "CAPTURA-BASE64-INICIO $c"; [Convert]::ToBase64String([IO.File]::ReadAllBytes("$c.png")); "CAPTURA-BASE64-FIN" } }
       - name: "[CI] Grabacion real en un disco virtual (VHD) y rechazos"
         shell: pwsh
         env: { USBTV_PRUEBA_CI: "1" }

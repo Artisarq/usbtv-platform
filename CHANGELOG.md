@@ -1,5 +1,11 @@
 # Changelog
 
+## USBTV Instalador 1.3.0 (2026-12-05), correcciones tras la primera prueba en un Mac real
+- macOS: la grabación fallaba con "[Errno 1] Operation not permitted: '/dev/rdisk4'" (pendrive PHILIPS de 62 GB, prueba de Manuel). Ahora el disco se abre con authopen de Apple (la ventana de contraseña es la del sistema y el descriptor llega a la app), como hacen los grabadores de imágenes. Si macOS aún lo impide, la app explica cómo activar «Acceso total al disco» y abre esos Ajustes.
+- Vista simple de lo que se instala: lista de pasos (descargar, comprobar, preparar, permiso, grabar, releer, terminar) con el paso actual, los completados y el que falló.
+- Si algo falla, el registro detallado se guarda solo en Descargas (USBTV-registro-….txt) y hay un botón para mostrarlo.
+- Se quita el recuadro «Edición de laboratorio» de la ventana (pedido de Manuel). El pendrive se muestra con el nombre de su volumen (p. ej. «PHILIPS UFD (Disk 2.0)»).
+
 ## USBTV Instalador 1.2.0 (2026-12-05)
 - Al abrir la app se muestra la política de privacidad. «Siguiente» la acepta y autoriza el aviso anónimo de pendrive preparado; «No acepto» cierra la app sin tocar ningún disco. Se quita la casilla opcional de 1.1.0.
 
