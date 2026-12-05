@@ -1,0 +1,217 @@
+name: USBTV Instalador (.dmg y .exe)
+# Construye la app de un clic con PyInstaller en runners gratuitos de GitHub (macOS y Windows), la prueba y, en main,
+# la publica como prerelease usbtv-instalador-<version> y vuelve a publicar el sitio para que ofrezca el .dmg / .exe.
+# Sin firma de Apple ni de Windows (cuestan dinero): Gatekeeper y SmartScreen avisan; el sitio explica como abrirla.
+# Pruebas: [CI] autoprueba del ejecutable, ventana con discos simulados y grabacion REAL en un disco VIRTUAL
+# (imagen RAM en macOS, VHD en Windows). Nada de esto es un pendrive fisico.
+on:
+  pull_request:
+    paths: ["usb-creator/**", ".github/workflows/instalador-app.yml"]
+  push:
+    branches: [main]
+    paths: ["usb-creator/**", ".github/workflows/instalador-app.yml"]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "instalador-${{ github.ref }}", cancel-in-progress: true }
+env:
+  PYINSTALLER: "6.22.3"
+  CERTIFI: "2026.11.20"
+  PILLOW: "13.0.0"
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14" }
+      - name: Version y arquitecturas
+        id: v
+        run: |
+          set -euo pipefail
+          V=$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' usb-creator/app/grabador.py); echo "version=$V" >> "$GITHUB_OUTPUT"
+          PY=$(python -c 'import sys,os;print(os.path.realpath(sys.executable))'); ARCHS=$(lipo -archs "$PY"); echo "python: $PY ($ARCHS)"
+          if [[ "$ARCHS" == *x86_64* && "$ARCHS" == *arm64* ]]; then echo "target=universal2" >> "$GITHUB_OUTPUT"; else echo "target=arm64" >> "$GITHUB_OUTPUT"; fi
+          python -c "import compression.zstd, tkinter; print('zstd y tk ok', tkinter.TkVersion)"
+      - run: pip install -q "pyinstaller==$PYINSTALLER" "certifi==$CERTIFI" "pillow==$PILLOW"
+      - name: Construir la app
+        run: |
+          set -euo pipefail
+          pyinstaller --noconfirm --clean --windowed --name "USBTV Instalador" --osx-bundle-identifier win.usbtv.instalador \
+            --target-arch "${{ steps.v.outputs.target }}" --icon website/src/static/assets/icons/icon-512.png \
+            --paths usb-creator --hidden-import compression.zstd --collect-data certifi \
+            --add-data "usb-creator/preparar.json:." --add-data "usb-creator/preparar.json.sig:." \
+            --add-data "usb-creator/installer_gui/claves-publicas.json:installer_gui" \
+            usb-creator/app/usbtv_app.py
+          APP="dist/USBTV Instalador.app"
+          lipo -archs "$APP/Contents/MacOS/USBTV Instalador" | tee arquitecturas.txt
+          codesign --verify --deep --verbose=1 "$APP" && echo "firma ad hoc valida (no es firma de Apple)"
+      - name: Crear el .dmg
+        run: |
+          set -euo pipefail
+          D=$RUNNER_TEMP/dmg; mkdir -p "$D"; cp -R "dist/USBTV Instalador.app" "$D/"; ln -s /Applications "$D/Aplicaciones"
+          hdiutil create -volname "USBTV Instalador" -srcfolder "$D" -fs HFS+ -format UDZO -ov "USBTV-Instalador-${{ steps.v.outputs.version }}.dmg"
+          ls -l *.dmg
+      - name: "[CI] Autoprueba y ventana con discos simulados (desde el .dmg)"
+        run: |
+          set -euo pipefail
+          MNT=$(hdiutil attach -nobrowse -readonly "USBTV-Instalador-${{ steps.v.outputs.version }}.dmg" | tail -1 | cut -f3-)
+          BIN="$MNT/USBTV Instalador.app/Contents/MacOS/USBTV Instalador"
+          "$BIN" --autoprueba --log auto.json; cat auto.json
+          ("$BIN" --autoprueba-gui 6 --log gui.json &) ; sleep 4; screencapture -x ventana-macos.png || echo "sin captura"
+          sleep 4; cat gui.json
+          python -c "import json;d=json.loads(open('gui.json').read().splitlines()[-1]);assert d['aptos']==['/dev/disk4'],d"
+          echo "MNT=$MNT" >> "$GITHUB_ENV"
+      - name: "[CI] Grabacion real en un disco virtual (RAM) y rechazos"
+        env: { USBTV_PRUEBA_CI: "1" }
+        run: |
+          set -euo pipefail
+          python usb-creator/app/prueba_ci.py imagen --salida "$RUNNER_TEMP/p"
+          BIN="$MNT/USBTV Instalador.app/Contents/MacOS/USBTV Instalador"
+          DEV=$(hdiutil attach -nomount ram://65536 | awk '{print $1}'); ID=${DEV#/dev/}; echo "disco virtual: $DEV"
+          diskutil info "$DEV" | grep -E "Protocol|Internal|Removable|Virtual" || true
+          sudo env USBTV_PRUEBA_CI=1 "$BIN" --escribir --origen "$RUNNER_TEMP/p/prueba.img.zst" --disco "$ID" \
+            --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json" --prueba-ci --estado "$RUNNER_TEMP/estado.json" --log grabacion.json
+          cat grabacion.json; cat "$RUNNER_TEMP/estado.json"
+          sudo "$(which python)" usb-creator/app/prueba_ci.py comprobar --disco "/dev/r$ID" --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json"
+          set +e
+          sudo env USBTV_PRUEBA_CI=1 "$BIN" --escribir --origen "$RUNNER_TEMP/p/prueba.img.zst" --disco "$ID" --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json" --log r1.txt
+          r1=$?
+          sudo env USBTV_PRUEBA_CI=1 "$BIN" --escribir --origen "$RUNNER_TEMP/p/prueba.img.zst" --disco disk0 --manifiesto "$RUNNER_TEMP/p/preparar-prueba.json" --prueba-ci --log r2.txt
+          r2=$?
+          set -e
+          cat r1.txt r2.txt
+          [ $r1 = 4 ] || { echo "::error::sin --prueba-ci debio rechazar el disco virtual"; exit 1; }
+          [ $r2 = 4 ] || { echo "::error::debio rechazar el disco interno disk0"; exit 1; }
+          hdiutil detach "$DEV" || true; hdiutil detach "$MNT" || true
+      - name: Guardar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instalador-macos
+          path: |
+            USBTV-Instalador-*.dmg
+            arquitecturas.txt
+            auto.json
+            gui.json
+            grabacion.json
+            ventana-macos.png
+          retention-days: 30
+
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14", architecture: x64 }
+      - name: Version
+        id: v
+        shell: bash
+        run: |
+          V=$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' usb-creator/app/grabador.py); echo "version=$V" >> "$GITHUB_OUTPUT"
+          python -c "import compression.zstd, tkinter; print('zstd y tk ok', tkinter.TkVersion)"
+      - run: pip install -q "pyinstaller==$env:PYINSTALLER" "certifi==$env:CERTIFI" "pillow==$env:PILLOW"
+      - name: Construir el .exe
+        shell: bash
+        run: |
+          set -euo pipefail
+          pyinstaller --noconfirm --clean --onefile --windowed --uac-admin --name "USBTV-Instalador-${{ steps.v.outputs.version }}" \
+            --icon website/src/static/assets/icons/icon-512.png \
+            --paths usb-creator --hidden-import compression.zstd --collect-data certifi \
+            --add-data "usb-creator/preparar.json:." --add-data "usb-creator/preparar.json.sig:." \
+            --add-data "usb-creator/installer_gui/claves-publicas.json:installer_gui" \
+            usb-creator/app/usbtv_app.py
+          cp dist/*.exe . && ls -l *.exe
+      - name: "[CI] Autoprueba y ventana con discos simulados"
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path "USBTV-Instalador-*.exe").Path
+          $p = Start-Process -FilePath $exe -ArgumentList "--autoprueba","--log","auto.json" -Wait -PassThru
+          Get-Content auto.json; if ($p.ExitCode -ne 0) { throw "autoprueba fallo ($($p.ExitCode))" }
+          $g = Start-Process -FilePath $exe -ArgumentList "--autoprueba-gui","8","--log","gui.json" -PassThru
+          Start-Sleep 6
+          try {
+            Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("ventana-windows.png")
+          } catch { Write-Host "sin captura: $_" }
+          $g.WaitForExit(); Get-Content gui.json
+      - name: "[CI] Grabacion real en un disco virtual (VHD) y rechazos"
+        shell: pwsh
+        env: { USBTV_PRUEBA_CI: "1" }
+        run: |
+          $ErrorActionPreference = "Stop"
+          python usb-creator/app/prueba_ci.py imagen --salida "$env:RUNNER_TEMP\p"
+          $vhd = "$env:RUNNER_TEMP\pendrive.vhd"
+          "create vdisk file=`"$vhd`" maximum=40 type=fixed`nselect vdisk file=`"$vhd`"`nattach vdisk" | Set-Content "$env:RUNNER_TEMP\dp.txt" -Encoding ascii
+          diskpart /s "$env:RUNNER_TEMP\dp.txt"
+          Start-Sleep 3
+          Get-Disk | Format-Table Number,FriendlyName,BusType,Size,IsBoot,IsSystem
+          $n = (Get-Disk | Where-Object { "$($_.BusType)" -eq "File Backed Virtual" } | Select-Object -Last 1).Number
+          Write-Host "disco virtual: $n"
+          $exe = (Resolve-Path "USBTV-Instalador-*.exe").Path
+          $m = "$env:RUNNER_TEMP\p\preparar-prueba.json"; $o = "$env:RUNNER_TEMP\p\prueba.img.zst"
+          $p = Start-Process -FilePath $exe -ArgumentList "--escribir","--origen",$o,"--disco","$n","--manifiesto",$m,"--prueba-ci","--log","grabacion.json" -Wait -PassThru
+          Get-Content grabacion.json; if ($p.ExitCode -ne 0) { throw "grabacion fallo ($($p.ExitCode))" }
+          python usb-creator/app/prueba_ci.py comprobar --disco "\\.\PhysicalDrive$n" --manifiesto $m
+          $sis = (Get-Disk | Where-Object { $_.IsSystem } | Select-Object -First 1).Number
+          $r1 = Start-Process -FilePath $exe -ArgumentList "--escribir","--origen",$o,"--disco","$n","--manifiesto",$m,"--log","r1.txt" -Wait -PassThru
+          $r2 = Start-Process -FilePath $exe -ArgumentList "--escribir","--origen",$o,"--disco","$sis","--manifiesto",$m,"--prueba-ci","--log","r2.txt" -Wait -PassThru
+          Get-Content r1.txt, r2.txt
+          if ($r1.ExitCode -ne 4) { throw "sin --prueba-ci debio rechazar el VHD" }
+          if ($r2.ExitCode -ne 4) { throw "debio rechazar el disco del sistema ($sis)" }
+          "select vdisk file=`"$vhd`"`ndetach vdisk" | Set-Content "$env:RUNNER_TEMP\dp2.txt" -Encoding ascii
+          diskpart /s "$env:RUNNER_TEMP\dp2.txt"
+      - name: Guardar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instalador-windows
+          path: |
+            USBTV-Instalador-*.exe
+            auto.json
+            gui.json
+            grabacion.json
+            ventana-windows.png
+          retention-days: 30
+
+  publicar:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [macos, windows]
+    runs-on: ubuntu-24.04
+    permissions: { contents: write, actions: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: art }
+      - name: Publicar prerelease y volver a publicar el sitio
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          V=$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' usb-creator/app/grabador.py); TAG="usbtv-instalador-$V"
+          mkdir pub; cp art/instalador-macos/*.dmg art/instalador-windows/*.exe pub/
+          ARQS=$(cat art/instalador-macos/arquitecturas.txt)
+          (cd pub && sha256sum *.dmg *.exe > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          python3 - "$V" "$TAG" "$ARQS" <<'PY'
+          import json, sys, os
+          v, tag, arqs = sys.argv[1:4]
+          json.dump({"version": v, "tag": tag, "commit": os.environ["GITHUB_SHA"], "macos_arquitecturas": sorted(arqs.split()),
+                     "pruebas": "CI: autoprueba, ventana con discos simulados y grabacion en disco virtual (macOS RAM, Windows VHD). "
+                                "Sin prueba con un pendrive fisico.", "firma": "sin firma de Apple ni de Windows"},
+                    open("pub/instalador.json", "w"), indent=1)
+          PY
+          cat > notas.md <<EOF
+          USBTV Instalador $V: app de un clic para preparar el pendrive (macOS .dmg, Windows .exe).
+
+          - Detecta el pendrive USB, pide confirmar el disco, descarga USBTV OS, comprueba firma y SHA-256, graba y relee.
+          - Probado solo en CI (GitHub Actions) sobre discos virtuales. Sin prueba con un pendrive fisico.
+          - Sin firma de Apple ni de Windows: macOS y SmartScreen avisan la primera vez. Pasos en https://app.usbtv.win/descargas#preparar-usb
+          - Commit $GITHUB_SHA
+          EOF
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --title "USBTV Instalador $V" --notes-file notas.md --target "$GITHUB_SHA"
+          gh release upload "$TAG" pub/* --clobber
+          gh workflow run deploy.yml --ref main

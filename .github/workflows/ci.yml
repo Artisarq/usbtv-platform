@@ -32,6 +32,7 @@ jobs:
           set -o pipefail
           (cd tests/updater && python -m unittest -v test_updater.py) 2>&1 | tee -a resultados.txt
           (cd tests/installer && python -m unittest -v test_installer.py) 2>&1 | tee -a resultados.txt
+          python -m unittest -v tests/installer/test_app_grabador.py 2>&1 | tee -a resultados.txt
       - name: Validar Firmware Registry
         run: python firmware-registry/tools/registry.py validar | tee -a resultados.txt
       - name: "[SIMULADA] API + D1 local (wrangler)"

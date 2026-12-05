@@ -12,11 +12,11 @@
     <p class="bajada">Un USB. Una segunda vida.</p>
     <p class="lead">Pulsa el botón: empieza la descarga del instalador y, mientras baja, te mostramos paso a paso qué hacer y qué le pasa a tu televisor. Versión actual: <strong>{{os_nombre}}</strong> (versión técnica {{os_version}}).</p>
     <div class="cta-row">
-      <a class="btn btn-primary btn-instalar" id="btn-instalar" href="#instalar" data-zip-windows="downloads/{{preparar_zip_windows}}" data-zip-macos="downloads/{{preparar_zip_macos}}" data-zip-linux="downloads/{{preparar_zip_linux}}" data-tam-windows="{{preparar_tam_windows}}" data-tam-macos="{{preparar_tam_macos}}" data-tam-linux="{{preparar_tam_linux}}">Instalar USBTV</a>
+      <a class="btn btn-primary btn-instalar" id="btn-instalar" href="#instalar" data-zip-windows="{{preparar_href_windows}}" data-zip-macos="{{preparar_href_macos}}" data-zip-linux="{{preparar_href_linux}}" data-tam-windows="{{preparar_tam_windows}}" data-tam-macos="{{preparar_tam_macos}}" data-tam-linux="{{preparar_tam_linux}}">Instalar USBTV</a>
       <a class="btn btn-ghost" href="compatibilidad.html">Buscar mi televisor</a>
     </div>
     <p class="small muted" id="instalar-detalle">El botón descarga USBTV Installer para tu sistema (Windows, macOS o Linux). El instalador baja la imagen de USBTV OS y comprueba su SHA-256 y su firma antes de grabarla.</p>
-    <p class="small instalar-otro" id="instalar-otro" hidden>Otro sistema: <a href="downloads/{{preparar_zip_windows}}" download data-so="windows">Windows</a> · <a href="downloads/{{preparar_zip_macos}}" download data-so="macos">macOS</a> · <a href="downloads/{{preparar_zip_linux}}" download data-so="linux">Linux</a></p>
+    <p class="small instalar-otro" id="instalar-otro" hidden>Otro sistema: <a href="{{preparar_href_windows}}" download data-so="windows">Windows</a> · <a href="{{preparar_href_macos}}" download data-so="macos">macOS</a> · <a href="{{preparar_href_linux}}" download data-so="linux">Linux</a></p>
   </div>
 </div>
 

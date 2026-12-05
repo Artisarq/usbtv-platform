@@ -671,6 +671,11 @@ def construir(rs: str, out: str, informe_guardian: str | None, features: str | N
     vars_instalador = empaquetar_preparar.empaquetar(os.path.join(out, "downloads"), os.path.join(rs, "LICENSE"),
                                                      os.path.join(rs, "compatibility", "compat.json"))
     os.remove(os.path.join(out, "downloads", "preparar-usb.vars.json"))
+    # USBTV Instalador (.dmg / .exe): si deploy.yml bajo la version publicada a releases/instalador/, la pagina
+    # ofrece la app; si no, siguen los ZIP. sitio_instalador comprueba cada archivo con su SHA256SUMS.txt.
+    sys.path.insert(0, os.path.join(rs, "usb-creator", "app"))
+    import sitio_instalador
+    sitio_instalador.aplicar(vars_instalador, os.path.join(rs, "releases", "instalador"), os.path.join(out, "downloads"))
 
     # USBTV OS publicado: la tarjeta de /descargas sale del manifiesto firmado del instalador (usb-creator/preparar.json,
     # la misma imagen que descarga USBTV Installer) y de su registro en releases/artifacts.json. Nada escrito a mano.

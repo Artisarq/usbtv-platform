@@ -26,6 +26,12 @@ jobs:
       - name: Paquetes publicados (GitHub Releases)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release download --repo "$GITHUB_REPOSITORY" --pattern 'ReSmartUSB-*.zip' --pattern 'ReSmartUSB-*.zip.sha256' --dir releases --skip-existing
+      - name: USBTV Instalador publicado (.dmg y .exe, GitHub Releases)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' usb-creator/app/grabador.py)
+          gh release download "usbtv-instalador-$V" --repo "$GITHUB_REPOSITORY" --dir releases/instalador --clobber \
+            && ls -l releases/instalador || echo "usbtv-instalador-$V aun no publicado: el sitio ofrece los ZIP"
       - name: Compilar el programa nativo y probarlo en QEMU (indicadores de emulacion)
         run: |
           set -euo pipefail
