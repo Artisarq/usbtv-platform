@@ -1,0 +1,4 @@
+# Archivos firmados: la firma Ed25519 cubre los bytes exactos (LF). Sin esto, git en Windows los convierte a CRLF
+# al hacer checkout y la firma deja de coincidir (visto en el runner windows de instalador-app.yml, 05-dic-2026).
+usb-creator/preparar.json -text
+*.sig -text
