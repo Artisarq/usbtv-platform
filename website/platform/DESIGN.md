@@ -42,7 +42,7 @@ Manuel pidió cambiar "Aún no logrado en un TV real" por un mensaje positivo y 
 |---|---|
 | Etiqueta de los pasos 4 a 6 | "En proceso de implementación" (`tag-part`, ámbar). El texto sigue diciendo que la versión publicada es x86_64 y que la captura es de emulación. |
 | Ilustración (`#indicadores`) | SVG conceptual y no proporcional (lo dice el pie). Con 0 TV recuperados la pantalla de la casa está apagada y la cara en espera: no se dibuja una cara feliz sin datos. Un TV con USB viaja por el camino solo con `prefers-reduced-motion: no-preference`. |
-| Cifras | Solo desde `/api/contadores` (D1, avisos anónimos con consentimiento). Sin respuesta, quedan en "—". Tarjeta principal "Televisores recuperados" con borde `sube`; emulación, PC y placas de desarrollo van aparte y nunca suman como TV. |
+| Cifras | Solo desde `/api/contadores` (D1, avisos anónimos autorizados al aceptar la política de privacidad del instalador). Sin respuesta, quedan en "—". Tarjeta principal "Televisores recuperados" con borde `sube`; emulación, PC y placas de desarrollo van aparte y nunca suman como TV. |
 | Gráficos | Barras de una sola serie (ámbar `senal`, sin leyenda, valor rotulado) y tabla por modelo como vista de datos. |
 | Archivos | `assets/css/indicadores.css`, `assets/js/indicadores.js`. Prueba local con la muestra marcada `tests/fixtures/contadores.muestra.json`. |
 

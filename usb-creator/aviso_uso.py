@@ -30,9 +30,27 @@ import urllib.request
 
 URL = os.environ.get("USBTV_AVISOS_URL", "https://app.usbtv.win/api/avisos/preparado")
 ETIQUETA_BOOT = "USBTV_BOOT"
+# Texto anterior (casilla opcional). Se conserva por compatibilidad con versiones de la app que aun lo importan.
 TEXTO_CONSENTIMIENTO = ("Contar este pendrive en los indicadores públicos de usbtv.win. Se envía solo un número al azar, "
                         "el modelo de TV elegido, la versión y el sistema de este computador. Sin nombre, correo ni IP. "
                         "Si el televisor arranca USBTV OS con internet, avisará una vez con el mismo número.")
+POLITICA_URL = "https://app.usbtv.win/privacidad#avisos"
+# Politica que el instalador muestra al inicio. Aceptarla ("Siguiente") autoriza los avisos; sin aceptarla la
+# instalacion no sigue (decision de Manuel, 05-dic-2026).
+TEXTO_POLITICA = (
+    "Política de privacidad de USBTV Installer\n\n"
+    "Para contar cuántos televisores vuelven a funcionar, USBTV envía dos avisos anónimos a usbtv.win:\n"
+    "1. Al terminar de grabar el pendrive: un número al azar del pendrive, el modelo de TV que elegiste, la versión "
+    "de USBTV OS y del instalador, y el sistema de este computador (Windows, macOS o Linux).\n"
+    "2. La primera vez que el televisor arranca USBTV OS con internet: el mismo número, la versión, la arquitectura del "
+    "procesador y datos del hardware que sirven para descartar emulación (por ejemplo, el fabricante de la placa).\n\n"
+    "No se envía tu nombre, correo, ubicación, archivos ni números de serie. El sitio no guarda tu dirección IP: para "
+    "frenar abusos usa durante el mismo día una huella cifrada de la IP, que se borra al día siguiente. Las cifras "
+    "totales se publican en app.usbtv.win.\n\n"
+    "Si después no quieres que el televisor avise, borra el archivo usbtv/registro.json de la partición USBTV_BOOT "
+    "del pendrive.\n\n"
+    "Al pulsar Siguiente aceptas esta política. Si no la aceptas, la instalación no continúa.\n"
+    "Política completa: " + POLITICA_URL)
 try:
     VERSION_INSTALADOR = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "VERSION"),
                               encoding="utf-8").read().strip()

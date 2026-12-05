@@ -212,8 +212,25 @@ class Servidor(unittest.TestCase):
 
     def test_17_preparar_mal_confirmado_devuelve_409(self):
         st, b = self.req("/api/preparar", "POST", self.srv.token,
-                         cuerpo={"id": "usbtv-os-pc-x86_64-lab", "destino": "/dev/sdb", "confirmacion": "si", "acepto_experimental": True})
+                         cuerpo={"id": "usbtv-os-pc-x86_64-lab", "destino": "/dev/sdb", "confirmacion": "si", "acepto_experimental": True,
+                                 "acepto_privacidad": True})
         self.assertEqual(st, 409); self.assertIn("confirmacion", json.loads(b)["error"])
+
+    def test_17b_sin_aceptar_la_politica_no_se_instala(self):
+        st, b = self.req("/api/preparar", "POST", self.srv.token,
+                         cuerpo={"id": "usbtv-os-pc-x86_64-lab", "destino": "/dev/sdb", "confirmacion": "BORRAR sdb", "acepto_experimental": True})
+        self.assertEqual(st, 409); self.assertIn("privacidad", json.loads(b)["error"])
+        st, b = self.req("/api/preparar", "POST", self.srv.token,
+                         cuerpo={"id": "usbtv-os-pc-x86_64-lab", "destino": "/dev/sdb", "confirmacion": "BORRAR sdb", "acepto_privacidad": "si"})
+        self.assertEqual(st, 409); self.assertIn("privacidad", json.loads(b)["error"])
+
+    def test_17c_politica_disponible_y_completa(self):
+        st, b = self.req("/api/politica", token=self.srv.token)
+        p = json.loads(b)
+        self.assertEqual(st, 200)
+        for frase in ("No se envía tu nombre", "no guarda tu dirección IP", "Siguiente", "no continúa", "registro.json"):
+            self.assertIn(frase, p["texto"])
+        self.assertTrue(p["url"].startswith("https://app.usbtv.win/privacidad"))
 
     def test_18_no_sirve_archivos_fuera_de_web(self):
         self.assertEqual(self.req("/../motor.py")[0], 404)

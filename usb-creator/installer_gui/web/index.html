@@ -23,8 +23,19 @@
 <main id="contenido" class="envoltura">
   <p class="error" id="error-global" role="alert" hidden></p>
 
-  <section class="paso" id="paso-tv" aria-labelledby="t-tv">
-    <h1 id="t-tv">1. Tu televisor</h1>
+  <section class="paso" id="paso-privacidad" aria-labelledby="t-privacidad">
+    <h1 id="t-privacidad">Antes de empezar: privacidad</h1>
+    <pre class="politica" id="texto-politica" tabindex="0">Cargando la política…</pre>
+    <p class="nota">También en <span id="url-politica">app.usbtv.win/privacidad</span>.</p>
+    <div class="acciones">
+      <button type="button" class="boton boton-primario" id="aceptar-politica" disabled>Siguiente</button>
+      <button type="button" class="boton boton-secundario" id="rechazar-politica">No acepto</button>
+    </div>
+    <p class="error" id="politica-rechazada" role="status" hidden>Sin aceptar la política de privacidad la instalación no continúa. Puedes cerrar esta ventana o pulsar Siguiente si cambias de opinión.</p>
+  </section>
+
+  <section class="paso" id="paso-tv" aria-labelledby="t-tv" hidden>
+    <h2 id="t-tv">1. Tu televisor</h2>
     <div class="campos">
       <label for="fabricante">Fabricante</label>
       <select id="fabricante"><option value="">Cargando…</option></select>
@@ -62,10 +73,6 @@
     <p class="campo-check" id="caja-experimental" hidden>
       <input type="checkbox" id="acepto-experimental">
       <label for="acepto-experimental" id="texto-experimental"></label>
-    </p>
-    <p class="campo-check" id="caja-aviso" hidden>
-      <input type="checkbox" id="avisar" checked>
-      <label for="avisar" id="texto-aviso">Contar este pendrive en los indicadores públicos de usbtv.win. Se envía solo un número al azar, el modelo de TV elegido, la versión y el sistema de este computador. Sin nombre, correo ni IP. Si el televisor arranca USBTV OS con internet, avisará una vez con el mismo número.</label>
     </p>
     <div class="campos">
       <label for="confirmacion" id="etiqueta-confirmacion"></label>
