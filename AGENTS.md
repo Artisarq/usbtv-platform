@@ -1,8 +1,10 @@
 # AGENTS.md — Reglas para agentes que trabajan en USBTV
 
-Línea base: **LB-2026-12-05b**. Norma superior: `USBTV_MASTER_DIRECTIVE.md` (Parte 2, enmienda E01). Si este archivo y la directiva difieren, manda la directiva.
+Línea base: **LB-2026-12-05c**. Norma superior: `USBTV_MASTER_DIRECTIVE.md` (Parte 2, enmienda E01). Si este archivo y la directiva difieren, manda la directiva.
 
-Las 100 secciones oficiales (S001–S100 con su procedimiento de ejecución) y los controles 121–135, con R063–R075 y D59–D65, vienen del documento oficial O02 entregado por el propietario el 05-dic-2026 (`governance/fuentes/O02.md`; Partes 3c y 3d de la directiva).
+La directiva oficial vigente es O03 (`USBTV_MASTER_DIRECTIVE_AMPLIADO.md`, entregado por el propietario el 05-dic-2026; `governance/fuentes/O03.md`). Sus Partes I–III son idénticas a O02: S001–S100 con su procedimiento, controles 121–135, R063–R075 y D59–D65. La Parte IV agrega NotBrowser (§136–145), R076–R085, D66–D72 y los catálogos RF, HU, RNF, KPI y KRI (`governance/registros/`).
+
+**Directiva congelada hasta producción.** Por instrucción del propietario (05-dic-2026): "De aqui en adelante, hasta que este todo en produccion, no mas cambios". No agregar, quitar ni modificar secciones, requisitos, entregables, criterios ni alcance. Sí se registran estados, evidencias y resultados, y se implementa lo ya exigido.
 
 ## Identificación
 
@@ -70,5 +72,5 @@ Toda interfaz usa UI UX Pro Max (experiencia) y Avoid AI Design (dirección art�
 ## Gobernanza automática
 
 - `python3 governance/build_directive.py` regenera la directiva y la matriz desde `governance/fuentes/`.
-- `python3 scripts/audit_governance.py` ejecuta las comprobaciones A01–A18 y escribe `evidence/governance/auditoria-ultima.json`.
+- `python3 scripts/audit_governance.py` ejecuta las comprobaciones A01–A19 y escribe `evidence/governance/auditoria-ultima.json`.
 - CI: `.github/workflows/gobernanza.yml`.

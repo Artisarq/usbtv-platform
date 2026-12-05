@@ -69,8 +69,18 @@ V = {
 "R073": (P, "laboratorio", "Release 1.0.0-alpha.1: SHA-256 verificado descargando desde GitHub; manifiesto firmado.", "O02 §128 pide además verificar la firma con clave independiente y ejecutar la instalación de laboratorio desde la descarga pública; no está registrado."),
 "R074": (P, "proceso", "Regresión en CI; las versiones 0.x se conservan.", "Los PR 5, 6 y 9 con trabajo existente siguen sin integrar."),
 "R075": (N, "hardware_real", "Ninguna evidencia física.", "Demostración física por modelo (S003, G10)."),
+"R076": (N, "desarrollo", "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).", "Implementar NotBrowser como app Android dentro de USBTV OS 1.0 Alpha (§136)."),
+"R077": (N, "desarrollo", "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).", "Escritorio funcional con ventanas, barra de tareas y foco (§141)."),
+"R078": (N, "desarrollo", "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).", "Icono MI PC con acceso a Google Drive, modo enlace y modo API (§139, §140)."),
+"R079": (N, "desarrollo", "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).", "OAuth 2.0 con PKCE en la interfaz oficial de Google y cliente OAuth gratuito registrado (§139)."),
+"R080": (N, "desarrollo", "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).", "Navegación real con WebView/navegador compatible, sin iframes arbitrarios (§138)."),
+"R081": (N, "desarrollo", "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).", "Aislamiento de contenido externo y tokens en almacenamiento protegido (§140, §141)."),
+"R082": (N, "desarrollo", "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).", "Navegación con D-pad y control remoto (§141)."),
+"R083": (N, "desarrollo", "No existe código de NotBrowser en el repositorio (búsqueda sin resultados el 05-dic).", "Presupuesto de CPU/RAM por perfil medido (§142)."),
+"R084": (N, "investigacion", "Sin prototipos comparativos.", "Comparar escritorio web, emulación Wasm (v86) e híbrido con prototipos medidos (§137, §142)."),
+"R085": (P, "proceso", "governance/registros/: RF, HU, RNF, KPI y KRI importados con IDs estables y validados por la auditoría (A19).", "Casos TF/TNF con pasos, resultado y evidencia; NOTBROWSER_ARCHITECTURE.md; integrar NotBrowser a G0–G11 (§151)."),
 }
-assert sorted(V) == [f"R{i:03d}" for i in range(1, 76) if not 51 <= i <= 62]
+assert sorted(V) == [f"R{i:03d}" for i in range(1, 76) if not 51 <= i <= 62] + [f"R{i:03d}" for i in range(76, 86)]
 ofi = json.load(open(f"{repo}/governance/directiva_oficial.json"))
 items = []
 for rid, (res, nivel, ev, falta) in V.items():
@@ -79,21 +89,24 @@ for rid, (res, nivel, ev, falta) in V.items():
         s = [x for x in r["trazabilidad"] if x.startswith("S")]
         sec = ofi["secciones"][s[0]] if s else {}
         nombre, traz, acept, fuente = r["requisito"], r["trazabilidad"], sec.get("aceptacion", ""), "O02 Parte II (idéntico a O01)"
-    else:
+    elif rid in ofi["requisitos_adicionales"]:
         nombre = ofi["requisitos_adicionales"][rid]
-        nombre, traz, acept, fuente = nombre[0].upper() + nombre[1:], ["O02 §121"], ofi["requisitos_adicionales_trazabilidad_declarada"], "O02 §121"
+        nombre, traz, acept, fuente = nombre[0].upper() + nombre[1:], ["§121"], ofi["requisitos_adicionales_trazabilidad_declarada"], "O03 §121 (idéntico a O02)"
+    else:
+        nombre = ofi["requisitos_notbrowser"][rid]
+        nombre, traz, acept, fuente = nombre[0].upper() + nombre[1:], ["§145", "§136–§144"], ofi["parte4"]["144"]["texto"], "O03 §145"
     items.append({"id": rid, "nombre": nombre, "trazabilidad": traz, "fuente": fuente,
                   "aceptacion": acept, "resultado": res, "nivel": nivel,
                   "evidencia": ev, "falta": falta})
 from collections import Counter
-out = {"formato": "usbtv-rtm/1", "fecha": "2026-12-05", "linea_base": "LB-2026-12-05b", "alcance": "R001–R050 y R063–R075 (R051–R062 se siguen en governance/requisitos_protegidos.json)",
-       "metodo": "Criterios de aceptación de la directiva oficial O02 (idénticos a O01 para R001–R050). Revisión del repositorio (rama main al 05-dic + PR 21), resultados de pruebas versionados, corridas de GitHub Actions y la release publicada. Cumplido = criterio de aceptación de la especificación satisfecho con evidencia; Parcial = hay implementación pero falta parte del criterio; Pendiente = no hay implementación o falta la prueba física. Emulación no cuenta como hardware real.",
+out = {"formato": "usbtv-rtm/1", "fecha": "2026-12-05", "linea_base": "LB-2026-12-05c", "alcance": "R001–R050, R063–R075 y R076–R085 (R051–R062 se siguen en governance/requisitos_protegidos.json)",
+       "metodo": "Criterios de aceptación de la directiva oficial O03 (idénticos a O01 y O02 para R001–R075). RF, HU y RNF de la Parte IV quedan en governance/registros/ con estado inicial no auditado, sin verificación individual todavía. Revisión del repositorio (rama main al 05-dic + PR 21), resultados de pruebas versionados, corridas de GitHub Actions y la release publicada. Cumplido = criterio de aceptación de la especificación satisfecho con evidencia; Parcial = hay implementación pero falta parte del criterio; Pendiente = no hay implementación o falta la prueba física. Emulación no cuenta como hardware real.",
        "resumen": dict(Counter(i["resultado"] for i in items)),
        "resumen_hardware_real": "0 requisitos verificados en un TV físico",
        "requisitos": items}
 json.dump(out, open(f"{repo}/governance/REQUIREMENTS_TRACEABILITY_MATRIX.json", "w"), ensure_ascii=False, indent=1)
 # markdown
-L = ["# Verificación de R001–R050 y R063–R075 (05-dic-2026)", "", out["metodo"], "",
+L = ["# Verificación de R001–R050, R063–R075 y R076–R085 (05-dic-2026)", "", out["metodo"], "",
      f"Resumen: {out['resumen']}. Hardware real: {out['resumen_hardware_real']}.", "",
      "| Req | Nombre | Resultado | Nivel | Evidencia | Falta |", "|---|---|---|---|---|---|"]
 for i in items:

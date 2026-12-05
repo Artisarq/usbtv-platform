@@ -1,0 +1,1508 @@
+{
+ "formato": "usbtv-registro/1",
+ "fuente": "governance/fuentes/O03.md §147",
+ "nota": "Importado literal de la directiva oficial. Estado inicial 'no auditado' (§146); KPI y KRI sin mediciones registradas todavía.",
+ "total": 150,
+ "filas": [
+  {
+   "ID": "HU015",
+   "Como": "Visitante",
+   "Quiero": "Consultar misión",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "La portada explica reutilización y distingue objetivo de capacidad demostrada",
+   "RF / prueba": "RF001 / TF001",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU016",
+   "Como": "Visitante",
+   "Quiero": "Iniciar instalación",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "El CTA navega a https://app.usbtv.win sin enlace roto",
+   "RF / prueba": "RF002 / TF002",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU017",
+   "Como": "Visitante",
+   "Quiero": "Consultar estado",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "Los niveles físicos y de laboratorio se muestran por separado",
+   "RF / prueba": "RF003 / TF003",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU018",
+   "Como": "Visitante",
+   "Quiero": "Reproducir narrativa",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "Las siete escenas se reproducen en orden",
+   "RF / prueba": "RF004 / TF004",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU019",
+   "Como": "Visitante",
+   "Quiero": "Pausar narrativa",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "La escena se detiene y conserva posición",
+   "RF / prueba": "RF005 / TF005",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU020",
+   "Como": "Visitante",
+   "Quiero": "Navegar escenas",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "Anterior, siguiente y repetir funcionan con teclado",
+   "RF / prueba": "RF006 / TF006",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU021",
+   "Como": "Visitante",
+   "Quiero": "Consultar alternativa estática",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "El contenido completo es legible sin animaciones",
+   "RF / prueba": "RF007 / TF007",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU022",
+   "Como": "Visitante",
+   "Quiero": "Simular conexión USB",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "La interacción muestra conexión conceptual sin afirmar arranque real",
+   "RF / prueba": "RF008 / TF008",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU023",
+   "Como": "Visitante",
+   "Quiero": "Explorar escritorio simulado",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "La demo se identifica como conceptual en todas sus pantallas",
+   "RF / prueba": "RF009 / TF009",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU024",
+   "Como": "Visitante",
+   "Quiero": "Calcular residuos aplazados",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "Cantidad por peso devuelve kg y muestra supuestos",
+   "RF / prueba": "RF010 / TF010",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU025",
+   "Como": "Visitante",
+   "Quiero": "Calcular ahorro",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "El resultado neto resta costos totales al reemplazo evitado",
+   "RF / prueba": "RF011 / TF011",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU026",
+   "Como": "Visitante",
+   "Quiero": "Consultar fuentes ambientales",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "Cada cifra enlaza fuente, año y metodología",
+   "RF / prueba": "RF012 / TF012",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU027",
+   "Como": "Visitante",
+   "Quiero": "Consultar FAQ",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "Las respuestas distinguen reconocimiento USB de ejecución",
+   "RF / prueba": "RF013 / TF013",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU028",
+   "Como": "Visitante",
+   "Quiero": "Consultar privacidad",
+   "Para": "comprender y utilizar la propuesta sin información engañosa",
+   "Aceptación": "La política identifica datos y servicios externos realmente utilizados",
+   "RF / prueba": "RF014 / TF014",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU029",
+   "Como": "Propietario de TV",
+   "Quiero": "Seleccionar fabricante",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "Solo aparecen fabricantes registrados con identificador estable",
+   "RF / prueba": "RF015 / TF015",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU030",
+   "Como": "Propietario de TV",
+   "Quiero": "Seleccionar modelo",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "La lista se filtra por fabricante",
+   "RF / prueba": "RF016 / TF016",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU031",
+   "Como": "Propietario de TV",
+   "Quiero": "Seleccionar variante",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "El perfil distingue región y placa cuando se conocen",
+   "RF / prueba": "RF017 / TF017",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU032",
+   "Como": "Propietario de TV",
+   "Quiero": "Consultar modelo desconocido",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "Se muestra investigación pendiente sin certificar compatibilidad",
+   "RF / prueba": "RF018 / TF018",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU033",
+   "Como": "Propietario de TV",
+   "Quiero": "Consultar evidencia",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "El perfil enlaza pruebas y fuentes por versión de firmware",
+   "RF / prueba": "RF019 / TF019",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU034",
+   "Como": "Propietario de TV",
+   "Quiero": "Consultar requisitos de USB",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "Se informa capacidad y formato según perfil",
+   "RF / prueba": "RF020 / TF020",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU035",
+   "Como": "Propietario de TV",
+   "Quiero": "Seleccionar idioma",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "La configuración conserva el idioma elegido",
+   "RF / prueba": "RF021 / TF021",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU036",
+   "Como": "Propietario de TV",
+   "Quiero": "Seleccionar resolución",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "Se rechazan resoluciones incompatibles con el perfil",
+   "RF / prueba": "RF022 / TF022",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU037",
+   "Como": "Propietario de TV",
+   "Quiero": "Seleccionar funciones",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "Se muestran dependencias y limitaciones antes de generar paquete",
+   "RF / prueba": "RF023 / TF023",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU038",
+   "Como": "Propietario de TV",
+   "Quiero": "Seleccionar aplicaciones",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "Solo se ofrecen paquetes compatibles y redistribuibles",
+   "RF / prueba": "RF024 / TF024",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU039",
+   "Como": "Propietario de TV",
+   "Quiero": "Configurar multimedia",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "Las preferencias se serializan y validan",
+   "RF / prueba": "RF025 / TF025",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU040",
+   "Como": "Propietario de TV",
+   "Quiero": "Configurar actualizaciones",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "La elección se conserva en manifiesto",
+   "RF / prueba": "RF026 / TF026",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU041",
+   "Como": "Propietario de TV",
+   "Quiero": "Generar manifiesto",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "Incluye perfil, versión, arquitectura, archivos, hashes y firma",
+   "RF / prueba": "RF027 / TF027",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU042",
+   "Como": "Propietario de TV",
+   "Quiero": "Descargar paquete",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "La URL devuelve el artefacto exacto declarado",
+   "RF / prueba": "RF028 / TF028",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU043",
+   "Como": "Propietario de TV",
+   "Quiero": "Consultar historial de versiones",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "Se distinguen versiones experimentales y oficiales",
+   "RF / prueba": "RF029 / TF029",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU044",
+   "Como": "Propietario de TV",
+   "Quiero": "Validar configuración",
+   "Para": "preparar un paquete adecuado a mi televisor",
+   "Aceptación": "Campos inválidos producen errores específicos sin generar paquete",
+   "RF / prueba": "RF030 / TF030",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU045",
+   "Como": "Usuario instalador",
+   "Quiero": "Ejecutar instalador en Windows",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "El flujo completo se prueba en Windows declarado",
+   "RF / prueba": "RF031 / TF031",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU046",
+   "Como": "Usuario instalador",
+   "Quiero": "Ejecutar instalador en macOS",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "El flujo completo se prueba en macOS declarado",
+   "RF / prueba": "RF032 / TF032",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU047",
+   "Como": "Usuario instalador",
+   "Quiero": "Ejecutar instalador en Linux",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "El flujo completo se prueba en Linux declarado",
+   "RF / prueba": "RF033 / TF033",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU048",
+   "Como": "Usuario instalador",
+   "Quiero": "Detectar unidades extraíbles",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "Se muestran identificador, tamaño y tipo de cada unidad",
+   "RF / prueba": "RF034 / TF034",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU049",
+   "Como": "Usuario instalador",
+   "Quiero": "Proteger discos internos",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "Una selección interna es rechazada antes de escribir",
+   "RF / prueba": "RF035 / TF035",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU050",
+   "Como": "Usuario instalador",
+   "Quiero": "Confirmar formateo",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "No se borra ningún dato antes de consentimiento explícito",
+   "RF / prueba": "RF036 / TF036",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU051",
+   "Como": "Usuario instalador",
+   "Quiero": "Validar capacidad",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "Un medio insuficiente se rechaza antes de grabar",
+   "RF / prueba": "RF037 / TF037",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU052",
+   "Como": "Usuario instalador",
+   "Quiero": "Verificar manifiesto",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "Una firma inválida impide continuar",
+   "RF / prueba": "RF038 / TF038",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU053",
+   "Como": "Usuario instalador",
+   "Quiero": "Verificar descarga",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "Un hash alterado impide escribir",
+   "RF / prueba": "RF039 / TF039",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU054",
+   "Como": "Usuario instalador",
+   "Quiero": "Preparar particiones",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "El esquema coincide con el perfil seleccionado",
+   "RF / prueba": "RF040 / TF040",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU055",
+   "Como": "Usuario instalador",
+   "Quiero": "Copiar archivos",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "El árbol final coincide con manifiesto",
+   "RF / prueba": "RF041 / TF041",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU056",
+   "Como": "Usuario instalador",
+   "Quiero": "Grabar imagen",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "La lectura posterior coincide con imagen en región escrita",
+   "RF / prueba": "RF042 / TF042",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU057",
+   "Como": "Usuario instalador",
+   "Quiero": "Cancelar instalación",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "Se detiene en punto seguro e informa estado del medio",
+   "RF / prueba": "RF043 / TF043",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU058",
+   "Como": "Usuario instalador",
+   "Quiero": "Consultar progreso",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "Se muestran bytes reales y etapa actual",
+   "RF / prueba": "RF044 / TF044",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU059",
+   "Como": "Usuario instalador",
+   "Quiero": "Obtener informe",
+   "Para": "preparar el medio sin comprometer otros datos",
+   "Aceptación": "El informe incluye versión, resultado y errores sin secretos",
+   "RF / prueba": "RF045 / TF045",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU060",
+   "Como": "Investigador de hardware",
+   "Quiero": "Registrar televisor",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "El registro incluye modelo exacto y condición originalmente no Smart",
+   "RF / prueba": "RF046 / TF046",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU061",
+   "Como": "Investigador de hardware",
+   "Quiero": "Registrar placa y SoC",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Los campos desconocidos permanecen nulos",
+   "RF / prueba": "RF047 / TF047",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU062",
+   "Como": "Investigador de hardware",
+   "Quiero": "Registrar firmware",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Se conserva versión y fuente de identificación",
+   "RF / prueba": "RF048 / TF048",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU063",
+   "Como": "Investigador de hardware",
+   "Quiero": "Registrar mecanismo candidato",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Se indica base de autorización y reversibilidad",
+   "RF / prueba": "RF049 / TF049",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU064",
+   "Como": "Investigador de hardware",
+   "Quiero": "Investigar piloto Samsung",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "El perfil UN28F4000AG conserva evidencias y desconocidos",
+   "RF / prueba": "RF050 / TF050",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU065",
+   "Como": "Investigador de hardware",
+   "Quiero": "Medir USB",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Se registra velocidad efectiva, versión y método de prueba",
+   "RF / prueba": "RF051 / TF051",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU066",
+   "Como": "Investigador de hardware",
+   "Quiero": "Compilar Entry Launcher",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "El binario identifica arquitectura y ABI reales",
+   "RF / prueba": "RF052 / TF052",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU067",
+   "Como": "Investigador de hardware",
+   "Quiero": "Validar perfil al iniciar",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Un perfil incompatible se rechaza con diagnóstico",
+   "RF / prueba": "RF053 / TF053",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU068",
+   "Como": "Investigador de hardware",
+   "Quiero": "Validar integridad de arranque",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Un componente corrupto impide cargar kernel",
+   "RF / prueba": "RF054 / TF054",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU069",
+   "Como": "Investigador de hardware",
+   "Quiero": "Preparar memoria",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Se comprueba mapa y disponibilidad antes de cargar",
+   "RF / prueba": "RF055 / TF055",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU070",
+   "Como": "Investigador de hardware",
+   "Quiero": "Cargar ramdisk",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "El registro confirma carga en plataforma declarada",
+   "RF / prueba": "RF056 / TF056",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU071",
+   "Como": "Investigador de hardware",
+   "Quiero": "Iniciar kernel",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "La consola o evidencia equivalente acredita inicio real",
+   "RF / prueba": "RF057 / TF057",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU072",
+   "Como": "Investigador de hardware",
+   "Quiero": "Inicializar pantalla",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Se verifica salida gráfica en hardware declarado",
+   "RF / prueba": "RF058 / TF058",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU073",
+   "Como": "Investigador de hardware",
+   "Quiero": "Inicializar audio",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Se reproduce señal de prueba en salida original cuando compatible",
+   "RF / prueba": "RF059 / TF059",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU074",
+   "Como": "Investigador de hardware",
+   "Quiero": "Inicializar control remoto",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Los códigos físicos se mapean a acciones verificadas",
+   "RF / prueba": "RF060 / TF060",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU075",
+   "Como": "Investigador de hardware",
+   "Quiero": "Registrar prueba física",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "Se identifica modelo, firmware, medio y resultado sin mezclar QEMU",
+   "RF / prueba": "RF061 / TF061",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU076",
+   "Como": "Investigador de hardware",
+   "Quiero": "Recuperar estado original",
+   "Para": "demostrar compatibilidad reproducible",
+   "Aceptación": "El procedimiento se repite y documenta por perfil",
+   "RF / prueba": "RF062 / TF062",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU077",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Iniciar Android",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se verifica sistema real y servicios esenciales",
+   "RF / prueba": "RF063 / TF063",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU078",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Abrir launcher",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "La pantalla inicial responde a navegación",
+   "RF / prueba": "RF064 / TF064",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU079",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Navegar con flechas",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "El foco cambia en orden visible",
+   "RF / prueba": "RF065 / TF065",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU080",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Seleccionar con remoto",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "La acción enfocada se ejecuta una vez",
+   "RF / prueba": "RF066 / TF066",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU081",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Retroceder",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se retorna al estado anterior sin perder datos inesperadamente",
+   "RF / prueba": "RF067 / TF067",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU082",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Ajustar volumen",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "La salida cambia dentro de límites del dispositivo",
+   "RF / prueba": "RF068 / TF068",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU083",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Reproducir video local",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se registra duración, cuadros descartados y audio",
+   "RF / prueba": "RF069 / TF069",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU084",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Reproducir audio local",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se verifica salida sostenida sin cortes fuera del umbral del perfil",
+   "RF / prueba": "RF070 / TF070",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU085",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Visualizar fotografías",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se abren formatos declarados y se informa error en otros",
+   "RF / prueba": "RF071 / TF071",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU086",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Activar subtítulos",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "El texto sincroniza con archivo de prueba",
+   "RF / prueba": "RF072 / TF072",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU087",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Explorar almacenamiento",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se listan archivos permitidos sin escapar del ámbito autorizado",
+   "RF / prueba": "RF073 / TF073",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU088",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Crear lista de reproducción",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "La lista persiste tras reinicio",
+   "RF / prueba": "RF074 / TF074",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU089",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Abrir IPTV autorizado",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se reproduce una fuente con evidencia legal y técnica",
+   "RF / prueba": "RF075 / TF075",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU090",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Buscar canales",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se filtra por texto y categoría",
+   "RF / prueba": "RF076 / TF076",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU091",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Guardar favoritos",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Los favoritos persisten localmente",
+   "RF / prueba": "RF077 / TF077",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU092",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Consultar EPG",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se muestran datos de fuente autorizada o ausencia explícita",
+   "RF / prueba": "RF078 / TF078",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU093",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Instalar APK compatible",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se valida ABI, permisos y procedencia antes de instalar",
+   "RF / prueba": "RF079 / TF079",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU094",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Desinstalar aplicación",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se elimina la aplicación seleccionada sin afectar otras",
+   "RF / prueba": "RF080 / TF080",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU095",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Configurar Ethernet",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se verifica conectividad cuando existe interfaz",
+   "RF / prueba": "RF081 / TF081",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU096",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Configurar Wi-Fi",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se conecta a red elegida sin registrar contraseña",
+   "RF / prueba": "RF082 / TF082",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU097",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Consultar diagnóstico",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Se muestran CPU, RAM, versión y estado de red reales",
+   "RF / prueba": "RF083 / TF083",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU098",
+   "Como": "Usuario de USBTV",
+   "Quiero": "Abrir teclado virtual",
+   "Para": "utilizar el televisor como Smart TV",
+   "Aceptación": "Permite introducir texto mediante remoto",
+   "RF / prueba": "RF084 / TF084",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU099",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Registrar fuente de canal",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "Se exige titular y evidencia de autorización",
+   "RF / prueba": "RF085 / TF085",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU100",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Verificar disponibilidad",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "Se registra fecha y resultado HTTP y de decodificación",
+   "RF / prueba": "RF086 / TF086",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU101",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Detectar duplicados",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "Se conserva identidad estable y no se publican duplicados",
+   "RF / prueba": "RF087 / TF087",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU102",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Excluir canal no autorizado",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "El canal queda fuera de listas públicas",
+   "RF / prueba": "RF088 / TF088",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU103",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Generar listas M3U",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "Las listas se validan y solo incluyen fuentes aprobadas",
+   "RF / prueba": "RF089 / TF089",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU104",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Publicar índice de listas",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "El índice coincide con archivos y hashes publicados",
+   "RF / prueba": "RF090 / TF090",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU105",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Consultar actualización",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "Se ofrece solo versión compatible con perfil",
+   "RF / prueba": "RF091 / TF091",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU106",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Verificar actualización",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "Firma inválida o revocada impide aplicar",
+   "RF / prueba": "RF092 / TF092",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU107",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Aplicar actualización",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "Se registra resultado y versión activa",
+   "RF / prueba": "RF093 / TF093",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU108",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Revertir actualización",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "Se restaura versión anterior validada cuando el perfil lo permite",
+   "RF / prueba": "RF094 / TF094",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU109",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Restaurar configuración",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "Se recupera copia válida sin borrar datos ajenos",
+   "RF / prueba": "RF095 / TF095",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU110",
+   "Como": "Administrador de USBTV",
+   "Quiero": "Exportar diagnóstico",
+   "Para": "mantener contenido y sistema confiables",
+   "Aceptación": "Se redactan tokens, contraseñas y datos personales",
+   "RF / prueba": "RF096 / TF096",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU111",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Abrir NotBrowser desde launcher",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "El icono abre un escritorio web real dentro de Android",
+   "RF / prueba": "RF097 / TF097",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU112",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Visualizar escritorio",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se muestran fondo, iconos, barra de tareas y reloj local",
+   "RF / prueba": "RF098 / TF098",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU113",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Abrir MI PC",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "El icono de computador abre acceso a Google Drive o conexión de cuenta",
+   "RF / prueba": "RF099 / TF099",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU114",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Conectar Google Drive",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "El modal explica permisos y abre autenticación oficial en navegador compatible",
+   "RF / prueba": "RF100 / TF100",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU115",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Cancelar conexión Google",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se retorna al escritorio sin token ni sesión nueva",
+   "RF / prueba": "RF101 / TF101",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU116",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Consultar cuenta conectada",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se muestra identidad autorizada sin exponer token",
+   "RF / prueba": "RF102 / TF102",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU117",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Abrir Drive",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se abre la interfaz oficial o integración autorizada según capacidad",
+   "RF / prueba": "RF103 / TF103",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU118",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Listar archivos Drive",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Con permiso explícito se listan archivos accesibles o se informa limitación",
+   "RF / prueba": "RF104 / TF104",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU119",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Buscar archivos Drive",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "La consulta devuelve resultados autorizados sin indexar datos ajenos",
+   "RF / prueba": "RF105 / TF105",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU120",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Abrir archivo Drive",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se utiliza visor compatible o enlace oficial con manejo de errores",
+   "RF / prueba": "RF106 / TF106",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU121",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Desconectar Google",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se eliminan tokens locales y se revoca acceso cuando corresponda",
+   "RF / prueba": "RF107 / TF107",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU122",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Navegar a URL",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "La barra valida esquema y abre HTTPS mediante motor compatible",
+   "RF / prueba": "RF108 / TF108",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU123",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Buscar en web",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "El texto se envía al buscador configurado con codificación correcta",
+   "RF / prueba": "RF109 / TF109",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU124",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Retroceder en navegación",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se restaura página anterior de la sesión",
+   "RF / prueba": "RF110 / TF110",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU125",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Avanzar en navegación",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se recupera página siguiente cuando existe",
+   "RF / prueba": "RF111 / TF111",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU126",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Recargar página",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se actualiza la página y se informa fallo de red",
+   "RF / prueba": "RF112 / TF112",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU127",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Abrir nueva ventana",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se crea ventana con foco y estado independiente",
+   "RF / prueba": "RF113 / TF113",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU128",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Minimizar ventana",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "La ventana permanece accesible desde barra de tareas",
+   "RF / prueba": "RF114 / TF114",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU129",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Maximizar ventana",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "La ventana ocupa área útil sin ocultar controles esenciales",
+   "RF / prueba": "RF115 / TF115",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU130",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Cerrar ventana",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se liberan recursos y se advierte pérdida de datos si procede",
+   "RF / prueba": "RF116 / TF116",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU131",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Cambiar ventana activa",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "El remoto permite alternar entre ventanas abiertas",
+   "RF / prueba": "RF117 / TF117",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU132",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Guardar marcador",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "La URL y título persisten localmente",
+   "RF / prueba": "RF118 / TF118",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU133",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Eliminar marcador",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "El marcador desaparece sin afectar otros",
+   "RF / prueba": "RF119 / TF119",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU134",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Consultar historial",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se muestran visitas locales si el usuario habilitó historial",
+   "RF / prueba": "RF120 / TF120",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU135",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Borrar historial",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se eliminan datos seleccionados y se confirma resultado",
+   "RF / prueba": "RF121 / TF121",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU136",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Activar sesión privada",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "No se conserva historial local de esa sesión",
+   "RF / prueba": "RF122 / TF122",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU137",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Abrir descargas",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se muestran archivos descargados y estado real",
+   "RF / prueba": "RF123 / TF123",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU138",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Cancelar descarga",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se detiene transferencia y se limpia archivo parcial según política",
+   "RF / prueba": "RF124 / TF124",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU139",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Abrir archivo local",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se utiliza selector Android y permiso limitado al archivo",
+   "RF / prueba": "RF125 / TF125",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU140",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Usar teclado virtual",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se puede escribir URL y texto con remoto",
+   "RF / prueba": "RF126 / TF126",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU141",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Usar teclado físico",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Las teclas y atajos declarados funcionan en dispositivo compatible",
+   "RF / prueba": "RF127 / TF127",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU142",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Usar mouse compatible",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se verifica selección y desplazamiento sin depender del mouse",
+   "RF / prueba": "RF128 / TF128",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU143",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Cambiar escala de interfaz",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Texto y controles siguen legibles a distancia",
+   "RF / prueba": "RF129 / TF129",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU144",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Activar modo liviano",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se limitan ventanas y recursos según perfil sin perder sesión",
+   "RF / prueba": "RF130 / TF130",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU145",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Recuperar tras falta de memoria",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se cierra tarea afectada y se ofrece restauración segura",
+   "RF / prueba": "RF131 / TF131",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU146",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Mostrar estado sin conexión",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se informa indisponibilidad y se conservan funciones locales",
+   "RF / prueba": "RF132 / TF132",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU147",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Ejecutar demo Wasm",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Solo se habilita en perfil probado con imagen legal y límites de recursos",
+   "RF / prueba": "RF133 / TF133",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU148",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Detener emulación Wasm",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se liberan memoria y CPU sin afectar Android",
+   "RF / prueba": "RF134 / TF134",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU149",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Consultar privacidad NotBrowser",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se explican almacenamiento, permisos y servicios externos",
+   "RF / prueba": "RF135 / TF135",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU150",
+   "Como": "Usuario de NotBrowser",
+   "Quiero": "Restablecer escritorio",
+   "Para": "utilizar el escritorio y sus servicios de forma segura",
+   "Aceptación": "Se restauran preferencias tras confirmación sin borrar Drive",
+   "RF / prueba": "RF136 / TF136",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU151",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Construir imagen Alpha",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "Existe artefacto Android arrancable en plataforma declarada",
+   "RF / prueba": "RF137 / TF137",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU152",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Generar SBOM",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "El inventario corresponde al artefacto exacto",
+   "RF / prueba": "RF138 / TF138",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU153",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Firmar release",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "La firma se verifica con clave de confianza",
+   "RF / prueba": "RF139 / TF139",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU154",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Publicar release",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "La descarga externa coincide con hash y tamaño",
+   "RF / prueba": "RF140 / TF140",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU155",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Construir contenedor",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "El digest corresponde a imagen probada",
+   "RF / prueba": "RF141 / TF141",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU156",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Validar requisitos",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "Una modificación de línea base se detecta",
+   "RF / prueba": "RF142 / TF142",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU157",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Ejecutar regresión",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "Se conservan resultados de pruebas fallidas y aprobadas",
+   "RF / prueba": "RF143 / TF143",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU158",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Capturar competidores",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "Cada captura registra URL, viewport y hash",
+   "RF / prueba": "RF144 / TF144",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU159",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Generar siluetas",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "Cada imagen derivada enlaza captura original",
+   "RF / prueba": "RF145 / TF145",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU160",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Comparar propuestas",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "Tres diseños se evalúan con rúbrica y evidencia",
+   "RF / prueba": "RF146 / TF146",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU161",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Verificar producción",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "Ambos dominios y CTA se prueban tras despliegue",
+   "RF / prueba": "RF147 / TF147",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU162",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Reanudar tareas",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "El agente lee estado y ejecuta siguiente tarea viable",
+   "RF / prueba": "RF148 / TF148",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU163",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Registrar bloqueo",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "Se conserva causa, evidencia y alternativa",
+   "RF / prueba": "RF149 / TF149",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "HU164",
+   "Como": "Agente de ingeniería",
+   "Quiero": "Actualizar indicadores",
+   "Para": "entregar resultados verificables",
+   "Aceptación": "Los valores se derivan de registros y no de estimaciones inventadas",
+   "RF / prueba": "RF150 / TF150",
+   "estado": "no auditado",
+   "evidencia": null
+  }
+ ]
+}

@@ -1,0 +1,1508 @@
+{
+ "formato": "usbtv-registro/1",
+ "fuente": "governance/fuentes/O03.md §146",
+ "nota": "Importado literal de la directiva oficial. Estado inicial 'no auditado' (§146); KPI y KRI sin mediciones registradas todavía.",
+ "total": 150,
+ "filas": [
+  {
+   "ID": "RF001",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Consultar misión",
+   "Criterio de aceptación verificable": "La portada explica reutilización y distingue objetivo de capacidad demostrada",
+   "Origen": "S56–S66",
+   "Prueba": "TF001",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF002",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Iniciar instalación",
+   "Criterio de aceptación verificable": "El CTA navega a https://app.usbtv.win sin enlace roto",
+   "Origen": "S56–S66",
+   "Prueba": "TF002",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF003",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Consultar estado",
+   "Criterio de aceptación verificable": "Los niveles físicos y de laboratorio se muestran por separado",
+   "Origen": "S56–S66",
+   "Prueba": "TF003",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF004",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Reproducir narrativa",
+   "Criterio de aceptación verificable": "Las siete escenas se reproducen en orden",
+   "Origen": "S56–S66",
+   "Prueba": "TF004",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF005",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Pausar narrativa",
+   "Criterio de aceptación verificable": "La escena se detiene y conserva posición",
+   "Origen": "S56–S66",
+   "Prueba": "TF005",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF006",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Navegar escenas",
+   "Criterio de aceptación verificable": "Anterior, siguiente y repetir funcionan con teclado",
+   "Origen": "S56–S66",
+   "Prueba": "TF006",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF007",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Consultar alternativa estática",
+   "Criterio de aceptación verificable": "El contenido completo es legible sin animaciones",
+   "Origen": "S56–S66",
+   "Prueba": "TF007",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF008",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Simular conexión USB",
+   "Criterio de aceptación verificable": "La interacción muestra conexión conceptual sin afirmar arranque real",
+   "Origen": "S56–S66",
+   "Prueba": "TF008",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF009",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Explorar escritorio simulado",
+   "Criterio de aceptación verificable": "La demo se identifica como conceptual en todas sus pantallas",
+   "Origen": "S56–S66",
+   "Prueba": "TF009",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF010",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Calcular residuos aplazados",
+   "Criterio de aceptación verificable": "Cantidad por peso devuelve kg y muestra supuestos",
+   "Origen": "S56–S66",
+   "Prueba": "TF010",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF011",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Calcular ahorro",
+   "Criterio de aceptación verificable": "El resultado neto resta costos totales al reemplazo evitado",
+   "Origen": "S56–S66",
+   "Prueba": "TF011",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF012",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Consultar fuentes ambientales",
+   "Criterio de aceptación verificable": "Cada cifra enlaza fuente, año y metodología",
+   "Origen": "S56–S66",
+   "Prueba": "TF012",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF013",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Consultar FAQ",
+   "Criterio de aceptación verificable": "Las respuestas distinguen reconocimiento USB de ejecución",
+   "Origen": "S56–S66",
+   "Prueba": "TF013",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF014",
+   "Componente": "Portal institucional",
+   "Requerimiento funcional": "Consultar privacidad",
+   "Criterio de aceptación verificable": "La política identifica datos y servicios externos realmente utilizados",
+   "Origen": "S56–S66",
+   "Prueba": "TF014",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF015",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Seleccionar fabricante",
+   "Criterio de aceptación verificable": "Solo aparecen fabricantes registrados con identificador estable",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF015",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF016",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Seleccionar modelo",
+   "Criterio de aceptación verificable": "La lista se filtra por fabricante",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF016",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF017",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Seleccionar variante",
+   "Criterio de aceptación verificable": "El perfil distingue región y placa cuando se conocen",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF017",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF018",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Consultar modelo desconocido",
+   "Criterio de aceptación verificable": "Se muestra investigación pendiente sin certificar compatibilidad",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF018",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF019",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Consultar evidencia",
+   "Criterio de aceptación verificable": "El perfil enlaza pruebas y fuentes por versión de firmware",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF019",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF020",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Consultar requisitos de USB",
+   "Criterio de aceptación verificable": "Se informa capacidad y formato según perfil",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF020",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF021",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Seleccionar idioma",
+   "Criterio de aceptación verificable": "La configuración conserva el idioma elegido",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF021",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF022",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Seleccionar resolución",
+   "Criterio de aceptación verificable": "Se rechazan resoluciones incompatibles con el perfil",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF022",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF023",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Seleccionar funciones",
+   "Criterio de aceptación verificable": "Se muestran dependencias y limitaciones antes de generar paquete",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF023",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF024",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Seleccionar aplicaciones",
+   "Criterio de aceptación verificable": "Solo se ofrecen paquetes compatibles y redistribuibles",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF024",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF025",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Configurar multimedia",
+   "Criterio de aceptación verificable": "Las preferencias se serializan y validan",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF025",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF026",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Configurar actualizaciones",
+   "Criterio de aceptación verificable": "La elección se conserva en manifiesto",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF026",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF027",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Generar manifiesto",
+   "Criterio de aceptación verificable": "Incluye perfil, versión, arquitectura, archivos, hashes y firma",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF027",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF028",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Descargar paquete",
+   "Criterio de aceptación verificable": "La URL devuelve el artefacto exacto declarado",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF028",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF029",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Consultar historial de versiones",
+   "Criterio de aceptación verificable": "Se distinguen versiones experimentales y oficiales",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF029",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF030",
+   "Componente": "Core y Builder",
+   "Requerimiento funcional": "Validar configuración",
+   "Criterio de aceptación verificable": "Campos inválidos producen errores específicos sin generar paquete",
+   "Origen": "S16–S17, S34–S36",
+   "Prueba": "TF030",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF031",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Ejecutar instalador en Windows",
+   "Criterio de aceptación verificable": "El flujo completo se prueba en Windows declarado",
+   "Origen": "S37–S38",
+   "Prueba": "TF031",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF032",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Ejecutar instalador en macOS",
+   "Criterio de aceptación verificable": "El flujo completo se prueba en macOS declarado",
+   "Origen": "S37–S38",
+   "Prueba": "TF032",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF033",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Ejecutar instalador en Linux",
+   "Criterio de aceptación verificable": "El flujo completo se prueba en Linux declarado",
+   "Origen": "S37–S38",
+   "Prueba": "TF033",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF034",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Detectar unidades extraíbles",
+   "Criterio de aceptación verificable": "Se muestran identificador, tamaño y tipo de cada unidad",
+   "Origen": "S37–S38",
+   "Prueba": "TF034",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF035",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Proteger discos internos",
+   "Criterio de aceptación verificable": "Una selección interna es rechazada antes de escribir",
+   "Origen": "S37–S38",
+   "Prueba": "TF035",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF036",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Confirmar formateo",
+   "Criterio de aceptación verificable": "No se borra ningún dato antes de consentimiento explícito",
+   "Origen": "S37–S38",
+   "Prueba": "TF036",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF037",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Validar capacidad",
+   "Criterio de aceptación verificable": "Un medio insuficiente se rechaza antes de grabar",
+   "Origen": "S37–S38",
+   "Prueba": "TF037",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF038",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Verificar manifiesto",
+   "Criterio de aceptación verificable": "Una firma inválida impide continuar",
+   "Origen": "S37–S38",
+   "Prueba": "TF038",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF039",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Verificar descarga",
+   "Criterio de aceptación verificable": "Un hash alterado impide escribir",
+   "Origen": "S37–S38",
+   "Prueba": "TF039",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF040",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Preparar particiones",
+   "Criterio de aceptación verificable": "El esquema coincide con el perfil seleccionado",
+   "Origen": "S37–S38",
+   "Prueba": "TF040",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF041",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Copiar archivos",
+   "Criterio de aceptación verificable": "El árbol final coincide con manifiesto",
+   "Origen": "S37–S38",
+   "Prueba": "TF041",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF042",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Grabar imagen",
+   "Criterio de aceptación verificable": "La lectura posterior coincide con imagen en región escrita",
+   "Origen": "S37–S38",
+   "Prueba": "TF042",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF043",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Cancelar instalación",
+   "Criterio de aceptación verificable": "Se detiene en punto seguro e informa estado del medio",
+   "Origen": "S37–S38",
+   "Prueba": "TF043",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF044",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Consultar progreso",
+   "Criterio de aceptación verificable": "Se muestran bytes reales y etapa actual",
+   "Origen": "S37–S38",
+   "Prueba": "TF044",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF045",
+   "Componente": "Installer",
+   "Requerimiento funcional": "Obtener informe",
+   "Criterio de aceptación verificable": "El informe incluye versión, resultado y errores sin secretos",
+   "Origen": "S37–S38",
+   "Prueba": "TF045",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF046",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Registrar televisor",
+   "Criterio de aceptación verificable": "El registro incluye modelo exacto y condición originalmente no Smart",
+   "Origen": "S18–S28",
+   "Prueba": "TF046",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF047",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Registrar placa y SoC",
+   "Criterio de aceptación verificable": "Los campos desconocidos permanecen nulos",
+   "Origen": "S18–S28",
+   "Prueba": "TF047",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF048",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Registrar firmware",
+   "Criterio de aceptación verificable": "Se conserva versión y fuente de identificación",
+   "Origen": "S18–S28",
+   "Prueba": "TF048",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF049",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Registrar mecanismo candidato",
+   "Criterio de aceptación verificable": "Se indica base de autorización y reversibilidad",
+   "Origen": "S18–S28",
+   "Prueba": "TF049",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF050",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Investigar piloto Samsung",
+   "Criterio de aceptación verificable": "El perfil UN28F4000AG conserva evidencias y desconocidos",
+   "Origen": "S18–S28",
+   "Prueba": "TF050",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF051",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Medir USB",
+   "Criterio de aceptación verificable": "Se registra velocidad efectiva, versión y método de prueba",
+   "Origen": "S18–S28",
+   "Prueba": "TF051",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF052",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Compilar Entry Launcher",
+   "Criterio de aceptación verificable": "El binario identifica arquitectura y ABI reales",
+   "Origen": "S18–S28",
+   "Prueba": "TF052",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF053",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Validar perfil al iniciar",
+   "Criterio de aceptación verificable": "Un perfil incompatible se rechaza con diagnóstico",
+   "Origen": "S18–S28",
+   "Prueba": "TF053",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF054",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Validar integridad de arranque",
+   "Criterio de aceptación verificable": "Un componente corrupto impide cargar kernel",
+   "Origen": "S18–S28",
+   "Prueba": "TF054",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF055",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Preparar memoria",
+   "Criterio de aceptación verificable": "Se comprueba mapa y disponibilidad antes de cargar",
+   "Origen": "S18–S28",
+   "Prueba": "TF055",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF056",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Cargar ramdisk",
+   "Criterio de aceptación verificable": "El registro confirma carga en plataforma declarada",
+   "Origen": "S18–S28",
+   "Prueba": "TF056",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF057",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Iniciar kernel",
+   "Criterio de aceptación verificable": "La consola o evidencia equivalente acredita inicio real",
+   "Origen": "S18–S28",
+   "Prueba": "TF057",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF058",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Inicializar pantalla",
+   "Criterio de aceptación verificable": "Se verifica salida gráfica en hardware declarado",
+   "Origen": "S18–S28",
+   "Prueba": "TF058",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF059",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Inicializar audio",
+   "Criterio de aceptación verificable": "Se reproduce señal de prueba en salida original cuando compatible",
+   "Origen": "S18–S28",
+   "Prueba": "TF059",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF060",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Inicializar control remoto",
+   "Criterio de aceptación verificable": "Los códigos físicos se mapean a acciones verificadas",
+   "Origen": "S18–S28",
+   "Prueba": "TF060",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF061",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Registrar prueba física",
+   "Criterio de aceptación verificable": "Se identifica modelo, firmware, medio y resultado sin mezclar QEMU",
+   "Origen": "S18–S28",
+   "Prueba": "TF061",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF062",
+   "Componente": "Investigación y arranque",
+   "Requerimiento funcional": "Recuperar estado original",
+   "Criterio de aceptación verificable": "El procedimiento se repite y documenta por perfil",
+   "Origen": "S18–S28",
+   "Prueba": "TF062",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF063",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Iniciar Android",
+   "Criterio de aceptación verificable": "Se verifica sistema real y servicios esenciales",
+   "Origen": "S26–S33",
+   "Prueba": "TF063",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF064",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Abrir launcher",
+   "Criterio de aceptación verificable": "La pantalla inicial responde a navegación",
+   "Origen": "S26–S33",
+   "Prueba": "TF064",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF065",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Navegar con flechas",
+   "Criterio de aceptación verificable": "El foco cambia en orden visible",
+   "Origen": "S26–S33",
+   "Prueba": "TF065",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF066",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Seleccionar con remoto",
+   "Criterio de aceptación verificable": "La acción enfocada se ejecuta una vez",
+   "Origen": "S26–S33",
+   "Prueba": "TF066",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF067",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Retroceder",
+   "Criterio de aceptación verificable": "Se retorna al estado anterior sin perder datos inesperadamente",
+   "Origen": "S26–S33",
+   "Prueba": "TF067",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF068",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Ajustar volumen",
+   "Criterio de aceptación verificable": "La salida cambia dentro de límites del dispositivo",
+   "Origen": "S26–S33",
+   "Prueba": "TF068",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF069",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Reproducir video local",
+   "Criterio de aceptación verificable": "Se registra duración, cuadros descartados y audio",
+   "Origen": "S26–S33",
+   "Prueba": "TF069",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF070",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Reproducir audio local",
+   "Criterio de aceptación verificable": "Se verifica salida sostenida sin cortes fuera del umbral del perfil",
+   "Origen": "S26–S33",
+   "Prueba": "TF070",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF071",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Visualizar fotografías",
+   "Criterio de aceptación verificable": "Se abren formatos declarados y se informa error en otros",
+   "Origen": "S26–S33",
+   "Prueba": "TF071",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF072",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Activar subtítulos",
+   "Criterio de aceptación verificable": "El texto sincroniza con archivo de prueba",
+   "Origen": "S26–S33",
+   "Prueba": "TF072",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF073",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Explorar almacenamiento",
+   "Criterio de aceptación verificable": "Se listan archivos permitidos sin escapar del ámbito autorizado",
+   "Origen": "S26–S33",
+   "Prueba": "TF073",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF074",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Crear lista de reproducción",
+   "Criterio de aceptación verificable": "La lista persiste tras reinicio",
+   "Origen": "S26–S33",
+   "Prueba": "TF074",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF075",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Abrir IPTV autorizado",
+   "Criterio de aceptación verificable": "Se reproduce una fuente con evidencia legal y técnica",
+   "Origen": "S26–S33",
+   "Prueba": "TF075",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF076",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Buscar canales",
+   "Criterio de aceptación verificable": "Se filtra por texto y categoría",
+   "Origen": "S26–S33",
+   "Prueba": "TF076",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF077",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Guardar favoritos",
+   "Criterio de aceptación verificable": "Los favoritos persisten localmente",
+   "Origen": "S26–S33",
+   "Prueba": "TF077",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF078",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Consultar EPG",
+   "Criterio de aceptación verificable": "Se muestran datos de fuente autorizada o ausencia explícita",
+   "Origen": "S26–S33",
+   "Prueba": "TF078",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF079",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Instalar APK compatible",
+   "Criterio de aceptación verificable": "Se valida ABI, permisos y procedencia antes de instalar",
+   "Origen": "S26–S33",
+   "Prueba": "TF079",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF080",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Desinstalar aplicación",
+   "Criterio de aceptación verificable": "Se elimina la aplicación seleccionada sin afectar otras",
+   "Origen": "S26–S33",
+   "Prueba": "TF080",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF081",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Configurar Ethernet",
+   "Criterio de aceptación verificable": "Se verifica conectividad cuando existe interfaz",
+   "Origen": "S26–S33",
+   "Prueba": "TF081",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF082",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Configurar Wi-Fi",
+   "Criterio de aceptación verificable": "Se conecta a red elegida sin registrar contraseña",
+   "Origen": "S26–S33",
+   "Prueba": "TF082",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF083",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Consultar diagnóstico",
+   "Criterio de aceptación verificable": "Se muestran CPU, RAM, versión y estado de red reales",
+   "Origen": "S26–S33",
+   "Prueba": "TF083",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF084",
+   "Componente": "Android y multimedia",
+   "Requerimiento funcional": "Abrir teclado virtual",
+   "Criterio de aceptación verificable": "Permite introducir texto mediante remoto",
+   "Origen": "S26–S33",
+   "Prueba": "TF084",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF085",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Registrar fuente de canal",
+   "Criterio de aceptación verificable": "Se exige titular y evidencia de autorización",
+   "Origen": "S39–S43",
+   "Prueba": "TF085",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF086",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Verificar disponibilidad",
+   "Criterio de aceptación verificable": "Se registra fecha y resultado HTTP y de decodificación",
+   "Origen": "S39–S43",
+   "Prueba": "TF086",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF087",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Detectar duplicados",
+   "Criterio de aceptación verificable": "Se conserva identidad estable y no se publican duplicados",
+   "Origen": "S39–S43",
+   "Prueba": "TF087",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF088",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Excluir canal no autorizado",
+   "Criterio de aceptación verificable": "El canal queda fuera de listas públicas",
+   "Origen": "S39–S43",
+   "Prueba": "TF088",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF089",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Generar listas M3U",
+   "Criterio de aceptación verificable": "Las listas se validan y solo incluyen fuentes aprobadas",
+   "Origen": "S39–S43",
+   "Prueba": "TF089",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF090",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Publicar índice de listas",
+   "Criterio de aceptación verificable": "El índice coincide con archivos y hashes publicados",
+   "Origen": "S39–S43",
+   "Prueba": "TF090",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF091",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Consultar actualización",
+   "Criterio de aceptación verificable": "Se ofrece solo versión compatible con perfil",
+   "Origen": "S39–S43",
+   "Prueba": "TF091",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF092",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Verificar actualización",
+   "Criterio de aceptación verificable": "Firma inválida o revocada impide aplicar",
+   "Origen": "S39–S43",
+   "Prueba": "TF092",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF093",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Aplicar actualización",
+   "Criterio de aceptación verificable": "Se registra resultado y versión activa",
+   "Origen": "S39–S43",
+   "Prueba": "TF093",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF094",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Revertir actualización",
+   "Criterio de aceptación verificable": "Se restaura versión anterior validada cuando el perfil lo permite",
+   "Origen": "S39–S43",
+   "Prueba": "TF094",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF095",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Restaurar configuración",
+   "Criterio de aceptación verificable": "Se recupera copia válida sin borrar datos ajenos",
+   "Origen": "S39–S43",
+   "Prueba": "TF095",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF096",
+   "Componente": "Guardian, Update y Recovery",
+   "Requerimiento funcional": "Exportar diagnóstico",
+   "Criterio de aceptación verificable": "Se redactan tokens, contraseñas y datos personales",
+   "Origen": "S39–S43",
+   "Prueba": "TF096",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF097",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Abrir NotBrowser desde launcher",
+   "Criterio de aceptación verificable": "El icono abre un escritorio web real dentro de Android",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF097",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF098",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Visualizar escritorio",
+   "Criterio de aceptación verificable": "Se muestran fondo, iconos, barra de tareas y reloj local",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF098",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF099",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Abrir MI PC",
+   "Criterio de aceptación verificable": "El icono de computador abre acceso a Google Drive o conexión de cuenta",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF099",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF100",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Conectar Google Drive",
+   "Criterio de aceptación verificable": "El modal explica permisos y abre autenticación oficial en navegador compatible",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF100",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF101",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Cancelar conexión Google",
+   "Criterio de aceptación verificable": "Se retorna al escritorio sin token ni sesión nueva",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF101",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF102",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Consultar cuenta conectada",
+   "Criterio de aceptación verificable": "Se muestra identidad autorizada sin exponer token",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF102",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF103",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Abrir Drive",
+   "Criterio de aceptación verificable": "Se abre la interfaz oficial o integración autorizada según capacidad",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF103",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF104",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Listar archivos Drive",
+   "Criterio de aceptación verificable": "Con permiso explícito se listan archivos accesibles o se informa limitación",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF104",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF105",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Buscar archivos Drive",
+   "Criterio de aceptación verificable": "La consulta devuelve resultados autorizados sin indexar datos ajenos",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF105",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF106",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Abrir archivo Drive",
+   "Criterio de aceptación verificable": "Se utiliza visor compatible o enlace oficial con manejo de errores",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF106",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF107",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Desconectar Google",
+   "Criterio de aceptación verificable": "Se eliminan tokens locales y se revoca acceso cuando corresponda",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF107",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF108",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Navegar a URL",
+   "Criterio de aceptación verificable": "La barra valida esquema y abre HTTPS mediante motor compatible",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF108",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF109",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Buscar en web",
+   "Criterio de aceptación verificable": "El texto se envía al buscador configurado con codificación correcta",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF109",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF110",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Retroceder en navegación",
+   "Criterio de aceptación verificable": "Se restaura página anterior de la sesión",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF110",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF111",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Avanzar en navegación",
+   "Criterio de aceptación verificable": "Se recupera página siguiente cuando existe",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF111",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF112",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Recargar página",
+   "Criterio de aceptación verificable": "Se actualiza la página y se informa fallo de red",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF112",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF113",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Abrir nueva ventana",
+   "Criterio de aceptación verificable": "Se crea ventana con foco y estado independiente",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF113",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF114",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Minimizar ventana",
+   "Criterio de aceptación verificable": "La ventana permanece accesible desde barra de tareas",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF114",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF115",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Maximizar ventana",
+   "Criterio de aceptación verificable": "La ventana ocupa área útil sin ocultar controles esenciales",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF115",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF116",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Cerrar ventana",
+   "Criterio de aceptación verificable": "Se liberan recursos y se advierte pérdida de datos si procede",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF116",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF117",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Cambiar ventana activa",
+   "Criterio de aceptación verificable": "El remoto permite alternar entre ventanas abiertas",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF117",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF118",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Guardar marcador",
+   "Criterio de aceptación verificable": "La URL y título persisten localmente",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF118",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF119",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Eliminar marcador",
+   "Criterio de aceptación verificable": "El marcador desaparece sin afectar otros",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF119",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF120",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Consultar historial",
+   "Criterio de aceptación verificable": "Se muestran visitas locales si el usuario habilitó historial",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF120",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF121",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Borrar historial",
+   "Criterio de aceptación verificable": "Se eliminan datos seleccionados y se confirma resultado",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF121",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF122",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Activar sesión privada",
+   "Criterio de aceptación verificable": "No se conserva historial local de esa sesión",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF122",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF123",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Abrir descargas",
+   "Criterio de aceptación verificable": "Se muestran archivos descargados y estado real",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF123",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF124",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Cancelar descarga",
+   "Criterio de aceptación verificable": "Se detiene transferencia y se limpia archivo parcial según política",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF124",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF125",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Abrir archivo local",
+   "Criterio de aceptación verificable": "Se utiliza selector Android y permiso limitado al archivo",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF125",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF126",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Usar teclado virtual",
+   "Criterio de aceptación verificable": "Se puede escribir URL y texto con remoto",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF126",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF127",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Usar teclado físico",
+   "Criterio de aceptación verificable": "Las teclas y atajos declarados funcionan en dispositivo compatible",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF127",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF128",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Usar mouse compatible",
+   "Criterio de aceptación verificable": "Se verifica selección y desplazamiento sin depender del mouse",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF128",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF129",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Cambiar escala de interfaz",
+   "Criterio de aceptación verificable": "Texto y controles siguen legibles a distancia",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF129",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF130",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Activar modo liviano",
+   "Criterio de aceptación verificable": "Se limitan ventanas y recursos según perfil sin perder sesión",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF130",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF131",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Recuperar tras falta de memoria",
+   "Criterio de aceptación verificable": "Se cierra tarea afectada y se ofrece restauración segura",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF131",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF132",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Mostrar estado sin conexión",
+   "Criterio de aceptación verificable": "Se informa indisponibilidad y se conservan funciones locales",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF132",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF133",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Ejecutar demo Wasm",
+   "Criterio de aceptación verificable": "Solo se habilita en perfil probado con imagen legal y límites de recursos",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF133",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF134",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Detener emulación Wasm",
+   "Criterio de aceptación verificable": "Se liberan memoria y CPU sin afectar Android",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF134",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF135",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Consultar privacidad NotBrowser",
+   "Criterio de aceptación verificable": "Se explican almacenamiento, permisos y servicios externos",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF135",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF136",
+   "Componente": "NotBrowser",
+   "Requerimiento funcional": "Restablecer escritorio",
+   "Criterio de aceptación verificable": "Se restauran preferencias tras confirmación sin borrar Drive",
+   "Origen": "S26–S32, N136–N145",
+   "Prueba": "TF136",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF137",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Construir imagen Alpha",
+   "Criterio de aceptación verificable": "Existe artefacto Android arrancable en plataforma declarada",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF137",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF138",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Generar SBOM",
+   "Criterio de aceptación verificable": "El inventario corresponde al artefacto exacto",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF138",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF139",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Firmar release",
+   "Criterio de aceptación verificable": "La firma se verifica con clave de confianza",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF139",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF140",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Publicar release",
+   "Criterio de aceptación verificable": "La descarga externa coincide con hash y tamaño",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF140",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF141",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Construir contenedor",
+   "Criterio de aceptación verificable": "El digest corresponde a imagen probada",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF141",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF142",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Validar requisitos",
+   "Criterio de aceptación verificable": "Una modificación de línea base se detecta",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF142",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF143",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Ejecutar regresión",
+   "Criterio de aceptación verificable": "Se conservan resultados de pruebas fallidas y aprobadas",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF143",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF144",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Capturar competidores",
+   "Criterio de aceptación verificable": "Cada captura registra URL, viewport y hash",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF144",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF145",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Generar siluetas",
+   "Criterio de aceptación verificable": "Cada imagen derivada enlaza captura original",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF145",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF146",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Comparar propuestas",
+   "Criterio de aceptación verificable": "Tres diseños se evalúan con rúbrica y evidencia",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF146",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF147",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Verificar producción",
+   "Criterio de aceptación verificable": "Ambos dominios y CTA se prueban tras despliegue",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF147",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF148",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Reanudar tareas",
+   "Criterio de aceptación verificable": "El agente lee estado y ejecuta siguiente tarea viable",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF148",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF149",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Registrar bloqueo",
+   "Criterio de aceptación verificable": "Se conserva causa, evidencia y alternativa",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF149",
+   "estado": "no auditado",
+   "evidencia": null
+  },
+  {
+   "ID": "RF150",
+   "Componente": "Operación y calidad",
+   "Requerimiento funcional": "Actualizar indicadores",
+   "Criterio de aceptación verificable": "Los valores se derivan de registros y no de estimaciones inventadas",
+   "Origen": "S44–S55, S72–S100",
+   "Prueba": "TF150",
+   "estado": "no auditado",
+   "evidencia": null
+  }
+ ]
+}
