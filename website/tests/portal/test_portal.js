@@ -345,7 +345,8 @@ async function probarMotor(nombreMotor) {
         if (u.hash.length > 1 && !(await page.$(u.hash))) malos.push(`ancla inexistente ${u.hash}`);
         continue;
       }
-      if (u.hostname === "github.com") continue; // externo: se informa, no se prueba
+      // externos: se informan, no se prueban. LinkedIn responde 429/999 a cualquier cliente automatizado.
+      if (u.hostname === "github.com" || u.hostname === "www.linkedin.com") continue;
       let r;
       if (u.hostname === "app.usbtv.win" && !PUBLICO) {
         r = await ctx.request.get(BASE + u.pathname, { headers: { Host: "app.usbtv.win" } });
