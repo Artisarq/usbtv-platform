@@ -79,7 +79,7 @@
    ],
    "responsable": "hilo Entregar USBTV OS 0.4.1 Alpha como producto (imagen) y hilo de gobernanza (texto)",
    "estado": "Publicado",
-   "nota": "Publicada el 2026-12-04T16:35:50Z como prerelease de GitHub (etiqueta usbtv-os-1.0.0-alpha.1, 14 archivos), canal Alpha de releases/channels.json, nombre público 'USBTV 1.0 Alpha — Edición de laboratorio'. Validación solo en emulación QEMU: 18/20 pruebas OK, 11/11 críticas; T13 (reinicio de system_server) es un defecto abierto y T10 (AVI) no está disponible. No es una versión estable ni está probada en un televisor."
+   "nota": "Publicada el 2026-12-04T16:35:50Z como prerelease de GitHub (etiqueta usbtv-os-1.0.0-alpha.1, 14 archivos), canal Alpha de releases/channels.json, nombre público 'USBTV 1.0 Alpha — Edición de laboratorio'. Validación solo en emulación QEMU (releases/usbtv-os/1.0.0-alpha.1/TEST-REPORT.md, ronda del 2026-12-04T09:51Z): 19/20 OK, ninguna fallida, críticas todas OK; T10 (AVI) no disponible. T13, que falló en una ronda previa, quedó corregida antes de publicar. No es una versión estable ni está probada en un televisor."
   },
   {
    "id": "R053",

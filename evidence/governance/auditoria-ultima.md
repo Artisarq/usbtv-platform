@@ -1,6 +1,6 @@
-# Auditoría de gobernanza — 2026-12-05T03:52:19Z
+# Auditoría de gobernanza — 2026-12-05T03:53:15Z
 
-Commit: `111d1fc` · Línea base: LB-2026-12-04 · Resumen: {'PASA': 15, 'FALLA': 0, 'PENDIENTE': 0, 'NO_VERIFICABLE': 1}
+Commit: `7bd841f` · Línea base: LB-2026-12-04 · Resumen: {'PASA': 15, 'FALLA': 0, 'PENDIENTE': 0, 'NO_VERIFICABLE': 1}
 
 | Id | Comprobación | Resultado | Detalle |
 |---|---|---|---|
