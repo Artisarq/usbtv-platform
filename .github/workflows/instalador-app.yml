@@ -51,7 +51,11 @@ jobs:
         run: |
           set -euo pipefail
           D=$RUNNER_TEMP/dmg; mkdir -p "$D"; cp -R "dist/USBTV Instalador.app" "$D/"; ln -s /Applications "$D/Aplicaciones"
-          hdiutil create -volname "USBTV Instalador" -srcfolder "$D" -fs HFS+ -format UDZO -ov "USBTV-Instalador-${{ steps.v.outputs.version }}.dmg"
+          # hdiutil falla a veces con "Resource busy" en los runners (el volumen temporal sigue ocupado): se reintenta
+          for i in 1 2 3 4 5; do
+            hdiutil create -volname "USBTV Instalador" -srcfolder "$D" -fs HFS+ -format UDZO -ov "USBTV-Instalador-${{ steps.v.outputs.version }}.dmg" && break
+            [ $i = 5 ] && exit 1; echo "reintento $i"; sleep $((i * 5))
+          done
           ls -l *.dmg
       - name: "[CI] Autoprueba y ventana con discos simulados (desde el .dmg)"
         run: |
