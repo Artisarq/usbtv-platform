@@ -428,7 +428,7 @@ def revisar_destino(disco, tam, prueba=False, uid=None):
     raise Bloqueo("en Linux usa el asistente usbtv-installer.sh (esta app es para macOS y Windows).")
 
 
-def ejecutar_grabacion(origen, disco, estado=None, manifiesto=None, prueba=False, uid=None):
+def ejecutar_grabacion(origen, disco, estado=None, manifiesto=None, prueba=False, uid=None, expulsar=True):
     """Lo que corre con permisos de administrador. Vuelve a leer el manifiesto firmado (no confia en argumentos para
     los SHA-256), revisa la descarga y el disco, y graba. Devuelve un informe."""
     est = estado or Estado()
@@ -447,7 +447,7 @@ def ejecutar_grabacion(origen, disco, estado=None, manifiesto=None, prueba=False
     est("grabando", 0, im["bytes_img"])
     rep = grabar(origen, im["sha256_img"], im["bytes_img"], destino, est)
     rep.update(disco=disco, destino=destino, release=man.get("release"), app=APP_VERSION)
-    if sys.platform == "darwin" and not prueba:
+    if sys.platform == "darwin" and expulsar and not prueba:
         expulsar_mac(disco)
     est("listo", im["bytes_img"], im["bytes_img"], fin=True)
     return rep

@@ -40,7 +40,7 @@ jobs:
           set -euo pipefail
           pyinstaller --noconfirm --clean --windowed --name "USBTV Instalador" --osx-bundle-identifier win.usbtv.instalador \
             --target-arch "${{ steps.v.outputs.target }}" --icon website/src/static/assets/icons/icon-512.png \
-            --paths usb-creator --hidden-import compression.zstd --collect-data certifi \
+            --paths usb-creator --hidden-import compression.zstd --hidden-import aviso_uso --collect-data certifi \
             --add-data "usb-creator/preparar.json:." --add-data "usb-creator/preparar.json.sig:." \
             --add-data "usb-creator/installer_gui/claves-publicas.json:installer_gui" \
             usb-creator/app/usbtv_app.py
@@ -120,7 +120,7 @@ jobs:
           set -euo pipefail
           pyinstaller --noconfirm --clean --onefile --windowed --uac-admin --name "USBTV-Instalador-${{ steps.v.outputs.version }}" \
             --icon website/src/static/assets/icons/icon-512.png \
-            --paths usb-creator --hidden-import compression.zstd --collect-data certifi \
+            --paths usb-creator --hidden-import compression.zstd --hidden-import aviso_uso --collect-data certifi \
             --add-data "usb-creator/preparar.json:." --add-data "usb-creator/preparar.json.sig:." \
             --add-data "usb-creator/installer_gui/claves-publicas.json:installer_gui" \
             usb-creator/app/usbtv_app.py

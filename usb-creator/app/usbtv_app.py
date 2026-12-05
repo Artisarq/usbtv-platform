@@ -26,6 +26,11 @@ import webbrowser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import grabador as G  # noqa: E402
 
+try:  # aviso anonimo opcional de "pendrive preparado" (usb-creator/aviso_uso.py); la app funciona sin el
+    import aviso_uso
+except ImportError:
+    aviso_uso = None
+
 AYUDA = "https://app.usbtv.win/descargas#preparar-usb"
 C = {"muro": "#ECEEE9", "muro2": "#E0E3DD", "tinta": "#151714", "tinta2": "#474A44", "linea": "#B4B8B0",
      "senal": "#F4B740", "senal_hover": "#FFC95C", "plastico": "#232522", "bien": "#1E6B3A", "mal": "#A12A20"}
@@ -65,7 +70,7 @@ def modo_escribir(a):
     est = G.Estado(a.estado)
     prueba = G.modo_prueba(a.prueba_ci)
     try:
-        rep = G.ejecutar_grabacion(a.origen, a.disco, est, a.manifiesto, prueba, a.uid)
+        rep = G.ejecutar_grabacion(a.origen, a.disco, est, a.manifiesto, prueba, a.uid, expulsar=not a.no_expulsar)
         registrar(a.log, json.dumps(rep, ensure_ascii=False))
         return 0
     except G.Bloqueo as e:
@@ -171,6 +176,11 @@ class App:
         self.estado.pack(fill="x", pady=(18, 6))
         self.barra = tk.Canvas(cuerpo, height=10, highlightthickness=1, highlightbackground=C["linea"], bd=0, bg=C["muro2"])
         self.barra.pack(fill="x")
+        self.avisar = tk.BooleanVar(value=True)
+        if aviso_uso is not None:
+            tk.Checkbutton(cuerpo, text=aviso_uso.TEXTO_CONSENTIMIENTO, variable=self.avisar, anchor="w", justify="left",
+                           wraplength=470, bg=C["muro"], fg=C["tinta2"], activebackground=C["muro"], selectcolor=C["muro"],
+                           font=f + (11,), highlightthickness=0).pack(fill="x", pady=(14, 0))
         self.boton = Boton(cuerpo, "Borrar y preparar", self._preparar)
         self.boton.pack(anchor="w", pady=(20, 0))
         pie = tk.Frame(self.raiz, bg=C["muro"], padx=32, pady=12)
@@ -276,12 +286,12 @@ class App:
             return
         self.ocupado = True
         self.boton.habilitar(False, "Preparando…")
-        threading.Thread(target=self._trabajo, args=(d,), daemon=True).start()
+        threading.Thread(target=self._trabajo, args=(d, bool(self.avisar.get())), daemon=True).start()
 
     def _avance(self, fase, hecho=0, total=0, **_):
         self.q.put(("avance", (fase, hecho, total)))
 
-    def _trabajo(self, d):
+    def _trabajo(self, d, avisar=False):
         try:
             im = self.man["imagen"]
             origen = G.descargar(im, progreso=self._avance)
@@ -292,16 +302,26 @@ class App:
                 G.ejecutar_grabacion(origen, str(d.get("numero")), self._avance, uid=d.get("uid"))
             else:
                 raise G.Bloqueo("en Linux usa el asistente usbtv-installer.sh.")
+            self._aviso(d, avisar)
             self.q.put(("fin", (True, "")))
         except G.Bloqueo as e:
             self.q.put(("fin", (False, str(e))))
         except Exception as e:
             self.q.put(("fin", (False, f"error inesperado: {e}")))
 
+    def _aviso(self, d, avisar):
+        """Aviso opcional y anonimo (nunca falla) y, en macOS, expulsar el pendrive despues."""
+        if aviso_uso is not None and avisar:
+            mac = sys.platform == "darwin"
+            aviso_uso.enviar(self.man.get("modelo", ""), self.man.get("release") or self.man.get("version", ""),
+                             origen="app-macos" if mac else "app-windows", disco=d["path"] if mac else None)
+        if sys.platform == "darwin":
+            G.expulsar_mac(os.path.basename(d["path"]))
+
     def _grabar_mac(self, origen, disco):
         estado = os.path.join(tempfile.mkdtemp(prefix="usbtv-"), "estado.json")
         argv = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, os.path.abspath(__file__)]
-        argv += ["--escribir", "--origen", origen, "--disco", disco, "--estado", estado]
+        argv += ["--escribir", "--origen", origen, "--disco", disco, "--estado", estado, "--no-expulsar"]
         self._avance("esperando")
         p = subprocess.Popen(G.comando_admin_mac(argv), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         while p.poll() is None:
@@ -368,9 +388,16 @@ def main(argv=None):
     ap.add_argument("--origen"); ap.add_argument("--disco"); ap.add_argument("--uid")
     ap.add_argument("--estado"); ap.add_argument("--manifiesto"); ap.add_argument("--log")
     ap.add_argument("--prueba-ci", action="store_true")
+    ap.add_argument("--no-expulsar", action="store_true", help="la ventana expulsa despues de dejar el aviso")
     ap.add_argument("--autoprueba", action="store_true")
     ap.add_argument("--autoprueba-gui", type=float)
     a, _resto = ap.parse_known_args(argv)  # macOS puede agregar -psn_... al abrir la app
+    if getattr(sys, "frozen", False) and not os.environ.get("SSL_CERT_FILE"):
+        try:  # el Python empaquetado no ve los certificados de macOS: todo HTTPS usa los de certifi
+            import certifi
+            os.environ["SSL_CERT_FILE"] = certifi.where()
+        except ImportError:
+            pass
     if a.escribir:
         return modo_escribir(a)
     if a.autoprueba:
