@@ -1,4 +1,4 @@
-# Matriz de trazabilidad — LB-2026-12-05b
+# Matriz de trazabilidad — LB-2026-12-05c
 
 Generada por `governance/build_directive.py`. Pruebas A01–A17: `scripts/audit_governance.py`; último resultado en `evidence/governance/auditoria-ultima.json`.
 

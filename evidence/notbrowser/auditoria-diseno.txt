@@ -1,0 +1,24 @@
+avoid-ai-design detect v0.5.0 · 12 files scanned
+
+notbrowser/desktop/css/notbrowser.css  P0 0 · P1 0 · P2 1 · stack 1
+  P2  SD4d Template chrome: meta strings joined with middle dots  L1, L90
+        'A · B · C' metadata strings are a stock chrome move, not a decision about this content.
+
+notbrowser/desktop/index.html  P0 0 · P1 1 · P2 0 · stack 1
+  P1  K7   No visible keyboard focus  L1
+        Interactive elements with no :focus-visible style: the polish gap, and an accessibility defect.
+
+notbrowser/desktop/js/desktop.js  P0 0 · P1 0 · P2 1 · stack 1
+  P2  SD4d Template chrome: meta strings joined with middle dots  L1, L76, L181, L182 (+7)
+        'A · B · C' metadata strings are a stock chrome move, not a decision about this content.
+
+notbrowser/desktop/js/host.js  P0 0 · P1 0 · P2 1 · stack 1
+  P2  SD4d Template chrome: meta strings joined with middle dots  L1, L9, L10, L11 (+2)
+        'A · B · C' metadata strings are a stock chrome move, not a decision about this content.
+
+4 findings  P0 0 · P1 1 · P2 3
+Stack = distinct tells per file; 6 or more reads as a template (57 of 120 AI-built pages in a 2026 count).
+Code-certain signals only. Palette weight, rhythm, and hierarchy need a render (SKILL.md, step 2).
+A finding is a default nobody chose, not proof an AI made it. If the brief asked for it, keep it: avoid-ai-design-ignore: <ID>.
+
+Revisión 2026-12-05: K7 es falso positivo (el foco visible está en css/notbrowser.css:19, contorno ámbar). SD4d (P2) se acepta: los puntos medios separan datos reales (tipo · tamaño · fecha) en listas de archivos, no son adorno.

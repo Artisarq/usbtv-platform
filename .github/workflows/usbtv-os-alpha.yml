@@ -15,7 +15,7 @@ on:
     inputs:
       release: { description: 'Identificador de release (X.Y.Z-alpha.N)', required: true, default: '1.0.0-alpha.1' }
   pull_request:
-    paths: ['operating-system/**', 'product/FEATURES.json', 'product/features.py', 'scripts/release_os.py', '.github/workflows/usbtv-os-alpha.yml']
+    paths: ['operating-system/**', 'notbrowser/**', 'product/FEATURES.json', 'product/features.py', 'scripts/release_os.py', '.github/workflows/usbtv-os-alpha.yml']
 permissions: { contents: read }
 concurrency:
   group: usbtv-os-alpha-${{ github.ref }}
@@ -71,6 +71,9 @@ jobs:
           python3 platform-adapters/android-tv/build_apk.py --app "$W/apps/webos/ReSmartTV" --tools "$W/tools" --keystore "$K/ci.jks" --out "$W/ReSmartTV-0.1.apk"
           python3 operating-system/src/launcher/build_launcher.py --repo . --tools "$W/tools" --keystore "$K/ci.jks" \
             --pubkey "$(cat "$K/lab.pub.b64")" --out "$W/USBTVLauncher.apk"
+          # NotBrowser (componente 21, R076): v86 y BIOS con SHA-256 fijado; sin cliente OAuth en el APK
+          python3 notbrowser/wasm-guest/fetch_v86.py
+          python3 notbrowser/android/build_notbrowser.py --repo . --tools "$W/tools" --keystore "$K/ci.jks" --out "$W/NotBrowser.apk"
       - name: 4-5. Contenido multimedia y listas de laboratorio
         run: |
           set -euo pipefail
@@ -84,7 +87,7 @@ jobs:
       - name: 6-8. Imagen derivada, compresion y SHA-256
         run: |
           set -euo pipefail
-          sudo -E bash operating-system/src/os/rebuild_from_base.sh "$W/base.img" "$BASE_SHA" "$W/USBTVLauncher.apk" "$W/media" "$W/out" "$REL" alpha
+          sudo -E NOTBROWSER_APK="$W/NotBrowser.apk" bash operating-system/src/os/rebuild_from_base.sh "$W/base.img" "$BASE_SHA" "$W/USBTVLauncher.apk" "$W/media" "$W/out" "$REL" alpha
           sudo chown -R "$(id -u):$(id -g)" "$W/out"
           cd "$W/out" && sha256sum -c SHA256SUMS
           zstd -dc "usbtv-os-$REL-x86_64.img.zst" | sha256sum | cut -d' ' -f1 > zst-img.sha

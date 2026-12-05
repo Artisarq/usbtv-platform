@@ -1,0 +1,4 @@
+--------- beginning of main
+12-05 14:54:58.253  5458  5535 I NotBrowser: js: navegar w1 -> 10.0.2.2:8089
+12-05 14:54:58.477  5458  5458 I NotBrowser: superficie w1 carga 10.0.2.2 vivas=1
+12-05 14:55:00.270  5458  5458 I NotBrowser: descarga solicitada archivo.bin (300000 bytes)

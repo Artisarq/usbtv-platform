@@ -1,0 +1,206 @@
+{
+ "formato": "usbtv-registro/1",
+ "fuente": "governance/fuentes/O03.md §150",
+ "nota": "Importado literal de la directiva oficial. Estado inicial 'no auditado' (§146); KPI y KRI sin mediciones registradas todavía.",
+ "total": 22,
+ "filas": [
+  {
+   "ID": "KRI001",
+   "Riesgo": "Desviación de alcance",
+   "Medición": "Número de cambios protegidos no autorizados",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Bloquear merge y restaurar línea base",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI002",
+   "Riesgo": "Riesgo de costo",
+   "Medición": "USD adicionales proyectados o reales",
+   "Alerta / crítico": "0 / >0",
+   "Acción obligatoria": "Detener operación facturable y buscar alternativa",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI003",
+   "Riesgo": "Secretos expuestos",
+   "Medición": "Hallazgos confirmados",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Contener, revocar y rotar",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI004",
+   "Riesgo": "Vulnerabilidades críticas",
+   "Medición": "Hallazgos sin tratamiento",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Bloquear distribución afectada",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI005",
+   "Riesgo": "Firmware irreversible",
+   "Medición": "Operaciones persistentes sin consentimiento",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Detener operación física",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI006",
+   "Riesgo": "Falsa certificación",
+   "Medición": "Perfiles publicados sin evidencia física",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Retirar afirmación y corregir catálogo",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI007",
+   "Riesgo": "Artefacto corrupto",
+   "Medición": "Descargas con hash inválido",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Retirar artefacto y reconstruir",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI008",
+   "Riesgo": "OAuth inseguro",
+   "Medición": "Captura de contraseña o token expuesto",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Deshabilitar conexión afectada y revocar",
+   "valor": "0 (N10 en QEMU, TNF004 en JVM)",
+   "fecha_utc": "2026-12-05T17:59:31+00:00"
+  },
+  {
+   "ID": "KRI009",
+   "Riesgo": "Permisos excesivos Drive",
+   "Medición": "Ámbitos sin justificación",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Reducir ámbitos y revisar consentimiento",
+   "valor": "0 ámbitos sin justificación (drive.file + openid + email)",
+   "fecha_utc": "2026-12-05T17:59:31+00:00"
+  },
+  {
+   "ID": "KRI010",
+   "Riesgo": "Motor web obsoleto",
+   "Medición": "Motor sin soporte de seguridad usado para cuentas",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Bloquear acceso sensible y buscar motor soportado",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI011",
+   "Riesgo": "Agotamiento memoria",
+   "Medición": "Pico / presupuesto por perfil ×100",
+   "Alerta / crítico": "≥80% / ≥100%",
+   "Acción obligatoria": "Limitar ventanas y suspender Wasm",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI012",
+   "Riesgo": "Fallos escritorio",
+   "Medición": "Cierres inesperados por sesión de prueba",
+   "Alerta / crítico": "1 / ≥2",
+   "Acción obligatoria": "Analizar causa y bloquear release si crítico",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI013",
+   "Riesgo": "Riesgo térmico",
+   "Medición": "Temperatura respecto límite documentado",
+   "Alerta / crítico": "A 5 °C del límite / alcanza límite",
+   "Acción obligatoria": "Reducir carga y detener prueba si crítico",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI014",
+   "Riesgo": "Regresión",
+   "Medición": "Pruebas críticas fallidas",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Bloquear gate y corregir",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI015",
+   "Riesgo": "Dependencia sin licencia",
+   "Medición": "Componentes redistribuidos sin permiso",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Excluir distribución afectada",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI016",
+   "Riesgo": "Canal no autorizado",
+   "Medición": "Canales publicados sin evidencia",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Retirar canal",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI017",
+   "Riesgo": "Cuota gratuita",
+   "Medición": "Consumo / cuota gratuita ×100",
+   "Alerta / crítico": "≥80% / ≥95%",
+   "Acción obligatoria": "Migrar carga local antes de costo",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI018",
+   "Riesgo": "Bloqueo estancado",
+   "Medición": "Días sin acción viable registrada",
+   "Alerta / crítico": "≥3 / ≥7",
+   "Acción obligatoria": "Revisar alternativas y continuar otras líneas",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI019",
+   "Riesgo": "Pérdida de evidencia",
+   "Medición": "Registros sin archivo o hash requerido",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Recuperar evidencia o repetir prueba",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI020",
+   "Riesgo": "Fallo de producción",
+   "Medición": "Sondas fallidas consecutivas",
+   "Alerta / crítico": "1 / ≥3",
+   "Acción obligatoria": "Diagnosticar y revertir despliegue si procede",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI021",
+   "Riesgo": "Datos ambientales engañosos",
+   "Medición": "Estimaciones etiquetadas como verificadas",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Corregir publicación",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KRI022",
+   "Riesgo": "Incompatibilidad de paquetes",
+   "Medición": "Paquetes ofrecidos a perfil incorrecto",
+   "Alerta / crítico": "0 / ≥1",
+   "Acción obligatoria": "Bloquear descarga afectada",
+   "valor": null,
+   "fecha_utc": null
+  }
+ ]
+}

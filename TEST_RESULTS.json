@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28T13:06:22+00:00",
+ "actualizado": "2026-12-05T18:25:00+00:00",
  "tipo_global": "simulada/emulada; ninguna en TV real",
  "resultados": [
   {
@@ -49,6 +49,27 @@
    "tipo": "emulada",
    "resultado": "arranque, UI, teclado, red, listas, rollback OK; video FALLA",
    "fecha": "2026-11-27"
+  },
+  {
+   "suite": "NotBrowser escritorio (Playwright, Chromium del contenedor, anfitrión simulado)",
+   "tipo": "desarrollo",
+   "resultado": "40/40 ok",
+   "fecha": "2026-12-05",
+   "evidencia": "evidence/notbrowser/desktop/resultados.json"
+  },
+  {
+   "suite": "NotBrowser OAuth (JVM contra servidor simulado; PKCE RFC 7636)",
+   "tipo": "desarrollo",
+   "resultado": "20/20 ok; sin prueba contra Google real (falta cliente OAuth, B-NB01)",
+   "fecha": "2026-12-05",
+   "evidencia": "evidence/notbrowser/oauth-jvm.json"
+  },
+  {
+   "suite": "NotBrowser en USBTV OS (QEMU TCG, imagen derivada no publicada)",
+   "tipo": "emulada",
+   "resultado": "corrida 1: 10/11 (N08 falló, corregido); corrida 2: 11/11; RNF019 no cumplido (escritorio p50 9,2 s, p95 16,9 s)",
+   "fecha": "2026-12-05",
+   "evidencia": "evidence/notbrowser/qemu/corrida-2/resultados.json"
   }
  ]
 }

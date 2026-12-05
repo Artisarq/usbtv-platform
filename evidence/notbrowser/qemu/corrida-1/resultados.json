@@ -1,0 +1,169 @@
+{
+ "imagen": "usbtv-os-1.0.0-alpha.1-x86_64.img",
+ "plataforma": "QEMU q35 x86_64, tcg, 4 vCPU, 4 GB, pendrive USB emulado (xHCI usb-storage)",
+ "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+ "inicio_utc": "2026-12-05T17:39:39+00:00",
+ "fallos_fatales_launcher": 0,
+ "fallos_fatales_sistema": 0,
+ "pruebas": [
+  {
+   "id": "N00",
+   "nombre": "USBTV OS arranca desde el pendrive emulado con NotBrowser instalado",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "boot_completed a los 103 s",
+    "package:/system/app/NotBrowser/NotBrowser.apk |     codePath=/system/app/NotBrowser |     versionName=1.0.0-alpha.1",
+    "Current WebView package (name, version): (com.android.webview, 125.0.6422.113)"
+   ],
+   "capturas": [],
+   "nota": "",
+   "hora_utc": "2026-12-05T17:41:35+00:00"
+  },
+  {
+   "id": "N01",
+   "nombre": "Apertura de NotBrowser desde Android y escritorio cargado (TF097, RNF019 medido)",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "12-05 14:47:34.010  4660  4731 I NotBrowser: js: escritorio listo perfil=tv-estandar host=android ram_mib=3914",
+    "aperturas en frio: 20; am start TotalTime p50=6714.5 p95=7613 ms; escritorio cargado p50=8868.0 p95=10303 ms",
+    "muestras_escritorio_ms=[9224, 8572, 13420, 9533, 7780, 9290, 9448, 7878, 10303, 8744, 10070, 8992, 9293, 8643, 8283, 9584, 6068, 8237, 7412, 7508]"
+   ],
+   "capturas": [
+    "nb-01-escritorio.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-05T17:47:50+00:00"
+  },
+  {
+   "id": "N02",
+   "nombre": "Navegación real: el WebView de la imagen carga páginas del servidor de laboratorio en una ventana (TF108)",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "12-05 14:48:01.995  4660  4660 I NotBrowser: nav w1 10.0.2.2 atras=false adelante=false",
+    "12-05 14:49:26.827  4660  4660 I NotBrowser: nav w1 10.0.2.2 atras=true adelante=false"
+   ],
+   "capturas": [
+    "nb-02-pagina-1.png",
+    "nb-03-pagina-2.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-05T17:49:43+00:00"
+  },
+  {
+   "id": "N03",
+   "nombre": "Retroceder, avanzar y recargar en el WebView real (TF110-TF112)",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "12-05 14:50:08.592  4660  4660 I NotBrowser: nav w1 10.0.2.2 atras=false adelante=true",
+    "12-05 14:50:29.376  4660  4660 I NotBrowser: nav w1 10.0.2.2 atras=true adelante=false",
+    "12-05 14:50:53.186  4660  4660 I NotBrowser: pagina cargada w1 10.0.2.2"
+   ],
+   "capturas": [],
+   "nota": "",
+   "hora_utc": "2026-12-05T17:50:57+00:00"
+  },
+  {
+   "id": "N04",
+   "nombre": "Dos ventanas con superficies independientes; Menú cambia de ventana; cerrar libera la superficie (TF113, TF116, TF117)",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "12-05 14:51:40.660  4660  4660 I NotBrowser: superficie w2 carga 10.0.2.2 vivas=2",
+    "12-05 14:52:08.754  4660  4660 I NotBrowser: superficie cerrada w1 (vivas=1)"
+   ],
+   "capturas": [
+    "nb-04-dos-ventanas.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-05T17:52:12+00:00"
+  },
+  {
+   "id": "N05",
+   "nombre": "Memoria de NotBrowser y del proceso de render de WebView medida (RNF023, KPI013)",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "TOTAL PSS:   113322            TOTAL RSS:   276056      TOTAL SWAP (KB):        0"
+   ],
+   "capturas": [],
+   "nota": "",
+   "hora_utc": "2026-12-05T17:52:28+00:00"
+  },
+  {
+   "id": "N06",
+   "nombre": "Presión de memoria: páginas suspendidas con opción de reanudar y 0 reinicios del sistema (TF131, RNF046)",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "12-05 14:52:34.594  4660  4731 I NotBrowser: js: memoria critico pss=94.63671875 presupuesto=350 suspendidas=1",
+    "system_server antes=620 despues=620"
+   ],
+   "capturas": [
+    "nb-05-memoria-critica.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-05T17:52:47+00:00"
+  },
+  {
+   "id": "N07",
+   "nombre": "Pérdida y recuperación de red informadas; funciones locales siguen (TF132)",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "12-05 14:52:54.971  4660  4731 I NotBrowser: js: red: sin conexion",
+    "12-05 14:53:10.145  4660  4731 I NotBrowser: js: red: en linea",
+    "interfaz eth0"
+   ],
+   "capturas": [
+    "nb-06-sin-conexion.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-05T17:53:14+00:00"
+  },
+  {
+   "id": "N08",
+   "nombre": "MI PC abre su modal propio; sin cliente OAuth queda en modo enlace oficial y no simula integración API (TF099, TF103)",
+   "requisito_minimo": [],
+   "resultado": "fallo",
+   "evidencia": [
+    "12-05 14:53:36.695  5458  5535 I NotBrowser: js: mi pc estado=no-config modo=enlace"
+   ],
+   "capturas": [
+    "nb-07-mi-pc-enlace-oficial.png"
+   ],
+   "nota": "Sin navegador externo en la imagen el enlace oficial no puede abrirse en el televisor; NotBrowser lo informa.",
+   "hora_utc": "2026-12-05T17:54:56+00:00"
+  },
+  {
+   "id": "N09",
+   "nombre": "Descarga: se pide consentimiento antes de guardar y nada se ejecuta solo (TF123)",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "12-05 14:55:00.270  5458  5458 I NotBrowser: descarga solicitada archivo.bin (300000 bytes)"
+   ],
+   "capturas": [
+    "nb-08-descarga-consentimiento.png"
+   ],
+   "nota": "",
+   "hora_utc": "2026-12-05T17:55:14+00:00"
+  },
+  {
+   "id": "N10",
+   "nombre": "Sin tokens ni secretos en datos de la app ni en el registro (RNF004, KRI008)",
+   "requisito_minimo": [],
+   "resultado": "ok",
+   "evidencia": [
+    "archivos con patrones: fin",
+    "registro con patrones: no"
+   ],
+   "capturas": [],
+   "nota": "",
+   "hora_utc": "2026-12-05T17:55:19+00:00"
+  }
+ ]
+}

@@ -75,10 +75,29 @@ class TestEspecificacion(unittest.TestCase):
         self.assertEqual(o["comparacion_con_O01"]["diferencias_de_contenido"], [])
         self.assertNotIn("/Users/", (ROOT / "governance" / "fuentes" / "O02.md").read_text())
 
+    def test_directiva_ampliada_o03(self):
+        o = json.loads((ROOT / "governance" / "directiva_oficial.json").read_text())
+        self.assertEqual(o["fuente_id"], "O03")
+        self.assertTrue(o["comparacion_con_O02"]["partes_I_a_III_identicas"])
+        self.assertEqual(sorted(o["parte4"]), [str(n) for n in range(136, 152)])
+        self.assertEqual(o["catalogos"], {"RF": 150, "HU": 150, "RNF": 72, "KPI": 24, "KRI": 22})
+        self.assertEqual(sorted(o["requisitos_notbrowser"]), [f"R{n:03d}" for n in range(76, 86)])
+        self.assertEqual(sorted(o["entregables_notbrowser"]), [f"D{n}" for n in range(66, 73)])
+        self.assertNotIn("/Users/", (ROOT / "governance" / "fuentes" / "O03.md").read_text())
+        rf = json.loads((ROOT / "governance" / "registros" / "FUNCTIONAL_REQUIREMENTS.json").read_text())["filas"]
+        # Estado inicial "no auditado" (§146); solo cambia a un estado de E01 §13 y con evidencia registrada.
+        estados = {"no auditado", "No iniciado", "En investigación", "En implementación", "En pruebas", "En corrección",
+                   "En integración", "En auditoría", "Bloqueado con evidencia", "Aprobado", "Publicado", "Verificado en producción"}
+        for x in rf:
+            self.assertIn(x["estado"], estados, x["ID"])
+            if x["estado"] != "no auditado":
+                self.assertTrue(x.get("evidencia"), x["ID"])
+        self.assertIn("Congelamiento de la directiva hasta producción", (ROOT / "USBTV_MASTER_DIRECTIVE.md").read_text())
+
     def test_matriz_r001_r050(self):
         m = json.loads((ROOT / "governance" / "REQUIREMENTS_TRACEABILITY_MATRIX.json").read_text())
         ids = [r["id"] for r in m["requisitos"]]
-        self.assertEqual(ids, [f"R{i:03d}" for i in range(1, 76) if not 51 <= i <= 62])
+        self.assertEqual(ids, [f"R{i:03d}" for i in range(1, 76) if not 51 <= i <= 62] + [f"R{i:03d}" for i in range(76, 86)])
         for r in m["requisitos"]:
             self.assertIn(r["resultado"], {"Cumplido", "Parcial", "Pendiente"})
             self.assertTrue(r["evidencia"])

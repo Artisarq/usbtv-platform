@@ -69,8 +69,18 @@ V = {
 "R073": (P, "laboratorio", "Release 1.0.0-alpha.1: SHA-256 verificado descargando desde GitHub; manifiesto firmado.", "O02 §128 pide además verificar la firma con clave independiente y ejecutar la instalación de laboratorio desde la descarga pública; no está registrado."),
 "R074": (P, "proceso", "Regresión en CI; las versiones 0.x se conservan.", "Los PR 5, 6 y 9 con trabajo existente siguen sin integrar."),
 "R075": (N, "hardware_real", "Ninguna evidencia física.", "Demostración física por modelo (S003, G10)."),
+"R076": (P, "desarrollo", "notbrowser/android (APK win.usbtv.notbrowser 1.0.0-alpha.1) instalado en /system/app por rebuild_from_base.sh; abierto desde el launcher (T21) y por intent en QEMU (N00-N01, evidence/notbrowser/qemu/). Emulación, no hardware.", "Publicar una imagen que lo incluya y abrirlo en un TV no Smart real."),
+"R077": (P, "desarrollo", "notbrowser/desktop: ventanas, barra de tareas, foco y teclado; 40/40 pruebas Playwright (evidence/notbrowser/desktop/resultados.json) y capturas QEMU.", "Prueba en hardware real."),
+"R078": (P, "desarrollo", "Icono MI PC con estados (conectado, pendiente, sin configurar, error); modo enlace abierto en QEMU (N08); modo API Drive probado contra servidor simulado (evidence/notbrowser/oauth-jvm.json).", "Conexión con Google Drive real: requiere el cliente OAuth del propietario (BLOCKERS B-NB01)."),
+"R079": (P, "desarrollo", "GoogleOAuth.java: flujo de dispositivo de Google y loopback con PKCE S256 + state; vector RFC 7636 y 20/20 pruebas JVM contra servidor simulado; notbrowser/research/OAUTH_SEGURIDAD.md.", "Cliente OAuth gratuito registrado por el propietario (B-NB01) y prueba con la interfaz oficial de Google."),
+"R080": (P, "desarrollo", "Cada ventana es un WebView del sistema (com.android.webview 125) sin iframes; navegación, atrás/adelante/recargar en QEMU (N02-N04).", "Navegación a Internet desde un TV real."),
+"R081": (P, "desarrollo", "WebView de contenido sin puente JS ni acceso a archivos, sin contenido mixto, tokens en bóveda AES-GCM del Android Keystore (TokenVault), registros redactados; N10 sin secretos en logcat.", "Revisión de seguridad externa y prueba en hardware real."),
+"R082": (P, "desarrollo", "NBFocus (navegación espacial), teclas MENU/BACK/colores en NotBrowserActivity; pruebas D-pad en Chromium y teclas enviadas por QEMU.", "Control remoto IR de un TV real."),
+"R083": (P, "desarrollo", "notbrowser/desktop/profiles.json con presupuestos por perfil; memoria medida en QEMU (N05) y suspensión ante memoria crítica (N06).", "Medición en equipos físicos de cada perfil."),
+"R084": (P, "investigacion", "notbrowser/research/WASM_PROTOTIPOS.md y evidence/notbrowser/prototipos/mediciones.json: escritorio web, v86 (Wasm) e híbrido medidos en Chromium de laboratorio (N=5).", "Medición en Android/TV."),
+"R085": (P, "proceso", "governance/registros/ RF/HU/RNF/KPI/KRI (A19); notbrowser/NOTBROWSER_ARCHITECTURE.md; RF097-RF136 con evidencia (notbrowser/tests/registrar_evidencias.py).", "Casos TF/TNF con evidencia para todo el catálogo e integración en G0-G11."),
 }
-assert sorted(V) == [f"R{i:03d}" for i in range(1, 76) if not 51 <= i <= 62]
+assert sorted(V) == [f"R{i:03d}" for i in range(1, 76) if not 51 <= i <= 62] + [f"R{i:03d}" for i in range(76, 86)]
 ofi = json.load(open(f"{repo}/governance/directiva_oficial.json"))
 items = []
 for rid, (res, nivel, ev, falta) in V.items():
@@ -79,21 +89,24 @@ for rid, (res, nivel, ev, falta) in V.items():
         s = [x for x in r["trazabilidad"] if x.startswith("S")]
         sec = ofi["secciones"][s[0]] if s else {}
         nombre, traz, acept, fuente = r["requisito"], r["trazabilidad"], sec.get("aceptacion", ""), "O02 Parte II (idéntico a O01)"
-    else:
+    elif rid in ofi["requisitos_adicionales"]:
         nombre = ofi["requisitos_adicionales"][rid]
-        nombre, traz, acept, fuente = nombre[0].upper() + nombre[1:], ["O02 §121"], ofi["requisitos_adicionales_trazabilidad_declarada"], "O02 §121"
+        nombre, traz, acept, fuente = nombre[0].upper() + nombre[1:], ["§121"], ofi["requisitos_adicionales_trazabilidad_declarada"], "O03 §121 (idéntico a O02)"
+    else:
+        nombre = ofi["requisitos_notbrowser"][rid]
+        nombre, traz, acept, fuente = nombre[0].upper() + nombre[1:], ["§145", "§136–§144"], ofi["parte4"]["144"]["texto"], "O03 §145"
     items.append({"id": rid, "nombre": nombre, "trazabilidad": traz, "fuente": fuente,
                   "aceptacion": acept, "resultado": res, "nivel": nivel,
                   "evidencia": ev, "falta": falta})
 from collections import Counter
-out = {"formato": "usbtv-rtm/1", "fecha": "2026-12-05", "linea_base": "LB-2026-12-05b", "alcance": "R001–R050 y R063–R075 (R051–R062 se siguen en governance/requisitos_protegidos.json)",
-       "metodo": "Criterios de aceptación de la directiva oficial O02 (idénticos a O01 para R001–R050). Revisión del repositorio (rama main al 05-dic + PR 21), resultados de pruebas versionados, corridas de GitHub Actions y la release publicada. Cumplido = criterio de aceptación de la especificación satisfecho con evidencia; Parcial = hay implementación pero falta parte del criterio; Pendiente = no hay implementación o falta la prueba física. Emulación no cuenta como hardware real.",
+out = {"formato": "usbtv-rtm/1", "fecha": "2026-12-05", "linea_base": "LB-2026-12-05c", "alcance": "R001–R050, R063–R075 y R076–R085 (R051–R062 se siguen en governance/requisitos_protegidos.json)",
+       "metodo": "Criterios de aceptación de la directiva oficial O03 (idénticos a O01 y O02 para R001–R075). RF, HU y RNF de la Parte IV quedan en governance/registros/ con estado inicial no auditado, sin verificación individual todavía. Revisión del repositorio (rama main al 05-dic + PR 21), resultados de pruebas versionados, corridas de GitHub Actions y la release publicada. Cumplido = criterio de aceptación de la especificación satisfecho con evidencia; Parcial = hay implementación pero falta parte del criterio; Pendiente = no hay implementación o falta la prueba física. Emulación no cuenta como hardware real.",
        "resumen": dict(Counter(i["resultado"] for i in items)),
        "resumen_hardware_real": "0 requisitos verificados en un TV físico",
        "requisitos": items}
 json.dump(out, open(f"{repo}/governance/REQUIREMENTS_TRACEABILITY_MATRIX.json", "w"), ensure_ascii=False, indent=1)
 # markdown
-L = ["# Verificación de R001–R050 y R063–R075 (05-dic-2026)", "", out["metodo"], "",
+L = ["# Verificación de R001–R050, R063–R075 y R076–R085 (05-dic-2026)", "", out["metodo"], "",
      f"Resumen: {out['resumen']}. Hardware real: {out['resumen_hardware_real']}.", "",
      "| Req | Nombre | Resultado | Nivel | Evidencia | Falta |", "|---|---|---|---|---|---|"]
 for i in items:

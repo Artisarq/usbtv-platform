@@ -20,7 +20,7 @@ FUENTES = GOV / "fuentes"
 OUT = ROOT / "USBTV_MASTER_DIRECTIVE.md"
 OUT_TRAZ = GOV / "TRAZABILIDAD.md"
 
-LINEA_BASE = "LB-2026-12-05b"
+LINEA_BASE = "LB-2026-12-05c"
 
 # Cláusulas que piden autorización o confirmación. Se usan aquí para anotar y
 # en scripts/audit_governance.py para comprobar que ninguna quede sin anotar.
@@ -112,7 +112,13 @@ def tabla_requisitos(req, espec):
             filas.append(f"| {rid} | {x['requisito']} | {req['r001_r050']['estado']} | {', '.join(t for t in x['trazabilidad'] if t.startswith('T'))} | {', '.join(t for t in x['trazabilidad'] if not t.startswith('T'))} |")
     for r in req["requisitos"]:
         filas.append(f"| {r['id']} | {r['requisito']} | {r['estado']} | {', '.join(r['pruebas'])} | {', '.join(r['secciones'])} |")
-    ad = req.get("r063_r075")
+    for clave in ("r063_r075", "r076_r085"):
+        ad = req.get(clave)
+        if not ad:
+            continue
+        for rid, nom in sorted(ad["requisitos"].items()):
+            filas.append(f"| {rid} | {nom[0].upper() + nom[1:]} | {ad['estado']} | por definir ({ad['seccion']}) | {ad['seccion']}: {ad['trazabilidad_declarada']} |")
+    ad = None
     if ad:
         for rid, nom in sorted(ad["requisitos"].items()):
             filas.append(f"| {rid} | {nom[0].upper() + nom[1:]} | {ad['estado']} | por definir (O02 §121) | O02 §121: {ad['trazabilidad_declarada']} |")
@@ -156,8 +162,9 @@ def construir():
     req = json.loads((GOV / "requisitos_protegidos.json").read_text())
     espec = json.loads((GOV / "especificacion.json").read_text())
     oficial = json.loads((GOV / "directiva_oficial.json").read_text())
-    o02 = next(d for d in indice if d.get("oficial"))
-    previas = [d for d in indice if d["id"][0] in "DO" and not d.get("oficial")]
+    o02 = next(d for d in indice if d["id"] == "O02")
+    ofi = next(d for d in indice if d.get("oficial"))
+    previas = [d for d in indice if d["id"][0] == "D" or (d["id"][0] == "O" and d["archivo"].endswith(".txt"))]
     enmienda = next(d for d in indice if d["id"] == "E01")
 
     contador, mapa = [0], []
@@ -186,7 +193,9 @@ Documento generado por `governance/build_directive.py` desde el texto literal de
 3. El texto de cada directiva se conserva literal. Donde E01 cambia o acota una cláusula, la línea lleva una anotación entre ⟦ ⟧. Así se mantiene la trazabilidad histórica sin dejar instrucciones contradictorias vigentes.
 4. Las 100 secciones normativas S001–S100 y sus pruebas T001–T100 son las de la especificación integral O01 (Parte 3c). Las cláusulas de las directivas textuales llevan un identificador global C001, C002… en orden de aparición: {n_e} de la enmienda y {n_prev} de las directivas anteriores.
 5. **Sobre las "100 secciones" y R001–R050.** Fuente: `governance/fuentes/O01.txt`, texto de USBTV_Especificacion_Integral.docx (SHA-256 `{espec['sha256_docx']}`), entregado por el propietario el 2026-12-05. El propio documento advierte: "{espec['advertencia_del_documento']}" Por eso sus secciones, requisitos y entregables se incorporan como norma vigente, y su estado de implementación se registra como no auditado hasta que haya evidencia. Donde O01 resume la enmienda (E02–E20), manda el texto literal de E01 (Parte 2).
-6. **Documento oficial de 100 secciones (O02).** El {o02['fecha_utc'][:10]} el propietario entregó `USBTV_MASTER_DIRECTIVE.md` (SHA-256 del original `{o02['sha256_original']}`, mensaje `{o02['mensaje']}`) con la instrucción: "{o02['declaracion_del_propietario']}". Es la fuente oficial de las secciones S001–S100 (Parte 3c) y de los controles 121–135 (Parte 3d). Su texto literal está en `governance/fuentes/O02.md` (ruta local del propietario reemplazada por un marcador). El documento dice de sí mismo: "{oficial['advertencia_del_documento']}" Comparación con O01: obligación, prueba y aceptación de las 100 secciones, R001–R062 y D01–D58 son idénticos ({len(oficial['comparacion_con_O01']['diferencias_de_contenido'])} diferencias de contenido). O02 agrega {'; '.join(oficial['comparacion_con_O01']['agregados'])}. {oficial['comparacion_con_O01']['sin_numerar']}. La enmienda E01 (Parte 2) se conserva y prevalece en lo que O02 resume de ella.
+6. **Documento de 100 secciones O02 (oficial del 2026-12-05 14:41 UTC hasta su reemplazo por O03).** El {o02['fecha_utc'][:10]} el propietario entregó `USBTV_MASTER_DIRECTIVE.md` (SHA-256 del original `{o02['sha256_original']}`, mensaje `{o02['mensaje']}`) con la instrucción: "{o02['declaracion_del_propietario']}". Su texto literal está en `governance/fuentes/O02.md` (ruta local del propietario reemplazada por un marcador). El documento dice de sí mismo: "{oficial['advertencia_del_documento']}" Comparación con O01: obligación, prueba y aceptación de las 100 secciones, R001–R062 y D01–D58 son idénticos ({len(oficial['comparacion_con_O01']['diferencias_de_contenido'])} diferencias de contenido). O02 agrega {'; '.join(oficial['comparacion_con_O01']['agregados'])}. {oficial['comparacion_con_O01']['sin_numerar']}. La enmienda E01 (Parte 2) se conserva y prevalece en lo que O02 resume de ella.
+7. **Directiva oficial vigente ({ofi['id']}).** El {ofi['fecha_utc'][:10]} a las {ofi['fecha_utc'][11:16]} UTC el propietario entregó `USBTV_MASTER_DIRECTIVE_AMPLIADO.md` (SHA-256 del original `{ofi['sha256_original']}`, mensaje `{ofi['mensaje']}`) con la instrucción: "{ofi['declaracion_del_propietario']}". Es la fuente oficial de S001–S100 (Parte 3c), de los controles 121–135 (Parte 3d) y de la Parte IV, secciones 136–151 (Parte 3e). Texto literal: `{ofi['archivo']}` (ruta local del propietario reemplazada por un marcador). Partes I a III idénticas a O02: {'sí' if oficial['comparacion_con_O02']['partes_I_a_III_identicas'] else 'no'}. Agrega: {oficial['comparacion_con_O02']['agregado']}.
+8. **Congelamiento de la directiva hasta producción.** Por instrucción del propietario del {ofi['fecha_utc'][:10]} ("De aqui en adelante, hasta que este todo en produccion, no mas cambios"), el texto normativo queda congelado en la línea base {LINEA_BASE} hasta que todo esté en producción. Ningún agente agrega, quita ni modifica secciones, requisitos, entregables, criterios de aceptación ni alcance. Siguen permitidos, porque no cambian la norma: registrar estados, evidencias y resultados de pruebas; corregir errores de transcripción con evidencia; y la implementación de lo ya exigido. Este congelamiento coincide con E01§6 y R053.
 
 ## Parte 1. Identificación oficial del proyecto (E01§2)
 
@@ -222,11 +231,11 @@ Detalle completo (criterios de aceptación, pruebas, evidencias y responsables) 
 
 | Invariante | Secciones fuente |
 |---|---|
-""" + "\n".join(f"| {a} | {b} |" for a, b in INVARIANTES) + """
+""" + "\n".join(f"| {a} | {b} |" for a, b in INVARIANTES) + f"""
 
-## Parte 3c. Directiva oficial de 100 secciones (O02): S001–S100
+## Parte 3c. Directiva oficial: S001–S100 (O03, idéntico a O02)
 
-Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tiene la prueba de aceptación T con el mismo número. Resumen en tabla (idéntico en O01 y O02) y, a continuación, el texto oficial completo de cada sección con su procedimiento de ejecución, tomado literalmente de `governance/fuentes/O02.md`.
+Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tiene la prueba de aceptación T con el mismo número. Resumen en tabla (idéntico en O01 y O02) y, a continuación, el texto oficial completo de cada sección con su procedimiento de ejecución, tomado literalmente de `{oficial['fuente']}`.
 
 | Sección | Tipo | Requisito obligatorio | Prueba | Aceptación / evidencia |
 |---|---|---|---|---|
@@ -234,13 +243,13 @@ Tipo F: funcional; NF: no funcional; G: gobierno/restricción. Cada sección tie
 
 
 
-### Texto oficial de las 100 secciones (O02)
+### Texto oficial de las 100 secciones (O03, idéntico a O02)
 
 """ + "\n\n".join(f"#### {k} · {v['numero']}. {escapar(v['nombre'])} ({v['tipo']})\n\n**Obligación:** {escapar(v['obligacion'])}\n\n**Procedimiento de ejecución:** {escapar(v['procedimiento'])}\n\n**Aceptación obligatoria:** {v['prueba']}: {escapar(v['aceptacion'])}" for k, v in sorted(oficial['secciones'].items())) + f"""
 
-### Entregables D01–D58 y D59–D65 (O02 §133)
+### Entregables D01–D58, D59–D65 (§133) y D66–D72 (§145)
 
-""" + " · ".join(f"{k} {v}" for k, v in sorted(espec['entregables'].items())) + " · " + " · ".join(f"{k} {v}" for k, v in sorted(oficial['entregables_adicionales'].items())) + f"""
+""" + " · ".join(f"{k} {v}" for k, v in sorted(espec['entregables'].items())) + " · " + " · ".join(f"{k} {v}" for k, v in sorted(oficial['entregables_adicionales'].items())) + " · " + " · ".join(f"{k} {v}" for k, v in sorted(oficial['entregables_notbrowser'].items())) + f"""
 
 ### Quality Gates ({len(espec['quality_gates'])}) y líneas de desarrollo ({len(espec['lineas'])})
 
@@ -250,11 +259,17 @@ Líneas (S096): """ + ", ".join(espec['lineas']) + f""".
 
 Capturas competitivas previstas (S074): {espec['capturas_previstas']}.
 
-## Parte 3d. Controles adicionales de implementación y ejecución (O02, secciones 121–135)
+## Parte 3d. Controles adicionales de implementación y ejecución (O03, secciones 121–135)
 
-Texto literal de la Parte III de `governance/fuentes/O02.md`.
+Texto literal de la Parte III de `{oficial['fuente']}`.
 
 """ + "\n\n".join(f"### {n}. {escapar(x['titulo'])}\n\n{x['texto'] if x['texto'].lstrip().startswith('```') or '```' in x['texto'] else escapar(x['texto'])}" for n, x in sorted(oficial['parte3'].items())) + f"""
+
+## Parte 3e. Ampliación normativa de NotBrowser y especificación detallada de requisitos (O03, secciones 136–151)
+
+Texto literal de la Parte IV de `{oficial['fuente']}`. Los catálogos de las secciones 146–150 también están como registros versionados en `governance/registros/` (§151): {', '.join(f"{k} {v}" for k, v in oficial['catalogos'].items())}.
+
+""" + "\n\n".join(f"### {n}. {escapar(x['titulo'])}\n\n" + "\n".join(escapar(l) for l in x['texto'].splitlines()) for n, x in sorted(oficial['parte4'].items())) + f"""
 
 ## Parte 4. Hoja de ruta oficial (E01§5)
 
@@ -284,7 +299,8 @@ Una tarea conserva su estado real. Las simulaciones y la emulación nunca cuenta
 |---|---|---|---|
 | LB-2026-12-04 | 2026-12-04 (reconfirmada 2026-12-05) | Enmienda constitucional E01 incorporada; consolidación de D01–D14 y B01–B09; R051–R062; smarTV.usbtv.win → app.usbtv.win; versión inicial USBTV 1.0 Alpha | `governance/fuentes/E01.txt` |
 | LB-2026-12-05 | 2026-12-05 | Especificación integral O01 incorporada: S001–S100 con T001–T100, R001–R050, D01–D58, 12 Quality Gates, 12 líneas, 112 capturas previstas. Las anotaciones de E01 se conservan | `governance/fuentes/O01.txt` |
-| {LINEA_BASE} | 2026-12-05 | Directiva oficial de 100 secciones O02 incorporada por declaración del propietario: procedimiento de ejecución en S001–S100, controles 121–135, R063–R075, D59–D65. Sin diferencias de contenido con O01 en S001–S100, R001–R062 ni D01–D58. E01 se conserva | `governance/fuentes/O02.md` |
+| LB-2026-12-05b | 2026-12-05 | Directiva oficial de 100 secciones O02 incorporada por declaración del propietario: procedimiento de ejecución en S001–S100, controles 121–135, R063–R075, D59–D65. Sin diferencias de contenido con O01 en S001–S100, R001–R062 ni D01–D58. E01 se conserva | `governance/fuentes/O02.md` |
+| {LINEA_BASE} | 2026-12-05 | Directiva oficial ampliada O03 (reemplaza a O02 en prioridad; partes I–III idénticas): Parte IV con NotBrowser, RF001–RF150, HU015–HU164, RNF001–RNF072, KPI001–KPI024, KRI001–KRI022, R076–R085, D66–D72. **Directiva congelada hasta que todo esté en producción** (Parte 0, punto 8). E01 se conserva | `{ofi['archivo']}` |
 
 Copia independiente bajo control del propietario: carpeta maestra USBTV del Mac (`USBTV_MASTER_DIRECTIVE.md` y `governance/`).
 """)

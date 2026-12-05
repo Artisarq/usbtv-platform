@@ -1,0 +1,28 @@
+{
+  "suite": "notbrowser-oauth-drive-jvm",
+  "tipo_evidencia": "desarrollo (JVM + servidor local que imita Google)",
+  "pasa": 20,
+  "falla": 0,
+  "resultados": [
+    "PASA TNF005a PKCE S256: vector de prueba del RFC 7636 (apéndice B)",
+    "PASA TNF005b PKCE: verifier de 43-128 caracteres, state aleatorio distinto cada vez",
+    "PASA TNF007a Configuración: rechaza ámbito amplio drive (no mínimo)",
+    "PASA TNF007b Configuración: acepta el JSON de Google Cloud {installed:{...}} y usa ámbitos mínimos",
+    "PASA TF100 Flujo para TV: código de usuario y URL oficial; pendiente -> slow_down -> tokens",
+    "PASA TF101 Cancelar la conexión no produce token",
+    "PASA TF101b Rechazo en Google (access_denied) informado sin token",
+    "PASA TNF005c Código + PKCE: URL de autorización con S256, state y redirección 127.0.0.1",
+    "PASA TNF005d Simular callback alterado: state distinto se rechaza",
+    "PASA TNF005e Callback correcto: el token endpoint recibe un code_verifier cuyo S256 coincide",
+    "PASA TNF005f Callback con error=access_denied se informa como cancelación",
+    "PASA KRI009 Ámbito no pedido concedido por el servidor: se rechaza la sesión",
+    "PASA TF104 Drive: lista con Bearer y consulta por defecto trashed = false",
+    "PASA TF105 Drive: búsqueda escapa comillas y barras (sin inyección en q)",
+    "PASA TF106 Drive: abrir archivo descarga contenido limitado; id inválido rechazado",
+    "PASA TF104b Drive: token vencido (401) se informa",
+    "PASA TF107 Renovar y revocar: refresh conserva cuenta; revoke envía el refresh token",
+    "PASA TNF004 Registro redactado: no deja tokens, códigos ni correos completos",
+    "PASA TNF004b Http exige HTTPS fuera de 127.0.0.1",
+    "PASA TNF004c TokenSet serializado no incluye id_token y se recupera"
+  ]
+}

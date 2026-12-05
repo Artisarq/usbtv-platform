@@ -1,0 +1,224 @@
+{
+ "formato": "usbtv-registro/1",
+ "fuente": "governance/fuentes/O03.md §149",
+ "nota": "Importado literal de la directiva oficial. Estado inicial 'no auditado' (§146); KPI y KRI sin mediciones registradas todavía.",
+ "total": 24,
+ "filas": [
+  {
+   "ID": "KPI001",
+   "Indicador": "Cobertura funcional",
+   "Fórmula o medición": "RF aprobados / RF aplicables ×100",
+   "Meta": "100% al cierre",
+   "Frecuencia": "Por build",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI002",
+   "Indicador": "Cobertura historias",
+   "Fórmula o medición": "HU aceptadas / HU aplicables ×100",
+   "Meta": "100% al cierre",
+   "Frecuencia": "Por release",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI003",
+   "Indicador": "Cobertura no funcional",
+   "Fórmula o medición": "RNF aprobados / RNF aplicables ×100",
+   "Meta": "100% al cierre",
+   "Frecuencia": "Por release",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI004",
+   "Indicador": "Regresión crítica",
+   "Fórmula o medición": "Pruebas críticas aprobadas / ejecutadas ×100",
+   "Meta": "100% y ninguna omitida",
+   "Frecuencia": "Por build",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI005",
+   "Indicador": "Arranque físico",
+   "Fórmula o medición": "Arranques exitosos / intentos por perfil ×100",
+   "Meta": "100% en serie de certificación",
+   "Frecuencia": "Por perfil",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI006",
+   "Indicador": "TV certificados",
+   "Fórmula o medición": "Conteo modelos con nivel 7",
+   "Meta": "≥1 y no extrapolar",
+   "Frecuencia": "Por release",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI007",
+   "Indicador": "Tiempo arranque",
+   "Fórmula o medición": "P95 segundos Entry a UI",
+   "Meta": "Presupuesto por perfil",
+   "Frecuencia": "Por build",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI008",
+   "Indicador": "Inicio NotBrowser",
+   "Fórmula o medición": "P95 segundos launcher a escritorio",
+   "Meta": "≤5 s laboratorio referencia",
+   "Frecuencia": "Por build",
+   "valor": "p95 10303 ms (QEMU TCG sin KVM, 20 aperturas en frío; meta ≤5 s no cumplida en este laboratorio)",
+   "fecha_utc": "2026-12-05T17:39:39+00:00"
+  },
+  {
+   "ID": "KPI009",
+   "Indicador": "Respuesta NotBrowser",
+   "Fórmula o medición": "P95 ms acción a respuesta",
+   "Meta": "≤250 ms laboratorio referencia",
+   "Frecuencia": "Por build",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI010",
+   "Indicador": "Conexión Drive",
+   "Fórmula o medición": "Conexiones exitosas / intentos válidos ×100",
+   "Meta": "≥95% en entorno controlado",
+   "Frecuencia": "Por release",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI011",
+   "Indicador": "Flujo MI PC",
+   "Fórmula o medición": "Pruebas completas aprobadas / ejecutadas ×100",
+   "Meta": "100% críticas",
+   "Frecuencia": "Por release",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI012",
+   "Indicador": "Estabilidad escritorio",
+   "Fórmula o medición": "Sesiones sin cierre / sesiones ×100",
+   "Meta": "100% serie de laboratorio",
+   "Frecuencia": "Por build",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI013",
+   "Indicador": "Memoria NotBrowser",
+   "Fórmula o medición": "Pico MiB por perfil",
+   "Meta": "Dentro presupuesto congelado",
+   "Frecuencia": "Por build",
+   "valor": "TOTAL PSS:   116822            TOTAL RSS:   278520      TOTAL SWAP (KB):        0 · app NotBrowser en QEMU, perfil tv-estandar (presupuesto 350 MiB)",
+   "fecha_utc": "2026-12-05T17:59:31+00:00"
+  },
+  {
+   "ID": "KPI014",
+   "Indicador": "Multimedia",
+   "Fórmula o medición": "Cuadros descartados / cuadros totales ×100",
+   "Meta": "Presupuesto por formato",
+   "Frecuencia": "Por perfil",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI015",
+   "Indicador": "Descargas íntegras",
+   "Fórmula o medición": "Artefactos válidos / publicados ×100",
+   "Meta": "100%",
+   "Frecuencia": "Por publicación",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI016",
+   "Indicador": "Guardian legal",
+   "Fórmula o medición": "Canales autorizados / publicados ×100",
+   "Meta": "100% si existen canales",
+   "Frecuencia": "Por actualización",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI017",
+   "Indicador": "Disponibilidad portales",
+   "Fórmula o medición": "Sondas exitosas / sondas ejecutadas ×100",
+   "Meta": "≥99% mensual observado",
+   "Frecuencia": "Diario",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI018",
+   "Indicador": "Accesibilidad",
+   "Fórmula o medición": "Incumplimientos AA aplicables",
+   "Meta": "0 al cierre",
+   "Frecuencia": "Por despliegue",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI019",
+   "Indicador": "Benchmark",
+   "Fórmula o medición": "Capturas válidas / 112 ×100",
+   "Meta": "100% objetivo",
+   "Frecuencia": "Por iteración",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI020",
+   "Indicador": "Costo",
+   "Fórmula o medición": "Suma cargos adicionales USD",
+   "Meta": "0",
+   "Frecuencia": "Antes y después de operación",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI021",
+   "Indicador": "Continuidad",
+   "Fórmula o medición": "Tareas bloqueadas con siguiente acción / bloqueadas ×100",
+   "Meta": "100%",
+   "Frecuencia": "Por ciclo",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI022",
+   "Indicador": "Impacto verificado",
+   "Fórmula o medición": "Suma kg de equipos reutilizados con evidencia",
+   "Meta": "Reportar valor real sin meta inventada",
+   "Frecuencia": "Mensual",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI023",
+   "Indicador": "Tiempo recuperación",
+   "Fórmula o medición": "P95 segundos desde fallo a estado recuperado",
+   "Meta": "Presupuesto por perfil",
+   "Frecuencia": "Por release",
+   "valor": null,
+   "fecha_utc": null
+  },
+  {
+   "ID": "KPI024",
+   "Indicador": "Éxito instalación",
+   "Fórmula o medición": "Instalaciones verificadas / intentos válidos ×100",
+   "Meta": "100% serie de aceptación",
+   "Frecuencia": "Por plataforma",
+   "valor": null,
+   "fecha_utc": null
+  }
+ ]
+}

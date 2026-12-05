@@ -374,6 +374,30 @@
   "verificacion": {
    "fecha": "2026-12-05",
    "matriz": "governance/REQUIREMENTS_TRACEABILITY_MATRIX.json"
+  },
+  "seccion": "O02/O03 §121"
+ },
+ "r076_r085": {
+  "estado": "En auditoría",
+  "fuente": "governance/directiva_oficial.json (O03, sección 145)",
+  "seccion": "O03 §145",
+  "requisitos": {
+   "R076": "NotBrowser obligatorio",
+   "R077": "escritorio funcional",
+   "R078": "MI PC acceso Drive",
+   "R079": "OAuth oficial",
+   "R080": "navegación real",
+   "R081": "aislamiento y privacidad",
+   "R082": "control remoto",
+   "R083": "recursos por perfil",
+   "R084": "investigación Wasm",
+   "R085": "trazabilidad y aceptación"
+  },
+  "trazabilidad_declarada": "NotBrowser, secciones 136–144; RF/HU/RNF de §146–148",
+  "detalle": "Requisitos protegidos de NotBrowser agregados por la directiva oficial ampliada O03 (2026-12-05). NotBrowser no existe todavía en el repositorio: quedan en auditoría hasta tener implementación, pruebas y evidencia.",
+  "verificacion": {
+   "fecha": "2026-12-05",
+   "matriz": "governance/REQUIREMENTS_TRACEABILITY_MATRIX.json"
   }
  }
 }

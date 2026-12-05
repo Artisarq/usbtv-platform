@@ -1,12 +1,12 @@
 {
  "formato": "usbtv-rtm/1",
  "fecha": "2026-12-05",
- "linea_base": "LB-2026-12-05b",
- "alcance": "R001–R050 y R063–R075 (R051–R062 se siguen en governance/requisitos_protegidos.json)",
- "metodo": "Criterios de aceptación de la directiva oficial O02 (idénticos a O01 para R001–R050). Revisión del repositorio (rama main al 05-dic + PR 21), resultados de pruebas versionados, corridas de GitHub Actions y la release publicada. Cumplido = criterio de aceptación de la especificación satisfecho con evidencia; Parcial = hay implementación pero falta parte del criterio; Pendiente = no hay implementación o falta la prueba física. Emulación no cuenta como hardware real.",
+ "linea_base": "LB-2026-12-05c",
+ "alcance": "R001–R050, R063–R075 y R076–R085 (R051–R062 se siguen en governance/requisitos_protegidos.json)",
+ "metodo": "Criterios de aceptación de la directiva oficial O03 (idénticos a O01 y O02 para R001–R075). RF, HU y RNF de la Parte IV quedan en governance/registros/ con estado inicial no auditado, sin verificación individual todavía. Revisión del repositorio (rama main al 05-dic + PR 21), resultados de pruebas versionados, corridas de GitHub Actions y la release publicada. Cumplido = criterio de aceptación de la especificación satisfecho con evidencia; Parcial = hay implementación pero falta parte del criterio; Pendiente = no hay implementación o falta la prueba física. Emulación no cuenta como hardware real.",
  "resumen": {
   "Pendiente": 11,
-  "Parcial": 41,
+  "Parcial": 51,
   "Cumplido": 11
  },
  "resumen_hardware_real": "0 requisitos verificados en un TV físico",
@@ -715,9 +715,9 @@
    "id": "R063",
    "nombre": "Verificación de fuentes técnicas",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -728,9 +728,9 @@
    "id": "R064",
    "nombre": "Evaluación de alternativas",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -741,9 +741,9 @@
    "id": "R065",
    "nombre": "Causa raíz",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Cumplido",
    "nivel": "emulacion",
@@ -754,9 +754,9 @@
    "id": "R066",
    "nombre": "Dependencias",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Parcial",
    "nivel": "desarrollo",
@@ -767,9 +767,9 @@
    "id": "R067",
    "nombre": "Control preventivo de costos",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -780,9 +780,9 @@
    "id": "R068",
    "nombre": "Compilaciones reproducibles",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Parcial",
    "nivel": "desarrollo",
@@ -793,9 +793,9 @@
    "id": "R069",
    "nombre": "Integración extremo a extremo",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Parcial",
    "nivel": "emulacion",
@@ -806,9 +806,9 @@
    "id": "R070",
    "nombre": "Indicadores no manipulados",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -819,9 +819,9 @@
    "id": "R071",
    "nombre": "Ausencia de funcionalidades ficticias",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Cumplido",
    "nivel": "proceso",
@@ -832,9 +832,9 @@
    "id": "R072",
    "nombre": "Protección de datos y credenciales",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -845,9 +845,9 @@
    "id": "R073",
    "nombre": "Artefactos publicados verificados",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Parcial",
    "nivel": "laboratorio",
@@ -858,9 +858,9 @@
    "id": "R074",
    "nombre": "Protección de funcionalidades existentes",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Parcial",
    "nivel": "proceso",
@@ -871,14 +871,154 @@
    "id": "R075",
    "nombre": "Evidencia física",
    "trazabilidad": [
-    "O02 §121"
+    "§121"
    ],
-   "fuente": "O02 §121",
+   "fuente": "O03 §121 (idéntico a O02)",
    "aceptacion": "Crear pruebas y referencias a S023–S025, S044–S52, S82–S94 y S99 según corresponda. Los IDs no reemplazan los anteriores.",
    "resultado": "Pendiente",
    "nivel": "hardware_real",
    "evidencia": "Ninguna evidencia física.",
    "falta": "Demostración física por modelo (S003, G10)."
+  },
+  {
+   "id": "R076",
+   "nombre": "NotBrowser obligatorio",
+   "trazabilidad": [
+    "§145",
+    "§136–§144"
+   ],
+   "fuente": "O03 §145",
+   "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "notbrowser/android (APK win.usbtv.notbrowser 1.0.0-alpha.1) instalado en /system/app por rebuild_from_base.sh; abierto desde el launcher (T21) y por intent en QEMU (N00-N01, evidence/notbrowser/qemu/). Emulación, no hardware.",
+   "falta": "Publicar una imagen que lo incluya y abrirlo en un TV no Smart real."
+  },
+  {
+   "id": "R077",
+   "nombre": "Escritorio funcional",
+   "trazabilidad": [
+    "§145",
+    "§136–§144"
+   ],
+   "fuente": "O03 §145",
+   "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "notbrowser/desktop: ventanas, barra de tareas, foco y teclado; 40/40 pruebas Playwright (evidence/notbrowser/desktop/resultados.json) y capturas QEMU.",
+   "falta": "Prueba en hardware real."
+  },
+  {
+   "id": "R078",
+   "nombre": "MI PC acceso Drive",
+   "trazabilidad": [
+    "§145",
+    "§136–§144"
+   ],
+   "fuente": "O03 §145",
+   "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "Icono MI PC con estados (conectado, pendiente, sin configurar, error); modo enlace abierto en QEMU (N08); modo API Drive probado contra servidor simulado (evidence/notbrowser/oauth-jvm.json).",
+   "falta": "Conexión con Google Drive real: requiere el cliente OAuth del propietario (BLOCKERS B-NB01)."
+  },
+  {
+   "id": "R079",
+   "nombre": "OAuth oficial",
+   "trazabilidad": [
+    "§145",
+    "§136–§144"
+   ],
+   "fuente": "O03 §145",
+   "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "GoogleOAuth.java: flujo de dispositivo de Google y loopback con PKCE S256 + state; vector RFC 7636 y 20/20 pruebas JVM contra servidor simulado; notbrowser/research/OAUTH_SEGURIDAD.md.",
+   "falta": "Cliente OAuth gratuito registrado por el propietario (B-NB01) y prueba con la interfaz oficial de Google."
+  },
+  {
+   "id": "R080",
+   "nombre": "Navegación real",
+   "trazabilidad": [
+    "§145",
+    "§136–§144"
+   ],
+   "fuente": "O03 §145",
+   "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "Cada ventana es un WebView del sistema (com.android.webview 125) sin iframes; navegación, atrás/adelante/recargar en QEMU (N02-N04).",
+   "falta": "Navegación a Internet desde un TV real."
+  },
+  {
+   "id": "R081",
+   "nombre": "Aislamiento y privacidad",
+   "trazabilidad": [
+    "§145",
+    "§136–§144"
+   ],
+   "fuente": "O03 §145",
+   "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "WebView de contenido sin puente JS ni acceso a archivos, sin contenido mixto, tokens en bóveda AES-GCM del Android Keystore (TokenVault), registros redactados; N10 sin secretos en logcat.",
+   "falta": "Revisión de seguridad externa y prueba en hardware real."
+  },
+  {
+   "id": "R082",
+   "nombre": "Control remoto",
+   "trazabilidad": [
+    "§145",
+    "§136–§144"
+   ],
+   "fuente": "O03 §145",
+   "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "NBFocus (navegación espacial), teclas MENU/BACK/colores en NotBrowserActivity; pruebas D-pad en Chromium y teclas enviadas por QEMU.",
+   "falta": "Control remoto IR de un TV real."
+  },
+  {
+   "id": "R083",
+   "nombre": "Recursos por perfil",
+   "trazabilidad": [
+    "§145",
+    "§136–§144"
+   ],
+   "fuente": "O03 §145",
+   "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
+   "resultado": "Parcial",
+   "nivel": "desarrollo",
+   "evidencia": "notbrowser/desktop/profiles.json con presupuestos por perfil; memoria medida en QEMU (N05) y suspensión ante memoria crítica (N06).",
+   "falta": "Medición en equipos físicos de cada perfil."
+  },
+  {
+   "id": "R084",
+   "nombre": "Investigación Wasm",
+   "trazabilidad": [
+    "§145",
+    "§136–§144"
+   ],
+   "fuente": "O03 §145",
+   "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
+   "resultado": "Parcial",
+   "nivel": "investigacion",
+   "evidencia": "notbrowser/research/WASM_PROTOTIPOS.md y evidence/notbrowser/prototipos/mediciones.json: escritorio web, v86 (Wasm) e híbrido medidos en Chromium de laboratorio (N=5).",
+   "falta": "Medición en Android/TV."
+  },
+  {
+   "id": "R085",
+   "nombre": "Trazabilidad y aceptación",
+   "trazabilidad": [
+    "§145",
+    "§136–§144"
+   ],
+   "fuente": "O03 §145",
+   "aceptacion": "Probar apertura desde Android, escritorio, ventanas, navegación real, remoto, MI PC, cancelación y conexión oficial con cuenta de prueba autorizada, apertura de Drive, desconexión, ausencia de secretos, pérdida de red y presión de memoria. Probar perfiles de laboratorio y físicos por separado. El enlace oficial no acredita integración API; el escritorio no acredita emulación; la emulación no acredita arranque físico. NotBrowser es obligatorio en la Alpha, con limitaciones por perfil explícitas; no etiquetar como aprobado si faltan sus funciones obligatorias aplicables.",
+   "resultado": "Parcial",
+   "nivel": "proceso",
+   "evidencia": "governance/registros/ RF/HU/RNF/KPI/KRI (A19); notbrowser/NOTBROWSER_ARCHITECTURE.md; RF097-RF136 con evidencia (notbrowser/tests/registrar_evidencias.py).",
+   "falta": "Casos TF/TNF con evidencia para todo el catálogo e integración en G0-G11."
   }
  ]
 }
