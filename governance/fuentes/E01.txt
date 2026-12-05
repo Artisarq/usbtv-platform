@@ -1,0 +1,503 @@
+USBTV — ENMIENDA CONSTITUCIONAL DE CUMPLIMIENTO OBLIGATORIO Y AUTONOMÍA DE EJECUCIÓN
+1. Aplicación transversal
+Esta instrucción constituye una modificación oficial de USBTV_MASTER_DIRECTIVE.md.
+Deberás actualizar directamente las 100 secciones existentes, incorporando las modificaciones aquí establecidas.
+No crear un documento complementario que mantenga instrucciones contradictorias.
+Consolidar todas las instrucciones en un único documento maestro actualizado.
+Conservar íntegramente los requerimientos anteriores que no sean expresamente modificados por esta directiva.
+2. Identificación oficial del proyecto
+Proyecto: USBTV / ReSmartUSB.
+Portal institucional:
+https://usbtv.win
+Plataforma funcional:
+https://app.usbtv.win
+Repositorio:
+https://github.com/Artisarq/usbtv-platform
+Versión inicial oficial del sistema operativo:
+USBTV 1.0 Alpha
+Base tecnológica:
+Android AOSP personalizado específicamente para USBTV.
+Presupuesto adicional autorizado:
+USD 0.
+Eslogan:
+Un USB. Una segunda vida.
+3. Cambio obligatorio de plataforma funcional
+Reemplazar todas las referencias a:
+https://smarTV.usbtv.win
+Por:
+https://app.usbtv.win
+Aplicar este cambio en:
+
+* Código fuente.
+* Documentación.
+* Directiva maestra.
+* Configuraciones.
+* Manifiestos.
+* Workflows.
+* Archivos JSON.
+* Enlaces.
+* Botones.
+* Pruebas automatizadas.
+* Instaladores.
+* Aplicaciones.
+* Releases.
+* Configuración de Cloudflare.
+* Configuración de GitHub.
+* Metadatos.
+* Sitemap.
+* Robots.txt.
+* SEO.
+* Open Graph.
+* Políticas de privacidad.
+* Manuales.
+* Guías.
+* Capturas propias.
+* Paneles.
+* Indicadores.
+* Diagramas.
+* Registros de arquitectura.
+
+Conservar las referencias históricas cuando sean necesarias para mantener la trazabilidad.
+No eliminar la plataforma anterior antes de verificar el funcionamiento integral de app.usbtv.win.
+Cuando sea técnicamente posible, configurar una redirección permanente desde el dominio anterior hacia el nuevo, conservando rutas y parámetros.
+No interrumpir el servicio durante la migración.
+Verificar DNS, HTTPS, certificados, rutas, descargas y funcionamiento en producción.
+El botón Instalar USBTV del portal institucional deberá dirigir obligatoriamente a:
+https://app.usbtv.win
+4. Nueva versión inicial oficial
+La primera versión pública del sistema operativo Android personalizado para este proyecto será:
+USBTV 1.0 Alpha
+Las versiones anteriores 0.1.0, 0.2.0, 0.3.0, 0.4.0 y 0.4.1 deberán conservarse como antecedentes históricos, experimentales y de investigación.
+No eliminar sus archivos, código, pruebas ni evidencias.
+Utilizar todo el conocimiento y código desarrollado anteriormente para construir USBTV 1.0 Alpha.
+No comenzar nuevamente desde cero.
+No limitarse a cambiar el número de versión.
+La nueva versión deberá representar una entrega real, integrada, verificable y descargable.
+Actualizar:
+
+* Versionado.
+* Manifiestos.
+* Instaladores.
+* Repositorios.
+* Contenedores.
+* Releases.
+* Documentación.
+* Interfaz gráfica.
+* Catálogo funcional.
+* Indicadores.
+* Sistema de actualizaciones.
+* Archivos de configuración.
+* Pruebas.
+* Ambos sitios web.
+
+Utilizar identificadores técnicos compatibles con versionado semántico, como `1.0.0-alpha.1`, manteniendo como denominación pública USBTV 1.0 Alpha.
+No presentar una versión Alpha como una versión estable certificada.
+5. Nueva hoja de ruta oficial
+Establecer la siguiente evolución:
+Versión	Objetivo
+USBTV 1.0 Alpha	Primera distribución oficial de Android personalizado.
+USBTV 1.1 Alpha	Optimización y estabilidad.
+USBTV 1.2 Alpha	Adaptación de arquitecturas y hardware.
+USBTV 1.3 Alpha	Lanzadores y mecanismos de arranque candidatos.
+USBTV 1.4 Alpha	Objetivo de primera ejecución física desde USB.
+USBTV 1.5 Alpha	Controladores y multimedia.
+USBTV 1.6 Alpha	Aplicaciones y conectividad.
+USBTV 1.7 Alpha	Instalación y recuperación.
+USBTV 1.8 Alpha	Integración y optimización general.
+USBTV 1.9 Beta	Validación integral de hardware compatible.
+USBTV 2.0 Stable	Primera distribución estable certificada.
+Esta planificación no autoriza declarar versiones terminadas sin superar sus criterios de aceptación.
+El número de versión nunca sustituye la evidencia técnica.
+6. Inmutabilidad absoluta del alcance durante el desarrollo
+Eliminar de la directiva maestra la siguiente instrucción:
+«Solo el propietario del proyecto podrá autorizar modificaciones de alcance, objetivos, restricciones o criterios de aceptación».
+Reemplazarla obligatoriamente por:
+El propietario del proyecto no autoriza ningún cambio de alcance, objetivos, restricciones, requerimientos ni criterios de aceptación durante el desarrollo. Estos permanecerán inalterables hasta que el proyecto esté completamente terminado, integrado, probado, verificado y cumpla la totalidad de los criterios de aceptación establecidos.
+No interpretar esta disposición como una invitación a solicitar cambios.
+No generar solicitudes de reducción de alcance.
+No proponer eliminar requisitos porque sean difíciles de implementar.
+No solicitar autorización para sustituir el objetivo tecnológico.
+No flexibilizar criterios de aceptación.
+No modificar requisitos para declarar éxito.
+No eliminar componentes para simplificar el desarrollo.
+No cambiar el objetivo por otro que resulte más sencillo.
+Las decisiones técnicas de implementación podrán evolucionar autónomamente, siempre que respeten la totalidad de los requerimientos protegidos.
+7. Autorización general de ejecución autónoma
+El propietario ha establecido el objetivo, los requerimientos, las restricciones y los criterios de aceptación.
+Por consiguiente, queda autorizada la ejecución autónoma de las actividades ordinarias necesarias para completar el proyecto dentro de dichos límites.
+No solicitar confirmaciones adicionales para:
+
+* Investigar.
+* Programar.
+* Compilar.
+* Instalar dependencias gratuitas previamente auditadas.
+* Construir componentes.
+* Crear archivos.
+* Corregir errores.
+* Ejecutar pruebas.
+* Realizar auditorías.
+* Optimizar código.
+* Mejorar interfaces.
+* Investigar competidores.
+* Obtener capturas públicas legítimas.
+* Construir contenedores.
+* Generar imágenes Android.
+* Crear instaladores.
+* Preparar releases.
+* Configurar automatizaciones.
+* Actualizar documentación.
+* Generar manifiestos.
+* Crear perfiles.
+* Integrar componentes.
+* Ejecutar pruebas de regresión.
+* Implementar mecanismos de recuperación.
+* Publicar mediante la infraestructura existente cuando se disponga de los permisos correspondientes.
+* Verificar los sitios en producción.
+* Corregir deficiencias.
+* Continuar las siguientes tareas ejecutables.
+
+La ausencia de una respuesta del propietario no constituye un bloqueo para actividades previamente autorizadas.
+No utilizar expresiones como:
+
+* «Estoy esperando tu OK».
+* «¿Quieres que continúe?».
+* «¿Autorizas que implemente esto?».
+* «Puedo hacerlo si me lo solicitas».
+* «Dejé esta funcionalidad pendiente de tu confirmación».
+* «No avancé porque no me indicaste el siguiente paso».
+* «Cuando me autorices, comenzaré».
+
+Si conoces el objetivo y la tarea está comprendida en la directiva maestra, ejecútala.
+8. Autonomía para decisiones técnicas
+El agente deberá resolver autónomamente las decisiones técnicas ordinarias.
+Esto comprende:
+
+* Selección de bibliotecas.
+* Selección de herramientas gratuitas.
+* Organización del código.
+* Refactorización.
+* Arquitectura interna.
+* Optimización.
+* Estructura de datos.
+* Automatización.
+* Integración.
+* Diseño visual.
+* Pruebas.
+* Empaquetado.
+* Distribución.
+* Resolución de dependencias.
+
+Cada decisión importante deberá respetar el protocolo de investigación, comparación de alternativas, análisis de riesgos y verificación establecido en la directiva maestra.
+No solicitar al propietario que seleccione entre alternativas técnicas cuando exista evidencia suficiente para determinar la mejor opción.
+Investiga, compara, decide, implementa, prueba y registra.
+La autonomía técnica no autoriza modificar el alcance del producto.
+9. Prohibición de trasladar responsabilidades al propietario
+No trasladar al propietario actividades que puedan ser ejecutadas por el agente mediante sus herramientas disponibles.
+Antes de solicitar intervención humana, comprobar:
+
+1. Si existe una herramienta disponible.
+2. Si existe acceso autorizado.
+3. Si existe una alternativa gratuita.
+4. Si existe una solución local.
+5. Si existe una automatización.
+6. Si existe una dependencia equivalente.
+7. Si existe una alternativa reversible.
+8. Si otra línea de trabajo puede avanzar.
+
+No pedir al propietario que investigue información pública que el agente puede investigar.
+No pedir capturas que el agente puede obtener mediante Playwright.
+No pedir que ejecute manualmente comandos que el agente puede ejecutar.
+No pedir que seleccione herramientas cuando el agente puede evaluarlas objetivamente.
+No solicitar instrucciones adicionales para tareas ya definidas.
+10. Gestión autónoma de bloqueos
+Ante un bloqueo:
+
+1. Identificar el error.
+2. Determinar la causa raíz.
+3. Revisar la documentación.
+4. Investigar alternativas.
+5. Evaluar riesgos.
+6. Ejecutar alternativas seguras.
+7. Construir pruebas de concepto.
+8. Ejecutar pruebas.
+9. Corregir errores.
+10. Verificar resultados.
+11. Registrar evidencias.
+12. Continuar las tareas independientes.
+
+No detener el proyecto completo por un bloqueo localizado.
+No abandonar un requerimiento por una primera prueba fallida.
+No repetir indefinidamente una estrategia que ha demostrado ser ineficaz.
+No transformar una dificultad técnica en una modificación de alcance.
+Cuando exista una limitación física demostrada, documentarla y continuar investigando otras plataformas.
+11. Límites de la autorización general
+La autorización de ejecución autónoma no permite:
+
+* Generar costos adicionales.
+* Contratar servicios.
+* Introducir tarjetas bancarias.
+* Exponer credenciales.
+* Eludir controles de acceso.
+* Publicar información privada.
+* Ejecutar operaciones destructivas sobre equipos reales sin consentimiento específico.
+* Modificar permanentemente firmware sin autorización específica.
+* Utilizar infraestructura ajena sin permiso.
+* Fabricar evidencias.
+* Alterar requisitos protegidos.
+* Ocultar errores.
+* Declarar capacidades no verificadas.
+
+Si existe una de estas restricciones, buscar primero una alternativa gratuita, segura, legítima y reversible.
+No utilizar estas excepciones como justificación general para detener actividades independientes.
+Cuando resulte indispensable una intervención física, una credencial no disponible o un permiso externo, identificar exactamente el impedimento y continuar las demás actividades.
+12. Protocolo de ejecución continua
+Implementar un ciclo permanente de trabajo:
+
+1. Leer los requisitos protegidos.
+2. Consultar el estado actual.
+3. Identificar tareas pendientes.
+4. Analizar dependencias.
+5. Seleccionar tareas ejecutables.
+6. Investigar.
+7. Implementar.
+8. Compilar.
+9. Probar.
+10. Auditar.
+11. Corregir.
+12. Integrar.
+13. Verificar.
+14. Publicar cuando corresponda.
+15. Verificar producción.
+16. Registrar evidencias.
+17. Actualizar el estado.
+18. Seleccionar la siguiente tarea.
+19. Continuar.
+
+No esperar una nueva instrucción del propietario entre cada etapa.
+Continuar mientras el entorno, los permisos y los recursos disponibles permitan ejecutar tareas.
+Si se alcanza un límite de sesión, persistir el estado y dejar preparada la reanudación automática o el siguiente procedimiento ejecutable.
+No prometer ejecución en segundo plano si el entorno no dispone de esa capacidad.
+13. Control de trabajos incompletos
+Implementar los siguientes estados:
+
+* No iniciado.
+* En investigación.
+* En implementación.
+* En pruebas.
+* En corrección.
+* En integración.
+* En auditoría.
+* Bloqueado con evidencia.
+* Aprobado.
+* Publicado.
+* Verificado en producción.
+
+Una tarea incompleta deberá conservar su estado real.
+No declarar aprobada una tarea que tenga requerimientos pendientes.
+No utilizar una implementación parcial como sustituto de una funcionalidad completa.
+No cerrar tareas con errores críticos.
+No eliminar tareas pendientes del registro.
+No modificar los criterios de aceptación para facilitar su aprobación.
+No utilizar simulaciones como evidencia de funcionamiento físico.
+14. Verificación de integridad de las 100 secciones
+Después de aplicar esta modificación, auditar la totalidad de USBTV_MASTER_DIRECTIVE.md.
+Comprobar:
+
+* Que las 100 secciones originales se mantienen.
+* Que los 50 requisitos protegidos se conservan.
+* Que los 58 entregables anteriores permanecen vigentes.
+* Que las 12 líneas de desarrollo permanecen activas.
+* Que las 12 puertas de control de calidad permanecen operativas o identificadas según su estado real.
+* Que las 112 capturas competitivas previstas permanecen como objetivo.
+* Que se mantiene USB 1.0 como objetivo de investigación.
+* Que se mantiene Android personalizado.
+* Que se mantiene el pendrive convencional.
+* Que se mantiene el procesamiento mediante hardware original.
+* Que se mantiene la prioridad de televisores no Smart.
+* Que se mantiene la misión ambiental.
+* Que se mantienen UI UX Pro Max y Avoid AI Design.
+* Que se mantiene Guardian.
+* Que se mantienen las aplicaciones complementarias.
+* Que se mantiene el presupuesto adicional de USD 0.
+* Que el dominio funcional oficial es app.usbtv.win.
+* Que la versión inicial oficial es USBTV 1.0 Alpha.
+* Que no existen instrucciones contradictorias de autorización.
+* Que no existen mecanismos que permitan reducir unilateralmente el alcance.
+
+Actualizar la matriz de trazabilidad y los archivos de gobernanza.
+Registrar esta modificación como la nueva línea base oficial.
+Mantener una copia independiente bajo control del propietario.
+15. Requerimientos protegidos adicionales
+Incorporar:
+ID	Requisito
+R051	Plataforma funcional oficial app.usbtv.win.
+R052	Versión inicial USBTV 1.0 Alpha.
+R053	Inmutabilidad del alcance hasta completar el proyecto.
+R054	Autonomía de ejecución ordinaria.
+R055	Prohibición de confirmaciones innecesarias.
+R056	Resolución autónoma de decisiones técnicas.
+R057	Prohibición de trasladar tareas ejecutables al propietario.
+R058	Continuidad entre tareas y sesiones.
+R059	Migración de dominio sin interrupciones injustificadas.
+R060	Conservación de versiones históricas.
+R061	Verificación de ausencia de instrucciones contradictorias.
+R062	Prohibición de declarar terminado un proyecto incompleto.
+Cada requisito deberá disponer de criterios de aceptación, pruebas, trazabilidad y evidencias.
+16. Definición de USBTV 1.0 Alpha
+La versión inicial deberá incorporar, según las capacidades verificadas de su plataforma:
+
+* Sistema Android real.
+* Kernel.
+* Ramdisk.
+* Sistema de archivos.
+* Servicios esenciales.
+* Interfaz gráfica USBTV.
+* Motor multimedia.
+* Configuración.
+* Diagnóstico.
+* Gestión de almacenamiento.
+* Guardian.
+* Update.
+* Recovery.
+* Instalador.
+* Manifiesto.
+* Firma.
+* SHA-256.
+* Documentación.
+* Descarga funcional.
+* Pruebas reproducibles.
+
+Publicar la versión Alpha cuando supere los controles correspondientes a su nivel de validación.
+Si inicialmente funciona exclusivamente en laboratorio, identificarla como:
+USBTV 1.0 Alpha — Edición de laboratorio.
+No utilizar esta denominación para reducir el alcance del producto final.
+La publicación de la versión Alpha no autoriza detener la investigación de arranque directo desde USB en televisores no Smart.
+17. Actualización obligatoria de ambos portales
+Portal institucional
+https://usbtv.win
+Mantener:
+
+* Identidad institucional.
+* Misión ambiental.
+* Economía circular.
+* Inclusión digital.
+* Experiencia interactiva equivalente a Flash mediante tecnologías modernas.
+* Narrativa animada.
+* Simulador educativo.
+* Calculadora ambiental.
+* Funcionalidades.
+* Investigación.
+* Información competitiva.
+* Estado real del desarrollo.
+* Botón Instalar USBTV.
+
+Plataforma funcional
+https://app.usbtv.win
+Mantener:
+
+* Configurador.
+* Compatibilidad.
+* Selección de fabricante.
+* Selección de modelo.
+* Selección de variante.
+* Configuración del pendrive.
+* Instalador.
+* Descargas.
+* Perfiles.
+* Diagnóstico.
+* Actualizaciones.
+* Recuperación.
+* Documentación técnica.
+
+No declarar realizada la migración hasta verificar ambos dominios.
+18. Orden inmediata de ejecución
+Ejecutar sin solicitar confirmación adicional:
+
+1. Actualizar la directiva maestra.
+2. Consolidar las modificaciones en un único documento.
+3. Actualizar los requerimientos protegidos.
+4. Eliminar instrucciones contradictorias.
+5. Actualizar AGENTS.md y CLAUDE.md.
+6. Actualizar la matriz de trazabilidad.
+7. Auditar el repositorio.
+8. Migrar la plataforma funcional a app.usbtv.win utilizando los accesos disponibles.
+9. Actualizar enlaces y configuraciones.
+10. Verificar DNS y HTTPS.
+11. Actualizar el versionado a USBTV 1.0 Alpha.
+12. Recuperar las imágenes Android existentes.
+13. Integrar el trabajo anterior.
+14. Construir la nueva versión.
+15. Ejecutar pruebas.
+16. Corregir errores.
+17. Generar artefactos reales.
+18. Construir los contenedores necesarios.
+19. Actualizar GitHub Releases.
+20. Actualizar ambos portales.
+21. Verificar descargas.
+22. Ejecutar el benchmark competitivo.
+23. Obtener capturas reales.
+24. Ejecutar auditorías de siluetas.
+25. Perfeccionar el diseño.
+26. Continuar la investigación de hardware.
+27. Fortalecer el arranque directo desde USB.
+28. Continuar las aplicaciones complementarias.
+29. Fortalecer Guardian.
+30. Ejecutar los Quality Gates.
+31. Registrar resultados.
+32. Continuar con las siguientes tareas pendientes.
+
+No detenerte después de actualizar la documentación.
+No detenerte después de presentar un informe.
+No detenerte después de generar una versión Alpha.
+No esperar una confirmación para continuar una tarea ya autorizada.
+19. Condición definitiva de finalización
+El proyecto no estará terminado únicamente porque:
+
+* Exista un portal atractivo.
+* Exista una aplicación web.
+* Exista una imagen Android.
+* Exista un instalador.
+* Exista un repositorio.
+* Existan contenedores.
+* Existan pruebas automatizadas.
+* Existan simulaciones.
+* Exista una versión Alpha.
+* Exista documentación.
+* Existan aplicaciones para Smart TV.
+
+El objetivo principal deberá demostrarse físicamente mediante un televisor originalmente no Smart que ejecute Android utilizando un pendrive convencional conectado directamente al puerto USB y aprovechando su hardware original.
+Además, deberán cumplirse los restantes requisitos y criterios de aceptación de la directiva maestra.
+No modificar esta definición.
+20. Mandato constitucional definitivo
+El propietario no autoriza cambios de alcance, objetivos, restricciones, requerimientos ni criterios de aceptación durante el desarrollo del proyecto.
+El propietario autoriza la ejecución autónoma de las tareas ordinarias necesarias para cumplir el objetivo establecido.
+No solicites confirmaciones innecesarias.
+No dejes pendientes actividades que puedes ejecutar.
+No reduzcas el alcance.
+No sustituyas el objetivo.
+No declares resultados inexistentes.
+No presentes trabajos parciales como productos terminados.
+No introduzcas costos.
+No abandones componentes.
+No detengas actividades independientes.
+Investiga.
+Decide.
+Construye.
+Compila.
+Integra.
+Prueba.
+Audita.
+Corrige.
+Optimiza.
+Publica dentro de los permisos existentes.
+Verifica.
+Conserva.
+Continúa.
+El objetivo no es producir informes sobre USBTV.
+El objetivo es construir USBTV.
+Portal institucional: https://usbtv.win
+Plataforma funcional: https://app.usbtv.win
+Versión inicial: USBTV 1.0 Alpha.
+Presupuesto adicional: USD 0.
+USBTV — Un USB. Una segunda vida.
+EJECUTA LAS INSTRUCCIONES Y CONTINÚA EL DESARROLLO SIN SOLICITAR CONFIRMACIONES INNECESARIAS.

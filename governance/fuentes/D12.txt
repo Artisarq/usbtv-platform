@@ -1,0 +1,649 @@
+MANDATO DE ENTREGA DE PRODUCTO — USBTV OS 0.4.1
+Construcción, integración, distribución y evolución tecnológica
+1. Cambio obligatorio de enfoque
+A partir de este momento, USBTV deja de gestionarse exclusivamente como un proyecto de investigación y comienza a gestionarse como un producto tecnológico con versiones descargables, funcionalidades definidas, entregables concretos y evolución continua.
+No quiero seguir recibiendo informes que indiquen que el sistema operativo todavía no existe, que no hay versiones disponibles o que su construcción queda pendiente.
+El siguiente objetivo obligatorio es construir y entregar USBTV OS 0.4.1 Alpha, como primera versión experimental distribuible del sistema operativo.
+La ausencia de pruebas físicas en televisores no debe impedir la construcción, compilación, validación en laboratorio y distribución experimental de una versión real.
+Sin embargo, no se deberá presentar una versión experimental como certificada para televisores que todavía no han sido probados.
+2. Objetivo principal del producto
+USBTV OS debe ser un sistema operativo personalizado basado en Android AOSP, cuyo propósito es transformar televisores LCD y LED antiguos en Smart TV mediante un pendrive USB convencional conectado directamente al televisor.
+La experiencia objetivo debe ser:
+Descargar → Preparar USB → Conectar al televisor → Iniciar Android → Utilizar Smart TV.
+Mantener como objetivo tecnológico la compatibilidad con interfaces USB 1.0 y superiores, investigando las adaptaciones necesarias para cada familia de hardware.
+El producto debe aprovechar el procesador, memoria, pantalla, sistema de audio y demás componentes originales del televisor.
+No sustituir este objetivo por:
+
+* TV Box.
+* Chromecast.
+* Raspberry Pi.
+* Dispositivos HDMI.
+* Computadores externos.
+* Pendrives con procesadores independientes.
+* Aplicaciones que requieran que el televisor ya sea Smart TV.
+
+Estos elementos pueden utilizarse para pruebas comparativas, pero no constituyen el producto final solicitado.
+3. Continuidad integral del proyecto
+No suspender, eliminar ni abandonar ningún desarrollo existente.
+Continuar fortaleciendo simultáneamente:
+
+* USBTV OS.
+* USBTV Boot.
+* USBTV Core.
+* USBTV Installer.
+* USBTV Guardian.
+* USBTV Update.
+* USBTV Research.
+* Aplicaciones Samsung Tizen.
+* Aplicaciones LG webOS.
+* Aplicaciones Android TV.
+* Sitio promocional USBTV.win.
+* Diseño de interfaces.
+* Documentación técnica y comercial.
+* Investigación de fabricantes.
+* Matriz de compatibilidad.
+* Indicadores de avance.
+* Infraestructura de distribución.
+
+Todos los componentes deben evolucionar como parte de un mismo producto.
+No comenzar nuevamente desde cero.
+Auditar, recuperar, corregir y reutilizar los desarrollos existentes de las versiones 0.1.0, 0.2.0, 0.3.0 y 0.4.0.
+4. Liberación obligatoria de USBTV OS 0.4.1 Alpha
+Establecer la versión 0.4.1 como el siguiente lanzamiento oficial de desarrollo.
+La versión debe contener una distribución Android real, construida o adaptada mediante herramientas de código abierto.
+Debe incluir:
+
+* Kernel ejecutable.
+* Sistema de arranque para la plataforma objetivo.
+* Ramdisk, cuando corresponda.
+* Sistema de archivos.
+* Servicios esenciales de Android.
+* Bibliotecas necesarias.
+* Interfaz gráfica.
+* Motor multimedia.
+* Gestión de entrada.
+* Configuración del sistema.
+* Sistema de diagnóstico.
+* Gestor de actualizaciones.
+* Integración con USBTV Guardian.
+* Identificación de versión.
+
+No limitar la entrega a un repositorio de código fuente.
+No entregar únicamente un APK.
+No entregar una página HTML simulando Android.
+No entregar únicamente un paquete de investigación.
+No generar archivos vacíos, imágenes ficticias o hashes de archivos inexistentes.
+La versión 0.4.1 debe existir físicamente como una imagen ejecutable, validada al menos en una plataforma de laboratorio identificada.
+Si la imagen 0.4.0 existe, verificarla, recuperarla y utilizarla como base.
+Si no existe, reconstruirla desde los componentes disponibles y generar la versión 0.4.1.
+5. Catálogo funcional obligatorio
+USBTV debe contar con un catálogo de funcionalidades claramente definido.
+Cada funcionalidad deberá registrar su estado real:
+
+* Implementada y verificada.
+* Implementada y probada en emulación.
+* Implementada sin validación.
+* En desarrollo.
+* Dependiente del hardware.
+* No disponible.
+
+No utilizar el estado de desarrollo general del proyecto como sustituto del estado individual de cada funcionalidad.
+Módulo 1 — Interfaz Smart TV
+Implementar:
+
+* Pantalla de inicio.
+* Menú principal.
+* Navegación horizontal y vertical.
+* Acceso rápido a aplicaciones.
+* Configuración del sistema.
+* Interfaz optimizada para televisores.
+* Diseño adaptable a diferentes resoluciones.
+* Modo oscuro.
+* Indicador de conectividad.
+* Fecha y hora.
+* Información de versión.
+* Notificaciones del sistema.
+* Pantalla de inicio personalizada USBTV.
+* Navegación mediante control remoto compatible.
+
+Módulo 2 — Televisión por Internet
+Implementar:
+
+* Reproductor IPTV.
+* Soporte M3U.
+* Soporte M3U8.
+* Reproducción HLS.
+* Canales de televisión abierta autorizados.
+* Canales nacionales.
+* Canales internacionales.
+* Clasificación por país.
+* Clasificación por categoría.
+* Buscador de canales.
+* Canales favoritos.
+* Historial de reproducción.
+* Actualización automática de listas.
+* Recuperación de listas almacenadas localmente.
+* Detección de canales no disponibles.
+* Reconexión automática.
+* Control de reproducción.
+* Visualización a pantalla completa.
+
+Las listas deberán obtenerse desde USBTV.win.
+Eliminar la dependencia directa de m3u.cl desde los dispositivos.
+Módulo 3 — Reproducción multimedia
+Implementar soporte progresivo para:
+
+* Archivos de video.
+* Archivos de audio.
+* Fotografías.
+* MP4.
+* MKV.
+* AVI.
+* MP3.
+* AAC.
+* JPEG.
+* PNG.
+* Subtítulos.
+* Reproducción desde almacenamiento USB.
+* Explorador de archivos.
+* Listas de reproducción.
+* Pausa y reanudación.
+* Control de volumen.
+* Selección de pistas de audio.
+* Ajuste de relación de aspecto.
+
+La disponibilidad de formatos dependerá de los decodificadores y capacidades reales del hardware.
+Módulo 4 — Aplicaciones Android
+Implementar progresivamente:
+
+* Gestor de aplicaciones.
+* Instalación de APK compatibles.
+* Desinstalación de aplicaciones.
+* Gestión de almacenamiento.
+* Control de permisos.
+* Lanzador de aplicaciones.
+* Aplicaciones de código abierto.
+* Repositorio de aplicaciones gratuitas y autorizadas.
+
+Investigar la compatibilidad con aplicaciones de entretenimiento, navegación, educación y productividad.
+No prometer compatibilidad con Google Play, Netflix, Disney+, Prime Video u otros servicios que requieran certificaciones, licencias o DRM sin haber cumplido sus requisitos.
+Módulo 5 — Navegación por Internet
+Implementar, cuando los recursos del hardware lo permitan:
+
+* Navegador web liviano.
+* Acceso a sitios web.
+* Favoritos.
+* Historial.
+* Teclado virtual.
+* Navegación mediante control remoto.
+* Gestión básica de descargas.
+* Configuración de privacidad.
+* Soporte HTTPS.
+
+Módulo 6 — Conectividad
+Implementar soporte para las interfaces existentes y compatibles del televisor:
+
+* Ethernet.
+* Wi-Fi.
+* Configuración automática de red.
+* Configuración manual.
+* DHCP.
+* DNS.
+* Diagnóstico de conectividad.
+* Indicador de conexión.
+* Reconexión automática.
+* Configuración de redes inalámbricas.
+* Detección de disponibilidad de Internet.
+
+No afirmar que un televisor puede conectarse a Internet si carece del hardware necesario.
+Módulo 7 — Control remoto
+Implementar:
+
+* Navegación mediante flechas.
+* Botón aceptar.
+* Botón volver.
+* Botón inicio.
+* Control de volumen.
+* Control de reproducción.
+* Cambio de canales.
+* Accesos rápidos.
+* Teclado virtual.
+* Configuración de botones.
+* Perfiles de controles remotos.
+* Soporte de dispositivos de entrada compatibles.
+
+Investigar la reutilización del receptor infrarrojo original del televisor.
+Módulo 8 — Configuración del sistema
+Implementar:
+
+* Idioma español.
+* Selección de idioma.
+* Fecha y hora.
+* Zona horaria.
+* Configuración de pantalla.
+* Resolución.
+* Configuración de audio.
+* Configuración de red.
+* Información de almacenamiento.
+* Información de memoria.
+* Información del procesador.
+* Información de arquitectura.
+* Información del dispositivo.
+* Restablecimiento de configuraciones.
+* Diagnóstico del sistema.
+
+Módulo 9 — Optimización de rendimiento
+Implementar:
+
+* Gestión de memoria.
+* Reducción de servicios innecesarios.
+* Carga modular.
+* Caché adaptativa.
+* Compresión.
+* Reducción de escrituras en USB.
+* Priorización de procesos.
+* Modo de bajo consumo.
+* Monitoreo de recursos.
+* Optimización de tiempos de arranque.
+* Perfiles para hardware limitado.
+
+Investigar configuraciones diferenciadas para distintas capacidades de RAM y procesamiento.
+No declarar requisitos mínimos sin pruebas que los respalden.
+Módulo 10 — Seguridad y recuperación
+Implementar:
+
+* Validación SHA-256.
+* Firmas criptográficas.
+* Verificación de imágenes.
+* Validación de compatibilidad.
+* Prevención de instalaciones incorrectas.
+* Protección contra archivos manipulados.
+* Recuperación de configuraciones.
+* Registro de errores.
+* Modo de diagnóstico.
+* Procedimiento de recuperación.
+* Protección del firmware original.
+* Prevención de escrituras no autorizadas.
+
+Priorizar mecanismos reversibles y no destructivos.
+6. Funcionalidades mínimas exigidas para la versión 0.4.1
+La primera versión experimental no debe esperar a que todas las funcionalidades avanzadas estén implementadas.
+Sin embargo, deberá contener como mínimo:
+
+1. Arranque real de Android en una plataforma de laboratorio.
+2. Pantalla de inicio USBTV.
+3. Menú principal funcional.
+4. Navegación mediante teclado o control de entrada equivalente.
+5. Reproducción real de al menos un archivo multimedia.
+6. Reproductor IPTV funcional.
+7. Configuración básica del sistema.
+8. Explorador de archivos.
+9. Información del dispositivo.
+10. Identificación de la versión 0.4.1.
+11. Gestión básica de almacenamiento.
+12. Diagnóstico de errores.
+13. Consulta de listas desde un servidor local equivalente a USBTV.win o desde el dominio publicado.
+14. Sistema de verificación de integridad.
+15. Integración con USBTV Installer para la plataforma validada.
+16. Documentación de ejecución.
+17. Imagen descargable real.
+18. Procedimiento reproducible de arranque en laboratorio.
+
+Si una funcionalidad mínima falla, corregirla antes de certificar el lanzamiento.
+No sustituir una funcionalidad real por una pantalla que simule su funcionamiento.
+7. Construcción de imágenes USBTV OS
+Generar los artefactos que correspondan a las plataformas soportadas:
+
+* `usbtv-os-0.4.1.img`
+* `usbtv-os-0.4.1.img.zst`
+* `usbtv-os-0.4.1.sha256`
+* `manifest.json`
+* `updates.json`
+* `CHANGELOG.md`
+* `RELEASE-NOTES.md`
+* `COMPATIBILITY.json`
+* `FEATURES.json`
+* `INSTALLATION.md`
+* `RECOVERY.md`
+* `BUILD-REPORT.md`
+* `TEST-REPORT.md`
+
+Cuando existan imágenes para diferentes arquitecturas, utilizar nombres que identifiquen claramente su destino.
+No generar una imagen genérica y afirmar que funciona en todas las arquitecturas.
+Verificar:
+
+* Existencia física.
+* Tamaño.
+* Integridad.
+* Formato.
+* Contenido.
+* Arquitectura.
+* Capacidad de arranque en la plataforma declarada.
+* Correspondencia con el manifiesto.
+* Correspondencia con la versión publicada.
+
+8. Investigación del arranque directo desde USB
+Continuar desarrollando USBTV Boot como componente fundamental del producto.
+Investigar:
+
+* BootROM.
+* Bootloaders.
+* Firmware.
+* Inicialización USB.
+* Carga de código externo.
+* Inicialización de memoria.
+* Procesadores.
+* Arquitecturas.
+* Controladores.
+* Mecanismos oficiales de actualización.
+* Mecanismos de recuperación.
+* Posibilidades autorizadas de arranque externo.
+
+No detener la investigación al encontrar un televisor incompatible.
+Mantener múltiples líneas de investigación por fabricante y familia de hardware.
+Conservar el Samsung UN28F4000AG como piloto, incorporando otros candidatos cuando existan mejores condiciones técnicas.
+No utilizar la falta de compatibilidad de un modelo como argumento para abandonar todo el objetivo.
+No modificar mecanismos de seguridad ni realizar cambios irreversibles sin autorización específica.
+9. Compatibilidad con USB 1.0
+Mantener la investigación para USB 1.0 y superiores.
+Implementar y evaluar:
+
+* Compresión del sistema.
+* Carga bajo demanda.
+* Lectura secuencial.
+* Caché en memoria.
+* Sistemas de archivos optimizados.
+* Reducción de escrituras.
+* Inicialización modular.
+* Optimización del tamaño de las imágenes.
+
+Registrar experimentalmente los tiempos de arranque y las limitaciones de transferencia.
+Diferenciar entre compatibilidad del puerto USB, capacidad de arranque externo y capacidad de ejecutar Android.
+No declarar compatibilidad con USB 1.0 hasta disponer de evidencia correspondiente.
+10. Instalador funcional
+USBTV Installer debe evolucionar desde una herramienta de línea de comandos hacia una aplicación fácil de utilizar.
+Debe permitir:
+
+* Seleccionar marca y modelo.
+* Consultar compatibilidad.
+* Seleccionar versión.
+* Descargar la imagen.
+* Verificar SHA-256.
+* Verificar firmas.
+* Detectar pendrives.
+* Identificar capacidad disponible.
+* Preparar la unidad.
+* Escribir la imagen cuando corresponda.
+* Verificar la escritura.
+* Mostrar progreso.
+* Generar instrucciones.
+* Entregar un informe de preparación.
+
+Implementar una modalidad de laboratorio para imágenes experimentales.
+No habilitar la instalación directa sobre modelos sin una vía de ejecución validada.
+Proteger los discos internos y solicitar confirmación antes de formatear cualquier unidad.
+11. Actualización obligatoria del sitio USBTV.win
+El sitio no debe permanecer indefinidamente mostrando que no existe ninguna versión.
+Una vez generada y validada la imagen experimental, actualizar automáticamente la sección de descargas.
+Mostrar:
+USBTV OS 0.4.1 Alpha
+
+* Estado: versión experimental.
+* Base: versión real de Android AOSP utilizada.
+* Arquitecturas disponibles.
+* Plataformas de laboratorio verificadas.
+* Tamaño real de descarga.
+* Fecha de compilación.
+* SHA-256.
+* Funcionalidades disponibles.
+* Limitaciones conocidas.
+* Televisores físicamente verificados.
+* Historial de cambios.
+* Instrucciones de ejecución.
+* Botón de descarga funcional.
+
+La ausencia de televisores físicamente verificados no impide ofrecer una descarga experimental para plataformas de laboratorio.
+No presentar esa descarga como instalable en cualquier televisor.
+Si todavía no existe una imagen real, la tarea prioritaria es construirla, no modificar el sitio para aparentar que existe.
+12. Nueva página de funcionalidades
+Crear una página denominada Funcionalidades.
+Organizarla en:
+
+* Interfaz Smart TV.
+* Televisión por Internet.
+* Multimedia.
+* Aplicaciones Android.
+* Navegación web.
+* Conectividad.
+* Control remoto.
+* Configuración.
+* Rendimiento.
+* Seguridad.
+* Compatibilidad.
+* Actualizaciones.
+
+Cada funcionalidad debe mostrar:
+
+* Nombre.
+* Descripción.
+* Beneficio para el usuario.
+* Versión en que fue incorporada.
+* Estado real.
+* Dependencias.
+* Plataforma validada.
+* Evidencia de prueba.
+
+El catálogo deberá generarse desde `FEATURES.json`, evitando mantener información duplicada o contradictoria.
+No confundir funcionalidades propuestas con funcionalidades disponibles.
+13. Canal de distribución de versiones
+Implementar tres canales de distribución.
+Experimental — Alpha
+Versiones descargables para desarrolladores y pruebas de laboratorio.
+Pueden existir sin televisores físicamente certificados.
+Pruebas — Beta
+Versiones que hayan demostrado ejecución en hardware objetivo y requieran validación adicional.
+Estable — Stable
+Versiones con funcionamiento integral, instalación reproducible, recuperación y compatibilidad físicamente verificada.
+USBTV OS 0.4.1 deberá comenzar como Alpha.
+La clasificación de una versión no sustituye la necesidad de generar archivos reales y ejecutar pruebas.
+14. Sistema automático de liberación
+Implementar un proceso de construcción y distribución que realice automáticamente:
+
+1. Auditoría de código fuente.
+2. Resolución de dependencias.
+3. Compilación.
+4. Generación de imágenes.
+5. Ejecución de pruebas.
+6. Verificación de arranque.
+7. Pruebas funcionales.
+8. Generación de SHA-256.
+9. Firma de laboratorio.
+10. Generación del manifiesto.
+11. Actualización del catálogo funcional.
+12. Generación del historial de cambios.
+13. Preparación de descargas.
+14. Actualización del sitio web local.
+15. Generación del paquete de distribución.
+16. Verificación final de los artefactos.
+
+Si una prueba crítica falla, impedir que la versión sea marcada como aprobada.
+Corregir los errores y volver a ejecutar el proceso.
+No modificar las pruebas únicamente para conseguir resultados positivos.
+15. Evolución permanente de versiones
+Establecer una hoja de ruta incremental.
+0.4.1 Alpha
+Primera imagen Android experimental distribuible, interfaz funcional, multimedia, IPTV e integración inicial.
+0.4.2 Alpha
+Optimización de rendimiento, corrección de errores y fortalecimiento del instalador.
+0.4.3 Alpha
+Ampliación de perfiles de hardware, mecanismos de arranque y controladores.
+0.5.0
+Objetivo de primera ejecución directa desde USB en hardware de televisor compatible.
+0.6.0
+Ampliación de compatibilidad y funcionamiento multimedia.
+0.7.0
+Fortalecimiento de aplicaciones, conectividad y control remoto.
+0.8.0
+Automatización de instalación, actualizaciones y recuperación.
+0.9.0 Beta
+Validación integral en televisores reales compatibles.
+1.0.0 Stable
+Primera versión estable certificada para los modelos efectivamente comprobados.
+Esta hoja de ruta representa objetivos, no versiones ya construidas ni fechas garantizadas.
+No utilizar las versiones futuras como excusa para dejar funcionalidades mínimas de la versión actual sin implementar.
+16. Dashboard de avance funcional
+Crear un panel que permita conocer el estado real del producto.
+Mostrar:
+
+* Versión actual.
+* Última compilación.
+* Funcionalidades definidas.
+* Funcionalidades implementadas.
+* Funcionalidades verificadas.
+* Funcionalidades en desarrollo.
+* Pruebas ejecutadas.
+* Pruebas satisfactorias.
+* Pruebas fallidas.
+* Imágenes generadas.
+* Arquitecturas compiladas.
+* Arquitecturas emuladas.
+* Familias de hardware investigadas.
+* Televisores físicamente verificados.
+* Canales autorizados y verificados.
+* Descargas disponibles.
+* Errores críticos.
+* Bloqueos externos.
+
+Calcular porcentajes únicamente desde requisitos definidos y evidencias verificables.
+Separar el avance de software del avance de compatibilidad física.
+No permitir que un alto porcentaje de pruebas del sitio web o de aplicaciones complementarias se interprete como un alto porcentaje de funcionamiento de USBTV OS en televisores reales.
+17. USBTV Guardian
+Continuar desarrollando Guardian sin interrupciones.
+Automatizar la búsqueda, validación y actualización de canales autorizados.
+Integrar los resultados con:
+
+* USBTV OS.
+* Aplicaciones Tizen.
+* Aplicaciones webOS.
+* Aplicaciones Android TV.
+* Sitio USBTV.win.
+
+Utilizar decodificación real para comprobar audio y video.
+Verificar los derechos de distribución de las fuentes.
+No inventar canales para incrementar indicadores.
+Cuando no existan canales autorizados, utilizar contenido de prueba propio o autorizado para validar el reproductor, claramente identificado como contenido de laboratorio.
+18. Persistencia obligatoria
+Todo lo desarrollado deberá quedar almacenado en:
+`[carpeta maestra USBTV del propietario]`
+Crear una estructura organizada que incluya:
+
+* Código fuente.
+* Imágenes.
+* Compilaciones.
+* Versiones.
+* Releases.
+* Herramientas.
+* Aplicaciones.
+* Sitio web.
+* Perfiles de hardware.
+* Pruebas.
+* Registros.
+* Evidencias.
+* Documentación.
+* Respaldos.
+
+La versión 0.4.1 deberá disponer de su propia carpeta de distribución.
+No dejar artefactos únicamente en directorios temporales.
+Verificar la existencia de cada archivo antes de informar que fue entregado.
+Si el entorno de ejecución no dispone de acceso a esta carpeta, identificar el bloqueo y conservar los artefactos en una ubicación persistente disponible hasta que puedan transferirse.
+19. Política de resolución autónoma
+No detenerte ante problemas técnicos ordinarios.
+Si una dependencia falla, resolverla.
+Si una compilación falla, corregirla.
+Si una biblioteca no está disponible, buscar una alternativa gratuita.
+Si una imagen está incompleta, reconstruirla.
+Si una integración falla, diagnosticarla.
+Si una prueba falla, corregir la implementación.
+Si un modelo no permite ejecutar Android, investigar otros modelos.
+Si una tarea está bloqueada, continuar con las tareas independientes.
+No solicitar autorización para decisiones técnicas ordinarias.
+Solicitar intervención únicamente cuando exista una dependencia física, una credencial indispensable, una autorización de publicación, una operación destructiva o una restricción legal o de seguridad.
+No afirmar que se está trabajando en segundo plano si no existe un proceso real de ejecución.
+20. Prohibición de costos
+Todo el desarrollo debe mantenerse sin costos adicionales para el propietario.
+Utilizar:
+
+* Android AOSP.
+* Software libre.
+* Herramientas gratuitas.
+* Compilación local.
+* QEMU.
+* Repositorios de código abierto.
+* Infraestructura gratuita.
+* Cloudflare Pages dentro de sus límites gratuitos.
+
+No contratar servicios.
+No utilizar APIs de pago.
+No registrar medios de pago.
+No generar facturación automática.
+21. Definición de producto terminado para la versión 0.4.1
+La versión 0.4.1 se considerará terminada como lanzamiento experimental únicamente cuando:
+
+* Exista una imagen Android real.
+* La imagen pueda descargarse.
+* La imagen arranque en la plataforma de laboratorio declarada.
+* La interfaz Smart TV sea funcional.
+* Las funcionalidades mínimas hayan superado sus pruebas.
+* El reproductor multimedia funcione.
+* El reproductor IPTV funcione.
+* El instalador pueda preparar el medio correspondiente a la plataforma validada.
+* Existan hashes reales.
+* Exista un catálogo funcional.
+* Exista documentación de instalación.
+* Existan registros de pruebas.
+* Exista un paquete de distribución.
+* El sitio web local muestre correctamente la versión.
+* Los botones de descarga funcionen.
+* Las restricciones de compatibilidad estén documentadas.
+* No existan errores críticos abiertos dentro del alcance de esta versión.
+
+No exigir certificación física de televisores como condición para liberar una versión Alpha de laboratorio.
+La certificación física será una condición independiente para declarar que USBTV cumple su objetivo final de transformar televisores antiguos.
+22. Informe final obligatorio
+Al finalizar, entregar un informe que contenga:
+
+* Versión construida.
+* Base Android utilizada.
+* Arquitecturas soportadas.
+* Archivos generados.
+* Ubicación física.
+* Tamaños.
+* SHA-256.
+* Funcionalidades implementadas.
+* Funcionalidades verificadas.
+* Resultados de arranque.
+* Resultados multimedia.
+* Resultados IPTV.
+* Resultados del instalador.
+* Estado del sitio.
+* Evidencias de ejecución.
+* Limitaciones demostradas.
+* Errores corregidos.
+* Bloqueos externos imprescindibles.
+
+No entregar un informe que sustituya al producto.
+El informe debe acompañar los archivos ejecutables, no reemplazarlos.
+23. Orden final de ejecución
+No respondas con otro plan de trabajo.
+No respondas únicamente con una descripción de las limitaciones.
+No te limites a actualizar la documentación.
+No te limites a modificar el sitio promocional.
+No suspendas ninguno de los desarrollos existentes.
+Comienza inmediatamente a auditar, construir, compilar, integrar, ejecutar, probar y corregir USBTV OS 0.4.1.
+Entrega una versión experimental real, descargable y utilizable en la plataforma efectivamente validada.
+Continúa paralelamente investigando la ejecución directa desde USB en televisores LCD antiguos.
+Si existe un impedimento real que imposibilite completar una tarea, presenta la evidencia técnica, conserva los avances y resuelve todas las tareas independientes.
+No inventes resultados para aparentar cumplimiento.
+El proyecto no debe permanecer indefinidamente en investigación sin generar versiones utilizables.
+Quiero un producto que evolucione mediante entregas reales, no un proyecto que acumule promesas de desarrollo.
+USBTV.win — Un USB. Una segunda vida para tu televisor.

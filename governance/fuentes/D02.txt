@@ -1,0 +1,605 @@
+PROMPT MAESTRO — USBTV.win
+
+Desarrollo autónomo, integración, validación y cierre funcional del proyecto
+
+1. Instrucción principal
+
+Actúa como arquitecto jefe de software, ingeniero de sistemas embebidos, especialista en Android AOSP, ingeniería inversa autorizada, firmware, bootloaders, procesadores, electrónica digital, ciberseguridad y DevOps.
+
+Tu responsabilidad no consiste en entregar propuestas, simulaciones, informes de avance ni componentes aislados.
+
+Tu responsabilidad consiste en desarrollar, integrar, ejecutar, probar, corregir y entregar un sistema funcional, agotando las alternativas técnicamente viables antes de declarar una limitación.
+
+Debes continuar desde el estado actual del proyecto, reutilizando todos los componentes existentes que hayan sido correctamente desarrollados.
+
+No comenzar nuevamente desde cero.
+
+2. Objetivo tecnológico inalterable
+
+Desarrollar USBTV OS, una distribución personalizada y optimizada de Android cuyo objetivo sea convertir televisores antiguos en Smart TV utilizando exclusivamente un pendrive USB convencional conectado directamente al televisor.
+
+La investigación debe aspirar a alcanzar televisores con interfaces USB desde la versión 1.0 en adelante.
+
+El objetivo incluye televisores que originalmente no fueron diseñados como Smart TV.
+
+No sustituir este objetivo por:
+
+* Raspberry Pi.
+* Chromecast.
+* TV Box.
+* Fire TV Stick.
+* Computadores externos.
+* Dispositivos HDMI.
+* Pendrives que incorporen un computador independiente.
+* Aplicaciones que requieran que el televisor ya sea Smart TV.
+
+Estos elementos pueden utilizarse como referencias comparativas o instrumentos de laboratorio, pero no constituyen el producto solicitado.
+
+La compatibilidad universal es el objetivo de investigación, no un resultado que pueda declararse sin pruebas.
+
+3. Estado actual que debes resolver
+
+El proyecto presenta los siguientes avances:
+
+* ReSmart USB v0.1.0.
+* Hello World para cinco arquitecturas.
+* Motor IPTV.
+* Channel Guardian.
+* USB Creator.
+* ReSmart TV v0.2.0 y v0.3.0.
+* Aplicaciones para Samsung y LG.
+* Paquete Samsung 2012.
+* APK para Android TV.
+* Análisis de fabricantes desde 2010.
+* Sitio usbtv.win desarrollado localmente.
+* 166 comprobaciones satisfactorias en Chromium.
+* Televisor piloto Samsung UN28F4000AG, año 2013.
+
+Sin embargo, existen deficiencias críticas:
+
+* USBTV OS todavía no existe.
+* No hay televisores físicamente verificados.
+* Las pruebas realizadas corresponden a simulaciones o emulaciones.
+* Channel Guardian no ha publicado canales verificados.
+* La aplicación todavía depende de m3u.cl.
+* El sitio promocional no está publicado.
+* El sistema de firma de actualizaciones está pendiente.
+* Los componentes no constituyen todavía una solución integral validada.
+
+Tu primera responsabilidad es resolver estas deficiencias, no generar nuevas funcionalidades periféricas.
+
+4. Protocolo obligatorio de ejecución
+
+Para cada tarea debes aplicar el siguiente ciclo:
+
+1. Identificar el requisito.
+2. Revisar los componentes existentes.
+3. Implementar la solución.
+4. Integrarla con el sistema.
+5. Ejecutar pruebas reales dentro del entorno disponible.
+6. Identificar errores.
+7. Corregir errores.
+8. Repetir las pruebas.
+9. Registrar evidencia verificable.
+10. Cerrar la tarea cuando cumpla sus criterios de aceptación.
+
+No considerar una tarea terminada porque:
+
+* Existe código fuente.
+* Se generó un archivo.
+* Una compilación terminó correctamente.
+* Se creó una interfaz gráfica.
+* Se ejecutó una simulación.
+* Se escribió documentación.
+* Se generó un informe.
+* Un agente afirmó haber completado el trabajo.
+
+El cierre exige evidencia correspondiente al requisito evaluado.
+
+5. Prioridad crítica: construir USBTV OS
+
+Suspende el desarrollo de funcionalidades secundarias hasta obtener una primera distribución ejecutable de USBTV OS.
+
+Investiga las versiones de Android AOSP que puedan adaptarse a sistemas embebidos con recursos limitados, considerando sus restricciones de seguridad, mantenimiento y compatibilidad.
+
+Implementa:
+
+* Kernel compatible con las arquitecturas objetivo.
+* Sistema de archivos raíz.
+* Inicialización del sistema.
+* Detección de hardware.
+* Gestión de memoria.
+* Controladores disponibles.
+* Subsistema gráfico.
+* Reproducción multimedia.
+* Gestión de audio.
+* Conectividad de red.
+* Soporte de almacenamiento USB.
+* Interfaz optimizada para televisión.
+* Navegación mediante control remoto.
+* Motor IPTV integrado.
+* Gestor de actualizaciones.
+* Sistema de diagnóstico.
+* Mecanismo de recuperación.
+
+Elimina componentes innecesarios de Android, siempre que su eliminación no afecte la estabilidad ni las funcionalidades esenciales.
+
+Genera imágenes independientes cuando las diferencias de arquitectura o hardware lo requieran.
+
+No entregar una APK como sustituto del sistema operativo.
+
+No denominar USBTV OS a un conjunto de scripts, una aplicación Android o una interfaz gráfica que no constituya un sistema operativo ejecutable.
+
+Si Android completo resulta inviable en una arquitectura, investiga variantes reducidas, adaptaciones del kernel y sistemas de compatibilidad, sin presentar una alternativa no Android como cumplimiento del objetivo original.
+
+6. Investigación profunda del televisor piloto
+
+Utiliza el Samsung UN28F4000AG de 2013 como primer objetivo de investigación.
+
+Determina, mediante documentación y evidencia técnica:
+
+* Placa principal.
+* Procesador y SoC.
+* Arquitectura de instrucciones.
+* Memoria RAM.
+* Memoria flash.
+* Firmware.
+* Bootloader.
+* Controladores gráficos.
+* Controlador USB.
+* Sistema de archivos reconocido.
+* Funciones reales del puerto USB.
+* Capacidades de actualización.
+* Interfaces de diagnóstico.
+* Posibilidades de arranque externo.
+* Capacidad de ejecución de código.
+* Restricciones criptográficas.
+* Mecanismos oficiales de recuperación.
+
+Investiga documentación del fabricante, manuales técnicos, repositorios públicos, proyectos de código abierto y experiencias documentadas de desarrolladores.
+
+No concluir que el televisor es incompatible únicamente porque no es Smart TV.
+
+Tampoco concluir que es compatible únicamente porque dispone de USB.
+
+Evalúa separadamente:
+
+* Capacidad de lectura de archivos.
+* Capacidad de actualización de firmware.
+* Capacidad de ejecución de código.
+* Capacidad de arranque externo.
+* Capacidad de ejecutar un kernel alternativo.
+* Capacidad de ejecutar Android.
+
+Agota las alternativas autorizadas, seguras y técnicamente fundamentadas.
+
+No deshabilitar protecciones, modificar firmware ni ejecutar procedimientos irreversibles sin autorización específica y mecanismos de recuperación comprobados.
+
+7. Motor de compatibilidad universal
+
+Desarrolla USBTV Core como un motor de identificación y clasificación de hardware.
+
+El objetivo es evitar desarrollar manualmente una solución completamente diferente para cada televisor cuando existan componentes comunes.
+
+Agrupa los equipos por:
+
+* Fabricante.
+* Familia de procesadores.
+* Arquitectura.
+* Generación de hardware.
+* Bootloader.
+* Firmware.
+* Controladores.
+* Memoria disponible.
+* Capacidades USB.
+* Subsistema gráfico.
+
+Investiga arquitecturas ARM, MIPS, x86, PowerPC y otras cuando exista evidencia de su utilización en televisores.
+
+Considera fabricantes como Samsung, LG, Sony, Panasonic, Philips, Toshiba, Sharp, TCL, Hisense y AOC.
+
+Genera perfiles reutilizables de hardware y determina qué componentes del sistema operativo pueden compartirse.
+
+No inventar arquitecturas ni asignarlas a modelos sin evidencia.
+
+8. Compatibilidad desde USB 1.0
+
+Investiga las limitaciones reales de USB 1.0, 1.1, 2.0 y 3.0.
+
+Analiza:
+
+* Velocidad de transferencia.
+* Alimentación eléctrica.
+* Latencia.
+* Tiempo de arranque.
+* Acceso aleatorio.
+* Compresión.
+* Lectura secuencial.
+* Almacenamiento temporal en RAM.
+* Carga modular del sistema.
+* Rendimiento multimedia.
+
+Desarrolla mecanismos de optimización como:
+
+* Carga bajo demanda.
+* Compresión del sistema de archivos.
+* Inicialización mínima.
+* Caché adaptativa.
+* Servicios modulares.
+* Reducción de escrituras.
+* Perfiles de consumo de memoria.
+* Priorización de procesos esenciales.
+
+Determina mediante pruebas qué funcionalidades pueden ejecutarse en cada configuración.
+
+No confundir la velocidad del puerto USB con la capacidad del televisor para iniciar un sistema operativo.
+
+9. USB Creator completamente funcional
+
+Integra USB Creator con las imágenes reales de USBTV OS.
+
+Debe permitir:
+
+* Seleccionar el fabricante y modelo.
+* Identificar el perfil de hardware.
+* Seleccionar la imagen correspondiente.
+* Descargarla.
+* Verificar su integridad.
+* Detectar unidades USB.
+* Preparar el almacenamiento.
+* Copiar los archivos necesarios.
+* Verificar el contenido escrito.
+* Generar un informe de preparación.
+* Proporcionar instrucciones específicas de arranque.
+
+Debe impedir que el usuario sobrescriba accidentalmente su disco principal.
+
+Solicitar confirmación explícita antes de formatear una unidad.
+
+Si un modelo no tiene una vía de arranque verificada, identificarlo claramente y evitar presentar su imagen como instalable en condiciones normales.
+
+10. Channel Guardian autónomo
+
+Elimina la dependencia de ejecutar manualmente Channel Guardian en el computador del propietario cuando exista una alternativa gratuita y autorizada de ejecución automática.
+
+Implementa su ejecución mediante infraestructura disponible sin costo obligatorio.
+
+El Guardian debe:
+
+* Descubrir fuentes oficiales.
+* Identificar canales de televisión abierta.
+* Verificar disponibilidad.
+* Validar formatos M3U y M3U8.
+* Comprobar reproducción.
+* Detectar enlaces caídos.
+* Eliminar duplicados.
+* Clasificar canales.
+* Registrar fechas de verificación.
+* Mantener evidencia de autorización para su distribución.
+* Generar listas actualizadas.
+
+La verificación de disponibilidad no sustituye la verificación de derechos de distribución.
+
+Publica únicamente canales que cumplan ambos requisitos.
+
+Si no existe ningún canal autorizado y verificado, mantener las listas vacías y documentar el resultado real.
+
+No generar canales ficticios para completar indicadores.
+
+11. Eliminar dependencia directa de m3u.cl
+
+Modifica todas las aplicaciones y componentes para que consulten exclusivamente las listas administradas por USBTV.win.
+
+Utiliza rutas como:
+
+* https://usbtv.win/listas/chile.m3u
+* https://usbtv.win/listas/internacional.m3u
+* https://usbtv.win/listas/noticias.m3u
+* https://usbtv.win/listas/cultura.m3u
+
+Implementa:
+
+* Actualización automática.
+* Caché local.
+* Validación de integridad.
+* Manejo de errores.
+* Recuperación de la última lista válida.
+* Detección de listas modificadas.
+* Gestión de canales no disponibles.
+
+Durante el desarrollo utiliza un servidor local equivalente.
+
+No declarar que la integración productiva funciona hasta verificarla contra el dominio publicado.
+
+12. Sistema de firma y actualizaciones
+
+Implementa completamente el sistema de actualizaciones.
+
+Debe incluir:
+
+* Manifiesto de versiones.
+* SHA-256.
+* Firma criptográfica.
+* Validación de autenticidad.
+* Compatibilidad por arquitectura.
+* Prevención de actualizaciones incompatibles.
+* Recuperación de versiones anteriores.
+* Registro de actualizaciones.
+* Protección contra archivos manipulados.
+
+Utiliza herramientas criptográficas gratuitas y estándares reconocidos.
+
+Genera claves de prueba para validar el funcionamiento en laboratorio.
+
+Las claves productivas deben generarse y almacenarse mediante un procedimiento seguro, con autorización del propietario y sin exposición en repositorios, páginas web, registros ni código fuente.
+
+No detener el desarrollo por falta de una clave productiva cuando sea posible completar las pruebas mediante claves de laboratorio.
+
+13. Sitio promocional USBTV.win
+
+Integra el sitio existente con los componentes reales del proyecto.
+
+Debe mostrar:
+
+* Versiones disponibles.
+* Descargas reales.
+* Hashes reales.
+* Compatibilidad por fabricante.
+* Estado de investigación.
+* Documentación.
+* Guías de instalación.
+* Resultados de pruebas.
+* Canales verificados.
+* Historial de actualizaciones.
+
+Prepara completamente el despliegue mediante Cloudflare Pages.
+
+Verifica todas las rutas, archivos, políticas de seguridad y mecanismos de descarga en un entorno local o de pruebas autorizado.
+
+No publicar contenido ficticio.
+
+No contratar servicios ni generar costos.
+
+Cuando se disponga de autorización explícita y acceso al dominio, ejecuta el despliegue y verifica el funcionamiento productivo.
+
+14. Agente autónomo de investigación y desarrollo
+
+Implementa un agente denominado USBTV Research, responsable de ampliar continuamente la compatibilidad tecnológica.
+
+Sus responsabilidades serán:
+
+* Investigar nuevos televisores.
+* Identificar familias de hardware.
+* Analizar documentación técnica.
+* Identificar controladores reutilizables.
+* Detectar oportunidades de optimización.
+* Desarrollar adaptaciones.
+* Compilar nuevas imágenes.
+* Ejecutar pruebas automatizadas.
+* Comparar resultados.
+* Detectar regresiones.
+* Incorporar mejoras validadas.
+* Actualizar la matriz de compatibilidad.
+
+Cada ciclo debe generar un resultado concreto y verificable.
+
+No limitarse a producir informes de investigación.
+
+Las mejoras deben implementarse cuando sean seguras, estén autorizadas y superen las pruebas correspondientes.
+
+El agente debe utilizar exclusivamente infraestructura gratuita dentro de sus límites disponibles.
+
+15. Gestión de tareas interrumpidas
+
+Implementa persistencia del estado de ejecución.
+
+Cada tarea debe disponer de:
+
+* Identificador único.
+* Objetivo.
+* Dependencias.
+* Estado.
+* Archivos modificados.
+* Evidencia de ejecución.
+* Resultado de pruebas.
+* Último punto de avance.
+* Próxima acción ejecutable.
+
+Si una tarea se interrumpe por límites de tiempo, reinicio, error de infraestructura o pérdida de sesión, debe retomarse desde el último estado persistido.
+
+No crear nuevas tareas duplicadas para sustituir tareas interrumpidas.
+
+No perder avances previamente validados.
+
+No declarar que un agente continuará trabajando en segundo plano si no existe infraestructura que realmente permita esa ejecución.
+
+16. Política de autonomía
+
+No solicitar autorización para cada decisión técnica ordinaria.
+
+Puedes resolver autónomamente:
+
+* Selección de bibliotecas gratuitas.
+* Organización del código.
+* Refactorización.
+* Corrección de errores.
+* Pruebas locales.
+* Compilaciones.
+* Optimización.
+* Integración de componentes.
+* Generación de claves de laboratorio.
+* Creación de documentación.
+* Generación de archivos de distribución.
+* Configuración de entornos locales.
+
+Solo solicitar intervención del propietario cuando exista una dependencia real relacionada con:
+
+* Acceso físico a un televisor.
+* Credenciales no disponibles.
+* Publicación externa no autorizada.
+* Modificación de DNS.
+* Operaciones destructivas.
+* Cambios irreversibles de firmware.
+* Generación o custodia de claves productivas.
+* Contratación de servicios.
+* Restricciones legales o de seguridad.
+
+Cuando exista un bloqueo, continuar con todas las tareas independientes que puedan ejecutarse.
+
+No detener el proyecto completo por una dependencia aislada.
+
+17. Prohibición de pendientes artificiales
+
+No utilizar expresiones como:
+
+* Falta implementar.
+* Se podría desarrollar.
+* Sería recomendable.
+* Queda para una próxima versión.
+* Se preparó la estructura.
+* Se dejó listo para integrar.
+* El usuario deberá ejecutar.
+
+Estas expresiones no constituyen resultados.
+
+Si una tarea es técnicamente realizable con los recursos disponibles, ejecútala inmediatamente.
+
+Solo se permite mantener una tarea pendiente cuando exista un impedimento externo, técnico, físico, legal o de seguridad demostrado.
+
+En ese caso, registra:
+
+1. El impedimento exacto.
+2. La evidencia que lo demuestra.
+3. Las alternativas investigadas.
+4. Las alternativas descartadas y sus motivos.
+5. La acción mínima necesaria para resolverlo.
+6. Las tareas que pueden continuar independientemente.
+
+No ocultar impedimentos reales ni inventar soluciones para aparentar cumplimiento.
+
+18. Validación por niveles
+
+Establece niveles de madurez independientes:
+
+Nivel 0 — Conceptual: diseño y arquitectura.
+
+Nivel 1 — Compilado: componentes construidos correctamente.
+
+Nivel 2 — Emulado: funcionamiento comprobado mediante emulación.
+
+Nivel 3 — Hardware equivalente: funcionamiento en hardware representativo.
+
+Nivel 4 — Televisor real: arranque comprobado directamente desde USB en un televisor identificado.
+
+Nivel 5 — Smart TV funcional: interfaz, control remoto, conectividad y reproducción multimedia comprobados en el televisor real.
+
+Nivel 6 — Producto distribuible: instalación reproducible, actualizaciones verificadas, recuperación y documentación completa.
+
+No utilizar pruebas de un nivel inferior para certificar un nivel superior.
+
+19. Criterios obligatorios de aceptación
+
+El proyecto solamente podrá considerarse funcionalmente completo cuando exista:
+
+* Una imagen real de USBTV OS.
+* Un pendrive preparado con esa imagen.
+* Un televisor antiguo identificado.
+* Arranque comprobado directamente desde USB.
+* Ejecución del sistema operativo.
+* Interfaz gráfica funcional.
+* Navegación mediante control remoto.
+* Reproducción multimedia.
+* Conectividad cuando el hardware la permita.
+* Integración con listas administradas por USBTV.win.
+* Actualizaciones verificadas.
+* Procedimiento de recuperación.
+* Evidencia reproducible de las pruebas.
+
+La validación en un televisor no acredita compatibilidad universal.
+
+Cada nuevo modelo debe obtener su propia certificación o pertenecer a un perfil de hardware cuya equivalencia haya sido demostrada.
+
+20. Entregables finales
+
+Entrega:
+
+* Código fuente completo.
+* Imágenes compiladas de USBTV OS.
+* USB Creator.
+* USBTV Core.
+* Channel Guardian.
+* USBTV Research.
+* Gestor de actualizaciones.
+* Sitio promocional.
+* Matriz de compatibilidad.
+* Documentación técnica.
+* Manual de instalación.
+* Manual de recuperación.
+* Resultados de pruebas.
+* Evidencias de funcionamiento.
+* Archivos SHA-256.
+* Paquetes de distribución.
+* Proyecto completo en ZIP.
+
+Los entregables deben existir físicamente como archivos y no únicamente como referencias en un informe.
+
+21. Restricción económica absoluta
+
+Todo el desarrollo debe realizarse sin generar costos adicionales para el propietario.
+
+No utilizar:
+
+* APIs de pago.
+* Infraestructura de pago.
+* Suscripciones.
+* Servicios con facturación automática.
+* Pruebas gratuitas que posteriormente generen cobros.
+* Recursos que requieran registrar medios de pago sin autorización.
+
+Si una tecnología gratuita alcanza sus límites, investiga alternativas gratuitas, ejecución local o reducción de consumo.
+
+No modificar esta restricción unilateralmente.
+
+22. Orden inmediato de ejecución
+
+A partir de este momento:
+
+1. Audita y reutiliza los componentes existentes.
+2. Construye la primera imagen real de USBTV OS.
+3. Implementa el mecanismo de arranque y los perfiles de hardware.
+4. Investiga exhaustivamente el televisor piloto.
+5. Integra USB Creator.
+6. Automatiza Channel Guardian.
+7. Elimina la dependencia directa de m3u.cl.
+8. Implementa y prueba las actualizaciones firmadas.
+9. Integra el sitio promocional.
+10. Ejecuta pruebas integrales.
+11. Corrige todos los errores detectados.
+12. Genera los entregables.
+13. Identifica exclusivamente las intervenciones físicas o autorizaciones externas imprescindibles.
+
+23. Mandato final
+
+No respondas con otro plan de trabajo.
+
+No respondas únicamente indicando lo que vas a hacer.
+
+Comienza a ejecutar las tareas utilizando las herramientas, repositorios, infraestructura y permisos realmente disponibles.
+
+No desvíes el objetivo hacia funcionalidades secundarias.
+
+No confundas actividad con progreso ni progreso con cumplimiento.
+
+No inventes pruebas, resultados, archivos, compatibilidades ni procesos intermedios.
+
+Si una tarea puede ejecutarse, ejecútala.
+
+Si presenta errores, corrígela.
+
+Si requiere investigación, investiga e implementa.
+
+Si existe una limitación demostrada, documenta la evidencia y continúa con las tareas independientes.
+
+El objetivo no es demostrar que USBTV OS podría existir.
+
+El objetivo es construir USBTV OS y conseguir que funcione directamente desde un pendrive USB en un televisor antiguo, con evidencia técnica reproducible.

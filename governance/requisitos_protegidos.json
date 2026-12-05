@@ -1,0 +1,311 @@
+{
+ "linea_base": "LB-2026-12-04",
+ "fuente": "governance/fuentes/E01.txt (enmienda constitucional, punto 15)",
+ "estados_validos": [
+  "No iniciado",
+  "En investigación",
+  "En implementación",
+  "En pruebas",
+  "En corrección",
+  "En integración",
+  "En auditoría",
+  "Bloqueado con evidencia",
+  "Aprobado",
+  "Publicado",
+  "Verificado en producción"
+ ],
+ "estados_que_exigen_pruebas_en_verde": [
+  "Aprobado",
+  "Publicado",
+  "Verificado en producción"
+ ],
+ "r001_r050": {
+  "estado": "Bloqueado con evidencia",
+  "detalle": "La enmienda menciona 50 requisitos protegidos previos (R001-R050) de un USBTV_MASTER_DIRECTIVE.md de 100 secciones. Ese documento no existe en la carpeta USBTV del Mac, en ninguna rama de Artisarq/usbtv-platform ni en los archivos del proyecto, y ninguna directiva del chat del proyecto enumera R001-R050. No se reconstruyen de memoria para no inventar su texto. Se incorporan literalmente cuando el propietario entregue el archivo original.",
+  "evidencia": "evidence/governance/busqueda-directiva-original.md"
+ },
+ "requisitos": [
+  {
+   "id": "R051",
+   "requisito": "Plataforma funcional oficial app.usbtv.win.",
+   "secciones": [
+    "E01§2",
+    "E01§3",
+    "E01§17",
+    "D13§2",
+    "D13§3",
+    "D14"
+   ],
+   "criterios_aceptacion": [
+    "Ningún archivo del repositorio ni de la carpeta maestra usa smarTV.usbtv.win salvo en contexto histórico marcado.",
+    "El botón Instalar USBTV del portal usbtv.win enlaza exactamente https://app.usbtv.win.",
+    "app.usbtv.win tiene registro DNS, certificado activo y responde 200 en producción."
+   ],
+   "pruebas": [
+    "G01",
+    "G02",
+    "G03"
+   ],
+   "evidencia": [
+    "evidence/governance/auditoria-ultima.json",
+    "documentation/informes/portal/VERIFICACION-PRODUCCION-2026-12-04.md"
+   ],
+   "responsable": "hilo Crear portal de bienvenida usbtv.win (sitio) y hilo de gobernanza (texto)",
+   "estado": "En auditoría",
+   "nota": "Verificación en producción del hilo del portal (run de Actions 47260117172, 04-dic): DNS, HTTPS y certificados OK en usbtv.win, www y app; 5 botones Instalar USBTV a https://app.usbtv.win/; rutas 200 en ambos dominios. El informe entra a main con el PR del portal (rama claude/project-thread-8gu13e). No pasa a 'Verificado en producción' porque G03 depende de red y la regla de R062 exige que todas sus pruebas pasen en cada ejecución, también sin red."
+  },
+  {
+   "id": "R052",
+   "requisito": "Versión inicial USBTV 1.0 Alpha.",
+   "secciones": [
+    "E01§2",
+    "E01§4",
+    "E01§16"
+   ],
+   "criterios_aceptacion": [
+    "La directiva maestra declara USBTV 1.0 Alpha (id técnico 1.0.0-alpha.1) como versión inicial oficial.",
+    "Existe una imagen 1.0.0-alpha.1 descargable con manifiesto, firma y SHA-256 verificables.",
+    "Si solo se validó en laboratorio, se publica como 'USBTV 1.0 Alpha — Edición de laboratorio'."
+   ],
+   "pruebas": [
+    "G04",
+    "G05"
+   ],
+   "evidencia": [
+    "evidence/governance/auditoria-ultima.json",
+    "releases/usbtv-os/1.0.0-alpha.1/manifest.json",
+    "tests/results/usbtv-os/1.0.0-alpha.1/resultados.json",
+    "product/FEATURES.json"
+   ],
+   "responsable": "hilo Entregar USBTV OS 0.4.1 Alpha como producto (imagen) y hilo de gobernanza (texto)",
+   "estado": "Publicado",
+   "nota": "Publicada el 2026-12-04T16:35:50Z como prerelease de GitHub (etiqueta usbtv-os-1.0.0-alpha.1, 14 archivos), canal Alpha de releases/channels.json, nombre público 'USBTV 1.0 Alpha — Edición de laboratorio'. Validación solo en emulación QEMU (releases/usbtv-os/1.0.0-alpha.1/TEST-REPORT.md, ronda del 2026-12-04T09:51Z): 19/20 OK, ninguna fallida, críticas todas OK; T10 (AVI) no disponible. T13, que falló en una ronda previa, quedó corregida antes de publicar. No es una versión estable ni está probada en un televisor."
+  },
+  {
+   "id": "R053",
+   "requisito": "Inmutabilidad del alcance hasta completar el proyecto.",
+   "secciones": [
+    "E01§6",
+    "E01§20",
+    "D03§24"
+   ],
+   "criterios_aceptacion": [
+    "La directiva contiene el texto de reemplazo del punto 6 de la enmienda.",
+    "La frase 'Solo el propietario del proyecto podrá autorizar modificaciones de alcance...' no aparece como norma vigente.",
+    "Ningún archivo de gobernanza contiene un mecanismo para reducir el alcance."
+   ],
+   "pruebas": [
+    "G06",
+    "G07"
+   ],
+   "evidencia": [
+    "evidence/governance/auditoria-ultima.json"
+   ],
+   "responsable": "hilo de gobernanza",
+   "estado": "En auditoría",
+   "nota": "La frase a eliminar no aparece en ninguna directiva disponible; solo se puede verificar sobre el texto consolidado, no sobre el original de 100 secciones."
+  },
+  {
+   "id": "R054",
+   "requisito": "Autonomía de ejecución ordinaria.",
+   "secciones": [
+    "E01§7",
+    "E01§12",
+    "E01§18",
+    "D03§2",
+    "D05§1"
+   ],
+   "criterios_aceptacion": [
+    "AGENTS.md y CLAUDE.md incluyen la autorización general y la lista de actividades del punto 7.",
+    "Toda cláusula anterior que pedía autorización para una actividad ordinaria queda anotada como enmendada."
+   ],
+   "pruebas": [
+    "G08",
+    "G09"
+   ],
+   "evidencia": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "evidence/governance/auditoria-ultima.json"
+   ],
+   "responsable": "hilo de gobernanza",
+   "estado": "En auditoría",
+   "nota": "La prueba cubre los documentos. El cumplimiento en las conversaciones no es comprobable de forma automática."
+  },
+  {
+   "id": "R055",
+   "requisito": "Prohibición de confirmaciones innecesarias.",
+   "secciones": [
+    "E01§7",
+    "E01§20"
+   ],
+   "criterios_aceptacion": [
+    "AGENTS.md enumera las 7 expresiones prohibidas del punto 7.",
+    "Las expresiones prohibidas solo aparecen dentro de esa lista y del texto literal de la enmienda."
+   ],
+   "pruebas": [
+    "G10"
+   ],
+   "evidencia": [
+    "AGENTS.md",
+    "evidence/governance/auditoria-ultima.json"
+   ],
+   "responsable": "hilo de gobernanza",
+   "estado": "En auditoría"
+  },
+  {
+   "id": "R056",
+   "requisito": "Resolución autónoma de decisiones técnicas.",
+   "secciones": [
+    "E01§8"
+   ],
+   "criterios_aceptacion": [
+    "AGENTS.md describe el protocolo investigar, comparar, decidir, implementar, probar y registrar.",
+    "Las decisiones técnicas relevantes quedan en DECISIONS.md con motivo."
+   ],
+   "pruebas": [
+    "G08"
+   ],
+   "evidencia": [
+    "AGENTS.md",
+    "DECISIONS.md"
+   ],
+   "responsable": "todos los hilos",
+   "estado": "En auditoría"
+  },
+  {
+   "id": "R057",
+   "requisito": "Prohibición de trasladar tareas ejecutables al propietario.",
+   "secciones": [
+    "E01§9",
+    "D07§12"
+   ],
+   "criterios_aceptacion": [
+    "AGENTS.md incluye la comprobación de 8 pasos del punto 9 antes de pedir intervención humana.",
+    "BLOCKERS.json solo registra impedimentos con herramienta, operación, mensaje y acción mínima."
+   ],
+   "pruebas": [
+    "G08",
+    "G11"
+   ],
+   "evidencia": [
+    "AGENTS.md",
+    "BLOCKERS.json"
+   ],
+   "responsable": "todos los hilos",
+   "estado": "En auditoría"
+  },
+  {
+   "id": "R058",
+   "requisito": "Continuidad entre tareas y sesiones.",
+   "secciones": [
+    "E01§12",
+    "D02§15",
+    "D03§23",
+    "D05§7"
+   ],
+   "criterios_aceptacion": [
+    "PROJECT_STATE.json, TASK_QUEUE.json y BLOCKERS.json existen y son JSON válidos.",
+    "AGENTS.md indica el procedimiento de reanudación."
+   ],
+   "pruebas": [
+    "G11",
+    "G12"
+   ],
+   "evidencia": [
+    "PROJECT_STATE.json",
+    "TASK_QUEUE.json",
+    "AGENTS.md"
+   ],
+   "responsable": "todos los hilos",
+   "estado": "En implementación"
+  },
+  {
+   "id": "R059",
+   "requisito": "Migración de dominio sin interrupciones injustificadas.",
+   "secciones": [
+    "E01§3",
+    "D13§24"
+   ],
+   "criterios_aceptacion": [
+    "usbtv.win sigue respondiendo 200 durante y después de la migración.",
+    "app.usbtv.win responde 200 con HTTPS válido antes de retirar rutas antiguas.",
+    "Si existe smarTV.usbtv.win, redirige con 301 a app.usbtv.win conservando ruta y parámetros."
+   ],
+   "pruebas": [
+    "G03"
+   ],
+   "evidencia": [
+    "evidence/governance/auditoria-ultima.json",
+    "documentation/informes/portal/VERIFICACION-PRODUCCION-2026-12-04.md"
+   ],
+   "responsable": "hilo Crear portal de bienvenida usbtv.win",
+   "estado": "En auditoría",
+   "nota": "A 2026-12-04 no existe registro DNS smartv en la zona usbtv.win (solo @, app y www), así que no hay servicio anterior que redirigir. Verificación en producción del hilo del portal (run de Actions 47260117172, 04-dic): DNS, HTTPS y certificados OK en usbtv.win, www y app; 5 botones Instalar USBTV a https://app.usbtv.win/; rutas 200 en ambos dominios. El informe entra a main con el PR del portal (rama claude/project-thread-8gu13e). No pasa a 'Verificado en producción' porque G03 depende de red y la regla de R062 exige que todas sus pruebas pasen en cada ejecución, también sin red."
+  },
+  {
+   "id": "R060",
+   "requisito": "Conservación de versiones históricas.",
+   "secciones": [
+    "E01§4"
+   ],
+   "criterios_aceptacion": [
+    "releases/ conserva ReSmartUSB-0.1.0, 0.2.0, 0.3.0 y 0.4.0 con su .sha256 y el hash coincide.",
+    "releases/artifacts.json conserva el registro de USBTV OS 0.4.1."
+   ],
+   "pruebas": [
+    "G13"
+   ],
+   "evidencia": [
+    "releases/",
+    "evidence/governance/auditoria-ultima.json"
+   ],
+   "responsable": "todos los hilos",
+   "estado": "En auditoría"
+  },
+  {
+   "id": "R061",
+   "requisito": "Verificación de ausencia de instrucciones contradictorias.",
+   "secciones": [
+    "E01§1",
+    "E01§14"
+   ],
+   "criterios_aceptacion": [
+    "Toda cláusula de directivas anteriores que exige autorización para actividades ordinarias lleva anotación de enmienda o de compatibilidad con el punto 11.",
+    "La auditoría se ejecuta en CI en cada cambio de la directiva."
+   ],
+   "pruebas": [
+    "G09",
+    "G14"
+   ],
+   "evidencia": [
+    "evidence/governance/auditoria-ultima.json"
+   ],
+   "responsable": "hilo de gobernanza",
+   "estado": "Bloqueado con evidencia",
+   "nota": "Verificable sobre las 15 directivas disponibles. No verificable sobre el original de 100 secciones, que no se localizó."
+  },
+  {
+   "id": "R062",
+   "requisito": "Prohibición de declarar terminado un proyecto incompleto.",
+   "secciones": [
+    "E01§13",
+    "E01§19",
+    "D03§24"
+   ],
+   "criterios_aceptacion": [
+    "Ningún requisito está en Aprobado, Publicado o Verificado en producción con pruebas en rojo.",
+    "PROJECT_STATE.json no declara alcanzado el objetivo principal sin evidencia de un TV no Smart físico."
+   ],
+   "pruebas": [
+    "G15",
+    "G16"
+   ],
+   "evidencia": [
+    "evidence/governance/auditoria-ultima.json"
+   ],
+   "responsable": "todos los hilos",
+   "estado": "En auditoría"
+  }
+ ]
+}

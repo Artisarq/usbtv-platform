@@ -1,0 +1,59 @@
+{
+ "descripcion": "Instrucciones breves del propietario que fijan alcance o decisiones. Texto literal ([...] marca una cita recortada de la pregunta del agente).",
+ "instrucciones": [
+  {
+   "id": "B01",
+   "fecha_utc": "2026-11-26T21:14Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrBnJCmkAh4JsCoGwpLUkcth",
+   "texto": "Agrega LG antiguo al ciclo 2"
+  },
+  {
+   "id": "B02",
+   "fecha_utc": "2026-11-26T21:36Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrUU54UiXE8wRD5SrH1AnLfF",
+   "texto": "No, lo cambie por usbtv.win"
+  },
+  {
+   "id": "B03",
+   "fecha_utc": "2026-11-27T12:49Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr2tnzaEZpnaPMdcKebhQStJ",
+   "texto": "No tengo como, prepara el ciclo 2 para equipos desde el 2010 en adelante, multi marca"
+  },
+  {
+   "id": "B04",
+   "fecha_utc": "2026-11-27T12:51Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr2UnqwnbisFEWxmc5cCHY8N",
+   "texto": "No tengo acceso al TV no continúes pidiendo datos"
+  },
+  {
+   "id": "B05",
+   "fecha_utc": "2026-11-27T13:27Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrB425fvgZ8euHGWxfs73nGD",
+   "texto": "No es smartTV por eso lo usaremos para el piloto"
+  },
+  {
+   "id": "B06",
+   "fecha_utc": "2026-11-28T14:18Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrGhuhxH7YPgcsN9hyXgtNQV",
+   "texto": "Otra funcionalidad que considero deberias agregar al proyecto es usar https://rufus.ie/es/ https://github.com/pbatard/rufus para que desde la pagina, cuando alguien quiera formatear el usb que tiene conectado, el sitio por si mismo, detecte el usb y haga la implementacion con un solo click"
+  },
+  {
+   "id": "B07",
+   "fecha_utc": "2026-11-30T12:47Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrK3zbAiMErpL6DtXtGbhVjd",
+   "texto": "usa el skill de diseño creado avoid-ai-design para el sitio como indique antes"
+  },
+  {
+   "id": "B08",
+   "fecha_utc": "2026-11-30T17:55Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrQuMKPGrtNTwSimYjDwqJMw",
+   "texto": "1. ¿Puedo usar la clave privada de producción que está en tu carpeta para firmar el manifiesto de descargas? Se queda en local y nunca va a GitHub. . SI\n2. ¿Dónde alojamos la imagen de 530 MB? [...] Respuesta: De acuerdo usala"
+  },
+  {
+   "id": "B09",
+   "fecha_utc": "2026-12-03T23:51Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr2bRX1dLqY4FvqczgYMEewX",
+   "texto": "No es necesario, reemplaza todo lo que esta local con lo productivo"
+  }
+ ]
+}

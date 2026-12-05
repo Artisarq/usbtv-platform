@@ -15,3 +15,10 @@
 - Decisión: se versionan releases/ReSmartUSB-*.zip y sus .sha256 (4,2 MB en total, revisados sin claves privadas).
   La imagen de USBTV OS (530 MB comprimida) no se versiona: queda en /mnt/project-files/USBTV-entrega con SHA-256 por parte.
 - .github/workflows/release.yml crea el Release al empujar la etiqueta vX.Y.Z, verifica el SHA-256 y no reemplaza un release existente.
+
+## 2026-12-04: línea base LB-2026-12-04 (enmienda constitucional E01)
+- Hecho: el USBTV_MASTER_DIRECTIVE.md de 100 secciones citado por la enmienda no existe en el Mac, en el repo ni en el proyecto (evidence/governance/busqueda-directiva-original.md).
+- Decisión: USBTV_MASTER_DIRECTIVE.md se genera desde el texto literal de las 15 directivas del propietario (governance/fuentes/) con `governance/build_directive.py`. Las cláusulas que la enmienda cambia se anotan entre ⟦ ⟧ en lugar de borrarse, para conservar la trazabilidad (E01§3) sin dejar instrucciones contradictorias vigentes (R061).
+- Decisión: R001-R050 quedan "Bloqueado con evidencia" hasta tener el original; no se reconstruyen de memoria.
+- Decisión: en la copia pública se reemplaza la ruta local del propietario por un marcador; la copia del Mac conserva el texto completo.
+- La auditoría `scripts/audit_governance.py` corre en CI (`.github/workflows/gobernanza.yml`). PENDIENTE y NO_VERIFICABLE no rompen el CI; FALLA sí.

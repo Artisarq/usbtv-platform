@@ -1,0 +1,83 @@
+INTEGRACIÓN PERMANENTE DE AVOID-AI-DESIGN
+Incorpora la siguiente habilidad al proyecto USBTV:
+https://github.com/funboy322/avoid-ai-design
+Objetivo
+Establecer un estándar obligatorio de calidad visual profesional para todas las interfaces gráficas desarrolladas dentro del ecosistema USBTV.
+Implementación
+
+1. Descarga e inspecciona el repositorio original.
+2. Revisa su código e instrucciones antes de ejecutar scripts.
+3. Instala la habilidad avoid-ai-design.
+4. Verifica que Claude pueda reconocerla y utilizarla.
+5. Conserva una copia dentro del directorio maestro:
+
+`[carpeta maestra USBTV del propietario]/.claude/skills/avoid-ai-design`
+
+6. Comprueba los requisitos técnicos.
+7. Ejecuta las pruebas originales del repositorio.
+8. Configura la auditoría automática de modificaciones cuando el entorno lo permita.
+9. Integra el escáner de diseño en GitHub Actions.
+10. Documenta la configuración y los resultados.
+
+Aplicación al ecosistema USBTV
+Utiliza la habilidad en:
+
+* Portal USBTV.win.
+* Interfaces USBTV OS.
+* Launcher de televisión.
+* USB Creator.
+* Paneles administrativos.
+* Firmware Manager.
+* Channel Guardian.
+* Selector de canales IPTV.
+* Buscador de compatibilidad.
+* Interfaces de descarga e instalación.
+* Interfaces de los agentes autónomos.
+
+Identidad visual propia
+Construye un sistema visual inspirado en la naturaleza tecnológica del producto: televisores, electrónica, sistemas embebidos, señales audiovisuales, interfaces multimedia y recuperación tecnológica.
+Evita adoptar una estética genérica simplemente porque sea considerada moderna.
+Genera un archivo DESIGN.md que establezca:
+
+* Identidad del producto.
+* Paleta cromática.
+* Sistema tipográfico.
+* Jerarquía visual.
+* Espaciado.
+* Composición.
+* Iconografía.
+* Componentes.
+* Animaciones.
+* Accesibilidad.
+* Diseño adaptable.
+* Navegación mediante control remoto.
+* Estados de interacción.
+
+Todas las interfaces deberán respetar este sistema de diseño.
+Adapta las recomendaciones de la habilidad a las limitaciones de memoria, procesamiento y resolución de los televisores antiguos.
+Auditoría obligatoria
+Antes de considerar finalizada cualquier interfaz:
+
+1. Ejecuta el escáner de diseño.
+2. Analiza los resultados.
+3. Renderiza la interfaz.
+4. Evalúa capturas reales.
+5. Corrige los problemas detectados.
+6. Ejecuta pruebas funcionales.
+7. Verifica accesibilidad.
+8. Verifica consistencia visual.
+9. Ejecuta nuevamente la auditoría.
+10. Conserva las evidencias.
+
+No elimines funcionalidades existentes para conseguir una mejor evaluación visual.
+No modifiques procesos de negocio, API, seguridad, autenticación ni flujos de datos como consecuencia de una auditoría visual.
+Automatización
+Integra la habilidad dentro del ciclo de desarrollo continuo.
+Las nuevas interfaces y modificaciones deberán pasar por una auditoría visual antes de su publicación productiva.
+Los hallazgos críticos deberán corregirse o justificarse técnicamente.
+No permitas que una modificación visual introduzca regresiones funcionales.
+Persistencia
+Conserva la habilidad, configuraciones, informes, capturas, pruebas y documentación dentro del directorio maestro USBTV.
+Costo adicional autorizado: cero.
+No respondas únicamente confirmando la instalación.
+Ejecuta las operaciones, verifica el funcionamiento y presenta evidencias reales de la integración.

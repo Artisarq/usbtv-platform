@@ -1,0 +1,739 @@
+DIRECTRIZ DE FORTALECIMIENTO TECNOLÓGICO — USBTV.win
+
+1. Objetivo fundamental e inalterable
+
+El objetivo principal de USBTV es desarrollar una tecnología que permita transformar un televisor LCD o LED antiguo, originalmente no Smart TV, en un Smart TV basado en Android, utilizando exclusivamente un pendrive USB convencional conectado directamente al puerto USB del televisor.
+
+La experiencia final que se busca conseguir es:
+
+1. El usuario ingresa a USBTV.win.
+2. Selecciona su marca y modelo de televisor.
+3. Descarga USBTV OS.
+4. Prepara un pendrive USB mediante USBTV Installer.
+5. Conecta el pendrive directamente al televisor.
+6. El televisor inicia USBTV OS mediante un mecanismo de ejecución compatible.
+7. El usuario accede a una interfaz Smart TV basada en Android.
+8. Puede navegar mediante su control remoto, reproducir contenido multimedia, acceder a televisión por Internet y utilizar las funcionalidades inteligentes soportadas por su hardware.
+
+El objetivo es alcanzar la mayor compatibilidad posible, incluyendo televisores con interfaces USB desde la versión 1.0 en adelante.
+
+La compatibilidad universal constituye el objetivo de investigación y desarrollo, no una condición que pueda declararse cumplida sin evidencia.
+
+2. Continuidad de todos los desarrollos existentes
+
+No suspender, eliminar, reemplazar ni abandonar ninguno de los componentes actualmente desarrollados.
+
+Mantener y fortalecer en paralelo:
+
+* Sitio promocional USBTV.win.
+* Diseño de interfaces web.
+* Aplicaciones Samsung Tizen.
+* Aplicaciones LG webOS.
+* Investigación y registro de nuevos televisores.
+* USBTV Core.
+* USBTV Guardian.
+* USBTV Installer.
+* Mejoras visuales.
+* Indicadores de avance.
+* Documentación comercial.
+* Documentación técnica.
+* Sistema de actualizaciones.
+* Infraestructura de distribución.
+* Investigación de arquitecturas.
+* Pruebas automatizadas.
+* Pruebas de emulación.
+* Desarrollo de USBTV OS.
+
+Todos estos componentes forman parte de un mismo ecosistema tecnológico y deben continuar evolucionando.
+
+La instrucción no consiste en suspender funcionalidades secundarias, sino en fortalecer el desarrollo del componente central y asegurar que todos los demás contribuyan al objetivo final.
+
+3. Principio de innovación tecnológica
+
+La existencia de limitaciones técnicas no debe convertirse automáticamente en una justificación para abandonar el objetivo.
+
+Ya conocemos que un puerto USB no garantiza que un televisor pueda ejecutar código externo o iniciar Android.
+
+Precisamente esa limitación constituye el problema de ingeniería que USBTV debe investigar y resolver donde sea técnicamente posible.
+
+No necesito que reiteres constantemente las limitaciones conocidas. Necesito que investigues, diseñes, implementes y pruebes alternativas para superarlas.
+
+Cada limitación identificada debe convertirse en una línea de investigación que contemple:
+
+* Causa técnica.
+* Componentes involucrados.
+* Restricciones de hardware.
+* Restricciones de firmware.
+* Alternativas tecnológicas.
+* Prototipos experimentales.
+* Pruebas de funcionamiento.
+* Resultados verificables.
+* Posibilidades de reutilización en otros modelos.
+
+No inventar soluciones ni declarar compatibilidades inexistentes.
+
+4. Arquitectura integral del producto
+
+Consolidar USBTV como un ecosistema compuesto por los siguientes módulos:
+
+USBTV OS
+
+Sistema operativo personalizado basado en Android AOSP, optimizado para televisores antiguos y hardware de recursos limitados.
+
+USBTV Boot
+
+Componente encargado de gestionar los mecanismos de arranque externo disponibles y autorizados para cada familia de televisores.
+
+USBTV Core
+
+Motor de identificación, clasificación, adaptación y compatibilidad de hardware.
+
+Debe evolucionar más allá de una base de datos informativa, incorporando perfiles técnicos utilizables por el instalador y el sistema operativo.
+
+USBTV Installer
+
+Herramienta encargada de preparar automáticamente el pendrive USB con los componentes necesarios para el televisor seleccionado.
+
+USBTV Guardian
+
+Sistema autónomo de descubrimiento, verificación, clasificación y mantenimiento de canales de televisión autorizados.
+
+USBTV Update
+
+Sistema de distribución, validación, firma y actualización de componentes.
+
+USBTV Research
+
+Motor permanente de investigación tecnológica, identificación de nuevas arquitecturas y ampliación de compatibilidad.
+
+USBTV.win
+
+Plataforma central de promoción, distribución, documentación, compatibilidad, descargas, soporte y transparencia tecnológica.
+
+USBTV Apps
+
+Aplicaciones complementarias para Samsung Tizen, LG webOS, Android TV y otras plataformas compatibles.
+
+Estas aplicaciones deben mantenerse como parte del ecosistema, pero no deben confundirse con la transformación de un televisor convencional en Smart TV.
+
+5. Desarrollo real de USBTV OS
+
+Construir una distribución personalizada basada en Android AOSP.
+
+Investigar y seleccionar las versiones de Android que puedan adaptarse a diferentes generaciones de hardware.
+
+Desarrollar e integrar:
+
+* Kernel.
+* Boot image.
+* Ramdisk.
+* Sistema de archivos raíz.
+* Servicios esenciales de Android.
+* Bibliotecas.
+* Capa de abstracción de hardware.
+* Controladores gráficos.
+* Controladores USB.
+* Gestión de memoria.
+* Gestión de audio.
+* Reproducción multimedia.
+* Conectividad de red.
+* Interfaz gráfica optimizada para televisión.
+* Navegación mediante control remoto.
+* Motor IPTV.
+* Sistema de diagnóstico.
+* Sistema de actualizaciones.
+* Mecanismos de recuperación.
+
+Investigar la posibilidad de construir diferentes ediciones de USBTV OS según los recursos disponibles.
+
+USBTV OS Nano
+
+Edición experimental para televisores con capacidades de procesamiento, almacenamiento y memoria extremadamente limitadas.
+
+USBTV OS Lite
+
+Edición reducida basada en Android, orientada a televisores antiguos con recursos moderados.
+
+USBTV OS Standard
+
+Edición con funcionalidades Smart TV más completas para hardware compatible.
+
+Estas ediciones constituyen líneas de desarrollo propuestas. Su existencia y viabilidad deberán acreditarse mediante compilaciones y pruebas reales.
+
+No entregar una APK, una interfaz HTML o un conjunto de scripts como sustituto de un sistema operativo Android.
+
+6. Desarrollo del mecanismo de arranque
+
+Investigar exhaustivamente cómo conseguir que el procesador original del televisor pueda ejecutar USBTV OS desde un pendrive convencional.
+
+Analizar:
+
+* BootROM.
+* Bootloaders.
+* Inicialización del procesador.
+* Inicialización de memoria.
+* Inicialización USB.
+* Firmware original.
+* Sistemas de archivos.
+* Particiones.
+* Mecanismos de actualización.
+* Modos de recuperación.
+* Interfaces de diagnóstico autorizadas.
+* Capacidades de ejecución externa.
+* Controladores disponibles.
+
+Desarrollar mecanismos de arranque específicos para cada familia de hardware que disponga de una vía viable y autorizada.
+
+Priorizar soluciones que:
+
+* No requieran abrir el televisor.
+* No requieran modificaciones electrónicas.
+* No requieran soldaduras.
+* No requieran dispositivos HDMI.
+* No requieran procesadores externos.
+* No modifiquen permanentemente el firmware original.
+* Permitan recuperar el funcionamiento original.
+* Permitan retirar el pendrive y volver al estado anterior cuando la arquitectura lo permita.
+
+No realizar modificaciones irreversibles ni desactivar mecanismos de seguridad sin autorización específica y procedimientos de recuperación comprobados.
+
+7. Pendrive inteligente y adaptable
+
+Investigar la posibilidad de desarrollar un pendrive que contenga múltiples perfiles de compatibilidad.
+
+El objetivo es que USBTV Installer pueda preparar una unidad USB que incluya, según corresponda:
+
+* Perfiles de fabricantes.
+* Perfiles de procesadores.
+* Diferentes kernels.
+* Controladores.
+* Configuraciones de memoria.
+* Mecanismos de arranque.
+* Imágenes Android.
+* Herramientas de diagnóstico.
+* Archivos de recuperación.
+
+Investigar mecanismos que permitan seleccionar automáticamente el perfil correspondiente una vez que exista una vía de ejecución en el televisor.
+
+Cuando la detección automática no sea técnicamente posible, USBTV Installer deberá preparar previamente el pendrive utilizando la marca, modelo y versión de hardware seleccionados por el usuario.
+
+La complejidad tecnológica debe quedar encapsulada dentro de USBTV, evitando que el usuario final necesite conocimientos de programación, Linux, Android o sistemas embebidos.
+
+8. Compatibilidad con USB 1.0 y superiores
+
+Mantener como objetivo de investigación la compatibilidad con:
+
+* USB 1.0.
+* USB 1.1.
+* USB 2.0.
+* USB 3.0.
+* Versiones posteriores.
+
+Investigar mecanismos de optimización relacionados con:
+
+* Compresión del sistema operativo.
+* Lectura secuencial.
+* Carga bajo demanda.
+* Inicialización progresiva.
+* Caché adaptativa.
+* Almacenamiento temporal en RAM.
+* Sistemas de archivos de solo lectura.
+* Reducción de procesos.
+* Eliminación de servicios innecesarios.
+* Optimización del consumo de memoria.
+* Reducción de escrituras.
+* Reproducción multimedia optimizada.
+
+Determinar experimentalmente los límites de cada interfaz.
+
+No descartar una interfaz exclusivamente por su antigüedad.
+
+Tampoco asumir que optimizar la transferencia USB resolverá por sí solo las restricciones de arranque, procesamiento o memoria.
+
+9. Investigación de fabricantes y arquitecturas
+
+Ampliar continuamente la investigación sobre televisores de diferentes generaciones.
+
+Considerar fabricantes como:
+
+* Samsung.
+* LG.
+* Sony.
+* Panasonic.
+* Philips.
+* Toshiba.
+* Sharp.
+* TCL.
+* Hisense.
+* AOC.
+* JVC.
+* Hitachi.
+* Sanyo.
+* Otros fabricantes identificados.
+
+Investigar arquitecturas y familias de procesadores, incluyendo ARM, MIPS, x86, PowerPC y otras que cuenten con evidencia de utilización en televisores.
+
+Analizar fabricantes de SoC como MediaTek, MStar, Broadcom, Realtek, Novatek y otros identificados durante la investigación.
+
+No limitar la investigación a televisores fabricados desde 2010.
+
+Incluir generaciones anteriores cuando dispongan de USB y existan antecedentes técnicos suficientes.
+
+Agrupar los televisores por familias de hardware para maximizar la reutilización de controladores, kernels, perfiles y mecanismos de arranque.
+
+10. Fortalecimiento de USBTV Core
+
+Transformar USBTV Core en un motor tecnológico de compatibilidad.
+
+Cada perfil deberá incorporar, cuando exista información verificable:
+
+* Marca.
+* Modelo.
+* Año.
+* Placa principal.
+* Procesador.
+* Arquitectura.
+* Memoria RAM.
+* Memoria flash.
+* Firmware.
+* Bootloader.
+* Controlador USB.
+* Subsistema gráfico.
+* Sistema de audio.
+* Conectividad.
+* Mecanismos de arranque.
+* Kernel compatible.
+* Controladores disponibles.
+* Imagen USBTV OS correspondiente.
+* Procedimiento de instalación.
+* Procedimiento de recuperación.
+* Nivel de validación.
+* Evidencia técnica.
+
+No limitarse a incrementar la cantidad de registros.
+
+Cada registro debe contribuir a identificar oportunidades reales de adaptación tecnológica.
+
+Mantener diferenciados los modelos investigados, los modelos parcialmente identificados y los modelos físicamente verificados.
+
+11. Auditoría de las pruebas existentes
+
+Se ha informado que existe un programa nativo compilado para cero arquitecturas y probado mediante QEMU para cuatro arquitecturas.
+
+Revisar esta información y determinar exactamente qué se ejecutó.
+
+Registrar:
+
+* Código fuente.
+* Compilador.
+* Arquitectura.
+* Binario utilizado.
+* Formato del ejecutable.
+* Comando de compilación.
+* Comando de ejecución.
+* Configuración de QEMU.
+* Resultado observado.
+* Ubicación del archivo.
+* SHA-256.
+
+Corregir los indicadores si corresponden a pruebas realizadas con binarios externos, componentes de referencia o artefactos que no fueron compilados por USBTV.
+
+Las pruebas de emulación son válidas como parte del desarrollo, pero no deben presentarse como pruebas físicas de televisores.
+
+12. Prototipos progresivos
+
+Desarrollar y validar progresivamente los siguientes hitos:
+
+Hito 1 — Ejecución nativa
+
+Compilar y ejecutar un programa propio para una arquitectura identificada.
+
+Hito 2 — Arranque externo
+
+Demostrar una vía de ejecución desde USB en una plataforma compatible.
+
+Hito 3 — Kernel mínimo
+
+Arrancar un kernel adaptado.
+
+Hito 4 — Sistema mínimo
+
+Inicializar el sistema de archivos y ejecutar procesos básicos.
+
+Hito 5 — Salida gráfica
+
+Mostrar contenido generado por el sistema operativo.
+
+Hito 6 — Interacción
+
+Recibir instrucciones mediante el control remoto u otro mecanismo compatible.
+
+Hito 7 — Android
+
+Inicializar los componentes esenciales de Android AOSP.
+
+Hito 8 — Smart TV
+
+Ejecutar la interfaz inteligente, reproducir contenido multimedia y utilizar las capacidades de conectividad disponibles.
+
+Hito 9 — Instalación reproducible
+
+Permitir que USBTV Installer prepare un pendrive funcional para un modelo compatible.
+
+Hito 10 — Distribución
+
+Integrar la imagen, documentación, actualizaciones y descargas en USBTV.win.
+
+Estos hitos no deben detener la evolución paralela de los demás componentes.
+
+13. Televisor piloto y ampliación de pruebas
+
+Mantener el Samsung UN28F4000AG de 2013 como televisor piloto.
+
+Investigar exhaustivamente sus características y posibilidades de ejecución externa.
+
+Si se demuestra que este modelo carece de una vía viable de arranque, conservar su investigación y continuar simultáneamente con otros televisores antiguos no Smart.
+
+No permitir que las restricciones de un único modelo determinen el abandono de todo el proyecto.
+
+Identificar candidatos adicionales que presenten mejores condiciones técnicas para realizar las primeras pruebas físicas.
+
+No declarar incompatible un modelo únicamente porque no existe información suficiente.
+
+Diferenciar entre incompatibilidad demostrada y compatibilidad todavía desconocida.
+
+14. Fortalecimiento de USBTV Guardian
+
+Continuar desarrollando USBTV Guardian.
+
+Automatizar:
+
+* Descubrimiento de canales.
+* Identificación de fuentes oficiales.
+* Verificación de disponibilidad.
+* Decodificación real de video.
+* Verificación de audio.
+* Validación de listas M3U y M3U8.
+* Detección de enlaces caídos.
+* Detección de duplicados.
+* Clasificación por país y categoría.
+* Identificación de contenido protegido.
+* Verificación de autorización de distribución.
+* Actualización de listas.
+* Registro histórico.
+* Publicación autorizada de resultados.
+
+Eliminar la dependencia directa de m3u.cl desde las aplicaciones.
+
+USBTV OS y las aplicaciones complementarias deberán consultar las listas administradas por USBTV.win.
+
+No publicar canales ficticios ni transmisiones cuya distribución no esté autorizada.
+
+Mantener una ejecución automatizada utilizando recursos gratuitos y disponibles.
+
+15. Fortalecimiento de USBTV Installer
+
+Continuar evolucionando el instalador existente.
+
+Desarrollar progresivamente una interfaz gráfica que permita:
+
+* Seleccionar fabricante.
+* Seleccionar modelo.
+* Identificar el perfil de hardware.
+* Consultar compatibilidad.
+* Seleccionar la versión correspondiente de USBTV OS.
+* Descargar archivos.
+* Verificar firmas y hashes.
+* Detectar pendrives.
+* Preparar el almacenamiento.
+* Copiar o escribir imágenes.
+* Verificar el contenido.
+* Generar instrucciones personalizadas.
+* Ejecutar diagnósticos.
+* Proporcionar procedimientos de recuperación.
+
+Proteger los discos internos del computador.
+
+Solicitar confirmación explícita antes de realizar operaciones de formateo.
+
+No presentar imágenes experimentales como instaladores funcionales para televisores no verificados.
+
+16. Continuidad y fortalecimiento del sitio USBTV.win
+
+Mantener el sitio promocional en desarrollo permanente.
+
+Actualizar su diseño, funcionalidades, experiencia de usuario y documentación conforme avance el proyecto.
+
+El sitio debe incluir:
+
+* Inicio.
+* Descargas.
+* Compatibilidad.
+* Guías.
+* Privacidad.
+* Estado del desarrollo.
+* Historial de versiones.
+* Indicadores tecnológicos.
+* Documentación técnica.
+* Preguntas frecuentes.
+* Información sobre sostenibilidad.
+* Información sobre reutilización de televisores.
+* Resultados de investigación.
+* Listas de canales verificadas.
+* Información de actualizaciones.
+
+Mantener una identidad visual profesional, moderna y tecnológica.
+
+El mensaje principal debe comunicar la visión del proyecto:
+
+Tu televisor merece una segunda vida.
+
+Un USB. Una nueva experiencia Smart TV.
+
+Presentar las funcionalidades futuras como objetivos de desarrollo y las funcionalidades existentes como resultados comprobados.
+
+No suspender las mejoras del sitio mientras se desarrolla USBTV OS.
+
+Preparar y verificar el despliegue en Cloudflare Pages sin generar costos.
+
+La publicación productiva y los cambios de DNS deberán realizarse cuando exista la autorización correspondiente.
+
+17. Continuidad de Tizen, webOS y otras aplicaciones
+
+Mantener y fortalecer las aplicaciones existentes para:
+
+* Samsung Tizen.
+* LG webOS.
+* Android TV.
+* Otras plataformas compatibles.
+
+Integrarlas con:
+
+* USBTV Guardian.
+* USBTV Update.
+* USBTV Core.
+* USBTV.win.
+* Interfaz gráfica común.
+* Motor multimedia.
+* Configuraciones de usuario.
+
+Estas aplicaciones deben contribuir al desarrollo de componentes reutilizables para USBTV OS.
+
+No contabilizar su funcionamiento como evidencia de que un televisor originalmente no Smart ha sido transformado mediante USB.
+
+18. Sistema de actualizaciones
+
+Implementar completamente USBTV Update.
+
+Incorporar:
+
+* Manifiestos de versiones.
+* SHA-256.
+* Firmas criptográficas.
+* Validación de autenticidad.
+* Compatibilidad por arquitectura.
+* Compatibilidad por modelo.
+* Descargas verificadas.
+* Recuperación de versiones anteriores.
+* Prevención de actualizaciones incompatibles.
+* Registro de cambios.
+
+Utilizar claves de laboratorio para completar las pruebas sin detener el desarrollo.
+
+Las claves productivas deberán administrarse de forma segura y con la autorización correspondiente.
+
+No generar hashes de archivos inexistentes.
+
+19. Artefactos físicos obligatorios
+
+Cada compilación deberá producir los archivos reales que correspondan a su arquitectura.
+
+Considerar:
+
+* usbtv-boot.bin
+* boot.img
+* kernel.img
+* system.img
+* rootfs.img
+* usbtv-os.img
+* usbtv-os.img.zst
+* manifest.json
+* updates.json
+* Archivos SHA-256.
+* Registros de compilación.
+* Registros de ejecución.
+* Perfiles de hardware.
+* Paquetes de distribución.
+
+Verificar la existencia, integridad, tamaño y contenido de cada archivo.
+
+No entregar referencias a archivos que no existen.
+
+No utilizar archivos vacíos o marcadores de posición para simular entregables.
+
+20. Persistencia del proyecto
+
+Todo lo desarrollado deberá quedar almacenado en:
+
+[carpeta maestra USBTV del propietario]
+
+Mantener organizados:
+
+* Código fuente.
+* Compilaciones.
+* Imágenes.
+* Versiones.
+* Investigación.
+* Perfiles de hardware.
+* Herramientas.
+* Aplicaciones.
+* Sitio web.
+* Documentación.
+* Registros.
+* Pruebas.
+* Evidencias.
+* Respaldos.
+* Entregables.
+
+No eliminar avances existentes.
+
+No dejar archivos importantes exclusivamente en carpetas temporales.
+
+Verificar que los entregables estén físicamente disponibles antes de informar su existencia.
+
+21. Desarrollo autónomo y paralelo
+
+Organizar el proyecto en líneas de trabajo simultáneas:
+
+* Investigación de hardware.
+* Desarrollo de USBTV Boot.
+* Desarrollo de Android AOSP.
+* Desarrollo de USBTV Core.
+* Desarrollo del instalador.
+* Desarrollo del Guardian.
+* Desarrollo de aplicaciones.
+* Desarrollo del sitio web.
+* Seguridad y actualizaciones.
+* Pruebas e integración.
+* Documentación técnica y comercial.
+
+Cuando una línea de trabajo encuentre una limitación, continuar con las demás.
+
+No paralizar todo el proyecto por una dependencia aislada.
+
+No solicitar autorización para decisiones técnicas ordinarias que puedan resolverse utilizando los recursos disponibles.
+
+No afirmar que existen agentes trabajando en segundo plano cuando no exista infraestructura real que permita dicha ejecución.
+
+22. Gestión de tareas pendientes
+
+No dejar pendientes artificiales.
+
+Si una tarea puede resolverse utilizando los recursos y permisos disponibles, implementarla inmediatamente.
+
+Si una compilación falla, investigar y corregir.
+
+Si una dependencia no está disponible, buscar alternativas gratuitas.
+
+Si un modelo presenta restricciones, investigar otros modelos.
+
+Si una integración falla, identificar la causa y resolverla.
+
+Si una tarea requiere intervención física o autorización externa, preparar previamente todos los componentes necesarios para reducir al mínimo la intervención del propietario.
+
+Solo mantener pendientes cuando exista un impedimento real y demostrado.
+
+Registrar el impedimento, la evidencia, las alternativas investigadas y la acción mínima necesaria para resolverlo.
+
+23. Indicadores de avance
+
+Mantener todos los indicadores existentes y fortalecerlos.
+
+Incorporar indicadores específicos para:
+
+* Fabricantes investigados.
+* Modelos investigados.
+* Familias de hardware identificadas.
+* Arquitecturas compiladas.
+* Binarios ejecutados.
+* Kernels arrancados.
+* Imágenes Android generadas.
+* Mecanismos de arranque identificados.
+* Mecanismos de arranque verificados.
+* Televisores probados físicamente.
+* Televisores no Smart transformados.
+* Aplicaciones funcionales.
+* Canales autorizados y verificados.
+* Descargas disponibles.
+* Pruebas automatizadas.
+* Integraciones verificadas.
+* Versiones publicadas.
+
+Diferenciar claramente los indicadores de desarrollo, emulación, hardware real y funcionamiento integral.
+
+No generar porcentajes globales de cumplimiento sin una metodología verificable.
+
+24. Restricción económica absoluta
+
+Todo el proyecto debe continuar desarrollándose sin generar costos adicionales para el propietario.
+
+Utilizar:
+
+* Software libre.
+* Herramientas de código abierto.
+* Infraestructura gratuita.
+* Compilaciones locales.
+* Emulación gratuita.
+* Repositorios públicos.
+* Servicios gratuitos dentro de sus límites.
+
+No contratar servicios de pago, APIs comerciales ni infraestructura con facturación automática.
+
+No cambiar unilateralmente esta condición.
+
+25. Criterio de éxito del producto
+
+El objetivo principal se considerará demostrado inicialmente cuando exista evidencia reproducible de que:
+
+1. Un televisor antiguo originalmente no Smart dispone de un puerto USB.
+2. USBTV Installer prepara un pendrive convencional.
+3. El pendrive se conecta directamente al televisor.
+4. El procesador original del televisor ejecuta USBTV OS.
+5. USBTV OS inicia un entorno basado en Android.
+6. La interfaz gráfica funciona.
+7. El usuario puede interactuar con el sistema.
+8. El televisor puede reproducir contenido multimedia.
+9. La conectividad funciona cuando el hardware la permite.
+10. Existe un procedimiento seguro de recuperación.
+
+La validación de un primer modelo constituye el primer éxito tecnológico, no una certificación universal.
+
+Posteriormente, ampliar progresivamente la compatibilidad a otras familias de televisores.
+
+26. Mandato final
+
+No suspendas ningún desarrollo existente.
+
+No elimines funcionalidades.
+
+No reduzcas el alcance del ecosistema.
+
+No reemplaces el objetivo por dispositivos HDMI, Raspberry Pi, Chromecast, TV Box o pendrives que incorporen un computador independiente.
+
+No conviertas USBTV exclusivamente en una aplicación IPTV.
+
+No conviertas USBTV exclusivamente en un sitio promocional.
+
+No conviertas USBTV exclusivamente en una base de datos de compatibilidad.
+
+Fortalece todos los componentes existentes y asegúrate de que converjan hacia el objetivo tecnológico principal.
+
+Continúa investigando, desarrollando, compilando, integrando, probando y corrigiendo.
+
+No entregues únicamente nuevos planes de trabajo.
+
+Entrega implementaciones, archivos reales, pruebas y evidencia verificable.
+
+El objetivo de USBTV es conseguir que una persona pueda tomar un pendrive USB convencional, conectarlo directamente a su antiguo televisor LCD y transformarlo en un Smart TV basado en Android, aprovechando el hardware original del televisor siempre que sea técnicamente viable.
+
+USBTV.win — Un USB. Una segunda vida para tu televisor.

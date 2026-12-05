@@ -1,0 +1,132 @@
+{
+ "descripcion": "Directivas textuales del propietario en el proyecto SMARTV_FREE, copiadas literalmente desde el chat. Fuente de USBTV_MASTER_DIRECTIVE.md.",
+ "directivas": [
+  {
+   "id": "D01",
+   "fecha_utc": "2026-11-26T21:39Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr578G4psL7SXwLoFayxcmep",
+   "titulo": "Prompt — Desarrollo del sitio promocional USBTV.win",
+   "archivo": "governance/fuentes/D01.txt",
+   "redaccion": null
+  },
+  {
+   "id": "D02",
+   "fecha_utc": "2026-11-27T14:28Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr4FEVry9Yj3WNMQvXdwaUPp",
+   "titulo": "Prompt maestro — USBTV.win",
+   "archivo": "governance/fuentes/D02.txt",
+   "redaccion": null
+  },
+  {
+   "id": "D03",
+   "fecha_utc": "2026-11-28T12:37Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr3pna6fHhEKcina6Q3dhmD3",
+   "titulo": "USBTV OS — Orden de continuidad, corrección y ejecución autónoma integral",
+   "archivo": "governance/fuentes/D03.txt",
+   "redaccion": null
+  },
+  {
+   "id": "D04",
+   "fecha_utc": "2026-11-28T12:40Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr9dNxMtGkWe8hwiTDpEoL2M",
+   "titulo": "Permisos administrativos explícitos",
+   "archivo": "governance/fuentes/D04.txt",
+   "redaccion": null
+  },
+  {
+   "id": "D05",
+   "fecha_utc": "2026-11-28T12:41Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrXiR2QyzS4CsX9f7uf43DZL",
+   "titulo": "Protocolo obligatorio de autonomía, accesos y continuidad operacional",
+   "archivo": "governance/fuentes/D05.txt",
+   "redaccion": null
+  },
+  {
+   "id": "D06",
+   "fecha_utc": "2026-11-28T12:43Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrXS9KwWFwNsbroLL745PPnt",
+   "titulo": "Autorización para configurar el entorno de ejecución",
+   "archivo": "governance/fuentes/D06.txt",
+   "redaccion": null
+  },
+  {
+   "id": "D07",
+   "fecha_utc": "2026-11-28T12:46Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr8TQBGrPUK6YRpQCBrFgY2R",
+   "titulo": "Orden de corrección, reconciliación y ejecución productiva",
+   "archivo": "governance/fuentes/D07.txt",
+   "redaccion": null
+  },
+  {
+   "id": "D08",
+   "fecha_utc": "2026-11-28T12:48Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrCGMFggAZDfeNRqXWDeVrN7",
+   "titulo": "Orden de corrección — persistencia, recuperación y continuidad",
+   "archivo": "governance/fuentes/D08.txt",
+   "redaccion": null
+  },
+  {
+   "id": "D09",
+   "fecha_utc": "2026-11-28T13:23Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrEHxC9V7RFqXjAdyp5Zpdcs",
+   "titulo": "Estructura local",
+   "archivo": "governance/fuentes/D09.txt",
+   "redaccion": null
+  },
+  {
+   "id": "D10",
+   "fecha_utc": "2026-11-28T13:39Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrJRq2YiBNzuwK57JRHeWFzA",
+   "titulo": "Integración permanente de avoid-ai-design",
+   "archivo": "governance/fuentes/D10.txt",
+   "redaccion": "ruta local del propietario reemplazada por un marcador"
+  },
+  {
+   "id": "D11",
+   "fecha_utc": "2026-11-30T13:41Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr3nupgqKLkkkDbsHz6uGgqn",
+   "titulo": "Directriz de fortalecimiento tecnológico",
+   "archivo": "governance/fuentes/D11.txt",
+   "redaccion": "ruta local del propietario reemplazada por un marcador"
+  },
+  {
+   "id": "D12",
+   "fecha_utc": "2026-12-03T00:15Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrR96unpZyxkqXZhqn2xroem",
+   "titulo": "Mandato de entrega de producto — USBTV OS 0.4.1",
+   "archivo": "governance/fuentes/D12.txt",
+   "redaccion": "ruta local del propietario reemplazada por un marcador"
+  },
+  {
+   "id": "D13",
+   "fecha_utc": "2026-12-03T00:39Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr1NWWUE6S1sLaG5UWe32NcT",
+   "titulo": "Portal de bienvenida, identidad digital e integración funcional",
+   "archivo": "governance/fuentes/D13.txt",
+   "redaccion": "ruta local del propietario reemplazada por un marcador"
+  },
+  {
+   "id": "D14",
+   "fecha_utc": "2026-12-03T00:40Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr9i4i7QYZfsdV58VoMG1Vds",
+   "titulo": "Cambio de smarTV.usbtv.win a app.usbtv.win",
+   "archivo": "governance/fuentes/D14.txt",
+   "redaccion": null
+  },
+  {
+   "id": "E01",
+   "fecha_utc": "2026-12-04T02:59Z",
+   "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qr1E2Qx3qTohjWh5SrY8XiRH",
+   "titulo": "Enmienda constitucional de cumplimiento obligatorio y autonomía de ejecución",
+   "archivo": "governance/fuentes/E01.txt",
+   "redaccion": null,
+   "reenvios": [
+    {
+     "fecha_utc": "2026-12-05T03:51:07Z",
+     "mensaje": "cmsg_01TFCoqdSSy3jW1PcswAP6qrCkdJsJXHTknQVLNUktQp6N",
+     "resultado": "texto idéntico a E01 (19 550 caracteres, mismas 20 secciones); no hay cambios que incorporar"
+    }
+   ]
+  }
+ ]
+}

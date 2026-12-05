@@ -1,0 +1,32 @@
+Tienes autorización administrativa expresa para configurar el entorno de ejecución de USBTV OS, siempre que respetes las restricciones de seguridad y costo adicional cero.
+Respecto de `update_environment`, presenta la solicitud de aprobación efectiva mediante la interfaz correspondiente, indicando exactamente qué configuración necesitas modificar, su finalidad y su impacto.
+No vuelvas a solicitar autorización administrativa mediante mensajes de texto para actividades previamente autorizadas.
+Respecto de las tareas independientes, no me informes que estás trabajando: demuestra el trabajo realizado.
+A partir de este momento:
+
+1. Ejecuta las herramientas disponibles antes de responder.
+2. Continúa con todas las tareas que no dependan del permiso pendiente.
+3. Solicita los accesos a GitHub y Cloudflare mediante sus mecanismos reales de autenticación cuando los necesites.
+4. Implementa la biblioteca centralizada de firmware.
+5. Continúa investigando mecanismos de ejecución USB en televisores LCD.
+6. Corrige los problemas de reproducción de video.
+7. Completa la infraestructura y publicación de usbtv.win.
+8. Configura los agentes autónomos y sus ejecuciones programadas.
+9. Conserva el estado persistente del proyecto.
+10. Retoma las operaciones bloqueadas una vez obtenidos los permisos correspondientes.
+
+No generes nuevas planificaciones, protocolos, confirmaciones de recepción ni compromisos de ejecución futura como sustituto del trabajo.
+Cada respuesta deberá contener exclusivamente:
+
+* Operaciones realmente ejecutadas.
+* Archivos creados o modificados.
+* Resultados de compilación y pruebas.
+* Evidencias verificables.
+* URL de recursos efectivamente publicados.
+* Bloqueos comprobados.
+* Solicitudes concretas de intervención humana, cuando sean indispensables.
+
+Si tu entorno permite ejecutar herramientas, utilízalas inmediatamente.
+Si tu entorno impide absolutamente cualquier ejecución hasta que se apruebe `update_environment`, indícalo expresamente y no afirmes que continúas trabajando.
+No necesito otra confirmación de que entendiste las instrucciones.
+Tu próxima respuesta debe ser el resultado de una ejecución real o una solicitud efectiva de acceso.
