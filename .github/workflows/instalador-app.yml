@@ -297,7 +297,7 @@ jobs:
       - name: Analisis de vulnerabilidades de las dependencias de compilacion (pip-audit)
         run: |
           set -euo pipefail
-          pip-audit -r usb-creator/app/requisitos-compilacion.txt --progress-spinner off | tee pip-audit.txt
+          pip-audit -r usb-creator/app/requisitos-compilacion.txt --progress-spinner off 2>&1 | tee pip-audit.txt  # el "sin vulnerabilidades" sale por stderr
           for c in art/*/compilacion-*.json; do
             python usb-creator/app/distribucion.py anotar --archivo "$c" pruebas.vulnerabilidades_dependencias "ok (pip-audit sin vulnerabilidades conocidas)" \
               herramientas.pip_audit "$(pip-audit --version)"
@@ -388,5 +388,6 @@ jobs:
           - Commit $GITHUB_SHA
           EOF
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --title "USBTV Instalador $V" --notes-file notas.md --target "$GITHUB_SHA"
+          find pub -type f -empty -print -delete  # GitHub rechaza subir archivos vacios (HTTP 400 Bad Content-Length)
           gh release upload "$TAG" pub/* --clobber
           gh workflow run deploy.yml --ref main
