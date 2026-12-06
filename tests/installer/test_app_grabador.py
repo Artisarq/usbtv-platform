@@ -157,6 +157,7 @@ socket.send_fds(s, [b"x"], [fd])
 """
 
 
+@unittest.skipUnless(hasattr(__import__("socket"), "AF_UNIX") and os.name == "posix", "authopen solo existe en macOS (se simula en POSIX)")
 class Authopen(unittest.TestCase):
     """macOS: el descriptor llega por SCM_RIGHTS desde authopen (aqui un authopen falso que hace lo mismo)."""
 
@@ -273,10 +274,10 @@ class Distribucion(unittest.TestCase):
     def test_reune_y_verifica(self):
         env = {"GITHUB_SHA": "abc", "GITHUB_SERVER_URL": "https://github.com", "GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "7"}
         self.assertEqual(self.D.reunir(self.art, self.pub, "2.0.0", "t", env), 0)
-        meta = json.load(open(os.path.join(self.pub, "instalador.json")))
+        meta = json.load(open(os.path.join(self.pub, "instalador.json"), encoding="utf-8"))
         self.assertEqual(meta["commit"], "abc"); self.assertEqual(meta["corrida"], "https://github.com/o/r/actions/runs/7")
         self.assertEqual(meta["firma"]["U.exe"], "ninguna")
-        self.assertIn("Ninguna usa un pendrive físico", open(os.path.join(self.pub, "informe-calidad.md")).read())
+        self.assertIn("Ninguna usa un pendrive físico", open(os.path.join(self.pub, "informe-calidad.md"), encoding="utf-8").read())
         self.assertEqual(self.D.verificar(self.pub), 0)
         open(os.path.join(self.pub, "U.exe"), "ab").write(b"x")
         self.assertEqual(self.D.verificar(self.pub), 1)

@@ -78,7 +78,7 @@ def reunir(art, salida, version, tag, entorno=os.environ):
     if errores:
         print("NO SE PUBLICA:\n- " + "\n- ".join(errores), file=sys.stderr)
         return 1
-    with open(os.path.join(salida, "SHA256SUMS.txt"), "w") as f:
+    with open(os.path.join(salida, "SHA256SUMS.txt"), "w", newline="\n") as f:
         for d in compilaciones:
             f.write(f"{d['sha256']}  {d['archivo']}\n")
     servidor, repo, run = (entorno.get(k, "") for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID"))
