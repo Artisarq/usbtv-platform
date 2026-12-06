@@ -196,14 +196,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python usb-creator/app/version_windows.py version-windows.txt "${{ matrix.arq }}" >/dev/null
           pyinstaller --noconfirm --clean --onefile --windowed --uac-admin --name "${{ steps.v.outputs.nombre }}" \
+            --version-file version-windows.txt \
             --icon website/src/static/assets/icons/icon-512.png \
             --paths usb-creator --hidden-import compression.zstd --hidden-import aviso_uso --collect-data certifi \
             --add-data "usb-creator/preparar.json:." --add-data "usb-creator/preparar.json.sig:." \
             --add-data "usb-creator/installer_gui/claves-publicas.json:installer_gui" --add-data "website/src/static/assets/icons/icon-192.png:." \
             usb-creator/app/usbtv_app.py
           cp dist/*.exe . && ls -l *.exe
-          $A herramientas.pyinstaller "$(pyinstaller --version)"
+          PV=$(powershell -NoProfile -Command "(Get-Item '${{ steps.v.outputs.nombre }}.exe').VersionInfo.ProductVersion")
+          PN=$(powershell -NoProfile -Command "(Get-Item '${{ steps.v.outputs.nombre }}.exe').VersionInfo.ProductName")
+          echo "metadatos: $PN $PV"; [ "$(echo $PV | tr -d '\r')" = "${{ steps.v.outputs.version }}" ] && [ "$(echo $PN | tr -d '\r')" = "USBTV Instalador" ]
+          $A herramientas.pyinstaller "$(pyinstaller --version)" pruebas.metadatos_version "ok (ProductName y ProductVersion en el .exe)"
       - name: "[CI] Autoprueba y ventana con discos simulados"
         shell: pwsh
         run: |
@@ -292,7 +297,7 @@ jobs:
       - name: Analisis de vulnerabilidades de las dependencias de compilacion (pip-audit)
         run: |
           set -euo pipefail
-          pip-audit -r usb-creator/app/requisitos-compilacion.txt --progress-spinner off | tee pip-audit.txt
+          pip-audit -r usb-creator/app/requisitos-compilacion.txt --progress-spinner off 2>&1 | tee pip-audit.txt  # el "sin vulnerabilidades" sale por stderr
           for c in art/*/compilacion-*.json; do
             python usb-creator/app/distribucion.py anotar --archivo "$c" pruebas.vulnerabilidades_dependencias "ok (pip-audit sin vulnerabilidades conocidas)" \
               herramientas.pip_audit "$(pip-audit --version)"
@@ -383,5 +388,6 @@ jobs:
           - Commit $GITHUB_SHA
           EOF
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --title "USBTV Instalador $V" --notes-file notas.md --target "$GITHUB_SHA"
+          find pub -type f -empty -print -delete  # GitHub rechaza subir archivos vacios (HTTP 400 Bad Content-Length)
           gh release upload "$TAG" pub/* --clobber
           gh workflow run deploy.yml --ref main

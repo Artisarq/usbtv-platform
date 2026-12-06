@@ -46,5 +46,5 @@ La app muestra la política de privacidad antes de empezar. Solo con «Siguiente
 ## Firma reconocida: opciones evaluadas (costo USD 0)
 
 - **macOS**: no hay opción gratuita. Developer ID y notarización requieren el Apple Developer Program (USD 99 al año). Sin eso, la firma ad hoc es lo máximo posible.
-- **Windows: SignPath Foundation** firma gratis proyectos de código abierto. Exige una licencia aprobada por la OSI en todo el proyecto, sin componentes propietarios. El archivo `LICENSE` del repositorio es hoy propietario («Todos los derechos reservados», cambio del 2026-12-05), así que el proyecto **no cumple** ese requisito. Borrador de la solicitud: `documentation/signpath-solicitud.md`.
+- **Windows: SignPath Foundation** firma gratis proyectos de código abierto. Exige una licencia aprobada por la OSI en todo el proyecto, sin componentes propietarios. El repositorio volvió a MIT el 2026-12-06 para cumplirlo. Solicitud: `documentation/signpath-solicitud.md` (todavía no aprobada).
 - Un certificado autofirmado no evita el aviso de SmartScreen en otros equipos, así que no se publica firmado con él.

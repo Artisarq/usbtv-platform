@@ -65,3 +65,4 @@
 - Decisión: no se genera MSI. La app es portable y de un solo uso; un MSI agrega un paso de instalación que contradice "un clic". Desinstalación y actualización se registran como "no aplica" en Windows y se prueban instalación/desinstalación en macOS.
 - Decisión: Windows ARM64 en el runner gratuito windows-11-arm. macOS ya es universal2 (Intel y Apple Silicon).
 - Decisión: pip-audit sobre las dependencias fijas de compilación (usb-creator/app/requisitos-compilacion.txt); una vulnerabilidad conocida detiene la publicación.
+- 2026-12-06 02:13 (Manuel, tarjeta): "Volver a MIT y postular". LICENSE vuelve al texto MIT original (commit a90ccaa). README publica la "Code signing policy". El .exe fija ProductName/ProductVersion (version_windows.py). La solicitud la envía Manuel desde https://signpath.org/apply.html (requiere su cuenta y 2FA); aprobación a criterio de SignPath.
