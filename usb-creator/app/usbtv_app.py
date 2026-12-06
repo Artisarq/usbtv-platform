@@ -15,9 +15,9 @@ import argparse
 import json
 import os
 import queue
+import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 import traceback
@@ -37,9 +37,31 @@ AYUDA = "https://app.usbtv.win/descargas#preparar-usb"
 C = {"muro": "#ECEEE9", "muro2": "#E0E3DD", "tinta": "#151714", "tinta2": "#474A44", "linea": "#B4B8B0",
      "senal": "#F4B740", "senal_hover": "#FFC95C", "plastico": "#232522", "bien": "#1E6B3A", "mal": "#A12A20"}
 BARRAS = ["#BFBFBF", "#BFBF00", "#00BFBF", "#00BF00", "#BF00BF", "#BF0000", "#0000BF"]  # barras de ajuste al 75 %
-FASES = {"descargando": "Descargando USBTV OS", "verificando": "Comprobando la descarga (SHA-256)",
-         "grabando": "Grabando el pendrive", "comprobando": "Releyendo el pendrive para comprobarlo",
-         "esperando": "Esperando tu contraseña de administrador", "listo": "Listo"}
+# Pasos que ve la persona (vista simple de lo que se instala). La fase "permiso" solo existe en macOS.
+PASOS = [("descargando", "Descargar USBTV OS"), ("verificando", "Comprobar la firma y el SHA-256 de la descarga"),
+         ("desmontando", "Preparar el pendrive"), ("permiso", "Permiso de administrador de macOS"),
+         ("grabando", "Grabar USBTV OS en el pendrive"), ("comprobando", "Releer el pendrive y comprobarlo"),
+         ("listo", "Terminar")]
+AJUSTES_DISCO = "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+
+
+def carpeta_descargas():
+    d = os.path.join(os.path.expanduser("~"), "Downloads")
+    return d if os.path.isdir(d) else os.path.expanduser("~")
+
+
+def mostrar_archivo(ruta):
+    try:
+        if sys.platform == "darwin":
+            subprocess.Popen(["open", "-R", ruta])
+        elif sys.platform == "win32":
+            subprocess.Popen(["explorer", "/select,", ruta])
+    except OSError:
+        pass
+
+
+def gb(n):
+    return f"{n / 1e9:.1f}".replace(".", ",") + " GB"
 
 
 def registrar(log, texto):
@@ -69,6 +91,7 @@ def autoprueba(log=None):
 
 
 def modo_escribir(a):
+    G.iniciar_registro(os.path.dirname(os.path.abspath(a.log)) if a.log else None)
     est = G.Estado(a.estado)
     prueba = G.modo_prueba(a.prueba_ci)
     try:
@@ -80,6 +103,7 @@ def modo_escribir(a):
         registrar(a.log, "BLOQUEADO: " + str(e))
         return 4
     except Exception as e:
+        G.log.exception("error inesperado")
         est("error", error=f"error inesperado: {e}", fin=True)
         registrar(a.log, traceback.format_exc())
         return 5
@@ -135,6 +159,11 @@ class App:
         self.ocupado = False
         self.aptos = []
         self.elegido = tk.StringVar(value="")
+        self.registro = None
+        try:
+            self.registro = G.iniciar_registro()
+        except OSError:
+            pass
         try:
             self.man = G.cargar_manifiesto()
             self.error_inicio = None
@@ -223,15 +252,8 @@ class App:
         nombre = (self.man or {}).get("nombre_publico") or "USBTV OS"
         tk.Label(cuerpo, text=f"{nombre} · instalador {G.APP_VERSION}", font=f + (12,), bg=C["muro"],
                  fg=C["tinta2"], anchor="w").pack(fill="x", pady=(2, 14))
-        aviso = tk.Frame(cuerpo, bg=C["muro2"], padx=14, pady=10, highlightthickness=1, highlightbackground=C["linea"])
-        aviso.pack(fill="x")
-        tk.Label(aviso, text="Edición de laboratorio", font=f + (12, "bold"), bg=C["muro2"], fg=C["tinta"],
-                 anchor="w").pack(fill="x")
-        tk.Label(aviso, justify="left", anchor="w", wraplength=480, bg=C["muro2"], fg=C["tinta2"], font=f + (12,),
-                 text="Probada solo en una máquina virtual. El pendrive arranca en un PC con BIOS o modo Legacy; "
-                      "todavía no arranca en ningún televisor.").pack(fill="x")
         tk.Label(cuerpo, text="Pendrive", font=f + (14, "bold"), bg=C["muro"], fg=C["tinta"], anchor="w").pack(
-            fill="x", pady=(20, 4))
+            fill="x", pady=(6, 4))
         self.zona_discos = tk.Frame(cuerpo, bg=C["muro"])
         self.zona_discos.pack(fill="x")
         self.estado = tk.Label(cuerpo, text="", font=f + (12,), bg=C["muro"], fg=C["tinta2"], anchor="w",
@@ -239,6 +261,23 @@ class App:
         self.estado.pack(fill="x", pady=(18, 6))
         self.barra = tk.Canvas(cuerpo, height=10, highlightthickness=1, highlightbackground=C["linea"], bd=0, bg=C["muro2"])
         self.barra.pack(fill="x")
+        # vista simple de lo que se instala: un renglon por paso
+        self.zona_pasos = tk.Frame(cuerpo, bg=C["muro"])
+        self.zona_pasos.pack(fill="x", pady=(10, 0))
+        im = (self.man or {}).get("imagen") or {}
+        self.pasos = [(k, t) for k, t in PASOS if k != "permiso" or sys.platform == "darwin"]
+        self.etq_pasos = {}
+        for k, t in self.pasos:
+            if k == "descargando" and im:
+                t += f" ({gb(im['bytes_comprimida'])})"
+            if k == "grabando" and im:
+                t += f" ({gb(im['bytes_img'])})"
+            self.etq_pasos[k] = tk.Label(self.zona_pasos, text="○  " + t, anchor="w", bg=C["muro"], fg=C["tinta2"],
+                                         font=f + (12,))
+            self.etq_pasos[k].texto = t
+            self.etq_pasos[k].pack(fill="x")
+        self.zona_error = tk.Frame(cuerpo, bg=C["muro"])
+        self.zona_error.pack(fill="x")
         self.boton = Boton(cuerpo, "Borrar y preparar", self._preparar)
         self.boton.pack(anchor="w", pady=(20, 0))
         pie = tk.Frame(self.raiz, bg=C["muro"], padx=32, pady=12)
@@ -320,14 +359,35 @@ class App:
                     self._mensaje("No se pudo leer la lista de discos: " + dato, C["mal"])
                 elif tipo == "avance":
                     fase, hecho, total = dato
-                    pct = f" {hecho * 100 // total} %" if total else ""
-                    self._mensaje(FASES.get(fase, fase) + pct)
+                    self._marcar(fase)
+                    nombre = dict(PASOS).get(fase, fase)
+                    detalle = f": {gb(hecho)} de {gb(total)}" if total and fase in ("descargando", "grabando",
+                                                                                     "comprobando", "verificando") else ""
+                    if fase == "permiso":
+                        detalle = ": escribe tu contraseña en la ventana de macOS"
+                    self._mensaje(nombre + detalle)
                     self._progreso(hecho / total if total else None)
                 elif tipo == "fin":
                     self._terminar(*dato)
         except queue.Empty:
             pass
         self.raiz.after(150, self._atender)
+
+    def _marcar(self, fase, error=False):
+        claves = [k for k, _ in self.pasos]
+        if fase not in claves:
+            return
+        i = claves.index(fase)
+        for j, k in enumerate(claves):
+            e = self.etq_pasos[k]
+            if j < i:
+                e.config(text="✓  " + e.texto, fg=C["bien"], font=("TkDefaultFont", 12))
+            elif j == i:
+                e.config(text=("✕  " if error else "▸  ") + e.texto, fg=C["mal"] if error else C["tinta"],
+                         font=("TkDefaultFont", 12, "bold"))
+            else:
+                e.config(text="○  " + e.texto, fg=C["tinta2"], font=("TkDefaultFont", 12))
+        self.fase = fase
 
     # --- preparar
     def _preparar(self):
@@ -350,73 +410,88 @@ class App:
         self.q.put(("avance", (fase, hecho, total)))
 
     def _trabajo(self, d, avisar=False):
+        log = G.log
+        log.info("pendrive elegido: %s", json.dumps(d, ensure_ascii=False, default=str))
         try:
             im = self.man["imagen"]
             origen = G.descargar(im, progreso=self._avance)
+            log.info("descarga verificada: %s", origen)
             if sys.platform == "darwin":
-                self._grabar_mac(origen, os.path.basename(d["path"]))
-            elif sys.platform == "win32":
-                # la app ya corre como administrador (manifiesto uac-admin): graba aqui y el avance va por la cola
-                G.ejecutar_grabacion(origen, str(d.get("numero")), self._avance, uid=d.get("uid"))
+                disco = os.path.basename(d["path"])
+            elif sys.platform == "win32":  # la app corre como administrador (manifiesto uac-admin)
+                disco = str(d.get("numero"))
             else:
                 raise G.Bloqueo("en Linux usa el asistente usbtv-installer.sh.")
+            rep = G.ejecutar_grabacion(origen, disco, self._avance, uid=d.get("uid"), expulsar=False)
+            log.info("grabacion OK: %s", json.dumps(rep, ensure_ascii=False))
             self._aviso(d, avisar)
-            self.q.put(("fin", (True, "")))
+            self.q.put(("fin", (True, "", False)))
+        except G.PermisoMac as e:
+            log.error("permiso de macOS: %s", e)
+            self.q.put(("fin", (False, str(e), True)))
         except G.Bloqueo as e:
-            self.q.put(("fin", (False, str(e))))
+            log.error("bloqueado: %s", e)
+            self.q.put(("fin", (False, str(e), False)))
         except Exception as e:
-            self.q.put(("fin", (False, f"error inesperado: {e}")))
+            log.exception("error inesperado")
+            self.q.put(("fin", (False, f"error inesperado: {e}", False)))
 
     def _aviso(self, d, avisar):
         """Aviso anonimo autorizado al aceptar la politica (nunca falla) y, en macOS, expulsar el pendrive despues."""
+        self._avance("listo")
         if aviso_uso is not None and avisar:
             mac = sys.platform == "darwin"
-            aviso_uso.enviar(self.man.get("modelo", ""), self.man.get("release") or self.man.get("version", ""),
-                             origen="app-macos" if mac else "app-windows", disco=d["path"] if mac else None,
-                             consentimiento=True)
+            r = aviso_uso.enviar(self.man.get("modelo", ""), self.man.get("release") or self.man.get("version", ""),
+                                 origen="app-macos" if mac else "app-windows", disco=d["path"] if mac else None,
+                                 consentimiento=True)
+            G.log.info("aviso de uso: %s", {k: v for k, v in (r or {}).items() if k != "registro"})
         if sys.platform == "darwin":
             G.expulsar_mac(os.path.basename(d["path"]))
 
-    def _grabar_mac(self, origen, disco):
-        estado = os.path.join(tempfile.mkdtemp(prefix="usbtv-"), "estado.json")
-        argv = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, os.path.abspath(__file__)]
-        argv += ["--escribir", "--origen", origen, "--disco", disco, "--estado", estado, "--no-expulsar"]
-        self._avance("esperando")
-        p = subprocess.Popen(G.comando_admin_mac(argv), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        while p.poll() is None:
-            self._leer_estado(estado)
-            time.sleep(0.5)
-        final = self._leer_estado(estado)
-        if p.returncode and not final:
-            err = p.stderr.read() if p.stderr else ""
-            if "-128" in err:  # el usuario cancelo la ventana de contrasena
-                raise G.Bloqueo("cancelaste la contraseña de administrador. No se tocó ningún disco.")
-            raise G.Bloqueo("macOS no permitió grabar: " + err.strip()[:300])
-        if final and final.get("error"):
-            raise G.Bloqueo(final["error"])
-        if not (final and final.get("fin")):
-            raise G.Bloqueo("la grabación terminó sin informe. Vuelve a intentarlo.")
-
-    def _leer_estado(self, ruta):
-        try:
-            e = json.load(open(ruta, encoding="utf-8"))
-        except (OSError, ValueError):
-            return None
-        self._avance(e.get("fase", ""), e.get("hecho", 0), e.get("total", 0))
-        return e
-
-    def _terminar(self, ok, error):
+    def _terminar(self, ok, error, permiso=False):
+        tk = self.tk
         self.ocupado = False
+        for w in self.zona_error.winfo_children():
+            w.destroy()
         if ok:
+            self._marcar("listo")
+            self.etq_pasos["listo"].config(text="✓  " + self.etq_pasos["listo"].texto, fg=C["bien"])
             self._progreso(1)
             extra = "Ya lo expulsamos: puedes retirarlo." if sys.platform == "darwin" else "Ya puedes retirarlo."
             self._mensaje("Listo. El pendrive quedó grabado y comprobado. " + extra, C["bien"])
             self.boton.habilitar(False, "Pendrive listo")
             self.raiz.after(6000, lambda: self.boton.habilitar(bool(self.aptos), "Preparar otro pendrive"))
-        else:
-            self._progreso(None)
-            self._mensaje("No se completó: " + error, C["mal"])
-            self.boton.habilitar(bool(self.aptos), "Reintentar")
+            return
+        self._marcar(getattr(self, "fase", "descargando"), error=True)
+        self._progreso(None)
+        copia = None
+        if self.registro and os.path.exists(self.registro):  # el registro queda solo en Descargas para investigar
+            copia = os.path.join(carpeta_descargas(), "USBTV-registro-" + os.path.basename(self.registro)[11:-4] + ".txt")
+            try:
+                shutil.copyfile(self.registro, copia)
+            except OSError:
+                copia = self.registro
+        texto = "No se completó: " + error
+        if permiso:
+            texto += ("\n\nmacOS necesita que autorices a USBTV Instalador: en Ajustes del Sistema › Privacidad y "
+                      "seguridad › Acceso total al disco, activa USBTV Instalador (si no está en la lista, pulsa + y "
+                      "elígela en Aplicaciones). Después pulsa Reintentar.")
+        if copia:
+            texto += f"\n\nGuardamos el registro en {copia}"
+        self._mensaje(texto, C["mal"])
+        fila = tk.Frame(self.zona_error, bg=C["muro"])
+        fila.pack(fill="x", pady=(8, 0))
+        if permiso:
+            b = tk.Label(fila, text="Abrir Ajustes de privacidad", font=("TkDefaultFont", 12, "underline"),
+                         bg=C["muro"], fg=C["tinta"], cursor="hand2")
+            b.pack(side="left", padx=(0, 16))
+            b.bind("<Button-1>", lambda e: subprocess.Popen(["open", AJUSTES_DISCO]))
+        if copia:
+            b = tk.Label(fila, text="Mostrar el registro", font=("TkDefaultFont", 12, "underline"), bg=C["muro"],
+                         fg=C["tinta"], cursor="hand2")
+            b.pack(side="left")
+            b.bind("<Button-1>", lambda e: mostrar_archivo(copia))
+        self.boton.habilitar(bool(self.aptos), "Reintentar")
 
 
 def ventana(discos_simulados=None, cerrar_en=None, log=None):
@@ -425,8 +500,13 @@ def ventana(discos_simulados=None, cerrar_en=None, log=None):
     app = App(raiz, discos_simulados)
     if cerrar_en:
         politica = not app.aceptada
-        if politica:  # la prueba acepta la politica a mitad de camino para ver las dos pantallas
+        if politica:  # la prueba acepta la politica a mitad de camino para ver las pantallas
             raiz.after(int(cerrar_en * 400), app._aceptar)
+        # y al final muestra como se ve un fallo (paso marcado, registro guardado y, en macOS, ayuda de permisos)
+        raiz.after(int(cerrar_en * 700), lambda: (app._avance("grabando", 1_200_000_000, 2_270_167_040),
+                                                  app.raiz.after(300, lambda: app._terminar(
+                                                      False, "prueba de la pantalla de error (simulada)",
+                                                      sys.platform == "darwin"))))
 
         def fin():
             registrar(log, json.dumps({"gui": "ok", "politica": politica, "aptos": [d["path"] for d in app.aptos],

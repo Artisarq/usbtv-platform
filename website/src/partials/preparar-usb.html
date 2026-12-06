@@ -21,6 +21,8 @@
         <p class="pu-aviso"><span class="pu-estado pu-e-alerta">Sin probar</span> {{preparar_aviso_windows}}</p>
         <a class="pu-boton pu-boton-secundario" href="{{preparar_href_windows}}" download>{{preparar_boton_windows}}</a>
         <p class="pu-nota">{{preparar_nota_windows}}</p>
+        <p class="pu-nota" {{preparar_arm64_hidden}}>¿PC con Windows en procesador ARM (por ejemplo, Snapdragon)? <a href="{{preparar_href_windows_arm64}}" download>Versión ARM64 ({{preparar_tam_windows_arm64}})</a>.</p>
+        <p class="pu-nota pu-verificar" {{preparar_verif_hidden_windows}}>Para comprobar la descarga: SHA-256 <code>{{preparar_sha256_windows}}</code><span {{preparar_minisig_hidden_windows}}> · <a href="{{preparar_minisig_windows}}">firma minisign</a> (clave pública <code>{{preparar_minisign_pub}}</code>)</span>.</p>
         <p class="pu-nota" {{preparar_alt_hidden_windows}}>Versión avanzada con scripts: <a href="{{preparar_zip_href_windows}}" download>asistente ZIP ({{preparar_zip_tam_windows}})</a>.</p>
       </article>
       <article class="pu-opcion" data-so="macos">
@@ -29,6 +31,7 @@
         <p class="pu-aviso"><span class="pu-estado pu-e-alerta">Sin probar</span> {{preparar_aviso_macos}}</p>
         <a class="pu-boton pu-boton-secundario" href="{{preparar_href_macos}}" download>{{preparar_boton_macos}}</a>
         <p class="pu-nota">{{preparar_nota_macos}}</p>
+        <p class="pu-nota pu-verificar" {{preparar_verif_hidden_macos}}>Para comprobar la descarga: SHA-256 <code>{{preparar_sha256_macos}}</code><span {{preparar_minisig_hidden_macos}}> · <a href="{{preparar_minisig_macos}}">firma minisign</a> (clave pública <code>{{preparar_minisign_pub}}</code>)</span>.</p>
         <p class="pu-nota" {{preparar_alt_hidden_macos}}>Versión avanzada con scripts: <a href="{{preparar_zip_href_macos}}" download>asistente ZIP ({{preparar_zip_tam_macos}})</a>.</p>
       </article>
       <article class="pu-opcion" data-so="linux">

@@ -4,6 +4,11 @@ name: Publicar usbtv.win
 on:
   push: { branches: [main] }
   workflow_dispatch:
+    inputs:
+      instalador_version:
+        description: "Rollback del instalador: version publicada a ofrecer (ej. 1.2.0). Vacio = la de grabador.py"
+        required: false
+        default: ""
 permissions: { contents: read }
 concurrency: { group: deploy, cancel-in-progress: false }
 env:
@@ -27,9 +32,13 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release download --repo "$GITHUB_REPOSITORY" --pattern 'ReSmartUSB-*.zip' --pattern 'ReSmartUSB-*.zip.sha256' --dir releases --skip-existing
       - name: USBTV Instalador publicado (.dmg y .exe, GitHub Releases)
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env: { GH_TOKEN: "${{ github.token }}", ROLLBACK: "${{ inputs.instalador_version }}" }
         run: |
           V=$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' usb-creator/app/grabador.py)
+          if [ -n "$ROLLBACK" ]; then
+            [[ "$ROLLBACK" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::instalador_version invalida: $ROLLBACK"; exit 1; }
+            echo "::warning::Rollback: el sitio ofrece USBTV Instalador $ROLLBACK en lugar de $V"; V=$ROLLBACK
+          fi
           gh release download "usbtv-instalador-$V" --repo "$GITHUB_REPOSITORY" --dir releases/instalador --clobber \
             && ls -l releases/instalador || echo "usbtv-instalador-$V aun no publicado: el sitio ofrece los ZIP"
       - name: Compilar el programa nativo y probarlo en QEMU (indicadores de emulacion)

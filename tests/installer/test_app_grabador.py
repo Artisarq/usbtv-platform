@@ -138,15 +138,54 @@ class Discos(unittest.TestCase):
         with self.assertRaises(G.Bloqueo):
             G.script_diskpart("1; clean all")
         self.assertIn("select disk 3\n", G.script_diskpart(3))
-        with self.assertRaises(G.Bloqueo):
-            G.disco_mac_listo("disk4; rm -rf /", 10)
 
-    def test_comando_admin_mac_comillas(self):
-        c = G.comando_admin_mac(["/Volumes/USBTV Instalador/USBTV.app/Contents/MacOS/x", "--origen", 'a"b\\c'])
-        self.assertEqual(c[:2], ["osascript", "-e"])
-        self.assertTrue(c[2].endswith('with administrator privileges'))
-        self.assertIn("'/Volumes/USBTV Instalador/USBTV.app/Contents/MacOS/x'", c[2])
-        self.assertIn('a\\"b\\\\c', c[2])
+    def test_nombre_con_etiqueta_del_volumen(self):
+        d = dev("/dev/disk4", model="Disk 2.0", size=62_300_000_000)
+        d["children"] = [{"path": "/dev/disk4s1", "type": "part", "mountpoint": "/Volumes/PHILIPS UFD", "label": "PHILIPS UFD"}]
+        self.assertEqual(G.nombre_disco(d), "PHILIPS UFD (Disk 2.0) — 62.3 GB (disk4)")
+
+
+FALSO_AUTHOPEN = """#!/usr/bin/env python3
+import os, socket, sys
+args = sys.argv[1:]
+if os.environ.get("AUTHOPEN_CANCELA"):
+    sys.exit(1)
+assert args[:2] == ["-stdoutpipe", "-o"], args
+fd = os.open(args[3], int(args[2]))
+s = socket.socket(fileno=1)
+socket.send_fds(s, [b"x"], [fd])
+"""
+
+
+@unittest.skipUnless(hasattr(__import__("socket"), "AF_UNIX") and os.name == "posix", "authopen solo existe en macOS (se simula en POSIX)")
+class Authopen(unittest.TestCase):
+    """macOS: el descriptor llega por SCM_RIGHTS desde authopen (aqui un authopen falso que hace lo mismo)."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.falso = os.path.join(self.d, "authopen")
+        open(self.falso, "w").write(FALSO_AUTHOPEN.replace("/usr/bin/env python3", sys.executable))
+        os.chmod(self.falso, 0o755)
+        self.viejo, G.AUTHOPEN = G.AUTHOPEN, self.falso
+        self.pen = os.path.join(self.d, "rdisk9"); open(self.pen, "wb").write(b"\0" * (4 * MIB))
+
+    def tearDown(self):
+        G.AUTHOPEN = self.viejo
+        os.environ.pop("AUTHOPEN_CANCELA", None)
+        shutil.rmtree(self.d)
+
+    def test_recibe_descriptor_y_graba(self):
+        fd = G.abrir_con_authopen(self.pen, timeout=20)
+        datos = imagen(2 * MIB)
+        p = os.path.join(self.d, "i.img"); open(p, "wb").write(datos)
+        G.grabar(p, hashlib.sha256(datos).hexdigest(), len(datos), self.pen, fd=fd)
+        os.close(fd)
+        self.assertEqual(open(self.pen, "rb").read(len(datos)), datos)
+
+    def test_cancelado(self):
+        os.environ["AUTHOPEN_CANCELA"] = "1"
+        with self.assertRaises(G.PermisoMac):
+            G.abrir_con_authopen(self.pen, timeout=20)
 
 
 class Sitio(unittest.TestCase):
@@ -195,6 +234,65 @@ class Sitio(unittest.TestCase):
             self.assertTrue(v["preparar_href_macos"].endswith("/releases/download/usbtv-instalador-1.1.0/U.dmg"))
         finally:
             self.S.LIMITE_PAGES = viejo
+
+    def test_arm64_y_minisign(self):
+        self.publicar()
+        arm = b"a" * 900
+        open(os.path.join(self.rel, "U-arm64.exe"), "wb").write(arm)
+        with open(os.path.join(self.rel, "SHA256SUMS.txt"), "a") as f:
+            f.write(f"{hashlib.sha256(arm).hexdigest()}  U-arm64.exe\n")
+        open(os.path.join(self.rel, "U.dmg.minisig"), "w").write("firma")
+        v = self.S.aplicar(dict(self.base), self.rel, self.dl)
+        self.assertEqual(v["preparar_href_windows"], "downloads/U.exe")  # el ARM64 no reemplaza al x64
+        self.assertEqual(v["preparar_href_windows_arm64"], "downloads/U-arm64.exe"); self.assertEqual(v["preparar_arm64_hidden"], "")
+        self.assertEqual(v["preparar_minisig_macos"], "downloads/U.dmg.minisig"); self.assertEqual(v["preparar_minisig_hidden_windows"], "hidden")
+        self.assertTrue(os.path.exists(os.path.join(self.dl, "U.dmg.minisig")))
+        self.assertTrue(v["preparar_minisign_pub"].startswith("RW"))
+
+    def test_sin_publicar_oculta_verificacion(self):
+        v = self.S.aplicar(dict(self.base), None, self.dl)
+        self.assertEqual(v["preparar_verif_hidden_macos"], "hidden"); self.assertEqual(v["preparar_arm64_hidden"], "hidden")
+
+
+class Distribucion(unittest.TestCase):
+    """distribucion.py: no se publica si falta una compilacion o falla una prueba; trazabilidad y SHA-256."""
+    def setUp(self):
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "usb-creator", "app"))
+        import distribucion
+        self.D = distribucion
+        self.d = tempfile.mkdtemp(); self.art = os.path.join(self.d, "art"); self.pub = os.path.join(self.d, "pub")
+        for so, ext in (("macos", ".dmg"), ("windows-x64", ".exe")):
+            c = os.path.join(self.art, so); os.makedirs(c)
+            open(os.path.join(c, "U" + ext), "wb").write(so.encode() * 100)
+            self.D.anotar(os.path.join(c, f"compilacion-{so}.json"),
+                          ["so", so.split("-")[0], "version", "2.0.0", "archivo", "U" + ext, "pruebas.autoprueba", "ok",
+                           "pruebas.instalacion", "no aplica: portable", "firma", "ninguna"])
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def test_reune_y_verifica(self):
+        env = {"GITHUB_SHA": "abc", "GITHUB_SERVER_URL": "https://github.com", "GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "7"}
+        self.assertEqual(self.D.reunir(self.art, self.pub, "2.0.0", "t", env), 0)
+        meta = json.load(open(os.path.join(self.pub, "instalador.json"), encoding="utf-8"))
+        self.assertEqual(meta["commit"], "abc"); self.assertEqual(meta["corrida"], "https://github.com/o/r/actions/runs/7")
+        self.assertEqual(meta["firma"]["U.exe"], "ninguna")
+        self.assertIn("Ninguna usa un pendrive físico", open(os.path.join(self.pub, "informe-calidad.md"), encoding="utf-8").read())
+        self.assertEqual(self.D.verificar(self.pub), 0)
+        open(os.path.join(self.pub, "U.exe"), "ab").write(b"x")
+        self.assertEqual(self.D.verificar(self.pub), 1)
+
+    def test_prueba_fallida_no_publica(self):
+        self.D.anotar(os.path.join(self.art, "macos", "compilacion-macos.json"), ["pruebas.grabacion", "falló"])
+        self.assertEqual(self.D.reunir(self.art, self.pub, "2.0.0", "t", {}), 1)
+        self.assertFalse(os.path.exists(os.path.join(self.pub, "SHA256SUMS.txt")))
+
+    def test_falta_windows_no_publica(self):
+        shutil.rmtree(os.path.join(self.art, "windows-x64"))
+        self.assertEqual(self.D.reunir(self.art, self.pub, "2.0.0", "t", {}), 1)
+
+    def test_version_distinta_no_publica(self):
+        self.assertEqual(self.D.reunir(self.art, self.pub, "2.0.1", "t", {}), 1)
 
 
 if __name__ == "__main__":

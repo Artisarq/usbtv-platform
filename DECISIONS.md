@@ -55,3 +55,13 @@
 - Privacidad y spam: no se guarda la IP; límite diario por origen con SHA-256(IP|día|tipo|sal) que se borra al día siguiente (20 preparados y 10 arranques por día). Solo pendrives con imagen de USBTV OS, nunca simulaciones ni la copia de archivos.
 - Pendiente: la imagen publicada 1.0.0-alpha.1 no trae el aviso de arranque; entra en la próxima compilación. La migración 0002 se aplica con deploy.yml.
 - 2026-12-05 19:03 (Manuel): el consentimiento deja de ser una casilla opcional. USBTV Installer muestra la política de privacidad al empezar (`aviso_uso.TEXTO_POLITICA`, `/api/politica`); "Siguiente" la acepta y autoriza los avisos; "No acepto" detiene la instalación y `/api/preparar` responde 409 sin `acepto_privacidad: true`. La app .dmg/.exe (usb-creator/app) aplica el mismo paso. Se mantiene la salida de borrar `usbtv/registro.json` para que el TV no avise.
+
+## 2026-12-06: firma y distribución del instalador (especificación de Manuel del 06-dic)
+- Hecho: macsign (github.com/thefinder808/macsign, Apache-2.0, 3 estrellas) es una app .NET 10 con interfaz gráfica para firmar archivos de Windows desde un Mac; para Mac solo envuelve codesign/notarytool de Apple. No se incorpora: duplica Jsign/osslsigncode y no agrega una firma gratuita reconocida.
+- Decisión: macOS firma ad hoc con rcodesign 0.29.0 (SHA-256 fijo); .dmg con create-dmg. La firma ad hoc no evita el aviso de Gatekeeper: se dice así en el sitio, las notas y el informe.
+- Decisión: Windows sin certificado reconocido. Jsign 7.6 firma solo si existen los secretos WINDOWS_PFX_*; si no, se ensaya con un certificado efímero sobre una copia no publicada (un autofirmado no da confianza en otros equipos y no se instalan certificados raíz).
+- Decisión: SignPath Foundation queda bloqueado por la licencia: LICENSE es propietario desde el 2026-12-05 y SignPath exige licencia OSI en todo el proyecto. Cambiar la licencia lo decide el propietario. Borrador en documentation/signpath-solicitud.md.
+- Decisión: minisign con clave propia del instalador (pública en usb-creator/app/minisign-instalador.pub; privada en USBTV/secrets y en el secreto MINISIGN_SECRET_KEY, que crea el propietario porque la sesión recibe 403 al crear secretos).
+- Decisión: no se genera MSI. La app es portable y de un solo uso; un MSI agrega un paso de instalación que contradice "un clic". Desinstalación y actualización se registran como "no aplica" en Windows y se prueban instalación/desinstalación en macOS.
+- Decisión: Windows ARM64 en el runner gratuito windows-11-arm. macOS ya es universal2 (Intel y Apple Silicon).
+- Decisión: pip-audit sobre las dependencias fijas de compilación (usb-creator/app/requisitos-compilacion.txt); una vulnerabilidad conocida detiene la publicación.
