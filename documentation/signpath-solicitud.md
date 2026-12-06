@@ -1,8 +1,8 @@
 # Borrador: solicitud a SignPath Foundation (firma Authenticode gratuita para Windows)
 
-Estado: **no enviable hoy**. Requisito que falla: SignPath Foundation exige que todo el proyecto use una licencia
-aprobada por la OSI y sin partes propietarias (https://signpath.org/terms). El `LICENSE` del repositorio dice
-«Todos los derechos reservados» desde el 2026-12-05. Solo el propietario puede decidir cambiar la licencia.
+Estado: **lista para enviar** (2026-12-06). El propietario decidió volver a la licencia MIT, que SignPath exige
+(licencia aprobada por la OSI en todo el proyecto, https://signpath.org/terms). La envía el propietario: requiere su
+cuenta y autenticación de dos factores. La aprobación queda a criterio de SignPath.
 
 El formulario de https://signpath.org/apply.html se carga con JavaScript y no se pudo leer desde la sesión de trabajo:
 los datos de abajo salen de los requisitos publicados en sus términos, no de los campos exactos del formulario.
@@ -12,13 +12,13 @@ los datos de abajo salen de los requisitos publicados en sus términos, no de lo
 | Proyecto | USBTV Instalador (parte de USBTV) |
 | Repositorio | https://github.com/Artisarq/usbtv-platform |
 | Página de descarga con descripción | https://usbtv.win/descargas#preparar-usb |
-| Licencia | **Pendiente**: debe ser OSI (por ejemplo MIT, como tuvo el repositorio hasta el 2026-12-05) |
+| Licencia | MIT (`LICENSE`) |
 | Qué se firmaría | `USBTV-Instalador-<versión>.exe` (x64) y `USBTV-Instalador-<versión>-arm64.exe` |
 | Cómo se compila | GitHub Actions, `.github/workflows/instalador-app.yml` (PyInstaller desde el código fuente, versiones fijas) |
 | Ya publicado | Sí: prereleases `usbtv-instalador-1.2.0` y siguientes en GitHub Releases |
-| Política de firma | `documentation/firma-de-codigo.md`; hay que publicarla también en la página de inicio del proyecto con el título «Code signing policy» y la mención «Free code signing provided by SignPath.io, certificate by SignPath Foundation» |
+| Política de firma | Sección «Code signing policy» del README del repositorio y `documentation/firma-de-codigo.md` |
 | Roles | Autor, revisor y aprobador: Artisarq. Todos con autenticación de dos factores en GitHub y en SignPath |
-| Metadatos | Nombre de producto y versión dentro del .exe (hoy PyInstaller no los fija: se agrega un archivo de versión cuando se apruebe) |
+| Metadatos | ProductName «USBTV Instalador» y ProductVersion = versión publicada, fijados por `usb-creator/app/version_windows.py` y comprobados en CI |
 
 Si se aprueba: el certificado sale a nombre de «SignPath Foundation», cada publicación necesita una aprobación manual
 en SignPath y SmartScreen puede seguir avisando hasta que el programa gane reputación.

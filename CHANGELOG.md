@@ -1,5 +1,9 @@
 # Changelog
 
+## USBTV Instalador 1.4.1 (2026-12-06)
+- El .exe lleva nombre de producto, versión y licencia MIT en sus propiedades (requisito de SignPath Foundation).
+- El repositorio vuelve a la licencia MIT (decisión de Manuel, 06-dic) y el README publica la política de firma de código.
+
 ## USBTV Instalador 1.4.0 (2026-12-06), firma y distribución
 - macOS: la app lleva firma ad hoc hecha con rcodesign (no es firma de Apple ni notarización) y el .dmg se arma con create-dmg (icono, flecha a Aplicaciones). Se prueba instalarla desde el .dmg, abrirla, consultar a Gatekeeper y desinstalarla.
 - Windows: además del .exe x64 se compila y prueba un .exe para Windows ARM64.

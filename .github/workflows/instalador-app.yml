@@ -196,14 +196,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python usb-creator/app/version_windows.py version-windows.txt "${{ matrix.arq }}" >/dev/null
           pyinstaller --noconfirm --clean --onefile --windowed --uac-admin --name "${{ steps.v.outputs.nombre }}" \
+            --version-file version-windows.txt \
             --icon website/src/static/assets/icons/icon-512.png \
             --paths usb-creator --hidden-import compression.zstd --hidden-import aviso_uso --collect-data certifi \
             --add-data "usb-creator/preparar.json:." --add-data "usb-creator/preparar.json.sig:." \
             --add-data "usb-creator/installer_gui/claves-publicas.json:installer_gui" --add-data "website/src/static/assets/icons/icon-192.png:." \
             usb-creator/app/usbtv_app.py
           cp dist/*.exe . && ls -l *.exe
-          $A herramientas.pyinstaller "$(pyinstaller --version)"
+          PV=$(powershell -NoProfile -Command "(Get-Item '${{ steps.v.outputs.nombre }}.exe').VersionInfo.ProductVersion")
+          PN=$(powershell -NoProfile -Command "(Get-Item '${{ steps.v.outputs.nombre }}.exe').VersionInfo.ProductName")
+          echo "metadatos: $PN $PV"; [ "$(echo $PV | tr -d '\r')" = "${{ steps.v.outputs.version }}" ] && [ "$(echo $PN | tr -d '\r')" = "USBTV Instalador" ]
+          $A herramientas.pyinstaller "$(pyinstaller --version)" pruebas.metadatos_version "ok (ProductName y ProductVersion en el .exe)"
       - name: "[CI] Autoprueba y ventana con discos simulados"
         shell: pwsh
         run: |

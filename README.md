@@ -30,3 +30,17 @@ python3 firmware-registry/tools/registry.py validar
 (cd infrastructure && npm ci) && bash infrastructure/test_api_local.sh
 ```
 Clave pública de firma: `core/keys/usbtv-prod-ed25519.pub.b64`. Las claves privadas nunca están en este repositorio.
+
+## Licencia
+
+MIT (archivo `LICENSE`). El 2026-12-05 el archivo pasó a «Todos los derechos reservados» y el 2026-12-06 el propietario decidió volver a MIT para poder postular a la firma gratuita de SignPath Foundation.
+
+## Code signing policy (política de firma de código)
+
+Detalle completo en [`documentation/firma-de-codigo.md`](documentation/firma-de-codigo.md).
+
+- Hoy: el .dmg de macOS lleva firma **ad hoc** (rcodesign), no es firma de Apple ni está notarizado; los .exe de Windows no llevan firma Authenticode reconocida. Todos los archivos traen SHA-256 y firma minisign.
+- Solicitado: firma Authenticode gratuita para proyectos de código abierto de SignPath Foundation. **Todavía no aprobada.** Si se aprueba: «Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org)».
+- Roles: autor, revisor y aprobador de cada publicación: Artisarq (propietario del repositorio, con autenticación de dos factores).
+- Se firma solo lo que compila `.github/workflows/instalador-app.yml` desde este repositorio.
+- Privacidad: la app USBTV Instalador solo envía un aviso anónimo de «pendrive preparado» si se acepta la política de privacidad al iniciarla (https://usbtv.win/api/politica). No transfiere otra información.
