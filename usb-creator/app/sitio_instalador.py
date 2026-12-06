@@ -16,6 +16,9 @@ import shutil
 
 LIMITE_PAGES = 25 * 1024 * 1024  # Cloudflare Pages no sirve archivos de mas de 25 MiB
 REPO = "https://github.com/Artisarq/usbtv-platform"
+# Clave publica minisign de los instaladores (la privada solo en la carpeta local USBTV/secrets y en el secreto de Actions)
+MINISIGN_PUB = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "minisign-instalador.pub"),
+                    encoding="utf-8").read().split()[-1]
 
 ZIP = {
     "windows": ("Descarga Rufus {rufus} desde su sitio oficial, comprueba su SHA-256 y lo abre con la imagen de USBTV ya "
@@ -77,14 +80,31 @@ def leer_publicada(carpeta):
             continue
         sha, nombre = partes[0], partes[1].lstrip("*")
         ruta = os.path.join(carpeta, nombre)
-        so = "macos" if nombre.endswith(".dmg") else "windows" if nombre.endswith(".exe") else None
+        so = ("macos" if nombre.endswith(".dmg") else "windows_arm64" if nombre.endswith("-arm64.exe")
+              else "windows" if nombre.endswith(".exe") else None)
         if not so or not os.path.exists(ruta):
             continue
         real = hashlib.sha256(open(ruta, "rb").read()).hexdigest()
         if real != sha:
             raise SystemExit(f"ERROR: {nombre} no coincide con SHA256SUMS.txt de la version publicada")
-        res[so] = {"archivo": nombre, "ruta": ruta, "sha256": sha, "bytes": os.path.getsize(ruta)}
+        res[so] = {"archivo": nombre, "ruta": ruta, "sha256": sha, "bytes": os.path.getsize(ruta),
+                   "minisig": os.path.exists(ruta + ".minisig")}
     return res, meta
+
+
+def publicar_archivo(p, tag, downloads):
+    """Copia el instalador (y su .sha256 y .minisig) a downloads/ si cabe en Pages; si no, enlaza a GitHub Releases.
+    Devuelve (href del instalador, href de la firma minisign o "")."""
+    if p["bytes"] <= LIMITE_PAGES:
+        shutil.copy2(p["ruta"], os.path.join(downloads, p["archivo"]))
+        with open(os.path.join(downloads, p["archivo"] + ".sha256"), "w") as f:
+            f.write(f"{p['sha256']}  {p['archivo']}\n")
+        if p.get("minisig"):
+            shutil.copy2(p["ruta"] + ".minisig", os.path.join(downloads, p["archivo"] + ".minisig"))
+        href = "downloads/" + p["archivo"]
+    else:
+        href = f"{REPO}/releases/download/{tag}/{p['archivo']}"
+    return href, (href + ".minisig" if p.get("minisig") else "")
 
 
 def aplicar(vars_sitio, carpeta_publicada, downloads):
@@ -98,13 +118,9 @@ def aplicar(vars_sitio, carpeta_publicada, downloads):
         vars_sitio[f"preparar_zip_tam_{so}"] = vars_sitio[f"preparar_tam_{so}"]
         if so in publicada:
             p = publicada[so]
-            if p["bytes"] <= LIMITE_PAGES:
-                shutil.copy2(p["ruta"], os.path.join(downloads, p["archivo"]))
-                with open(os.path.join(downloads, p["archivo"] + ".sha256"), "w") as f:
-                    f.write(f"{p['sha256']}  {p['archivo']}\n")
-                href = "downloads/" + p["archivo"]
-            else:
-                href = f"{REPO}/releases/download/{tag}/{p['archivo']}"
+            href, firma = publicar_archivo(p, tag, downloads)
+            vars_sitio[f"preparar_minisig_{so}"] = firma
+            vars_sitio[f"preparar_minisig_hidden_{so}"] = "" if firma else "hidden"
             desc, boton, nota, aviso = NATIVO[so]
             tam = tam_legible(p["bytes"])
             vars_sitio.update({f"preparar_href_{so}": href, f"preparar_tam_{so}": tam,
@@ -128,6 +144,19 @@ def aplicar(vars_sitio, carpeta_publicada, downloads):
         vars_sitio.update({f"preparar_desc_{so}": desc.format(rufus=vars_sitio.get("rufus_version", "")),
                            f"preparar_boton_{so}": boton.format(tam=tam), f"preparar_nota_{so}": nota,
                            f"preparar_aviso_{so}": aviso})
+    for so in ("windows", "macos"):
+        vars_sitio.setdefault(f"preparar_sha256_{so}", "")
+        vars_sitio.setdefault(f"preparar_minisig_{so}", "")
+        vars_sitio[f"preparar_verif_hidden_{so}"] = "" if vars_sitio[f"preparar_sha256_{so}"] else "hidden"
+        vars_sitio.setdefault(f"preparar_minisig_hidden_{so}", "hidden")
+    arm = publicada.get("windows_arm64")
+    if arm and "windows" in publicada:
+        vars_sitio["preparar_href_windows_arm64"] = publicar_archivo(arm, tag, downloads)[0]
+        vars_sitio["preparar_tam_windows_arm64"] = tam_legible(arm["bytes"])
+        vars_sitio["preparar_arm64_hidden"] = ""
+    else:
+        vars_sitio.update({"preparar_href_windows_arm64": "", "preparar_tam_windows_arm64": "", "preparar_arm64_hidden": "hidden"})
+    vars_sitio["preparar_minisign_pub"] = MINISIGN_PUB
     vars_sitio["preparar_app_version"] = meta.get("version", "")
     return vars_sitio
 

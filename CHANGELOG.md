@@ -1,5 +1,12 @@
 # Changelog
 
+## USBTV Instalador 1.4.0 (2026-12-06), firma y distribución
+- macOS: la app lleva firma ad hoc hecha con rcodesign (no es firma de Apple ni notarización) y el .dmg se arma con create-dmg (icono, flecha a Aplicaciones). Se prueba instalarla desde el .dmg, abrirla, consultar a Gatekeeper y desinstalarla.
+- Windows: además del .exe x64 se compila y prueba un .exe para Windows ARM64.
+- Cada versión trae SHA256SUMS.txt, firma minisign (cuando está el secreto), instalador.json con commit, corrida y herramientas, e informe-calidad.md. No se publica si falla una prueba.
+- Jsign firma Authenticode solo si hay certificado en los secretos; sin él se ensaya sobre una copia que no se publica.
+- Rollback del sitio a una versión anterior del instalador desde «Publicar usbtv.win» (instalador_version).
+
 ## USBTV Instalador 1.3.0 (2026-12-05), correcciones tras la primera prueba en un Mac real
 - macOS: la grabación fallaba con "[Errno 1] Operation not permitted: '/dev/rdisk4'" (pendrive PHILIPS de 62 GB, prueba de Manuel). Ahora el disco se abre con authopen de Apple (la ventana de contraseña es la del sistema y el descriptor llega a la app), como hacen los grabadores de imágenes. Si macOS aún lo impide, la app explica cómo activar «Acceso total al disco» y abre esos Ajustes.
 - Vista simple de lo que se instala: lista de pasos (descargar, comprobar, preparar, permiso, grabar, releer, terminar) con el paso actual, los completados y el que falló.

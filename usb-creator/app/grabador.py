@@ -32,7 +32,7 @@ import tempfile
 import time
 import urllib.request
 
-APP_VERSION = "1.3.0"
+APP_VERSION = "1.4.0"
 APP_NOMBRE = "USBTV Instalador"
 MIB = 1 << 20
 CABECERA = MIB          # se escribe al final

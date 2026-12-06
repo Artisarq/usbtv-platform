@@ -234,6 +234,65 @@ class Sitio(unittest.TestCase):
         finally:
             self.S.LIMITE_PAGES = viejo
 
+    def test_arm64_y_minisign(self):
+        self.publicar()
+        arm = b"a" * 900
+        open(os.path.join(self.rel, "U-arm64.exe"), "wb").write(arm)
+        with open(os.path.join(self.rel, "SHA256SUMS.txt"), "a") as f:
+            f.write(f"{hashlib.sha256(arm).hexdigest()}  U-arm64.exe\n")
+        open(os.path.join(self.rel, "U.dmg.minisig"), "w").write("firma")
+        v = self.S.aplicar(dict(self.base), self.rel, self.dl)
+        self.assertEqual(v["preparar_href_windows"], "downloads/U.exe")  # el ARM64 no reemplaza al x64
+        self.assertEqual(v["preparar_href_windows_arm64"], "downloads/U-arm64.exe"); self.assertEqual(v["preparar_arm64_hidden"], "")
+        self.assertEqual(v["preparar_minisig_macos"], "downloads/U.dmg.minisig"); self.assertEqual(v["preparar_minisig_hidden_windows"], "hidden")
+        self.assertTrue(os.path.exists(os.path.join(self.dl, "U.dmg.minisig")))
+        self.assertTrue(v["preparar_minisign_pub"].startswith("RW"))
+
+    def test_sin_publicar_oculta_verificacion(self):
+        v = self.S.aplicar(dict(self.base), None, self.dl)
+        self.assertEqual(v["preparar_verif_hidden_macos"], "hidden"); self.assertEqual(v["preparar_arm64_hidden"], "hidden")
+
+
+class Distribucion(unittest.TestCase):
+    """distribucion.py: no se publica si falta una compilacion o falla una prueba; trazabilidad y SHA-256."""
+    def setUp(self):
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "usb-creator", "app"))
+        import distribucion
+        self.D = distribucion
+        self.d = tempfile.mkdtemp(); self.art = os.path.join(self.d, "art"); self.pub = os.path.join(self.d, "pub")
+        for so, ext in (("macos", ".dmg"), ("windows-x64", ".exe")):
+            c = os.path.join(self.art, so); os.makedirs(c)
+            open(os.path.join(c, "U" + ext), "wb").write(so.encode() * 100)
+            self.D.anotar(os.path.join(c, f"compilacion-{so}.json"),
+                          ["so", so.split("-")[0], "version", "2.0.0", "archivo", "U" + ext, "pruebas.autoprueba", "ok",
+                           "pruebas.instalacion", "no aplica: portable", "firma", "ninguna"])
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def test_reune_y_verifica(self):
+        env = {"GITHUB_SHA": "abc", "GITHUB_SERVER_URL": "https://github.com", "GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "7"}
+        self.assertEqual(self.D.reunir(self.art, self.pub, "2.0.0", "t", env), 0)
+        meta = json.load(open(os.path.join(self.pub, "instalador.json")))
+        self.assertEqual(meta["commit"], "abc"); self.assertEqual(meta["corrida"], "https://github.com/o/r/actions/runs/7")
+        self.assertEqual(meta["firma"]["U.exe"], "ninguna")
+        self.assertIn("Ninguna usa un pendrive físico", open(os.path.join(self.pub, "informe-calidad.md")).read())
+        self.assertEqual(self.D.verificar(self.pub), 0)
+        open(os.path.join(self.pub, "U.exe"), "ab").write(b"x")
+        self.assertEqual(self.D.verificar(self.pub), 1)
+
+    def test_prueba_fallida_no_publica(self):
+        self.D.anotar(os.path.join(self.art, "macos", "compilacion-macos.json"), ["pruebas.grabacion", "falló"])
+        self.assertEqual(self.D.reunir(self.art, self.pub, "2.0.0", "t", {}), 1)
+        self.assertFalse(os.path.exists(os.path.join(self.pub, "SHA256SUMS.txt")))
+
+    def test_falta_windows_no_publica(self):
+        shutil.rmtree(os.path.join(self.art, "windows-x64"))
+        self.assertEqual(self.D.reunir(self.art, self.pub, "2.0.0", "t", {}), 1)
+
+    def test_version_distinta_no_publica(self):
+        self.assertEqual(self.D.reunir(self.art, self.pub, "2.0.1", "t", {}), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
