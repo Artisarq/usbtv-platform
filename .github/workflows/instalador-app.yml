@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m compileall -q usb-creator && python -m unittest tests/installer/test_app_grabador.py
-          $A pruebas.codigo_fuente "ok (compileall + 19+ pruebas unitarias)"
+          $A pruebas.codigo_fuente "ok (compileall + pruebas unitarias)"
       - run: pip install -q -r usb-creator/app/requisitos-compilacion.txt
       - name: Construir la app
         run: |
