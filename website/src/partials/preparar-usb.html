@@ -42,6 +42,7 @@
       </article>
     </div>
 
+    <p class="pu-nota" id="code-signing-policy"><strong>Política de firma de código (Code signing policy).</strong> La app de macOS lleva una firma ad hoc: no es una firma de Apple y no está notarizada. Los .exe de Windows no tienen firma Authenticode. El 7 de diciembre de 2026 pedimos a SignPath Foundation su firma gratuita para proyectos de código abierto, que todavía no está aprobada. Si la aprueban, los .exe dirán «Free code signing provided by SignPath.io, certificate by SignPath Foundation». Todos los archivos se compilan en GitHub Actions desde el <a href="https://github.com/Artisarq/usbtv-platform">código fuente (licencia MIT)</a> y traen su SHA-256. Detalle, roles y privacidad en la <a href="https://github.com/Artisarq/usbtv-platform/blob/main/documentation/firma-de-codigo.md">política completa</a>.</p>
     <p class="pu-nota">El pendrive resultante arranca en un PC con BIOS o modo Legacy/CSM, no en UEFI puro, y no en televisores: ningún modelo de TV tiene hoy una vía de arranque desde USB comprobada. Rufus (solo lo usa el asistente ZIP de Windows) es software libre (GPL-3.0) de Pete Batard; el asistente lo descarga sin modificar desde <a href="https://github.com/pbatard/rufus/releases/tag/v{{rufus_version}}">su repositorio</a>, donde está su código fuente.</p>
   </div>
 </section>
