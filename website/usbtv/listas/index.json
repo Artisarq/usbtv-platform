@@ -1,7 +1,7 @@
 {
  "formato": 2,
- "serial": 1796849304,
- "generado": "2026-12-09T20:48:24+00:00",
+ "serial": 1796912648,
+ "generado": "2026-12-10T14:24:08+00:00",
  "ultima_verificacion_guardian": null,
  "regla": "Solo se publican canales con disponibilidad verificada por el Guardian Y autorizacion documentada.",
  "listas": [
@@ -9,7 +9,7 @@
    "archivo": "chile.m3u",
    "titulo": "Canales de Chile",
    "canales": 0,
-   "sha256": "84ac4e7b6ae28b0bdbac50d683ab24057bbbc4450311f842176c4d2d9475c214",
+   "sha256": "7842b89340e48991edc16fac3f68f56ea3aae83f7e3cc5fa83cb94c4a115c1c4",
    "bytes": 196,
    "ultima_verificacion": null
   },
@@ -17,7 +17,7 @@
    "archivo": "latinoamerica.m3u",
    "titulo": "Canales de Latinoamérica (incluye Chile)",
    "canales": 0,
-   "sha256": "faabe092da38679080240b231608abcbc06a55f2ba671df6087ca4615bda3e96",
+   "sha256": "07b5c74f27a2916b93202606fbbe25521b54fa2bae009664e13fdf9ebaabe943",
    "bytes": 229,
    "ultima_verificacion": null
   },
@@ -25,7 +25,7 @@
    "archivo": "internacional.m3u",
    "titulo": "Canales fuera de Latinoamérica",
    "canales": 0,
-   "sha256": "feb0875d1b2d084a44fe298ffcd7d2453cb3ac95f06b3c624a8e276c4bffa367",
+   "sha256": "97cd19cf8a7fe1b0c836990e26727bbd9bf354a35d212819a78d746a922bb282",
    "bytes": 219,
    "ultima_verificacion": null
   },
@@ -33,7 +33,7 @@
    "archivo": "noticias.m3u",
    "titulo": "Noticias",
    "canales": 0,
-   "sha256": "b78d6d60f3405ae974e308525940c449be9f7bf69cbea75156ba51f1bacacf95",
+   "sha256": "60224d542891c28707c948b035795c329e1add81b3c0253512faea1180cd1af0",
    "bytes": 191,
    "ultima_verificacion": null
   },
@@ -41,7 +41,7 @@
    "archivo": "cultura.m3u",
    "titulo": "Cultura",
    "canales": 0,
-   "sha256": "2bd50680a86a7afdc1a8548aade9cedc897be38f51394bbad8c06e82158ab1b8",
+   "sha256": "842a4e7906f18891ad42b49a9cf0fac441443117b373e4d4af84b3d1bd5fc182",
    "bytes": 189,
    "ultima_verificacion": null
   },
@@ -49,7 +49,7 @@
    "archivo": "educacion.m3u",
    "titulo": "Educación",
    "canales": 0,
-   "sha256": "d9087f29de9543b6ca6ba6bd5fb149841a4c046346fc11620f8d38928f06ea85",
+   "sha256": "9bfcaf841e9ea2fb4ba82609bc21bac62d5addb6e981d0703d66cb409d4fea41",
    "bytes": 194,
    "ultima_verificacion": null
   }
